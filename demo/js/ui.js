@@ -20,7 +20,7 @@ export const TEXTOS = {
   // PROVISIONAL · pendiente PO: textos del estado vacío (W-A5-5) y del reintento.
   vacioDetalle: 'Cuando compres, tus pedidos aparecerán aquí.',
   reintentar: 'Reintentar',
-  correoFormato: 'Escribe un correo con formato nombre@dominio.com.',
+  correoFormato: 'Escribe un correo electrónico válido.',
   contrasenaLongitud: `La contraseña debe tener entre ${CONTRASENA_MIN} y ${CONTRASENA_MAX} caracteres.`,
 };
 

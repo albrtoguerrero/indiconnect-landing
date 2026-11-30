@@ -514,6 +514,17 @@ window.CONTENT_EN = {
         "after": "Minimalist black-and-white style, single-colour cart logo, labelled order statuses, side summary in the order detail, better contrast and visible focus, and a written design guide.",
         "why": "To have a consistent finish that serves as the pattern for the next blocks.",
         "note": "The Milestone 3 wireframes are low fidelity and have not been redrawn."
+      },
+      {
+        "id": "CR-08",
+        "date": "2026-11-30",
+        "who": "Alberto Guerrero",
+        "title": "Email error text",
+        "reqs": "E-02 · RF-73 to RF-76",
+        "before": "The error showed a format example («name@domain»), which on screen ended in «.com».",
+        "after": "A generic message asking for a valid email address, with no example. The format rules do not change: any extension of 2 letters or more is accepted.",
+        "why": "The example suggested the address had to be .com or follow a particular name.",
+        "note": "It changes the literal E-02 message defined in the design; pending PO approval."
       }
     ],
     "pendingTitle": "Pending decisions",

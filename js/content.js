@@ -509,6 +509,17 @@ window.CONTENT = {
         "after": "Estilo minimalista en blanco y negro, logotipo de carrito de un solo color, estados de pedido etiquetados, resumen lateral en el detalle, mejor contraste y foco visible, y una guía de diseño escrita.",
         "why": "Tener un acabado coherente que sirva de patrón para los siguientes bloques.",
         "note": "Los wireframes del Hito 3 son de baja fidelidad y no se han vuelto a dibujar."
+      },
+      {
+        "id": "CR-08",
+        "date": "2026-11-30",
+        "who": "Alberto Guerrero",
+        "title": "Texto del error de correo",
+        "reqs": "E-02 · RF-73 a RF-76",
+        "before": "El error mostraba un ejemplo de formato («nombre@dominio»), que en la pantalla terminaba en «.com».",
+        "after": "«Escribe un correo electrónico válido.», sin ejemplo. Las reglas de formato no cambian: se admite cualquier extensión de 2 letras o más.",
+        "why": "El ejemplo daba a entender que el correo debía ser .com o seguir un nombre concreto.",
+        "note": "Cambia el mensaje literal E-02 definido en el diseño; pendiente de que lo apruebe el PO."
       }
     ],
     "pendingTitle": "Pendiente de decidir",

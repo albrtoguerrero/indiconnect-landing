@@ -21,7 +21,7 @@ const MENSAJES = {
   "OK_CONTRASENA": "Contraseña guardada. Inicia sesión.",
   "CONTRASENA_ACTUAL": "La contraseña actual no es correcta.",
   "CORREO_EN_USO": "Ese correo ya está en uso por otra cuenta.",
-  "E-02": "Escribe un correo con formato nombre@dominio y una contraseña de al menos 8 caracteres."
+  "E-02": "Escribe un correo electrónico válido y una contraseña de al menos 8 caracteres."
 };
 
 const PEDIDOS = [
