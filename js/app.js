@@ -704,32 +704,37 @@
 
   // Desplegable de un requisito: cada versión se calcula aplicando sus ediciones sobre la anterior.
   function requirementVersions(r, vs) {
-    var lines = {
-      rules: r.rules.map(function (t) { return { text: t }; }),
-      errors: r.errors.map(function (t) { return { text: t }; })
-    };
+    var lines = {};
+    ["statement", "rules", "errors"].forEach(function (s) {
+      lines[s] = [].concat(r[s]).map(function (t) { return { text: t }; });
+    });
     var columns = r.versions.map(function (ver) {
-      ["rules", "errors"].forEach(function (s) {
+      Object.keys(lines).forEach(function (s) {
         lines[s] = lines[s].map(function (l) { return { text: l.text }; });
       });
       ver.edits.forEach(function (e) {
-        var line = { text: e.text, tag: (e.line ? vs.changed : vs.added) + " · " + e.cr };
-        if (e.line) { lines[e.section][e.line - 1] = line; } else { lines[e.section].push(line); }
+        var at = e.section === "statement" ? 1 : e.line;
+        var line = { text: e.text, tag: (at ? vs.changed : vs.added) + " · " + e.cr };
+        if (at) { lines[e.section][at - 1] = line; } else { lines[e.section].push(line); }
       });
-      function block(section) {
-        return [el("h5", { text: vs[section] }), el("ul", {}, lines[section].map(function (l) {
-          return el("li", l.tag ? { "class": "is-changed" } : {}, [
-            l.tag ? el("span", { "class": "ver-tag", text: l.tag }) : null,
-            document.createTextNode(l.text)
-          ]);
-        }))];
+      function row(tag, l) {
+        return el(tag, l.tag ? { "class": "is-changed" } : {}, [
+          l.tag ? el("span", { "class": "ver-tag", text: l.tag }) : null,
+          document.createTextNode(l.text)
+        ]);
       }
+      function block(section) {
+        if (!lines[section].length) { return []; }
+        var body = section === "statement" ? lines[section].map(function (l) { return row("p", l); })
+          : [el("ul", {}, lines[section].map(function (l) { return row("li", l); }))];
+        return [el("h5", { text: vs[section] })].concat(body);
+      }
+      var label = ver.v > 1 ? vs.modified : (r.source === "catalogue" ? vs.originalCatalogue : vs.original);
       return el("div", { "class": "ver" }, [
         el("h4", { text: "v" + ver.v + " · " + formatDate(ver.date) }),
-        el("p", { "class": "dates", text: ver.label }),
-        el("h5", { text: vs.statement }),
-        el("p", { text: r.statement })
-      ].concat(block("rules"), block("errors")));
+        el("p", { "class": "dates", text: label }),
+        el("p", {}, [el("a", { "class": "ver-file", href: ver.file, download: "", text: vs.download + " (v" + ver.v + ")" })])
+      ].concat(block("statement"), block("rules"), block("errors")));
     });
     return el("details", { "class": "req-version" }, [
       el("summary", {}, [

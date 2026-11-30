@@ -1,0 +1,39 @@
+name: Requisitos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "requisitos/**"
+      - "tools/requisitos/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: requisitos
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Generate requirement documents
+        run: node tools/requisitos/generar.mjs
+      - name: Commit if changed
+        run: |
+          if [ -z "$(git status --porcelain -- docs/requisitos js/changes.data.js)" ]; then
+            echo "No changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/requisitos js/changes.data.js
+            git commit -m "docs: regenerate requirement documents"
+            git pull --rebase
+            git push
+          fi

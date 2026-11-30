@@ -70,8 +70,9 @@ section.alt { background: var(--surface-2); }
 .ver-grid { display: grid; gap: 1.5rem; padding-bottom: 1.25rem; font-size: .95rem; }
 .ver { min-width: 0; overflow-wrap: anywhere; border-top: 1px solid var(--border); padding-top: .75rem; }
 .ver h5 { margin: .9rem 0 .35rem; font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.ver-file { font-size: .875rem; }
 .ver ul { list-style: none; padding: 0; display: grid; gap: .5rem; }
-.ver li.is-changed { border-left: 3px solid var(--brand-a); padding-left: .6rem; }
+.ver .is-changed { border-left: 3px solid var(--brand-a); padding-left: .6rem; }
 .ver-tag { display: inline-block; margin-right: .4rem; color: var(--brand-a); text-transform: uppercase; }
 @media (min-width: 62rem) { .ver-grid { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } }
 .panel { margin-bottom: 1rem; }

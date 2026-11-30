@@ -1,0 +1,340 @@
+{
+  "changes": [
+    {
+      "id": "CR-01",
+      "date": "2026-11-27",
+      "who": "Alberto Guerrero",
+      "batch": "login-2026-11-27",
+      "es": {
+        "title": "Longitud de la contraseña",
+        "reqs": "A5·RN-02, E-02 · RF-73 a RF-76",
+        "before": "El documento dejaba la longitud mínima por definir (PO). La aplicación pedía 8 caracteres como valor provisional, con un máximo interno de 128.",
+        "after": "Entre 8 y 64 caracteres, sin reglas de composición ni recorte de espacios; cada carácter Unicode cuenta como uno. Se comprueba en la pantalla y en el servidor, y el máximo es configurable.",
+        "why": "Admitir frases de contraseña largas con un límite que acote el coste de cifrarlas. NIST SP 800-63B y OWASP recomiendan admitir al menos 64.",
+        "note": "NIST SP 800-63B-4 pide 15 caracteres como mínimo cuando la contraseña es el único factor: el mínimo de 8 queda por debajo y sigue pendiente del PO. Una cuenta anterior con una contraseña de 65 a 128 caracteres ya no podría entrar."
+      },
+      "en": {
+        "title": "Password length",
+        "reqs": "A5·RN-02, E-02 · RF-73 to RF-76",
+        "before": "The document left the minimum length to be defined (PO). The application required 8 characters as a provisional value, with an internal maximum of 128.",
+        "after": "Between 8 and 64 characters, with no composition rules and no trimming of spaces; each Unicode character counts as one. It is checked on screen and on the server, and the maximum is configurable.",
+        "why": "To allow long passphrases with a limit that bounds the cost of hashing them. NIST SP 800-63B and OWASP recommend accepting at least 64.",
+        "note": "NIST SP 800-63B-4 requires at least 15 characters when the password is the only factor: the minimum of 8 falls short and is still pending the PO. An earlier account with a password of 65 to 128 characters could no longer sign in."
+      },
+      "edits": [
+        {
+          "req": "RF-73",
+          "section": "rules",
+          "line": 2,
+          "es": "La contraseña tiene entre 8 y 64 caracteres (provisional · PO), sin reglas de composición, y solo se guarda como hash con sal (A5·RN-02).",
+          "en": "The password has between 8 and 64 characters (provisional · PO), with no composition rules, and is stored only as a salted hash (A5·RN-02)."
+        },
+        {
+          "req": "RF-74",
+          "section": "rules",
+          "es": "La contraseña tiene entre 8 y 64 caracteres (provisional · PO), sin reglas de composición (A5·RN-02).",
+          "en": "The password has between 8 and 64 characters (provisional · PO), with no composition rules (A5·RN-02)."
+        },
+        {
+          "req": "RF-75",
+          "section": "rules",
+          "line": 2,
+          "es": "La nueva contraseña tiene entre 8 y 64 caracteres (provisional · PO), sin reglas de composición, y se guarda como hash (A5·RN-02).",
+          "en": "The new password has between 8 and 64 characters (provisional · PO), with no composition rules, and is stored as a hash (A5·RN-02)."
+        },
+        {
+          "req": "RF-76",
+          "section": "rules",
+          "line": 4,
+          "es": "La nueva contraseña cumple la misma longitud que en el registro: entre 8 y 64 caracteres (provisional · PO) (A5·RN-02).",
+          "en": "The new password meets the same length as at registration: between 8 and 64 characters (provisional · PO) (A5·RN-02)."
+        }
+      ]
+    },
+    {
+      "id": "CR-02",
+      "date": "2026-11-27",
+      "who": "Alberto Guerrero",
+      "batch": "login-2026-11-27",
+      "es": {
+        "title": "Formato del correo",
+        "reqs": "A5·IN-01, RNF-20, E-02 · RF-73 a RF-76",
+        "before": "Se pedía un «formato válido» sin definirlo. La aplicación aceptaba casi cualquier texto con la forma algo@algo.algo, incluso con dos puntos seguidos.",
+        "after": "nombre@dominio.extensión, con una sola @ y hasta 254 caracteres. El nombre (de 1 a 64) solo admite caracteres ASCII, sin puntos al principio, al final ni seguidos; el dominio no lleva guiones en los extremos y la extensión tiene 2 letras o más.",
+        "why": "Rechazar los correos mal escritos antes de crear la cuenta o de gastar un intento.",
+        "note": "El formato no demuestra que el buzón exista, y no admite tildes ni eñes. Una cuenta anterior con un correo que hoy no es válido ya no podría entrar."
+      },
+      "en": {
+        "title": "Email format",
+        "reqs": "A5·IN-01, RNF-20, E-02 · RF-73 to RF-76",
+        "before": "A «valid format» was required without defining it. The application accepted almost any text shaped like something@something.something, even with two dots in a row.",
+        "after": "name@domain.extension, with a single @ and up to 254 characters. The name (1 to 64) only allows ASCII characters, with no leading, trailing or consecutive dots; the domain has no hyphens at the edges and the extension has 2 letters or more.",
+        "why": "To reject mistyped addresses before creating the account or spending an attempt.",
+        "note": "The format does not prove the mailbox exists, and accented letters are not accepted. An earlier account with an address that is no longer valid could not sign in."
+      },
+      "edits": [
+        {
+          "req": "RF-73",
+          "section": "rules",
+          "es": "El correo tiene la forma nombre@dominio.extensión, con una sola @ y hasta 254 caracteres; el nombre solo admite caracteres ASCII, sin puntos al principio, al final ni seguidos; el dominio no lleva guiones en los extremos y la extensión tiene 2 letras o más (A5·IN-01).",
+          "en": "The address has the form name@domain.extension, with a single @ and up to 254 characters; the name only allows ASCII characters, with no leading, trailing or consecutive dots; the domain has no hyphens at the edges and the extension has 2 letters or more (A5·IN-01)."
+        },
+        {
+          "req": "RF-74",
+          "section": "rules",
+          "es": "El correo tiene la forma nombre@dominio.extensión, con una sola @ y hasta 254 caracteres; el nombre solo admite caracteres ASCII, sin puntos al principio, al final ni seguidos; el dominio no lleva guiones en los extremos y la extensión tiene 2 letras o más (A5·IN-01).",
+          "en": "The address has the form name@domain.extension, with a single @ and up to 254 characters; the name only allows ASCII characters, with no leading, trailing or consecutive dots; the domain has no hyphens at the edges and the extension has 2 letters or more (A5·IN-01)."
+        },
+        {
+          "req": "RF-75",
+          "section": "rules",
+          "es": "El correo tiene la forma nombre@dominio.extensión, con una sola @ y hasta 254 caracteres; el nombre solo admite caracteres ASCII, sin puntos al principio, al final ni seguidos; el dominio no lleva guiones en los extremos y la extensión tiene 2 letras o más (A5·IN-01).",
+          "en": "The address has the form name@domain.extension, with a single @ and up to 254 characters; the name only allows ASCII characters, with no leading, trailing or consecutive dots; the domain has no hyphens at the edges and the extension has 2 letters or more (A5·IN-01)."
+        },
+        {
+          "req": "RF-76",
+          "section": "rules",
+          "es": "El correo tiene la forma nombre@dominio.extensión, con una sola @ y hasta 254 caracteres; el nombre solo admite caracteres ASCII, sin puntos al principio, al final ni seguidos; el dominio no lleva guiones en los extremos y la extensión tiene 2 letras o más (A5·IN-01).",
+          "en": "The address has the form name@domain.extension, with a single @ and up to 254 characters; the name only allows ASCII characters, with no leading, trailing or consecutive dots; the domain has no hyphens at the edges and the extension has 2 letters or more (A5·IN-01)."
+        }
+      ]
+    },
+    {
+      "id": "CR-03",
+      "date": "2026-11-27",
+      "who": "Alberto Guerrero",
+      "batch": "login-2026-11-27",
+      "es": {
+        "title": "Entrada no válida al iniciar sesión",
+        "reqs": "RF-74 · A5·RN-03, A5·RN-04 · E-02, E-03",
+        "before": "Un correo mal escrito o una contraseña de longitud imposible se trataban como credenciales incorrectas (E-03) y contaban como intento fallido.",
+        "after": "La pantalla marca el campo y no envía nada. Si llega al servidor, responde E-02 sin consultar la cuenta ni contar el intento.",
+        "why": "Un error al escribir no debe acercar al bloqueo. Como las reglas son públicas, la respuesta no revela si la cuenta existe."
+      },
+      "en": {
+        "title": "Invalid input at sign-in",
+        "reqs": "RF-74 · A5·RN-03, A5·RN-04 · E-02, E-03",
+        "before": "A mistyped address or a password of impossible length was treated as wrong credentials (E-03) and counted as a failed attempt.",
+        "after": "The screen marks the field and sends nothing. If it reaches the server, it answers E-02 without looking up the account or counting the attempt.",
+        "why": "A typing mistake should not bring the user closer to a lockout. Since the rules are public, the answer does not reveal whether the account exists."
+      },
+      "edits": [
+        {
+          "req": "RF-74",
+          "section": "errors",
+          "es": "E-02 · correo mal escrito o contraseña de longitud imposible: se marca el campo; no se consulta la cuenta ni cuenta como intento fallido.",
+          "en": "E-02 · mistyped email or password of impossible length: the field is marked; the account is not looked up and it does not count as a failed attempt."
+        }
+      ]
+    },
+    {
+      "id": "CR-04",
+      "date": "2026-11-27",
+      "who": "Alberto Guerrero",
+      "batch": "login-2026-11-27",
+      "es": {
+        "title": "Cierre de sesión",
+        "reqs": "RF-74 · RNF-25 · CA-A5-05",
+        "before": "Al pulsar «Cerrar sesión» se volvía al acceso aunque la petición hubiera fallado.",
+        "after": "Si falla, se permanece en la página con un aviso. Si funciona, se confirma «Has cerrado sesión», se aplica en las demás pestañas y al volver atrás no reaparecen los datos.",
+        "why": "No dar por cerrada una sesión que puede seguir abierta."
+      },
+      "en": {
+        "title": "Sign-out",
+        "reqs": "RF-74 · RNF-25 · CA-A5-05",
+        "before": "Pressing «Sign out» returned to the sign-in page even if the request had failed.",
+        "after": "If it fails, the page stays with a warning. If it works, it confirms the sign-out, applies it to the other tabs and the data does not reappear when going back.",
+        "why": "Not to treat as closed a session that may still be open."
+      },
+      "edits": [
+        {
+          "req": "RF-74",
+          "section": "rules",
+          "es": "Si el cierre de sesión falla, se avisa y se permanece en la página; si funciona, se confirma, se aplica en las demás pestañas y al volver atrás no reaparecen los datos.",
+          "en": "If sign-out fails, a warning is shown and the page stays; if it works, it is confirmed, applied to the other tabs and the data does not reappear when going back."
+        }
+      ]
+    },
+    {
+      "id": "CR-05",
+      "date": "2026-11-27",
+      "who": "Alberto Guerrero",
+      "batch": "login-2026-11-27",
+      "es": {
+        "title": "Redirección tras iniciar sesión",
+        "reqs": "RF-74 · E-05 · RNF-20",
+        "before": "La página de destino se comprobaba por su texto y se podía sortear para enviar a otra web.",
+        "after": "La dirección se interpreta como lo hará el navegador y debe pertenecer al mismo sitio; si no, se abre «Mis pedidos».",
+        "why": "Corregir un fallo de seguridad de redirección abierta."
+      },
+      "en": {
+        "title": "Redirect after sign-in",
+        "reqs": "RF-74 · E-05 · RNF-20",
+        "before": "The destination page was checked as text and could be bypassed to send the user to another website.",
+        "after": "The address is interpreted as the browser will do it and must belong to the same site; otherwise «My orders» opens.",
+        "why": "To fix an open redirect security flaw."
+      },
+      "edits": [
+        {
+          "req": "RF-74",
+          "section": "errors",
+          "line": 3,
+          "es": "E-05 · sesión caducada o inexistente: se redirige al inicio de sesión y se recuerda a qué página quería ir; solo se vuelve a ella si es del mismo sitio y, si no, se abre «Mis pedidos».",
+          "en": "E-05 · expired or missing session: redirect to sign-in, remembering the intended page; it only returns there if it belongs to the same site and otherwise opens «My orders»."
+        }
+      ]
+    },
+    {
+      "id": "CR-06",
+      "date": "2026-11-27",
+      "who": "Alberto Guerrero",
+      "batch": "login-2026-11-27",
+      "es": {
+        "title": "Mensajes y ayudas en los formularios",
+        "reqs": "RNF-16, RNF-42, RNF-48 · E-02, I-02",
+        "before": "Los errores de campo aparecían solo tras la respuesta del servidor y repetían un mismo texto.",
+        "after": "Se comprueba al salir de cada campo y al enviar, con un texto propio para cada error. Se añaden la ayuda de longitud, el botón para mostrar la contraseña, el aviso de mayúsculas activadas y «Reintentar» cuando falla una carga.",
+        "why": "Que la persona sepa qué corregir antes de enviar.",
+        "note": "Los textos nuevos son provisionales, pendientes del PO."
+      },
+      "en": {
+        "title": "Form messages and help",
+        "reqs": "RNF-16, RNF-42, RNF-48 · E-02, I-02",
+        "before": "Field errors appeared only after the server answered and repeated the same text.",
+        "after": "Each field is checked when leaving it and on submit, with its own message. Added: length hint, a button to show the password, a Caps Lock warning and «Retry» when loading fails.",
+        "why": "So that people know what to fix before submitting.",
+        "note": "The new texts are provisional, pending the PO."
+      },
+      "edits": [
+        {
+          "req": "RF-73",
+          "section": "rules",
+          "es": "Cada campo se comprueba al salir de él y al enviar, con un texto propio. La contraseña tiene un botón para verla y un aviso de mayúsculas activadas; bajo ella se indica la longitud admitida.",
+          "en": "Each field is checked when leaving it and on submit, with its own message. The password has a button to show it and a Caps Lock warning; the accepted length is shown below it."
+        },
+        {
+          "req": "RF-73",
+          "section": "rules",
+          "es": "El error de formato del correo dice «Escribe un correo con formato nombre@dominio.com.».",
+          "en": "The email format error reads «Escribe un correo con formato nombre@dominio.com.» (write an address shaped like name@domain.com)."
+        },
+        {
+          "req": "RF-74",
+          "section": "rules",
+          "es": "Cada campo se comprueba al salir de él y al enviar, con un texto propio. La contraseña tiene un botón para verla y un aviso de mayúsculas activadas.",
+          "en": "Each field is checked when leaving it and on submit, with its own message. The password has a button to show it and a Caps Lock warning."
+        },
+        {
+          "req": "RF-74",
+          "section": "rules",
+          "es": "El error de formato del correo dice «Escribe un correo con formato nombre@dominio.com.».",
+          "en": "The email format error reads «Escribe un correo con formato nombre@dominio.com.» (write an address shaped like name@domain.com)."
+        },
+        {
+          "req": "RF-75",
+          "section": "rules",
+          "es": "Cada campo se comprueba al salir de él y al enviar, con un texto propio. La contraseña tiene un botón para verla y un aviso de mayúsculas activadas; bajo la nueva se indica la longitud admitida.",
+          "en": "Each field is checked when leaving it and on submit, with its own message. The password has a button to show it and a Caps Lock warning; the accepted length is shown below the new one."
+        },
+        {
+          "req": "RF-75",
+          "section": "errors",
+          "es": "Si no se puede cargar el perfil, se avisa y se ofrece «Reintentar».",
+          "en": "If the profile cannot be loaded, a warning is shown with «Retry»."
+        },
+        {
+          "req": "RF-75",
+          "section": "rules",
+          "es": "El error de formato del correo dice «Escribe un correo con formato nombre@dominio.com.».",
+          "en": "The email format error reads «Escribe un correo con formato nombre@dominio.com.» (write an address shaped like name@domain.com)."
+        },
+        {
+          "req": "RF-76",
+          "section": "rules",
+          "es": "Cada campo se comprueba al salir de él y al enviar, con un texto propio. La contraseña tiene un botón para verla y un aviso de mayúsculas activadas; bajo ella se indica la longitud admitida.",
+          "en": "Each field is checked when leaving it and on submit, with its own message. The password has a button to show it and a Caps Lock warning; the accepted length is shown below it."
+        },
+        {
+          "req": "RF-76",
+          "section": "rules",
+          "es": "El error de formato del correo dice «Escribe un correo con formato nombre@dominio.com.».",
+          "en": "The email format error reads «Escribe un correo con formato nombre@dominio.com.» (write an address shaped like name@domain.com)."
+        }
+      ]
+    },
+    {
+      "id": "CR-07",
+      "date": "2026-11-27",
+      "who": "Alberto Guerrero",
+      "batch": "login-2026-11-27",
+      "es": {
+        "title": "Diseño de las pantallas",
+        "reqs": "W-A5-1 a W-A5-6 · RNF-37, RNF-39, RNF-40",
+        "before": "Interfaz básica, sin guía de estilo ni logotipo.",
+        "after": "Estilo minimalista en blanco y negro, logotipo de carrito de un solo color, estados de pedido etiquetados, resumen lateral en el detalle, mejor contraste y foco visible, y una guía de diseño escrita.",
+        "why": "Tener un acabado coherente que sirva de patrón para los siguientes bloques.",
+        "note": "Los wireframes del Hito 3 son de baja fidelidad y no se han vuelto a dibujar."
+      },
+      "en": {
+        "title": "Screen design",
+        "reqs": "W-A5-1 to W-A5-6 · RNF-37, RNF-39, RNF-40",
+        "before": "Basic interface, with no style guide and no logo.",
+        "after": "Minimalist black-and-white style, single-colour cart logo, labelled order statuses, side summary in the order detail, better contrast and visible focus, and a written design guide.",
+        "why": "To have a consistent finish that serves as the pattern for the next blocks.",
+        "note": "The Milestone 3 wireframes are low fidelity and have not been redrawn."
+      },
+      "edits": []
+    },
+    {
+      "id": "CR-08",
+      "date": "2026-11-30",
+      "who": "Alberto Guerrero",
+      "es": {
+        "title": "Texto del error de correo",
+        "reqs": "E-02 · RF-73 a RF-76",
+        "before": "El error mostraba un ejemplo de formato («nombre@dominio»), que en la pantalla terminaba en «.com».",
+        "after": "«Escribe un correo electrónico válido.», sin ejemplo. Las reglas de formato no cambian: se admite cualquier extensión de 2 letras o más.",
+        "why": "El ejemplo daba a entender que el correo debía ser .com o seguir un nombre concreto.",
+        "note": "Cambia el mensaje literal E-02 definido en el diseño; pendiente de que lo apruebe el PO."
+      },
+      "en": {
+        "title": "Email error text",
+        "reqs": "E-02 · RF-73 to RF-76",
+        "before": "The error showed a format example («name@domain»), which on screen ended in «.com».",
+        "after": "A generic message asking for a valid email address, with no example. The format rules do not change: any extension of 2 letters or more is accepted.",
+        "why": "The example suggested the address had to be .com or follow a particular name.",
+        "note": "It changes the literal E-02 message defined in the design; pending PO approval."
+      },
+      "edits": [
+        {
+          "req": "RF-73",
+          "section": "rules",
+          "line": 8,
+          "es": "El error de formato del correo dice «Escribe un correo electrónico válido.», sin ejemplo: no tiene que terminar en .com.",
+          "en": "The email format error reads «Escribe un correo electrónico válido.» (enter a valid email address), with no example: it does not have to end in .com."
+        },
+        {
+          "req": "RF-74",
+          "section": "rules",
+          "line": 11,
+          "es": "El error de formato del correo dice «Escribe un correo electrónico válido.», sin ejemplo: no tiene que terminar en .com.",
+          "en": "The email format error reads «Escribe un correo electrónico válido.» (enter a valid email address), with no example: it does not have to end in .com."
+        },
+        {
+          "req": "RF-75",
+          "section": "rules",
+          "line": 7,
+          "es": "El error de formato del correo dice «Escribe un correo electrónico válido.», sin ejemplo: no tiene que terminar en .com.",
+          "en": "The email format error reads «Escribe un correo electrónico válido.» (enter a valid email address), with no example: it does not have to end in .com."
+        },
+        {
+          "req": "RF-76",
+          "section": "rules",
+          "line": 7,
+          "es": "El error de formato del correo dice «Escribe un correo electrónico válido.», sin ejemplo: no tiene que terminar en .com.",
+          "en": "The email format error reads «Escribe un correo electrónico válido.» (enter a valid email address), with no example: it does not have to end in .com."
+        }
+      ]
+    }
+  ]
+}

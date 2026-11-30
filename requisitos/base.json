@@ -1,0 +1,142 @@
+{
+  "source": "Login: requisitos definidos",
+  "date": "2026-11-20",
+  "requirements": [
+    {
+      "id": "RF-73",
+      "es": {
+        "title": "Registrarse con datos sintéticos",
+        "statement": "El sistema deberá permitir que una persona cree una cuenta de prueba con nombre, correo y contraseña sintéticos. Comprobará que el correo no está registrado y guardará la contraseña solo como hash con sal. Si los datos no son válidos o el correo ya existe, no creará la cuenta y mostrará el error.",
+        "rules": [
+          "El correo identifica la cuenta y es único (A5·RN-01).",
+          "La contraseña tiene una longitud mínima [por definir · PO] y solo se guarda como hash con sal (A5·RN-02).",
+          "Solo datos sintéticos (A5·RN-01, RNF-31).",
+          "No se verifica el correo al registrarse (A5·S-A5-05).",
+          "La dirección no se pide al registrarse, sino en el checkout (RF-01.4 del Hito 2)."
+        ],
+        "errors": [
+          "E-01 · correo ya registrado: no se crea la cuenta; mensaje claro para el usuario.",
+          "E-02 · datos no válidos (formato, contraseña débil): mensaje junto a cada campo; se conservan los datos escritos.",
+          "Pendiente: si tras registrarse se inicia sesión automáticamente o se envía a «Iniciar sesión»."
+        ]
+      },
+      "en": {
+        "title": "Register with synthetic data",
+        "statement": "The system shall let a person create a test account with a synthetic name, email and password. It will check that the email is not registered and will store the password only as a salted hash. If the data is not valid or the email already exists, it will not create the account and will show the error.",
+        "rules": [
+          "The email identifies the account and is unique (A5·RN-01).",
+          "The password has a minimum length [to be defined · PO] and is stored only as a salted hash (A5·RN-02).",
+          "Synthetic data only (A5·RN-01, RNF-31).",
+          "The email is not verified at registration (A5·S-A5-05).",
+          "The address is not asked at registration but at checkout (RF-01.4 of Milestone 2)."
+        ],
+        "errors": [
+          "E-01 · email already registered: the account is not created; clear message for the user.",
+          "E-02 · invalid data (format, weak password): message next to each field; the typed data is kept.",
+          "Pending: whether registering signs the user in automatically or sends them to «Sign in»."
+        ]
+      }
+    },
+    {
+      "id": "RF-74",
+      "es": {
+        "title": "Iniciar y cerrar sesión",
+        "statement": "El sistema deberá permitir que una persona con cuenta inicie sesión con su correo y contraseña y la cierre cuando quiera. Si las credenciales no son correctas, no abrirá sesión y no revelará si el correo existe. Tras varios intentos fallidos bloqueará el acceso un tiempo. La sesión caducará y dejará de valer al cerrarla.",
+        "rules": [
+          "El error de acceso es el mismo para correo desconocido y contraseña errónea (A5·RN-03).",
+          "La sesión se guarda en el servidor con un identificador opaco (A5·AD-01).",
+          "Se limitan los intentos: [por definir · PO] fallos → bloqueo temporal de [por definir · PO] (A5·RN-04, RNF-26).",
+          "La sesión caduca a los [por definir · PO] y se invalida al cerrar sesión (A5·RN-05, RNF-25).",
+          "Al entrar, el carrito de invitado se une al de la cuenta (RF-05.5 del Hito 2; RF-25).",
+          "No hay inicio de sesión con redes sociales (A5·S-A5-02)."
+        ],
+        "errors": [
+          "E-03 · credenciales incorrectas: mensaje genérico; no se abre sesión.",
+          "E-04 · demasiados intentos: bloqueo temporal y mensaje con el tiempo de espera.",
+          "E-05 · sesión caducada o inexistente: se redirige al inicio de sesión y se recuerda a qué página quería ir."
+        ]
+      },
+      "en": {
+        "title": "Sign in and sign out",
+        "statement": "The system shall let a person with an account sign in with email and password and sign out at any time. If the credentials are wrong, it will not open a session and will not reveal whether the email exists. After several failed attempts it will block access for a while. The session will expire and stop being valid when closed.",
+        "rules": [
+          "The access error is the same for an unknown email and a wrong password (A5·RN-03).",
+          "The session is stored on the server with an opaque identifier (A5·AD-01).",
+          "Attempts are limited: [to be defined · PO] failures → temporary lockout of [to be defined · PO] (A5·RN-04, RNF-26).",
+          "The session expires after [to be defined · PO] and is invalidated on sign-out (A5·RN-05, RNF-25).",
+          "On sign-in, the guest cart is merged into the account cart (RF-05.5 of Milestone 2; RF-25).",
+          "There is no social network sign-in (A5·S-A5-02)."
+        ],
+        "errors": [
+          "E-03 · wrong credentials: generic message; no session is opened.",
+          "E-04 · too many attempts: temporary lockout and message with the waiting time.",
+          "E-05 · expired or missing session: redirect to sign-in, remembering the intended page."
+        ]
+      }
+    },
+    {
+      "id": "RF-75",
+      "es": {
+        "title": "Editar el perfil",
+        "statement": "El sistema deberá permitir que una persona con sesión iniciada cambie su nombre, su correo y su contraseña. Para cambiar la contraseña pedirá la actual. Si los datos no son válidos o no se pueden guardar, mantendrá los anteriores.",
+        "rules": [
+          "El correo sigue siendo único (A5·RN-01).",
+          "La nueva contraseña cumple la longitud mínima y se guarda como hash (A5·RN-02).",
+          "Cambiar la contraseña exige la actual (A5·RN-10, propuesto).",
+          "Protección contra peticiones falsas (CSRF) en Fase 2 (A5·RA-05, RNF-23)."
+        ],
+        "errors": [
+          "E-02 · datos no válidos: mensaje junto al campo; se conservan los datos anteriores.",
+          "E-09 · no se pueden guardar: aviso y se mantiene lo mostrado.",
+          "Correo nuevo que ya usa otra cuenta: se rechaza como en E-01."
+        ]
+      },
+      "en": {
+        "title": "Edit the profile",
+        "statement": "The system shall let a signed-in person change their name, email and password. Changing the password will require the current one. If the data is not valid or cannot be saved, it will keep the previous data.",
+        "rules": [
+          "The email remains unique (A5·RN-01).",
+          "The new password meets the minimum length and is stored as a hash (A5·RN-02).",
+          "Changing the password requires the current one (A5·RN-10, proposed).",
+          "Protection against forged requests (CSRF) in Phase 2 (A5·RA-05, RNF-23)."
+        ],
+        "errors": [
+          "E-02 · invalid data: message next to the field; the previous data is kept.",
+          "E-09 · cannot be saved: warning, and what is shown is kept.",
+          "A new email already used by another account: rejected as in E-01."
+        ]
+      }
+    },
+    {
+      "id": "RF-76",
+      "es": {
+        "title": "Recuperar la contraseña (simulado)",
+        "statement": "El sistema deberá permitir que una persona que ha olvidado su contraseña pida un enlace de recuperación y fije una nueva. Responderá igual exista o no la cuenta. El envío es simulado: en la demo no sale ningún correo y el enlace se muestra en pantalla.",
+        "rules": [
+          "La respuesta a «He olvidado la contraseña» es igual exista o no la cuenta (A5·RN-07).",
+          "El token es de un solo uso y caduca a los [por definir · PO] (A5·RN-06).",
+          "No se envía correo real; el enlace se muestra solo en la demo (A5·AD-04, A5·S-A5-04).",
+          "La nueva contraseña cumple la misma longitud mínima que en el registro (A5·RN-02)."
+        ],
+        "errors": [
+          "E-06 · token inválido, usado o caducado: se rechaza y se ofrece pedir uno nuevo; la contraseña no cambia.",
+          "Correo que no existe: mismo mensaje que si existiera, pero no se genera enlace."
+        ]
+      },
+      "en": {
+        "title": "Recover the password (simulated)",
+        "statement": "The system shall let a person who forgot their password request a recovery link and set a new one. It will answer the same whether the account exists or not. Sending is simulated: in the demo no email goes out and the link is shown on screen.",
+        "rules": [
+          "The answer to «I forgot my password» is the same whether the account exists or not (A5·RN-07).",
+          "The token is single-use and expires after [to be defined · PO] (A5·RN-06).",
+          "No real email is sent; the link is shown only in the demo (A5·AD-04, A5·S-A5-04).",
+          "The new password meets the same minimum length as at registration (A5·RN-02)."
+        ],
+        "errors": [
+          "E-06 · invalid, used or expired token: rejected, offering a new one; the password does not change.",
+          "Email that does not exist: same message as if it did, but no link is generated."
+        ]
+      }
+    }
+  ]
+}
