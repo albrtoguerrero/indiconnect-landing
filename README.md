@@ -17,7 +17,7 @@ assets/favicon.svg  Icono propio en SVG
 assets/og.png        Imagen de vista previa al compartir el enlace (1200x630)
 comercial/           Landing comercial en tres páginas (ver abajo)
 requisitos/          Requisitos y sus cambios; generan los documentos Word y el apartado «Cambios»
-demo/                Demostración pública del catálogo y las cuentas, con servidor simulado en el navegador
+demo/                Demostración pública del catálogo y las cuentas, con servidor simulado en el navegador (se genera con tools/demo)
 bitacora/            Bitácora de prompts del equipo (datos en bitacora/data/, ver tools/prompt-log)
 .nojekyll           Evita que GitHub Pages procese el sitio con Jekyll
 ```
@@ -47,6 +47,21 @@ python -m http.server 8000
 ```
 
 y abrir <http://localhost:8000>.
+
+## Regenerar la demo
+
+La demo (`demo/`) es una copia de las pantallas de la aplicación y no se actualiza sola. Después de un cambio en la aplicación:
+
+1. En el repositorio de la aplicación, ejecuta `git fetch`, ponte en el contenido de `origin/main` y arráncala con los datos de prueba (`npm run migrate`, `npm run semilla`, `npm run dev`).
+2. Desde esta carpeta:
+
+   ```bash
+   python tools/demo/generar.py <carpeta de la aplicación>
+   ```
+
+3. Revisa los cambios con `git diff`, prueba la demo en local (`python -m http.server 8000` y <http://localhost:8000/demo/>) y publica.
+
+El script no modifica `demo/js/api.js` ni `demo/js/servidor-demo.js`, que son propios de la demo: si cambia la API de cuentas, hay que actualizarlos a mano. Si la aplicación tiene pantallas nuevas o ha cambiado un texto que el script sustituye, se detiene y deja la demo como estaba. No borra de `demo/` los ficheros que desaparezcan de la aplicación.
 
 ## Actualizar el contenido (al cierre de cada sprint)
 

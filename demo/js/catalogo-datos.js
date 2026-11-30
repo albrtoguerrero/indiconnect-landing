@@ -1,4 +1,4 @@
-// Datos sintéticos: copia de las respuestas de la API con la semilla v1 de la aplicación.
+// Datos sintéticos: copia de las respuestas de la API con la semilla de la aplicación.
 export const MARCAS = [{"id":"a7100000-0000-4000-8000-000000000001","nombre":"Aurora","productos":6},{"id":"a7100000-0000-4000-8000-000000000002","nombre":"Brisa","productos":6},{"id":"a7100000-0000-4000-8000-000000000003","nombre":"Cobalto","productos":6},{"id":"a7100000-0000-4000-8000-000000000004","nombre":"Duna","productos":5}];
 export const PRODUCTOS = [
   {"id":"a7300000-0000-4000-8000-000000000014","nombre":"Bolso de tela reciclada","marca":{"id":"a7100000-0000-4000-8000-000000000001","nombre":"Aurora"},"categoria":{"id":"a7200000-0000-4000-8000-000000000004","nombre":"Accesorios"},"precio_desde":"19.95","imagen":{"ruta":"img/semilla/v1/aurora-bolso-de-tela-reciclada-1.svg","texto_alternativo":"Ilustración sintética de bolso de tela reciclada de Aurora en color beige."}},

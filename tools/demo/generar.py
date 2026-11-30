@@ -1,0 +1,277 @@
+"""Regenera la demo pública (demo/) a partir de las pantallas de `origin/main` de la aplicación.
+
+Uso:  python tools/demo/generar.py <carpeta de la aplicación> [--api URL]
+
+Necesita la aplicación en marcha con los datos de prueba cargados: de ella salen los datos del catálogo.
+No toca demo/js/api.js ni demo/js/servidor-demo.js, que son propios de la demo.
+
+Cada sustitución se comprueba y no se escribe nada hasta el final: si la aplicación ha cambiado de una
+forma que el script no conoce, se detiene y la demo se queda como estaba.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+DEMO = Path(__file__).resolve().parents[2] / 'demo'
+PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js']
+
+PAGINAS = ['catalogo', 'producto', 'login', 'registro', 'recuperar', 'perfil', 'mis-pedidos', 'pedido']
+ESTILOS = ['css/estilos.css', 'css/catalogo.css']
+CSP = ('  <meta name="robots" content="noindex">\n'
+       '  <meta http-equiv="Content-Security-Policy" content="default-src \'self\'">\n')
+AVISO = ('  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. '
+         'No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con '
+         '<strong>cliente.demo@indiconnect.test</strong>.</p>\n')
+
+PORTADA = f'''<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{CSP}  <meta http-equiv="refresh" content="0; url=catalogo.html">
+  <title>Catálogo · IndiConnect</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- La portada es el catálogo -->
+  <main class="contenedor">
+    <p><a href="catalogo.html">Ir al catálogo</a></p>
+  </main>
+</body>
+</html>
+'''
+
+ESTILO_AVISO = '''
+/* Aviso propio de la demostración pública */
+.aviso-demo { margin: 0; padding: .6rem 1rem; text-align: center; font-size: .8125rem; background: #f5f5f5; color: #111111; overflow-wrap: anywhere; }
+'''
+
+# Cambios de cada script de la aplicación: (texto original, texto en la demo, veces que debe aparecer)
+SCRIPTS = {
+    'ui.js': [
+        ("location.replace('/login?salida=1')", "location.replace('login.html?salida=1')", 2),
+        ("    if (location.pathname === href) a.setAttribute('aria-current', 'page');\n",
+         "    const sinExtension = (ruta) => ruta.replace(/\\.html$/, '');\n"
+         "    if (sinExtension(location.pathname) === sinExtension(a.pathname)) a.setAttribute('aria-current', 'page');\n", 1),
+        ("enlace('/catalogo', 'Catálogo'), enlace('/mis-pedidos', 'Mis pedidos'), enlace('/perfil', 'Perfil')",
+         "enlace('catalogo.html', 'Catálogo'), enlace('mis-pedidos.html', 'Mis pedidos'), enlace('perfil.html', 'Perfil')", 1),
+        ("  return '/mis-pedidos';\n", "  return 'mis-pedidos.html';\n", 1),
+    ],
+    'mis-pedidos.js': [
+        ("href: '/catalogo'", "href: 'catalogo.html'", 1),
+        ('`/pedido?id=', '`pedido.html?id=', 1),
+    ],
+    'recuperar.js': [
+        ("'/recuperar'", "'recuperar.html'", 2),
+        ("href: '/login'", "href: 'login.html'", 1),
+    ],
+    'registro.js': [
+        ("'/login?registrado=1'", "'login.html?registrado=1'", 1),
+        ("href: '/login'", "href: 'login.html'", 1),
+        ("href: '/recuperar'", "href: 'recuperar.html'", 1),
+    ],
+    'login.js': [],
+    'perfil.js': [],
+    'pedido.js': [],
+    'validacion.js': [],
+    'carrito.js': [],
+    'catalogo.js': [
+        ('href: `/producto/${p.id}`', 'href: `producto.html?id=${p.id}`', 1),
+    ],
+    'producto.js': [
+        ("const id = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() ?? '');",
+         "const id = new URLSearchParams(location.search).get('id') ?? '';", 1),
+        ("href: '/catalogo'", "href: 'catalogo.html'", 1),
+    ],
+    'catalogo-comun.js': [
+        ("import { el } from './ui.js';\n",
+         "import { el } from './ui.js';\n"
+         "import { sesionVigente } from './servidor-demo.js';\n"
+         "import { consultarCatalogo } from './catalogo-demo.js';\n", 1),
+        ('''// Petición GET al catálogo. Devuelve { ok, status, datos } y nunca lanza.
+export async function pedir(ruta) {
+  try {
+    const res = await fetch(ruta, { headers: { Accept: 'application/json' } });
+    const datos = await res.json().catch(() => null);
+    return { ok: res.ok, status: res.status, datos };
+  } catch {
+    return { ok: false, status: 0, datos: null };
+  }
+}
+''', '''// Demostración: el catálogo se consulta en este navegador (catalogo-demo.js).
+export async function pedir(ruta) {
+  const { status, datos } = consultarCatalogo(ruta);
+  return { ok: status < 400, status, datos };
+}
+''', 1),
+        ('`/login?destino=', '`login.html?destino=', 1),
+        ("enlace.href = conSesion ? '/mis-pedidos' : rutaLogin();",
+         "enlace.href = conSesion ? 'mis-pedidos.html' : rutaLogin();", 1),
+        ('''    try {
+      const res = await fetch('/api/perfil', { credentials: 'same-origin' });
+      conSesion = res.ok;
+    } catch { /* sin conexión: se queda como estaba */ }
+''', '''    conSesion = sesionVigente();
+''', 1),
+        ("  window.addEventListener('pageshow', (e) => { if (e.persisted) comprobar(); });\n",
+         "  window.addEventListener('pageshow', (e) => { if (e.persisted) comprobar(); });\n"
+         "  window.addEventListener('storage', comprobar); // el almacenamiento puede llegar después del aviso\n", 1),
+    ],
+}
+
+SIMULADOR = '''// Catálogo simulado para la demostración pública. Imita GET /api/productos y /api/productos/{id}
+// (docs/api/catalogo.md de la aplicación); no sustituye al servidor ni sirve para probarlo.
+import { MARCAS, PRODUCTOS, FICHAS } from './catalogo-datos.js';
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function listar(parametros) {
+  const marcas = parametros.getAll('marca').flatMap((v) => v.split(',')).map((v) => v.trim()).filter(Boolean);
+  if (marcas.some((m) => !UUID.test(m))) return { status: 400, datos: { codigo: 'E-05', campo: 'marca' } };
+  const elegidas = new Set(marcas.map((m) => m.toLowerCase()));
+  const productos = elegidas.size ? PRODUCTOS.filter((p) => elegidas.has(p.marca.id)) : PRODUCTOS;
+  return { status: 200, datos: { productos, total: productos.length, marcas: MARCAS } };
+}
+
+export function consultarCatalogo(ruta) {
+  const { pathname, searchParams } = new URL(ruta, 'https://demo.invalid');
+  if (pathname === '/api/productos') return listar(searchParams);
+  const id = decodeURIComponent(pathname.slice('/api/productos/'.length)).toLowerCase();
+  if (!Object.hasOwn(FICHAS, id)) return { status: 404, datos: { codigo: 'A1-E-02' } };
+  return { status: 200, datos: FICHAS[id] };
+}
+'''
+
+
+def fallar(mensaje):
+    sys.exit(f'La demo no se ha modificado. {mensaje}')
+
+
+def git(app, *args):
+    r = subprocess.run(['git', '-C', str(app), *args], capture_output=True)
+    if r.returncode:
+        fallar(r.stderr.decode('utf-8', 'replace').strip())
+    return r.stdout.decode('utf-8')
+
+
+def origen(app, ruta):
+    return git(app, 'show', f'origin/main:public/{ruta}').replace('\r\n', '\n')
+
+
+def sustituir(texto, viejo, nuevo, veces, donde):
+    n = texto.count(viejo)
+    if n != veces:
+        fallar(f'{donde}: se esperaba {veces} vez de «{viejo.strip()}» y aparece {n}.')
+    return texto.replace(viejo, nuevo)
+
+
+def comprobar_ficheros(app):
+    """Una pantalla nueva en la aplicación obliga a decidir cómo se simula: no se omite en silencio."""
+    publicados = git(app, 'ls-tree', '-r', '--name-only', 'origin/main', 'public').split()
+    publicados = [r.removeprefix('public/') for r in publicados]
+    conocidos = ({f'{p}.html' for p in PAGINAS} | {'index.html', 'js/api.js'} | set(ESTILOS)
+                 | {f'js/{s}' for s in SCRIPTS})
+    nuevos = [r for r in publicados if r.endswith(('.html', '.js', '.css')) and r not in conocidos]
+    if nuevos:
+        fallar(f'La aplicación tiene ficheros que el script no conoce: {", ".join(nuevos)}.')
+    faltan = [r for r in PROPIOS_DE_LA_DEMO if not (DEMO / r).is_file()]
+    if faltan:
+        fallar(f'Faltan ficheros propios de la demo: {", ".join(faltan)}.')
+    return [r for r in publicados if r.startswith('img/')]
+
+
+def pagina(app, nombre):
+    archivo = f'{nombre}.html'
+    t = origen(app, archivo)
+    viewport = '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    t = sustituir(t, viewport, viewport + CSP, 1, archivo)
+    t = sustituir(t, '  </header>\n', '  </header>\n' + AVISO, 1, archivo)
+    t = re.sub(r'(href|src)="/(css|js|img)/', r'\1="\2/', t)
+    t = re.sub(r'href="/(' + '|'.join(PAGINAS) + r')"', r'href="\1.html"', t)
+    sobra = re.findall(r'(?:href|src|action)="/[^"]*"', t)
+    if sobra:
+        fallar(f'{archivo}: quedan rutas absolutas {sobra}.')
+    return t
+
+
+def datos_del_catalogo(api):
+    """Respuestas reales de la API con los datos de prueba: solo productos, ni usuarios ni claves."""
+    def leer(url):
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                return json.load(r)
+        except OSError as e:
+            fallar(f'No responde {url} ({e}). Arranca la aplicación y vuelve a intentarlo.')
+
+    def hacer_relativa(imagen):
+        if imagen:
+            imagen['ruta'] = imagen['ruta'].removeprefix('/')
+
+    listado = leer(api)
+    if not listado['productos']:
+        fallar('La API no devuelve productos. Carga los datos de prueba (npm run semilla).')
+    fichas = {}
+    for p in listado['productos']:
+        hacer_relativa(p['imagen'])
+        ficha = leer(f"{api}/{p['id']}")
+        for imagen in ficha['imagenes']:
+            hacer_relativa(imagen)
+        fichas[p['id']] = ficha
+
+    def compacto(valor):
+        return json.dumps(valor, ensure_ascii=False, separators=(',', ':'))
+
+    texto = ('// Datos sintéticos: copia de las respuestas de la API con la semilla de la aplicación.\n'
+             f"export const MARCAS = {compacto(listado['marcas'])};\n"
+             'export const PRODUCTOS = [\n' + ''.join(f'  {compacto(p)},\n' for p in listado['productos']) + '];\n'
+             'export const FICHAS = {\n'
+             + ''.join(f'  {compacto(i)}: {compacto(f)},\n' for i, f in fichas.items()) + '};\n')
+    return texto, len(fichas), len(listado['marcas'])
+
+
+def escribir(ruta, texto):
+    destino = DEMO / ruta
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    # Se respeta el final de línea que ya tenga el fichero.
+    if destino.exists() and b'\r\n' in destino.read_bytes():
+        texto = texto.replace('\n', '\r\n')
+    destino.write_bytes(texto.encode('utf-8'))
+
+
+def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
+    argumentos = argparse.ArgumentParser(description='Regenera la demo pública a partir de la aplicación.')
+    argumentos.add_argument('app', type=Path, help='carpeta del repositorio de la aplicación')
+    argumentos.add_argument('--api', default='http://localhost:3000/api/productos', help='API del catálogo')
+    opciones = argumentos.parse_args()
+    app = opciones.app.resolve()
+
+    imagenes = comprobar_ficheros(app)
+    salida = {f'{p}.html': pagina(app, p) for p in PAGINAS}
+    salida['index.html'] = PORTADA
+    salida['css/estilos.css'] = origen(app, 'css/estilos.css').rstrip('\n') + '\n' + ESTILO_AVISO
+    salida['css/catalogo.css'] = origen(app, 'css/catalogo.css')
+    for nombre, cambios in SCRIPTS.items():
+        t = origen(app, f'js/{nombre}')
+        for viejo, nuevo, veces in cambios:
+            t = sustituir(t, viejo, nuevo, veces, nombre)
+        salida[f'js/{nombre}'] = t
+    for ruta in imagenes:
+        salida[ruta] = origen(app, ruta)
+    salida['js/catalogo-datos.js'], productos, marcas = datos_del_catalogo(opciones.api)
+    salida['js/catalogo-demo.js'] = SIMULADOR
+
+    for ruta, texto in salida.items():
+        escribir(ruta, texto)
+    commit = git(app, 'rev-parse', '--short', 'origin/main').strip()
+    print(f'Demo generada desde {commit}: {len(salida)} ficheros, {productos} productos y {marcas} marcas.')
+
+
+if __name__ == '__main__':
+    main()
