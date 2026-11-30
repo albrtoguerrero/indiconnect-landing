@@ -430,6 +430,300 @@ window.CONTENT = {
     "title": "Requisitos modificados",
     "status": "En revisión",
     "intro": "Cambios sobre los requisitos del bloque A5 (cuenta del cliente) respecto al documento «Login: requisitos definidos» del 20 de noviembre y a la primera versión programada. Cada uno indica qué había, qué hay ahora y por qué. Están implementados en una rama de la aplicación, pendientes de que el equipo los revise y de que el Product Owner los apruebe.",
+    "versioned": {
+      "title": "Versiones por requisito",
+      "hint": "Pulse un requisito para ver su historial. La v1 es el texto del documento «Login: requisitos definidos» del 20 de noviembre (enunciado, reglas y errores); en las siguientes se destaca lo nuevo o cambiado. Un cambio posterior añade otra versión sin borrar las anteriores.",
+      "statement": "Enunciado",
+      "rules": "Reglas",
+      "errors": "Alternativas y errores",
+      "added": "Nuevo",
+      "changed": "Cambiado",
+      "logTitle": "Registro de cambios",
+      "requirements": [
+        {
+          "id": "RF-73",
+          "title": "Registrarse con datos sintéticos",
+          "statement": "El sistema deberá permitir que una persona cree una cuenta de prueba con nombre, correo y contraseña sintéticos. Comprobará que el correo no está registrado y guardará la contraseña solo como hash con sal. Si los datos no son válidos o el correo ya existe, no creará la cuenta y mostrará el error.",
+          "rules": [
+            "El correo identifica la cuenta y es único (A5·RN-01).",
+            "La contraseña tiene una longitud mínima [por definir · PO] y solo se guarda como hash con sal (A5·RN-02).",
+            "Solo datos sintéticos (A5·RN-01, RNF-31).",
+            "No se verifica el correo al registrarse (A5·S-A5-05).",
+            "La dirección no se pide al registrarse, sino en el checkout (RF-01.4 del Hito 2)."
+          ],
+          "errors": [
+            "E-01 · correo ya registrado: no se crea la cuenta; mensaje claro para el usuario.",
+            "E-02 · datos no válidos (formato, contraseña débil): mensaje junto a cada campo; se conservan los datos escritos.",
+            "Pendiente: si tras registrarse se inicia sesión automáticamente o se envía a «Iniciar sesión»."
+          ],
+          "versions": [
+            {
+              "v": 1,
+              "date": "2026-11-20",
+              "label": "Original · propuesta del documento",
+              "edits": []
+            },
+            {
+              "v": 2,
+              "date": "2026-11-27",
+              "label": "Modificada · en revisión",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-01",
+                  "text": "La contraseña tiene entre 8 y 64 caracteres (provisional · PO), sin reglas de composición, y solo se guarda como hash con sal (A5·RN-02).",
+                  "line": 2
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-02",
+                  "text": "El correo tiene la forma nombre@dominio.extensión, con una sola @ y hasta 254 caracteres; el nombre solo admite caracteres ASCII, sin puntos al principio, al final ni seguidos; el dominio no lleva guiones en los extremos y la extensión tiene 2 letras o más (A5·IN-01)."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "Cada campo se comprueba al salir de él y al enviar, con un texto propio. La contraseña tiene un botón para verla y un aviso de mayúsculas activadas; bajo ella se indica la longitud admitida."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "El error de formato del correo dice «Escribe un correo con formato nombre@dominio.com.»."
+                }
+              ]
+            },
+            {
+              "v": 3,
+              "date": "2026-11-30",
+              "label": "Modificada · en revisión",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-08",
+                  "text": "El error de formato del correo dice «Escribe un correo electrónico válido.», sin ejemplo: no tiene que terminar en .com.",
+                  "line": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF-74",
+          "title": "Iniciar y cerrar sesión",
+          "statement": "El sistema deberá permitir que una persona con cuenta inicie sesión con su correo y contraseña y la cierre cuando quiera. Si las credenciales no son correctas, no abrirá sesión y no revelará si el correo existe. Tras varios intentos fallidos bloqueará el acceso un tiempo. La sesión caducará y dejará de valer al cerrarla.",
+          "rules": [
+            "El error de acceso es el mismo para correo desconocido y contraseña errónea (A5·RN-03).",
+            "La sesión se guarda en el servidor con un identificador opaco (A5·AD-01).",
+            "Se limitan los intentos: [por definir · PO] fallos → bloqueo temporal de [por definir · PO] (A5·RN-04, RNF-26).",
+            "La sesión caduca a los [por definir · PO] y se invalida al cerrar sesión (A5·RN-05, RNF-25).",
+            "Al entrar, el carrito de invitado se une al de la cuenta (RF-05.5 del Hito 2; RF-25).",
+            "No hay inicio de sesión con redes sociales (A5·S-A5-02)."
+          ],
+          "errors": [
+            "E-03 · credenciales incorrectas: mensaje genérico; no se abre sesión.",
+            "E-04 · demasiados intentos: bloqueo temporal y mensaje con el tiempo de espera.",
+            "E-05 · sesión caducada o inexistente: se redirige al inicio de sesión y se recuerda a qué página quería ir."
+          ],
+          "versions": [
+            {
+              "v": 1,
+              "date": "2026-11-20",
+              "label": "Original · propuesta del documento",
+              "edits": []
+            },
+            {
+              "v": 2,
+              "date": "2026-11-27",
+              "label": "Modificada · en revisión",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-02",
+                  "text": "El correo tiene la forma nombre@dominio.extensión, con una sola @ y hasta 254 caracteres; el nombre solo admite caracteres ASCII, sin puntos al principio, al final ni seguidos; el dominio no lleva guiones en los extremos y la extensión tiene 2 letras o más (A5·IN-01)."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-01",
+                  "text": "La contraseña tiene entre 8 y 64 caracteres (provisional · PO), sin reglas de composición (A5·RN-02)."
+                },
+                {
+                  "section": "errors",
+                  "cr": "CR-03",
+                  "text": "E-02 · correo mal escrito o contraseña de longitud imposible: se marca el campo; no se consulta la cuenta ni cuenta como intento fallido."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-04",
+                  "text": "Si el cierre de sesión falla, se avisa y se permanece en la página; si funciona, se confirma, se aplica en las demás pestañas y al volver atrás no reaparecen los datos."
+                },
+                {
+                  "section": "errors",
+                  "cr": "CR-05",
+                  "text": "E-05 · sesión caducada o inexistente: se redirige al inicio de sesión y se recuerda a qué página quería ir; solo se vuelve a ella si es del mismo sitio y, si no, se abre «Mis pedidos».",
+                  "line": 3
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "Cada campo se comprueba al salir de él y al enviar, con un texto propio. La contraseña tiene un botón para verla y un aviso de mayúsculas activadas."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "El error de formato del correo dice «Escribe un correo con formato nombre@dominio.com.»."
+                }
+              ]
+            },
+            {
+              "v": 3,
+              "date": "2026-11-30",
+              "label": "Modificada · en revisión",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-08",
+                  "text": "El error de formato del correo dice «Escribe un correo electrónico válido.», sin ejemplo: no tiene que terminar en .com.",
+                  "line": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF-75",
+          "title": "Editar el perfil",
+          "statement": "El sistema deberá permitir que una persona con sesión iniciada cambie su nombre, su correo y su contraseña. Para cambiar la contraseña pedirá la actual. Si los datos no son válidos o no se pueden guardar, mantendrá los anteriores.",
+          "rules": [
+            "El correo sigue siendo único (A5·RN-01).",
+            "La nueva contraseña cumple la longitud mínima y se guarda como hash (A5·RN-02).",
+            "Cambiar la contraseña exige la actual (A5·RN-10, propuesto).",
+            "Protección contra peticiones falsas (CSRF) en Fase 2 (A5·RA-05, RNF-23)."
+          ],
+          "errors": [
+            "E-02 · datos no válidos: mensaje junto al campo; se conservan los datos anteriores.",
+            "E-09 · no se pueden guardar: aviso y se mantiene lo mostrado.",
+            "Correo nuevo que ya usa otra cuenta: se rechaza como en E-01."
+          ],
+          "versions": [
+            {
+              "v": 1,
+              "date": "2026-11-20",
+              "label": "Original · propuesta del documento",
+              "edits": []
+            },
+            {
+              "v": 2,
+              "date": "2026-11-27",
+              "label": "Modificada · en revisión",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-01",
+                  "text": "La nueva contraseña tiene entre 8 y 64 caracteres (provisional · PO), sin reglas de composición, y se guarda como hash (A5·RN-02).",
+                  "line": 2
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-02",
+                  "text": "El correo tiene la forma nombre@dominio.extensión, con una sola @ y hasta 254 caracteres; el nombre solo admite caracteres ASCII, sin puntos al principio, al final ni seguidos; el dominio no lleva guiones en los extremos y la extensión tiene 2 letras o más (A5·IN-01)."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "Cada campo se comprueba al salir de él y al enviar, con un texto propio. La contraseña tiene un botón para verla y un aviso de mayúsculas activadas; bajo la nueva se indica la longitud admitida."
+                },
+                {
+                  "section": "errors",
+                  "cr": "CR-06",
+                  "text": "Si no se puede cargar el perfil, se avisa y se ofrece «Reintentar»."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "El error de formato del correo dice «Escribe un correo con formato nombre@dominio.com.»."
+                }
+              ]
+            },
+            {
+              "v": 3,
+              "date": "2026-11-30",
+              "label": "Modificada · en revisión",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-08",
+                  "text": "El error de formato del correo dice «Escribe un correo electrónico válido.», sin ejemplo: no tiene que terminar en .com.",
+                  "line": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF-76",
+          "title": "Recuperar la contraseña (simulado)",
+          "statement": "El sistema deberá permitir que una persona que ha olvidado su contraseña pida un enlace de recuperación y fije una nueva. Responderá igual exista o no la cuenta. El envío es simulado: en la demo no sale ningún correo y el enlace se muestra en pantalla.",
+          "rules": [
+            "La respuesta a «He olvidado la contraseña» es igual exista o no la cuenta (A5·RN-07).",
+            "El token es de un solo uso y caduca a los [por definir · PO] (A5·RN-06).",
+            "No se envía correo real; el enlace se muestra solo en la demo (A5·AD-04, A5·S-A5-04).",
+            "La nueva contraseña cumple la misma longitud mínima que en el registro (A5·RN-02)."
+          ],
+          "errors": [
+            "E-06 · token inválido, usado o caducado: se rechaza y se ofrece pedir uno nuevo; la contraseña no cambia.",
+            "Correo que no existe: mismo mensaje que si existiera, pero no se genera enlace."
+          ],
+          "versions": [
+            {
+              "v": 1,
+              "date": "2026-11-20",
+              "label": "Original · propuesta del documento",
+              "edits": []
+            },
+            {
+              "v": 2,
+              "date": "2026-11-27",
+              "label": "Modificada · en revisión",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-01",
+                  "text": "La nueva contraseña cumple la misma longitud que en el registro: entre 8 y 64 caracteres (provisional · PO) (A5·RN-02).",
+                  "line": 4
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-02",
+                  "text": "El correo tiene la forma nombre@dominio.extensión, con una sola @ y hasta 254 caracteres; el nombre solo admite caracteres ASCII, sin puntos al principio, al final ni seguidos; el dominio no lleva guiones en los extremos y la extensión tiene 2 letras o más (A5·IN-01)."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "Cada campo se comprueba al salir de él y al enviar, con un texto propio. La contraseña tiene un botón para verla y un aviso de mayúsculas activadas; bajo ella se indica la longitud admitida."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "El error de formato del correo dice «Escribe un correo con formato nombre@dominio.com.»."
+                }
+              ]
+            },
+            {
+              "v": 3,
+              "date": "2026-11-30",
+              "label": "Modificada · en revisión",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-08",
+                  "text": "El error de formato del correo dice «Escribe un correo electrónico válido.», sin ejemplo: no tiene que terminar en .com.",
+                  "line": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "labels": {
       "affects": "Afecta a",
       "before": "Antes",

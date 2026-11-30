@@ -702,11 +702,56 @@
     });
   }
 
+  // Desplegable de un requisito: cada versión se calcula aplicando sus ediciones sobre la anterior.
+  function requirementVersions(r, vs) {
+    var lines = {
+      rules: r.rules.map(function (t) { return { text: t }; }),
+      errors: r.errors.map(function (t) { return { text: t }; })
+    };
+    var columns = r.versions.map(function (ver) {
+      ["rules", "errors"].forEach(function (s) {
+        lines[s] = lines[s].map(function (l) { return { text: l.text }; });
+      });
+      ver.edits.forEach(function (e) {
+        var line = { text: e.text, tag: (e.line ? vs.changed : vs.added) + " · " + e.cr };
+        if (e.line) { lines[e.section][e.line - 1] = line; } else { lines[e.section].push(line); }
+      });
+      function block(section) {
+        return [el("h5", { text: vs[section] }), el("ul", {}, lines[section].map(function (l) {
+          return el("li", l.tag ? { "class": "is-changed" } : {}, [
+            l.tag ? el("span", { "class": "ver-tag", text: l.tag }) : null,
+            document.createTextNode(l.text)
+          ]);
+        }))];
+      }
+      return el("div", { "class": "ver" }, [
+        el("h4", { text: "v" + ver.v + " · " + formatDate(ver.date) }),
+        el("p", { "class": "dates", text: ver.label }),
+        el("h5", { text: vs.statement }),
+        el("p", { text: r.statement })
+      ].concat(block("rules"), block("errors")));
+    });
+    return el("details", { "class": "req-version" }, [
+      el("summary", {}, [
+        el("span", { text: r.id + " · " + r.title }),
+        el("span", { "class": "ver-current", text: "v" + r.versions[r.versions.length - 1].v })
+      ]),
+      el("div", { "class": "ver-grid" }, columns)
+    ]);
+  }
+
   function renderChanges() {
     fill("cambios", function (c, hid) {
       var x = C.changes, lb = x.labels;
       c.appendChild(heading(hid, x.title, badge(x.status)));
       c.appendChild(el("p", { "class": "lead", text: x.intro }));
+      var vs = x.versioned;
+      c.appendChild(subTitle(vs.title));
+      c.appendChild(el("p", { "class": "note", text: vs.hint }));
+      c.appendChild(el("div", { "class": "req-versions" }, vs.requirements.map(function (r) {
+        return requirementVersions(r, vs);
+      })));
+      c.appendChild(subTitle(vs.logTitle));
       c.appendChild(el("ol", { "class": "cards cards--changes" }, x.items.map(function (it) {
         function side(label, text) {
           return el("div", {}, [el("h4", { text: label }), el("p", { text: text })]);

@@ -435,6 +435,300 @@ window.CONTENT_EN = {
     "title": "Modified requirements",
     "status": "En revisión",
     "intro": "Changes to the requirements of block A5 (customer account) compared with the «Login: defined requirements» document of 20 November and with the first coded version. Each one states what there was, what there is now and why. They are implemented on a branch of the application, awaiting team review and Product Owner approval.",
+    "versioned": {
+      "title": "Versions by requirement",
+      "hint": "Open a requirement to see its history. v1 is the text of the «Login: defined requirements» document of 20 November (statement, rules and errors), translated from Spanish; later versions highlight what is new or changed. A further change adds another version without removing earlier ones.",
+      "statement": "Statement",
+      "rules": "Rules",
+      "errors": "Alternatives and errors",
+      "added": "New",
+      "changed": "Changed",
+      "logTitle": "Change log",
+      "requirements": [
+        {
+          "id": "RF-73",
+          "title": "Register with synthetic data",
+          "statement": "The system shall let a person create a test account with a synthetic name, email and password. It will check that the email is not registered and will store the password only as a salted hash. If the data is not valid or the email already exists, it will not create the account and will show the error.",
+          "rules": [
+            "The email identifies the account and is unique (A5·RN-01).",
+            "The password has a minimum length [to be defined · PO] and is stored only as a salted hash (A5·RN-02).",
+            "Synthetic data only (A5·RN-01, RNF-31).",
+            "The email is not verified at registration (A5·S-A5-05).",
+            "The address is not asked at registration but at checkout (RF-01.4 of Milestone 2)."
+          ],
+          "errors": [
+            "E-01 · email already registered: the account is not created; clear message for the user.",
+            "E-02 · invalid data (format, weak password): message next to each field; the typed data is kept.",
+            "Pending: whether registering signs the user in automatically or sends them to «Sign in»."
+          ],
+          "versions": [
+            {
+              "v": 1,
+              "date": "2026-11-20",
+              "label": "Original · document proposal",
+              "edits": []
+            },
+            {
+              "v": 2,
+              "date": "2026-11-27",
+              "label": "Modified · in review",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-01",
+                  "text": "The password has between 8 and 64 characters (provisional · PO), with no composition rules, and is stored only as a salted hash (A5·RN-02).",
+                  "line": 2
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-02",
+                  "text": "The address has the form name@domain.extension, with a single @ and up to 254 characters; the name only allows ASCII characters, with no leading, trailing or consecutive dots; the domain has no hyphens at the edges and the extension has 2 letters or more (A5·IN-01)."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "Each field is checked when leaving it and on submit, with its own message. The password has a button to show it and a Caps Lock warning; the accepted length is shown below it."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "The email format error reads «Escribe un correo con formato nombre@dominio.com.» (write an address shaped like name@domain.com)."
+                }
+              ]
+            },
+            {
+              "v": 3,
+              "date": "2026-11-30",
+              "label": "Modified · in review",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-08",
+                  "text": "The email format error reads «Escribe un correo electrónico válido.» (enter a valid email address), with no example: it does not have to end in .com.",
+                  "line": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF-74",
+          "title": "Sign in and sign out",
+          "statement": "The system shall let a person with an account sign in with email and password and sign out at any time. If the credentials are wrong, it will not open a session and will not reveal whether the email exists. After several failed attempts it will block access for a while. The session will expire and stop being valid when closed.",
+          "rules": [
+            "The access error is the same for an unknown email and a wrong password (A5·RN-03).",
+            "The session is stored on the server with an opaque identifier (A5·AD-01).",
+            "Attempts are limited: [to be defined · PO] failures → temporary lockout of [to be defined · PO] (A5·RN-04, RNF-26).",
+            "The session expires after [to be defined · PO] and is invalidated on sign-out (A5·RN-05, RNF-25).",
+            "On sign-in, the guest cart is merged into the account cart (RF-05.5 of Milestone 2; RF-25).",
+            "There is no social network sign-in (A5·S-A5-02)."
+          ],
+          "errors": [
+            "E-03 · wrong credentials: generic message; no session is opened.",
+            "E-04 · too many attempts: temporary lockout and message with the waiting time.",
+            "E-05 · expired or missing session: redirect to sign-in, remembering the intended page."
+          ],
+          "versions": [
+            {
+              "v": 1,
+              "date": "2026-11-20",
+              "label": "Original · document proposal",
+              "edits": []
+            },
+            {
+              "v": 2,
+              "date": "2026-11-27",
+              "label": "Modified · in review",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-02",
+                  "text": "The address has the form name@domain.extension, with a single @ and up to 254 characters; the name only allows ASCII characters, with no leading, trailing or consecutive dots; the domain has no hyphens at the edges and the extension has 2 letters or more (A5·IN-01)."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-01",
+                  "text": "The password has between 8 and 64 characters (provisional · PO), with no composition rules (A5·RN-02)."
+                },
+                {
+                  "section": "errors",
+                  "cr": "CR-03",
+                  "text": "E-02 · mistyped email or password of impossible length: the field is marked; the account is not looked up and it does not count as a failed attempt."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-04",
+                  "text": "If sign-out fails, a warning is shown and the page stays; if it works, it is confirmed, applied to the other tabs and the data does not reappear when going back."
+                },
+                {
+                  "section": "errors",
+                  "cr": "CR-05",
+                  "text": "E-05 · expired or missing session: redirect to sign-in, remembering the intended page; it only returns there if it belongs to the same site and otherwise opens «My orders».",
+                  "line": 3
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "Each field is checked when leaving it and on submit, with its own message. The password has a button to show it and a Caps Lock warning."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "The email format error reads «Escribe un correo con formato nombre@dominio.com.» (write an address shaped like name@domain.com)."
+                }
+              ]
+            },
+            {
+              "v": 3,
+              "date": "2026-11-30",
+              "label": "Modified · in review",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-08",
+                  "text": "The email format error reads «Escribe un correo electrónico válido.» (enter a valid email address), with no example: it does not have to end in .com.",
+                  "line": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF-75",
+          "title": "Edit the profile",
+          "statement": "The system shall let a signed-in person change their name, email and password. Changing the password will require the current one. If the data is not valid or cannot be saved, it will keep the previous data.",
+          "rules": [
+            "The email remains unique (A5·RN-01).",
+            "The new password meets the minimum length and is stored as a hash (A5·RN-02).",
+            "Changing the password requires the current one (A5·RN-10, proposed).",
+            "Protection against forged requests (CSRF) in Phase 2 (A5·RA-05, RNF-23)."
+          ],
+          "errors": [
+            "E-02 · invalid data: message next to the field; the previous data is kept.",
+            "E-09 · cannot be saved: warning, and what is shown is kept.",
+            "A new email already used by another account: rejected as in E-01."
+          ],
+          "versions": [
+            {
+              "v": 1,
+              "date": "2026-11-20",
+              "label": "Original · document proposal",
+              "edits": []
+            },
+            {
+              "v": 2,
+              "date": "2026-11-27",
+              "label": "Modified · in review",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-01",
+                  "text": "The new password has between 8 and 64 characters (provisional · PO), with no composition rules, and is stored as a hash (A5·RN-02).",
+                  "line": 2
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-02",
+                  "text": "The address has the form name@domain.extension, with a single @ and up to 254 characters; the name only allows ASCII characters, with no leading, trailing or consecutive dots; the domain has no hyphens at the edges and the extension has 2 letters or more (A5·IN-01)."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "Each field is checked when leaving it and on submit, with its own message. The password has a button to show it and a Caps Lock warning; the accepted length is shown below the new one."
+                },
+                {
+                  "section": "errors",
+                  "cr": "CR-06",
+                  "text": "If the profile cannot be loaded, a warning is shown with «Retry»."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "The email format error reads «Escribe un correo con formato nombre@dominio.com.» (write an address shaped like name@domain.com)."
+                }
+              ]
+            },
+            {
+              "v": 3,
+              "date": "2026-11-30",
+              "label": "Modified · in review",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-08",
+                  "text": "The email format error reads «Escribe un correo electrónico válido.» (enter a valid email address), with no example: it does not have to end in .com.",
+                  "line": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF-76",
+          "title": "Recover the password (simulated)",
+          "statement": "The system shall let a person who forgot their password request a recovery link and set a new one. It will answer the same whether the account exists or not. Sending is simulated: in the demo no email goes out and the link is shown on screen.",
+          "rules": [
+            "The answer to «I forgot my password» is the same whether the account exists or not (A5·RN-07).",
+            "The token is single-use and expires after [to be defined · PO] (A5·RN-06).",
+            "No real email is sent; the link is shown only in the demo (A5·AD-04, A5·S-A5-04).",
+            "The new password meets the same minimum length as at registration (A5·RN-02)."
+          ],
+          "errors": [
+            "E-06 · invalid, used or expired token: rejected, offering a new one; the password does not change.",
+            "Email that does not exist: same message as if it did, but no link is generated."
+          ],
+          "versions": [
+            {
+              "v": 1,
+              "date": "2026-11-20",
+              "label": "Original · document proposal",
+              "edits": []
+            },
+            {
+              "v": 2,
+              "date": "2026-11-27",
+              "label": "Modified · in review",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-01",
+                  "text": "The new password meets the same length as at registration: between 8 and 64 characters (provisional · PO) (A5·RN-02).",
+                  "line": 4
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-02",
+                  "text": "The address has the form name@domain.extension, with a single @ and up to 254 characters; the name only allows ASCII characters, with no leading, trailing or consecutive dots; the domain has no hyphens at the edges and the extension has 2 letters or more (A5·IN-01)."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "Each field is checked when leaving it and on submit, with its own message. The password has a button to show it and a Caps Lock warning; the accepted length is shown below it."
+                },
+                {
+                  "section": "rules",
+                  "cr": "CR-06",
+                  "text": "The email format error reads «Escribe un correo con formato nombre@dominio.com.» (write an address shaped like name@domain.com)."
+                }
+              ]
+            },
+            {
+              "v": 3,
+              "date": "2026-11-30",
+              "label": "Modified · in review",
+              "edits": [
+                {
+                  "section": "rules",
+                  "cr": "CR-08",
+                  "text": "The email format error reads «Escribe un correo electrónico válido.» (enter a valid email address), with no example: it does not have to end in .com.",
+                  "line": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "labels": {
       "affects": "Affects",
       "before": "Before",
