@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta name="theme-color" content="#ffffff">
+  <title>Mis pedidos · IndiConnect</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/mis-pedidos.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="logo" href="./"><img src="img/logo.svg" alt="" width="32" height="32"><span>IndiConnect</span></a>
+      <nav id="menu-cuenta" aria-label="Menú de cuenta"></nav>
+    </div>
+  </header>
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>.</p>
+  <main id="principal" class="contenedor">
+    <div class="titulo-fila">
+      <h1>Mis pedidos</h1>
+      <p id="marca-demo" class="marca-demo" hidden>Datos de demostración</p>
+    </div>
+    <div id="error-global" class="error-global" role="alert" hidden></div>
+    <div id="contenido" aria-busy="true"><p class="cargando">Cargando…</p></div>
+  </main>
+  <footer class="pie contenedor">
+    <p>Proyecto académico ficticio. Todos los datos son de prueba.</p>
+  </footer>
+</body>
+</html>

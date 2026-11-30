@@ -1,0 +1,312 @@
+// Servidor simulado para la demostración pública. Imita las respuestas de la aplicación real
+// (docs/api/login.md) guardando todo en el almacenamiento de este navegador. No es seguro:
+// no sustituye al servidor ni sirve para probarlo.
+import { nombreValido, correoValido, longitudContrasenaValida } from './validacion.js';
+
+const CLAVE = 'indiconnect-demo';
+const MINUTO = 60_000;
+const SESION_MINUTOS = 30;
+const ENLACE_MINUTOS = 30;
+const MAX_INTENTOS = 5;
+const BLOQUEO_MINUTOS = 15;
+
+const MENSAJES = {
+  "E-01": "Este correo ya tiene una cuenta. Inicia sesión o recupera tu contraseña.",
+  "E-03": "Correo o contraseña incorrectos.",
+  "E-04": "Demasiados intentos. Espera unos minutos para volver a probar.",
+  "E-05": "Tu sesión ha caducado. Inicia sesión para continuar.",
+  "E-06": "El enlace ya no es válido. Pide uno nuevo.",
+  "E-07": "No hemos encontrado ese pedido.",
+  "OK_RECUPERACION": "Si la cuenta existe, hemos enviado un enlace. (Simulación)",
+  "OK_CONTRASENA": "Contraseña guardada. Inicia sesión.",
+  "CONTRASENA_ACTUAL": "La contraseña actual no es correcta.",
+  "CORREO_EN_USO": "Ese correo ya está en uso por otra cuenta.",
+  "E-02": "Escribe un correo con formato nombre@dominio y una contraseña de al menos 8 caracteres."
+};
+
+const PEDIDOS = [
+  {
+    "id": "0b9c6f1e-1a2b-4c3d-8e4f-000000000001",
+    "numero": "IC-DEMO-0001",
+    "clienteCorreo": "cliente.demo@indiconnect.test",
+    "creadoEn": "2026-10-02T09:15:00Z",
+    "importeTotal": 3450,
+    "estadoGlobal": "Entregado",
+    "subpedidos": [
+      {
+        "id": "5d1e0a2b-0000-4000-8000-000000000101",
+        "marca": "Marca Ficticia Norte",
+        "importe": 3450,
+        "estado": "Entregado",
+        "lineas": [
+          {
+            "id": "9a000000-0000-4000-8000-000000001011",
+            "varianteId": "7f000000-0000-4000-8000-00000000a001",
+            "cantidad": 1,
+            "precioCompra": 2450
+          },
+          {
+            "id": "9a000000-0000-4000-8000-000000001012",
+            "varianteId": "7f000000-0000-4000-8000-00000000a002",
+            "cantidad": 2,
+            "precioCompra": 500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0b9c6f1e-1a2b-4c3d-8e4f-000000000002",
+    "numero": "IC-DEMO-0002",
+    "clienteCorreo": "cliente.demo@indiconnect.test",
+    "creadoEn": "2026-11-05T17:40:00Z",
+    "importeTotal": 7980,
+    "estadoGlobal": "En preparación",
+    "subpedidos": [
+      {
+        "id": "5d1e0a2b-0000-4000-8000-000000000201",
+        "marca": "Marca Ficticia Sur",
+        "importe": 4990,
+        "estado": "Enviado",
+        "lineas": [
+          {
+            "id": "9a000000-0000-4000-8000-000000002011",
+            "varianteId": "7f000000-0000-4000-8000-00000000b001",
+            "cantidad": 1,
+            "precioCompra": 4990
+          }
+        ]
+      },
+      {
+        "id": "5d1e0a2b-0000-4000-8000-000000000202",
+        "marca": "Marca Ficticia Este",
+        "importe": 2990,
+        "estado": "En preparación",
+        "lineas": [
+          {
+            "id": "9a000000-0000-4000-8000-000000002021",
+            "varianteId": "7f000000-0000-4000-8000-00000000c001",
+            "cantidad": 1,
+            "precioCompra": 1990
+          },
+          {
+            "id": "9a000000-0000-4000-8000-000000002022",
+            "varianteId": "7f000000-0000-4000-8000-00000000c002",
+            "cantidad": 1,
+            "precioCompra": 1000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0b9c6f1e-1a2b-4c3d-8e4f-000000000003",
+    "numero": "IC-DEMO-0003",
+    "clienteCorreo": "cliente.demo@indiconnect.test",
+    "creadoEn": "2026-11-18T11:05:00Z",
+    "importeTotal": 1500,
+    "estadoGlobal": "Pagado",
+    "subpedidos": [
+      {
+        "id": "5d1e0a2b-0000-4000-8000-000000000301",
+        "marca": "Marca Ficticia Oeste",
+        "importe": 1500,
+        "estado": "Pagado",
+        "lineas": [
+          {
+            "id": "9a000000-0000-4000-8000-000000003011",
+            "varianteId": "7f000000-0000-4000-8000-00000000d001",
+            "cantidad": 3,
+            "precioCompra": 500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0b9c6f1e-1a2b-4c3d-8e4f-000000000004",
+    "numero": "IC-DEMO-0004",
+    "clienteCorreo": "otro.demo@indiconnect.test",
+    "creadoEn": "2026-11-10T08:00:00Z",
+    "importeTotal": 2200,
+    "estadoGlobal": "Pagado",
+    "subpedidos": [
+      {
+        "id": "5d1e0a2b-0000-4000-8000-000000000401",
+        "marca": "Marca Ficticia Norte",
+        "importe": 2200,
+        "estado": "Pagado",
+        "lineas": [
+          {
+            "id": "9a000000-0000-4000-8000-000000004011",
+            "varianteId": "7f000000-0000-4000-8000-00000000a003",
+            "cantidad": 1,
+            "precioCompra": 2200
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const vacio = () => ({ cuentas: [], sesion: null, enlaces: {}, intentos: {} });
+let memoria = vacio(); // si el navegador bloquea el almacenamiento, dura hasta recargar
+
+function cargar() {
+  try {
+    return { ...vacio(), ...JSON.parse(localStorage.getItem(CLAVE) ?? '{}') };
+  } catch {
+    return memoria;
+  }
+}
+
+function persistir(datos) {
+  memoria = datos;
+  try {
+    localStorage.setItem(CLAVE, JSON.stringify(datos));
+  } catch { /* almacenamiento bloqueado: se usa la memoria */ }
+}
+
+const aleatorio = () => [...crypto.getRandomValues(new Uint8Array(24))]
+  .map((b) => b.toString(16).padStart(2, '0')).join('');
+
+async function resumir(sal, contrasena) {
+  const bytes = new TextEncoder().encode(`${sal}:${contrasena.normalize('NFC')}`);
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+const normalizar = (correo) => (typeof correo === 'string' ? correo.trim().toLowerCase() : '');
+const contrasenaValida = (v) => typeof v === 'string' && longitudContrasenaValida(v);
+const respuesta = (status, datos = null) => ({ status, datos });
+const fallo = (status, codigo, campos) => respuesta(status, {
+  error: { codigo, mensaje: MENSAJES[codigo], ...(campos && { campos }) },
+});
+
+async function registrar(datos, e) {
+  const nombre = typeof e.nombre === 'string' ? e.nombre : '';
+  const correo = normalizar(e.correo);
+  const campos = {};
+  if (!nombreValido(nombre)) campos.nombre = 'obligatorio';
+  if (!correoValido(correo)) campos.correo = 'formato';
+  if (!contrasenaValida(e.contrasena)) campos.contrasena = 'longitud';
+  if (Object.keys(campos).length) return fallo(400, 'E-02', campos);
+  if (datos.cuentas.some((c) => c.correo === correo)) return fallo(409, 'E-01');
+  const sal = aleatorio();
+  const cuenta = { id: aleatorio(), nombre: nombre.trim(), correo, sal, hash: await resumir(sal, e.contrasena) };
+  datos.cuentas.push(cuenta);
+  return respuesta(201, { nombre: cuenta.nombre, correo });
+}
+
+async function entrar(datos, e) {
+  const correo = normalizar(e.correo);
+  const campos = {};
+  if (!correoValido(correo)) campos.correo = 'formato';
+  if (!contrasenaValida(e.contrasena)) campos.contrasena = 'longitud';
+  if (Object.keys(campos).length) return fallo(400, 'E-02', campos);
+
+  const intento = datos.intentos[correo] ?? { fallos: 0, hasta: 0 };
+  if (intento.hasta > Date.now()) return fallo(429, 'E-04');
+  if (intento.hasta) Object.assign(intento, { fallos: 0, hasta: 0 });
+
+  const cuenta = datos.cuentas.find((c) => c.correo === correo);
+  if (!cuenta || cuenta.hash !== await resumir(cuenta.sal, e.contrasena)) {
+    intento.fallos += 1;
+    if (intento.fallos >= MAX_INTENTOS) intento.hasta = Date.now() + BLOQUEO_MINUTOS * MINUTO;
+    datos.intentos[correo] = intento;
+    return intento.hasta ? fallo(429, 'E-04') : fallo(401, 'E-03');
+  }
+  delete datos.intentos[correo];
+  datos.sesion = { cuentaId: cuenta.id, caducaEn: Date.now() + SESION_MINUTOS * MINUTO };
+  return respuesta(200, { nombre: cuenta.nombre, correo });
+}
+
+function pedirEnlace(datos, e) {
+  const correo = normalizar(e.correo);
+  if (!correoValido(correo)) return fallo(400, 'E-02', { correo: 'formato' });
+  // Misma respuesta exista o no la cuenta.
+  const token = aleatorio();
+  const cuenta = datos.cuentas.find((c) => c.correo === correo);
+  if (cuenta) datos.enlaces[token] = { cuentaId: cuenta.id, caducaEn: Date.now() + ENLACE_MINUTOS * MINUTO };
+  return respuesta(202, { mensaje: MENSAJES.OK_RECUPERACION, enlaceDemo: `recuperar.html#token=${token}` });
+}
+
+async function restablecer(datos, token, e) {
+  const enlace = datos.enlaces[token];
+  const cuenta = enlace && enlace.caducaEn > Date.now() && datos.cuentas.find((c) => c.id === enlace.cuentaId);
+  if (!cuenta) return fallo(400, 'E-06');
+  if (!contrasenaValida(e.contrasenaNueva)) return fallo(400, 'E-02', { contrasenaNueva: 'longitud' });
+  cuenta.sal = aleatorio();
+  cuenta.hash = await resumir(cuenta.sal, e.contrasenaNueva);
+  delete datos.enlaces[token];
+  delete datos.intentos[cuenta.correo];
+  if (datos.sesion?.cuentaId === cuenta.id) datos.sesion = null;
+  return respuesta(200, { mensaje: MENSAJES.OK_CONTRASENA });
+}
+
+async function editarPerfil(datos, cuenta, e) {
+  const campos = {};
+  const nombre = typeof e.nombre === 'string' ? e.nombre : '';
+  const correo = normalizar(e.correo);
+  if (!nombreValido(nombre)) campos.nombre = 'obligatorio';
+  if (!correoValido(correo)) campos.correo = 'formato';
+  if (e.contrasenaNueva && !contrasenaValida(e.contrasenaNueva)) campos.contrasenaNueva = 'longitud';
+  if (Object.keys(campos).length) return fallo(400, 'E-02', campos);
+  if (e.contrasenaNueva && cuenta.hash !== await resumir(cuenta.sal, e.contrasenaActual ?? '')) {
+    return fallo(400, 'CONTRASENA_ACTUAL', { contrasenaActual: 'incorrecta' });
+  }
+  if (datos.cuentas.some((c) => c.id !== cuenta.id && c.correo === correo)) {
+    return fallo(409, 'CORREO_EN_USO', { correo: 'en_uso' });
+  }
+  Object.assign(cuenta, { nombre: nombre.trim(), correo });
+  if (e.contrasenaNueva) {
+    cuenta.sal = aleatorio();
+    cuenta.hash = await resumir(cuenta.sal, e.contrasenaNueva);
+  }
+  return respuesta(200, { nombre: cuenta.nombre, correo });
+}
+
+const resumen = ({ id, numero, creadoEn, importeTotal, estadoGlobal }) => (
+  { id, numero, creadoEn, importeTotal, estadoGlobal });
+
+async function resolver(datos, metodo, ruta, e) {
+  if (metodo === 'POST' && ruta === '/api/cuentas') return registrar(datos, e);
+  if (metodo === 'POST' && ruta === '/api/sesion') return entrar(datos, e);
+  if (metodo === 'DELETE' && ruta === '/api/sesion') {
+    datos.sesion = null;
+    return respuesta(204);
+  }
+  if (metodo === 'POST' && ruta === '/api/recuperacion') return pedirEnlace(datos, e);
+  if (metodo === 'PUT' && ruta.startsWith('/api/recuperacion/')) {
+    return restablecer(datos, ruta.slice('/api/recuperacion/'.length), e);
+  }
+
+  // A partir de aquí hace falta sesión.
+  const vigente = datos.sesion && datos.sesion.caducaEn > Date.now();
+  const cuenta = vigente && datos.cuentas.find((c) => c.id === datos.sesion.cuentaId);
+  if (!cuenta) {
+    datos.sesion = null;
+    return fallo(401, 'E-05');
+  }
+  datos.sesion.caducaEn = Date.now() + SESION_MINUTOS * MINUTO;
+
+  if (ruta === '/api/perfil') {
+    if (metodo === 'PUT') return editarPerfil(datos, cuenta, e);
+    return respuesta(200, { nombre: cuenta.nombre, correo: cuenta.correo });
+  }
+  const propios = PEDIDOS.filter((p) => p.clienteCorreo === cuenta.correo);
+  if (ruta === '/api/mis-pedidos') {
+    const pedidos = propios.map(resumen).sort((a, b) => new Date(b.creadoEn) - new Date(a.creadoEn));
+    return respuesta(200, { demo: true, pedidos });
+  }
+  const pedido = propios.find((p) => ruta === `/api/mis-pedidos/${p.id}`);
+  if (!pedido) return fallo(404, 'E-07');
+  return respuesta(200, { demo: true, ...resumen(pedido), subpedidos: pedido.subpedidos });
+}
+
+export async function atender(metodo, ruta, cuerpo = {}) {
+  const datos = cargar();
+  const r = await resolver(datos, metodo, ruta, cuerpo);
+  persistir(datos);
+  return r;
+}

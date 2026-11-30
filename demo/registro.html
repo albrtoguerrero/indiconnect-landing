@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta name="theme-color" content="#ffffff">
+  <title>Crear cuenta de prueba · IndiConnect</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/registro.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="logo" href="./"><img src="img/logo.svg" alt="" width="32" height="32"><span>IndiConnect</span></a>
+    </div>
+  </header>
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>.</p>
+  <main id="principal" class="acceso">
+    <h1>Crear cuenta de prueba</h1>
+    <p class="aviso" role="note">Usa datos de prueba; no escribas datos reales. Es un proyecto académico ficticio.</p>
+    <div id="error-global" class="error-global" role="alert" hidden></div>
+    <form id="formulario" novalidate>
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="error-nombre">
+        <p id="error-nombre" class="error-campo" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="error-correo">
+        <p id="error-correo" class="error-campo" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" required aria-describedby="ayuda-contrasena error-contrasena">
+        <p id="ayuda-contrasena" class="ayuda-campo">Entre 8 y 64 caracteres.</p>
+        <p id="error-contrasena" class="error-campo" hidden></p>
+      </div>
+      <button type="submit" class="boton ancho">Crear cuenta</button>
+    </form>
+    <p class="separador">¿Ya tienes cuenta?</p>
+    <a class="boton secundario ancho" href="login.html">Iniciar sesión</a>
+  </main>
+  <footer class="pie contenedor">
+    <p>Proyecto académico ficticio. Todos los datos son de prueba.</p>
+  </footer>
+</body>
+</html>

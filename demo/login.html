@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta name="theme-color" content="#ffffff">
+  <title>Iniciar sesión · IndiConnect</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/login.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="logo" href="./"><img src="img/logo.svg" alt="" width="32" height="32"><span>IndiConnect</span></a>
+    </div>
+  </header>
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>.</p>
+  <main id="principal" class="acceso">
+    <h1>Iniciar sesión</h1>
+    <div id="estado" class="estado" role="status" hidden></div>
+    <div id="error-global" class="error-global" role="alert" hidden></div>
+    <form id="formulario" novalidate>
+      <div class="campo">
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="error-correo">
+        <p id="error-correo" class="error-campo" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required aria-describedby="error-contrasena">
+        <p id="error-contrasena" class="error-campo" hidden></p>
+      </div>
+      <p class="olvido"><a href="recuperar.html">¿Has olvidado tu contraseña?</a></p>
+      <button type="submit" class="boton ancho">Entrar</button>
+    </form>
+    <p class="separador">¿Aún no tienes cuenta?</p>
+    <a class="boton secundario ancho" href="registro.html">Crear cuenta de prueba</a>
+  </main>
+  <footer class="pie contenedor">
+    <p>Proyecto académico ficticio. Todos los datos son de prueba.</p>
+  </footer>
+</body>
+</html>
