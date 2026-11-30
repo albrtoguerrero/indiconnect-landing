@@ -309,7 +309,8 @@ window.CONTENT = {
         dates: "16 nov – 11 dic 2026",
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
-        status: "Pendiente"
+        status: "En curso",
+        note: "A 30 de noviembre, la rama principal de la aplicación reúne cuentas (A5), datos de prueba (A7, en parte) y catálogo (A1, Fase 1), con 107 pruebas automáticas superadas. Quedan pendientes la revisión de las pantallas por otro miembro y las pruebas de aceptación."
       },
       {
         name: "Sprint 5",
@@ -1563,7 +1564,7 @@ window.CONTENT = {
 
   evolution: {
     title: "Evolución del proyecto",
-    intro: "Registro de los cambios relevantes durante los hitos 2 y 3: qué cambió, quién lo hizo, cuándo y por qué.",
+    intro: "Registro de los cambios relevantes durante los hitos 2, 3 y 4: qué cambió, quién lo hizo, cuándo y por qué.",
     entries: [
       {
         date: "2026-10-09", who: "Alberto Guerrero",
@@ -1672,6 +1673,12 @@ window.CONTENT = {
         title: "Decisiones cerradas antes de la entrega",
         what: "RC-09: en la Fase 1 las condiciones de compra se muestran sin casilla; la aceptación registrada llega en la Fase 2 con RF-43. Quedan decididas también las reglas A1·RN-03 (filtros combinados con Y), A6·RN-04 (una marca dada de baja mantiene sus subpedidos en curso) y A6·RN-06 (un cambio de comisión solo afecta a los subpedidos que se creen después).",
         why: "Cerrar las cuestiones abiertas del Hito 3 para que los criterios de aceptación no dependan de reglas sin decidir."
+      },
+      {
+        date: "2026-11-30", who: "Alberto Guerrero",
+        title: "Primera versión de la aplicación: cuentas y catálogo unidos",
+        what: "Se unieron en la rama principal de la aplicación las cuentas (A5: RF-71 a RF-76), la carga y el reinicio de datos de prueba (A7: RF-92 y RF-93; RF-95 en parte) y el catálogo de la Fase 1 (A1: RF-01, RF-02, RF-03 y RF-10). Mikel Moriel desarrolló el servidor, los datos y las primeras pantallas del catálogo; Alberto Guerrero rediseñó las pantallas de cuentas, adaptó el catálogo a ese estilo y enlazó la navegación entre ambos. Pasan las 107 pruebas automáticas. «Mis pedidos» usa datos de demostración, la recuperación de contraseña es simulada y todavía no hay carrito.",
+        why: "Tener una aplicación que se pueda ejecutar y probar durante el Hito 4. Antes de dar los bloques por verificados faltan la revisión de las pantallas por otro miembro, las pruebas de aceptación y la aprobación de los criterios del catálogo."
       }
     ]
   },

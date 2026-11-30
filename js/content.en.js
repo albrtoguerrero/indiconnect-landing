@@ -318,7 +318,8 @@ window.CONTENT_EN = {
         dates: "16 Nov – 11 Dec 2026",
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
-        status: "Pendiente"
+        status: "En curso",
+        note: "As of 30 November, the main branch of the application brings together accounts (A5), test data (A7, partly) and the catalogue (A1, Phase 1), with 107 automated tests passing. The review of the screens by another member and the acceptance tests are still pending."
       },
       {
         name: "Sprint 5",
@@ -1568,7 +1569,7 @@ window.CONTENT_EN = {
 
   evolution: {
     title: "Project evolution",
-    intro: "A log of the relevant changes during Milestones 2 and 3: what changed, who did it, when and why.",
+    intro: "A log of the relevant changes during Milestones 2, 3 and 4: what changed, who did it, when and why.",
     entries: [
       {
         date: "2026-10-09", who: "Alberto Guerrero",
@@ -1677,6 +1678,12 @@ window.CONTENT_EN = {
         title: "Decisions closed before delivery",
         what: "RC-09: in Phase 1 the purchase terms are shown without a checkbox; recorded acceptance arrives in Phase 2 with RF-43. Rules A1·RN-03 (filters combined with AND), A6·RN-04 (a deactivated brand keeps its sub-orders in progress) and A6·RN-06 (a commission change only affects sub-orders created afterwards) were also decided.",
         why: "To close Milestone 3's open questions so that the acceptance criteria do not depend on undecided rules."
+      },
+      {
+        date: "2026-11-30", who: "Alberto Guerrero",
+        title: "First version of the application: accounts and catalogue joined",
+        what: "Accounts (A5: RF-71 to RF-76), loading and resetting test data (A7: RF-92 and RF-93; RF-95 partly) and the Phase 1 catalogue (A1: RF-01, RF-02, RF-03 and RF-10) were merged into the main branch of the application. Mikel Moriel built the server, the data and the first catalogue screens; Alberto Guerrero redesigned the account screens, adapted the catalogue to that style and linked the navigation between both. All 107 automated tests pass. “My orders” uses demonstration data, password recovery is simulated and there is no cart yet.",
+        why: "To have an application that can be run and tested during Milestone 4. Before the blocks count as verified, the screens need a review by another member, acceptance tests have to be run and the catalogue criteria approved."
       }
     ]
   },
