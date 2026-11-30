@@ -17,7 +17,7 @@ window.CONTENT = {
     tagline: "Proyecto universitario · Ingeniería del Software"
   },
 
-  lastUpdated: "2026-11-12", // formato AAAA-MM-DD
+  lastUpdated: "2026-11-30", // formato AAAA-MM-DD
 
   legal: "Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.",
 
@@ -84,6 +84,7 @@ window.CONTENT = {
     { id: "riesgos", label: "Riesgos" },
     { id: "diseno", label: "Diseño" },
     { id: "requisitos", label: "Requisitos" },
+    { id: "cambios", label: "Cambios" },
     { id: "validacion", label: "Validación" },
     { id: "trazabilidad", label: "Trazabilidad" },
     { id: "avances", label: "Avances" },
@@ -423,6 +424,114 @@ window.CONTENT = {
       ]
     },
     scopeNote: "Selección de los requisitos principales, con los identificadores del backlog del equipo (RF-xx, RNF-xx). Los documentos de Asana usan otros códigos (por ejemplo RF-BUS-01 o RF-02.1); la tabla de equivalencias entre niveles está pendiente. El alcance propuesto, todavía en revisión, mantiene dentro del proyecto 84 requisitos funcionales y 75 no funcionales, repartidos en Fase 1 (núcleo de la demo) y Fase 2 (ampliación); lo que queda fuera es catálogo futuro."
+  },
+
+  changes: {
+    "title": "Requisitos modificados",
+    "status": "En revisión",
+    "intro": "Cambios sobre los requisitos del bloque A5 (cuenta del cliente) respecto al documento «Login: requisitos definidos» del 20 de noviembre y a la primera versión programada. Cada uno indica qué había, qué hay ahora y por qué. Están implementados en una rama de la aplicación, pendientes de que el equipo los revise y de que el Product Owner los apruebe.",
+    "labels": {
+      "affects": "Afecta a",
+      "before": "Antes",
+      "after": "Ahora"
+    },
+    "items": [
+      {
+        "id": "CR-01",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Longitud de la contraseña",
+        "reqs": "A5·RN-02, E-02 · RF-73 a RF-76",
+        "before": "El documento dejaba la longitud mínima por definir (PO). La aplicación pedía 8 caracteres como valor provisional, con un máximo interno de 128.",
+        "after": "Entre 8 y 64 caracteres, sin reglas de composición ni recorte de espacios; cada carácter Unicode cuenta como uno. Se comprueba en la pantalla y en el servidor, y el máximo es configurable.",
+        "why": "Admitir frases de contraseña largas con un límite que acote el coste de cifrarlas. NIST SP 800-63B y OWASP recomiendan admitir al menos 64.",
+        "note": "NIST SP 800-63B-4 pide 15 caracteres como mínimo cuando la contraseña es el único factor: el mínimo de 8 queda por debajo y sigue pendiente del PO. Una cuenta anterior con una contraseña de 65 a 128 caracteres ya no podría entrar."
+      },
+      {
+        "id": "CR-02",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Formato del correo",
+        "reqs": "A5·IN-01, RNF-20, E-02 · RF-73 a RF-76",
+        "before": "Se pedía un «formato válido» sin definirlo. La aplicación aceptaba casi cualquier texto con la forma algo@algo.algo, incluso con dos puntos seguidos.",
+        "after": "nombre@dominio.extensión, con una sola @ y hasta 254 caracteres. El nombre (de 1 a 64) solo admite caracteres ASCII, sin puntos al principio, al final ni seguidos; el dominio no lleva guiones en los extremos y la extensión tiene 2 letras o más.",
+        "why": "Rechazar los correos mal escritos antes de crear la cuenta o de gastar un intento.",
+        "note": "El formato no demuestra que el buzón exista, y no admite tildes ni eñes. Una cuenta anterior con un correo que hoy no es válido ya no podría entrar."
+      },
+      {
+        "id": "CR-03",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Entrada no válida al iniciar sesión",
+        "reqs": "RF-74 · A5·RN-03, A5·RN-04 · E-02, E-03",
+        "before": "Un correo mal escrito o una contraseña de longitud imposible se trataban como credenciales incorrectas (E-03) y contaban como intento fallido.",
+        "after": "La pantalla marca el campo y no envía nada. Si llega al servidor, responde E-02 sin consultar la cuenta ni contar el intento.",
+        "why": "Un error al escribir no debe acercar al bloqueo. Como las reglas son públicas, la respuesta no revela si la cuenta existe."
+      },
+      {
+        "id": "CR-04",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Cierre de sesión",
+        "reqs": "RF-74 · RNF-25 · CA-A5-05",
+        "before": "Al pulsar «Cerrar sesión» se volvía al acceso aunque la petición hubiera fallado.",
+        "after": "Si falla, se permanece en la página con un aviso. Si funciona, se confirma «Has cerrado sesión», se aplica en las demás pestañas y al volver atrás no reaparecen los datos.",
+        "why": "No dar por cerrada una sesión que puede seguir abierta."
+      },
+      {
+        "id": "CR-05",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Redirección tras iniciar sesión",
+        "reqs": "RF-74 · E-05 · RNF-20",
+        "before": "La página de destino se comprobaba por su texto y se podía sortear para enviar a otra web.",
+        "after": "La dirección se interpreta como lo hará el navegador y debe pertenecer al mismo sitio; si no, se abre «Mis pedidos».",
+        "why": "Corregir un fallo de seguridad de redirección abierta."
+      },
+      {
+        "id": "CR-06",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Mensajes y ayudas en los formularios",
+        "reqs": "RNF-16, RNF-42, RNF-48 · E-02, I-02",
+        "before": "Los errores de campo aparecían solo tras la respuesta del servidor y repetían un mismo texto.",
+        "after": "Se comprueba al salir de cada campo y al enviar, con un texto propio para cada error. Se añaden la ayuda de longitud, el botón para mostrar la contraseña, el aviso de mayúsculas activadas y «Reintentar» cuando falla una carga.",
+        "why": "Que la persona sepa qué corregir antes de enviar.",
+        "note": "Los textos nuevos son provisionales, pendientes del PO."
+      },
+      {
+        "id": "CR-07",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Diseño de las pantallas",
+        "reqs": "W-A5-1 a W-A5-6 · RNF-37, RNF-39, RNF-40",
+        "before": "Interfaz básica, sin guía de estilo ni logotipo.",
+        "after": "Estilo minimalista en blanco y negro, logotipo de carrito de un solo color, estados de pedido etiquetados, resumen lateral en el detalle, mejor contraste y foco visible, y una guía de diseño escrita.",
+        "why": "Tener un acabado coherente que sirva de patrón para los siguientes bloques.",
+        "note": "Los wireframes del Hito 3 son de baja fidelidad y no se han vuelto a dibujar."
+      }
+    ],
+    "pendingTitle": "Pendiente de decidir",
+    "pending": [
+      {
+        "id": "PEN-01",
+        "text": "«Recordarme» durante 10 días (CA-21) figura como aprobado en el diseño, pero no aparece en el documento de requisitos del login ni está programado."
+      },
+      {
+        "id": "PEN-02",
+        "text": "Valores provisionales que debe fijar el PO: contraseña de 8 a 64 caracteres, 5 intentos, 15 minutos de bloqueo, 30 minutos de sesión y 30 del enlace de recuperación."
+      },
+      {
+        "id": "PEN-03",
+        "text": "Recuperación de contraseña: el requisito solo genera enlace si la cuenta existe, pero la demo muestra siempre uno (inservible si no existe) para no revelar qué correos están registrados."
+      },
+      {
+        "id": "PEN-04",
+        "text": "Los criterios de aceptación CA-A5-01 a CA-A5-10 siguen siendo una propuesta sin aprobar."
+      }
+    ],
+    "evidence": "Comprobación: 54 pruebas automáticas superadas el 30 de noviembre sobre esa rama. Falta la revisión del responsable de pruebas y su integración en la rama principal.",
+    "demoLabel": "Probar las pantallas en la demo (simulada)"
   },
 
   traceability: {

@@ -502,7 +502,7 @@
   var VIEWS = [
     { id: "contexto", sections: ["inicio", "problema", "como-funciona", "negocio"] },
     { id: "definicion", sections: ["alcance", "decisiones", "riesgos", "diseno"] },
-    { id: "requisitos", sections: ["requisitos", "validacion", "trazabilidad"] },
+    { id: "requisitos", sections: ["requisitos", "cambios", "validacion", "trazabilidad"] },
     { id: "seguimiento", sections: ["avances", "documentacion", "evolucion", "uso-ia", "equipo"] }
   ];
   var currentView = null;
@@ -699,6 +699,35 @@
       c.appendChild(subTitle(r.nonFunctional.title, "req-nofuncionales"));
       c.appendChild(textTable(r.nonFunctional));
       c.appendChild(el("p", { "class": "note", text: r.scopeNote }));
+    });
+  }
+
+  function renderChanges() {
+    fill("cambios", function (c, hid) {
+      var x = C.changes, lb = x.labels;
+      c.appendChild(heading(hid, x.title, badge(x.status)));
+      c.appendChild(el("p", { "class": "lead", text: x.intro }));
+      c.appendChild(el("ol", { "class": "cards cards--changes" }, x.items.map(function (it) {
+        function side(label, text) {
+          return el("div", {}, [el("h4", { text: label }), el("p", { text: text })]);
+        }
+        return el("li", { "class": "card" }, [
+          el("h3", { text: it.id + " · " + it.title }),
+          el("p", { "class": "dates" }, [
+            el("time", { datetime: it.date, text: formatDate(it.date) }),
+            document.createTextNode(" · " + C.ui.byLabel + " " + it.who + " · " + lb.affects + ": " + it.reqs)
+          ]),
+          el("div", { "class": "two-col two-col--top" }, [side(lb.before, it.before), side(lb.after, it.after)]),
+          el("p", {}, [el("strong", { text: C.ui.whyLabel + ": " }), document.createTextNode(it.why)]),
+          it.note ? el("p", { "class": "note", text: it.note }) : null
+        ]);
+      })));
+      c.appendChild(subTitle(x.pendingTitle));
+      c.appendChild(idList(x.pending));
+      c.appendChild(el("p", { "class": "note" }, [
+        document.createTextNode(x.evidence + " "),
+        el("a", { href: "demo/", text: x.demoLabel })
+      ]));
     });
   }
 
@@ -1038,7 +1067,7 @@
   /* ---------- idioma ---------- */
 
   var HOSTS = ["inicio", "problema", "como-funciona", "negocio", "alcance", "decisiones", "riesgos",
-    "requisitos", "validacion", "trazabilidad", "diseno", "avances", "documentacion", "evolucion", "uso-ia", "equipo"];
+    "requisitos", "cambios", "validacion", "trazabilidad", "diseno", "avances", "documentacion", "evolucion", "uso-ia", "equipo"];
 
   function clear(node) {
     while (node.firstChild) { node.removeChild(node.firstChild); }
@@ -1060,6 +1089,7 @@
     renderDecisions();
     renderRisks();
     renderRequirements();
+    renderChanges();
     renderTraceability();
     renderDesign();
     renderProgress();

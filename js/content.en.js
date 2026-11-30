@@ -93,6 +93,7 @@ window.CONTENT_EN = {
     { id: "riesgos", label: "Risks" },
     { id: "diseno", label: "Design" },
     { id: "requisitos", label: "Requirements" },
+    { id: "cambios", label: "Changes" },
     { id: "validacion", label: "Validation" },
     { id: "trazabilidad", label: "Traceability" },
     { id: "avances", label: "Progress" },
@@ -428,6 +429,114 @@ window.CONTENT_EN = {
       ]
     },
     scopeNote: "A selection of the main requirements, with the identifiers of the team's backlog (RF-xx, RNF-xx). The Asana documents use other codes (for example RF-BUS-01 or RF-02.1); the equivalence table between levels is still pending. The proposed scope, still under review, keeps 84 functional and 75 non-functional requirements inside the project, split into Phase 1 (core of the demo) and Phase 2 (extension); whatever stays out is future catalogue."
+  },
+
+  changes: {
+    "title": "Modified requirements",
+    "status": "En revisión",
+    "intro": "Changes to the requirements of block A5 (customer account) compared with the «Login: defined requirements» document of 20 November and with the first coded version. Each one states what there was, what there is now and why. They are implemented on a branch of the application, awaiting team review and Product Owner approval.",
+    "labels": {
+      "affects": "Affects",
+      "before": "Before",
+      "after": "Now"
+    },
+    "items": [
+      {
+        "id": "CR-01",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Password length",
+        "reqs": "A5·RN-02, E-02 · RF-73 to RF-76",
+        "before": "The document left the minimum length to be defined (PO). The application required 8 characters as a provisional value, with an internal maximum of 128.",
+        "after": "Between 8 and 64 characters, with no composition rules and no trimming of spaces; each Unicode character counts as one. It is checked on screen and on the server, and the maximum is configurable.",
+        "why": "To allow long passphrases with a limit that bounds the cost of hashing them. NIST SP 800-63B and OWASP recommend accepting at least 64.",
+        "note": "NIST SP 800-63B-4 requires at least 15 characters when the password is the only factor: the minimum of 8 falls short and is still pending the PO. An earlier account with a password of 65 to 128 characters could no longer sign in."
+      },
+      {
+        "id": "CR-02",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Email format",
+        "reqs": "A5·IN-01, RNF-20, E-02 · RF-73 to RF-76",
+        "before": "A «valid format» was required without defining it. The application accepted almost any text shaped like something@something.something, even with two dots in a row.",
+        "after": "name@domain.extension, with a single @ and up to 254 characters. The name (1 to 64) only allows ASCII characters, with no leading, trailing or consecutive dots; the domain has no hyphens at the edges and the extension has 2 letters or more.",
+        "why": "To reject mistyped addresses before creating the account or spending an attempt.",
+        "note": "The format does not prove the mailbox exists, and accented letters are not accepted. An earlier account with an address that is no longer valid could not sign in."
+      },
+      {
+        "id": "CR-03",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Invalid input at sign-in",
+        "reqs": "RF-74 · A5·RN-03, A5·RN-04 · E-02, E-03",
+        "before": "A mistyped address or a password of impossible length was treated as wrong credentials (E-03) and counted as a failed attempt.",
+        "after": "The screen marks the field and sends nothing. If it reaches the server, it answers E-02 without looking up the account or counting the attempt.",
+        "why": "A typing mistake should not bring the user closer to a lockout. Since the rules are public, the answer does not reveal whether the account exists."
+      },
+      {
+        "id": "CR-04",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Sign-out",
+        "reqs": "RF-74 · RNF-25 · CA-A5-05",
+        "before": "Pressing «Sign out» returned to the sign-in page even if the request had failed.",
+        "after": "If it fails, the page stays with a warning. If it works, it confirms the sign-out, applies it to the other tabs and the data does not reappear when going back.",
+        "why": "Not to treat as closed a session that may still be open."
+      },
+      {
+        "id": "CR-05",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Redirect after sign-in",
+        "reqs": "RF-74 · E-05 · RNF-20",
+        "before": "The destination page was checked as text and could be bypassed to send the user to another website.",
+        "after": "The address is interpreted as the browser will do it and must belong to the same site; otherwise «My orders» opens.",
+        "why": "To fix an open redirect security flaw."
+      },
+      {
+        "id": "CR-06",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Form messages and help",
+        "reqs": "RNF-16, RNF-42, RNF-48 · E-02, I-02",
+        "before": "Field errors appeared only after the server answered and repeated the same text.",
+        "after": "Each field is checked when leaving it and on submit, with its own message. Added: length hint, a button to show the password, a Caps Lock warning and «Retry» when loading fails.",
+        "why": "So that people know what to fix before submitting.",
+        "note": "The new texts are provisional, pending the PO."
+      },
+      {
+        "id": "CR-07",
+        "date": "2026-11-27",
+        "who": "Alberto Guerrero",
+        "title": "Screen design",
+        "reqs": "W-A5-1 to W-A5-6 · RNF-37, RNF-39, RNF-40",
+        "before": "Basic interface, with no style guide and no logo.",
+        "after": "Minimalist black-and-white style, single-colour cart logo, labelled order statuses, side summary in the order detail, better contrast and visible focus, and a written design guide.",
+        "why": "To have a consistent finish that serves as the pattern for the next blocks.",
+        "note": "The Milestone 3 wireframes are low fidelity and have not been redrawn."
+      }
+    ],
+    "pendingTitle": "Pending decisions",
+    "pending": [
+      {
+        "id": "PEN-01",
+        "text": "«Remember me» for 10 days (CA-21) appears as approved in the design, but it is neither in the login requirements document nor coded."
+      },
+      {
+        "id": "PEN-02",
+        "text": "Provisional values the PO must set: password of 8 to 64 characters, 5 attempts, 15 minutes of lockout, 30 minutes of session and 30 for the recovery link."
+      },
+      {
+        "id": "PEN-03",
+        "text": "Password recovery: the requirement only creates a link if the account exists, but the demo always shows one (useless if it does not) so as not to reveal which addresses are registered."
+      },
+      {
+        "id": "PEN-04",
+        "text": "Acceptance criteria CA-A5-01 to CA-A5-10 are still an unapproved proposal."
+      }
+    ],
+    "evidence": "Check: 54 automated tests passed on 30 November on that branch. Review by the person in charge of testing and the merge into the main branch are still missing.",
+    "demoLabel": "Try the screens in the demo (simulated, in Spanish)"
   },
 
   traceability: {
