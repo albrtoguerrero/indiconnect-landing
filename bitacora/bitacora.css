@@ -53,3 +53,9 @@ a.log-topic:hover { text-decoration: underline; }
 .log-day, .log-author { color: var(--text); }
 .log-topic { background: transparent; border: 1px solid currentColor; font-weight: 400; }
 .log-tool { font-weight: 400; }
+
+/* ===== Color: uno por marca, solo en detalles ===== */
+.log-stats > div { border-top: 3px solid var(--brand-a); }
+.log-stats > div:nth-child(3n+2) { border-top-color: var(--brand-b); }
+.log-stats > div:nth-child(3n) { border-top-color: var(--brand-c); }
+.log-stats dd, .log-topic { color: var(--brand-a); }

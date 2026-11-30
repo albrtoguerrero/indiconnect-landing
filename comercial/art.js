@@ -1,4 +1,4 @@
-/* Ilustraciones de producto originales (SVG), planas, en gris y con detalles de costura.
+/* Ilustraciones de producto originales (SVG), planas y con detalles de costura.
    Sirven de "foto" por defecto: sin imágenes de terceros ni marcas reales.
    Si existe una foto propia (ver PHOTOS en demo.js), se usa en su lugar. */
 (function () {
@@ -80,20 +80,11 @@
     }
   };
 
-  // Gris equivalente de un color #rrggbb, acotado para que las prendas se distingan del fondo
-  function gris(hex) {
-    var n = parseInt(hex.slice(1), 16);
-    var l = .3 * ((n >> 16) & 255) + .59 * ((n >> 8) & 255) + .11 * (n & 255);
-    var g = Math.round(Math.max(40, Math.min(150, l)));
-    return "#" + ((1 << 24) + (g << 16) + (g << 8) + g).toString(16).slice(1);
-  }
-
-  /* shape: tee | jeans | jacket | dress | shoe | bag ; color: #rrggbb (se dibuja en gris) */
+  /* shape: tee | jeans | jacket | dress | shoe | bag ; color: #rrggbb */
   function draw(shape, color) {
-    var fill = gris(color);
     var svg = s("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", focusable: "false", "class": "art" });
     var g = s("g", { "class": "art-body" });
-    SHAPES[shape](fill, shade(fill, .35)).forEach(function (p) { g.appendChild(p); });
+    SHAPES[shape](color, shade(color, .35)).forEach(function (p) { g.appendChild(p); });
     svg.appendChild(g);
     return svg;
   }

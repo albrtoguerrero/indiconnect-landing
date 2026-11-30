@@ -13,12 +13,12 @@
   };
 
   var PRODUCTS = [
-    { id: "a1", brand: "A", price: 19.95, shape: "tee", color: "#2a9fb0" },
-    { id: "a2", brand: "A", price: 39.95, shape: "jeans", color: "#3b5b8c" },
-    { id: "b1", brand: "B", price: 59.95, shape: "jacket", color: "#e0673d" },
-    { id: "b2", brand: "B", price: 45.95, shape: "dress", color: "#1f9d7a" },
-    { id: "c1", brand: "C", price: 49.95, shape: "shoe", color: "#2a9d8f" },
-    { id: "c2", brand: "C", price: 29.95, shape: "bag", color: "#b9783f" }
+    { id: "a1", brand: "A", price: 19.95, shape: "tee", color: "#0b6e80" },
+    { id: "a2", brand: "A", price: 39.95, shape: "jeans", color: "#2b8496" },
+    { id: "b1", brand: "B", price: 59.95, shape: "jacket", color: "#b5482f" },
+    { id: "b2", brand: "B", price: 45.95, shape: "dress", color: "#c96a52" },
+    { id: "c1", brand: "C", price: 49.95, shape: "shoe", color: "#8f6400" },
+    { id: "c2", brand: "C", price: 29.95, shape: "bag", color: "#ad8024" }
   ];
 
   /* Fotos propias opcionales: id -> ruta relativa (por ejemplo { a1: "img/a1.jpg" }).

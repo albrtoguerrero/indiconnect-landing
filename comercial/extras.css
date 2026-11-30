@@ -112,3 +112,21 @@
 @media (min-width: 52rem) { .pipe-link span { width: 3rem; height: 1px; } }
 .result-box--ok { color: var(--text); border-color: var(--ok); }
 .result-box--ok h4, .result-box--ok .tick-badge { color: var(--ok); }
+
+/* ===== Color: uno por marca, solo en detalles ===== */
+:root { --brand-a: #0b6e80; --brand-b: #b5482f; --brand-c: #8f6400; }
+@media (prefers-color-scheme: dark) { :root { --brand-a: #6cc4d4; --brand-b: #ff9e86; --brand-c: #e8b657; } }
+.eyebrow, .kind, .rm-ms, .ticks li::before, .door-go, .door-tag, .stat strong { color: var(--brand-a); }
+#top-nav a:hover, #top-nav a[aria-current="true"] { border-bottom-color: var(--brand-a); }
+.part-num, .num, .ico, .avatar { border-color: var(--brand-a); color: var(--brand-a); }
+.svg-ico { stroke: var(--brand-a); }
+.card, .steps li, .need, .stat, .member, .door, .panel { border-top: 3px solid var(--brand-a); }
+.card:nth-child(3n+2), .steps li:nth-child(3n+2), .need:nth-child(3n+2), .stat:nth-child(3n+2), .member:nth-child(3n+2), .door:nth-child(3n+2) { border-top-color: var(--brand-b); }
+.card:nth-child(3n), .steps li:nth-child(3n), .need:nth-child(3n), .stat:nth-child(3n), .member:nth-child(3n) { border-top-color: var(--brand-c); }
+.mock { border-top: 3px solid var(--brand-a); }
+.pipe-col .chip:nth-child(1) { border-top: 3px solid var(--brand-a); }
+.pipe-col .chip:nth-child(2) { border-top: 3px solid var(--brand-b); }
+.pipe-col .chip:nth-child(3) { border-top: 3px solid var(--brand-c); }
+.bd-a { background: color-mix(in srgb, var(--brand-a) 12%, var(--surface)); }
+.bd-b { background: color-mix(in srgb, var(--brand-b) 12%, var(--surface)); }
+.bd-c { background: color-mix(in srgb, var(--brand-c) 12%, var(--surface)); }

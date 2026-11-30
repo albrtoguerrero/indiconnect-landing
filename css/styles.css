@@ -414,3 +414,9 @@ thead th { background: transparent; border-bottom-color: var(--text); font-size:
   .site-header { background: var(--surface); border-right: 1px solid var(--border); }
   .view-tabs { background: var(--bg); }
 }
+
+/* ===== Color: uno por marca, solo en detalles ===== */
+:root { --brand-a: #0b6e80; --brand-b: #b5482f; --brand-c: #8f6400; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --brand-a: #6cc4d4; --brand-b: #ff9e86; --brand-c: #e8b657; } }
+:root[data-theme="dark"] { --brand-a: #6cc4d4; --brand-b: #ff9e86; --brand-c: #e8b657; }
+.eyebrow { color: var(--brand-a); }

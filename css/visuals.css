@@ -1,10 +1,10 @@
 /* Capa visual: indicadores, gráficos y línea de tiempo (js/visuals.js).
    Usa solo los tokens de styles.css, así que sigue el tema claro/oscuro. */
-:root { --v-a: #111111; --v-b: #767676; --v-c: #c4c4c4; --v-p1: #111111; --v-p2: #cfcfcf; --v-out: #ececec; --v-ok: #111111; --v-info: #4d4d4d; --v-warn: #b8b8b8; --v-neu: #e0e0e0; --v-bad: #b00020; --v-ink-on: #ffffff; }
+:root { --v-a: var(--brand-a); --v-b: var(--brand-b); --v-c: var(--brand-c); --v-p1: #111111; --v-p2: #cfcfcf; --v-out: #ececec; --v-ok: #111111; --v-info: #4d4d4d; --v-warn: #b8b8b8; --v-neu: #e0e0e0; --v-bad: #b00020; --v-ink-on: #ffffff; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --v-a: #f2f2f2; --v-b: #a6a6a6; --v-c: #666666; --v-p1: #f2f2f2; --v-p2: #5c5c5c; --v-out: #262626; --v-ok: #f2f2f2; --v-info: #bdbdbd; --v-warn: #8c8c8c; --v-neu: #404040; --v-bad: #ffb3b3; --v-ink-on: #111111; }
+  :root:not([data-theme="light"]) { --v-a: var(--brand-a); --v-b: var(--brand-b); --v-c: var(--brand-c); --v-p1: #f2f2f2; --v-p2: #5c5c5c; --v-out: #262626; --v-ok: #f2f2f2; --v-info: #bdbdbd; --v-warn: #8c8c8c; --v-neu: #404040; --v-bad: #ffb3b3; --v-ink-on: #111111; }
 }
-:root[data-theme="dark"] { --v-a: #f2f2f2; --v-b: #a6a6a6; --v-c: #666666; --v-p1: #f2f2f2; --v-p2: #5c5c5c; --v-out: #262626; --v-ok: #f2f2f2; --v-info: #bdbdbd; --v-warn: #8c8c8c; --v-neu: #404040; --v-bad: #ffb3b3; --v-ink-on: #111111; }
+:root[data-theme="dark"] { --v-a: var(--brand-a); --v-b: var(--brand-b); --v-c: var(--brand-c); --v-p1: #f2f2f2; --v-p2: #5c5c5c; --v-out: #262626; --v-ok: #f2f2f2; --v-info: #bdbdbd; --v-warn: #8c8c8c; --v-neu: #404040; --v-bad: #ffb3b3; --v-ink-on: #111111; }
 
 /* Colores reutilizables */
 .c-p1 { background: var(--v-p1); color: var(--v-ink-on); }
@@ -237,7 +237,7 @@
 
 /* ===== Estilo minimalista ===== */
 .c-warn { color: #111111; }
-.fl-c { color: var(--text); }
+.fl-c { color: var(--v-ink-on); }
 .viz, .kpi, .req-all { background: transparent; border: 0; border-top: 1px solid var(--text); padding-left: 0; padding-right: 0; }
 .kpi:nth-child(even) { border-top-color: var(--text); }
 .kpi-num, .kpi:nth-child(even) .kpi-num { color: var(--text); font-weight: 400; }
@@ -267,4 +267,19 @@
   .brand-dot { width: 1.5rem; height: 1.5rem; }
   .header-inner { column-gap: .35rem; }
   .header-inner .theme-toggle, #search-btn { padding-left: .55rem; padding-right: .55rem; letter-spacing: 0; }
+}
+
+/* ===== Color: uno por marca, solo en detalles ===== */
+.view-tabs a[aria-current="page"] { border-bottom-color: var(--brand-a); color: var(--brand-a); }
+.side-dot, .side-bar span { background: var(--brand-a); }
+.kpi, .card, .panel { border-top: 3px solid var(--brand-a); }
+.kpi:nth-child(3n+1) { border-top-color: var(--brand-a); }
+.kpi:nth-child(3n+2), .card:nth-child(3n+2) { border-top-color: var(--brand-b); }
+.kpi:nth-child(3n), .card:nth-child(3n) { border-top-color: var(--brand-c); }
+.kpi:nth-child(n) .kpi-num { color: var(--brand-a); }
+.steps li::before { border-color: var(--brand-a); color: var(--brand-a); }
+.flow-svg .fl-cart, .flow-svg .fl-order { stroke: var(--brand-a); }
+@media (min-width: 64rem) {
+  #site-nav a[aria-current="true"] { color: var(--brand-a); box-shadow: inset 3px 0 0 var(--brand-a); }
+  #site-nav a[aria-current="true"] .nav-ico { stroke: var(--brand-a); }
 }
