@@ -304,6 +304,13 @@ async function resolver(datos, metodo, ruta, e) {
   return respuesta(200, { demo: true, ...resumen(pedido), subpedidos: pedido.subpedidos });
 }
 
+// Solo lectura, para la cabecera de la tienda: si escribiera, una pestaña podría recuperar
+// una sesión que otra acaba de cerrar.
+export function sesionVigente() {
+  const { sesion, cuentas } = cargar();
+  return Boolean(sesion && sesion.caducaEn > Date.now() && cuentas.some((c) => c.id === sesion.cuentaId));
+}
+
 export async function atender(metodo, ruta, cuerpo = {}) {
   const datos = cargar();
   const r = await resolver(datos, metodo, ruta, cuerpo);

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta name="theme-color" content="#ffffff">
+  <title>Catálogo · IndiConnect</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+  <script type="module" src="js/catalogo.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="logo" href="catalogo.html"><img src="img/logo.svg" alt="" width="32" height="32"><span>IndiConnect</span></a>
+      <nav aria-label="Menú de la tienda">
+        <ul class="menu-tienda">
+          <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+          <li><a id="enlace-cuenta" href="login.html">Iniciar sesión</a></li>
+          <li><span class="carrito-fijo">Carrito (0)</span></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>.</p>
+  <main id="principal" class="contenedor catalogo">
+    <h1>Catálogo</h1>
+    <button type="button" id="abrir-filtros" class="boton secundario boton-filtros" aria-expanded="false" aria-controls="panel-filtros">Filtros</button>
+    <div class="catalogo-cuerpo">
+      <aside id="panel-filtros" class="panel-filtros" aria-label="Filtros">
+        <fieldset id="filtro-marca">
+          <legend>Marca</legend>
+          <p class="cargando-filtros">Cargando…</p>
+        </fieldset>
+      </aside>
+      <section class="resultados" aria-labelledby="contador">
+        <div class="barra-resultados">
+          <p id="contador" class="contador" role="status" aria-live="polite"></p>
+          <ul id="chips" class="chips" aria-label="Filtros aplicados"></ul>
+        </div>
+        <div id="aviso" role="alert"></div>
+        <div id="cargando" class="cargando" role="status" hidden>Cargando catálogo…</div>
+        <ul id="rejilla" class="rejilla"></ul>
+      </section>
+    </div>
+  </main>
+  <footer class="pie contenedor">
+    <p>Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>
+  </footer>
+</body>
+</html>

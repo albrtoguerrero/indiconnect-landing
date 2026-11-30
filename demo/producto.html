@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta name="theme-color" content="#ffffff">
+  <title>Producto · IndiConnect</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+  <script type="module" src="js/producto.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="logo" href="catalogo.html"><img src="img/logo.svg" alt="" width="32" height="32"><span>IndiConnect</span></a>
+      <nav aria-label="Menú de la tienda">
+        <ul class="menu-tienda">
+          <li><a href="catalogo.html" aria-current="true">Catálogo</a></li>
+          <li><a id="enlace-cuenta" href="login.html">Iniciar sesión</a></li>
+          <li><span class="carrito-fijo">Carrito (0)</span></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>.</p>
+  <main id="principal" class="contenedor ficha">
+    <p class="migas"><a href="catalogo.html">← Volver al catálogo</a></p>
+    <div id="cargando" class="cargando" role="status">Cargando producto…</div>
+    <div id="aviso" role="alert"></div>
+    <article id="ficha" class="ficha-cuerpo" hidden></article>
+  </main>
+  <footer class="pie contenedor">
+    <p>Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>
+  </footer>
+</body>
+</html>

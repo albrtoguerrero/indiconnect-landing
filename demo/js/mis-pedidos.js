@@ -19,7 +19,7 @@ if (!r.ok) {
     contenido.replaceChildren(el('div', { class: 'vacio' },
       el('p', { class: 'vacio-titulo' }, TEXTOS['E-08']),
       el('p', {}, TEXTOS.vacioDetalle),
-      el('a', { class: 'boton', href: './' }, 'Ir al catálogo')));
+      el('a', { class: 'boton', href: 'catalogo.html' }, 'Ir al catálogo')));
   } else {
     const celda = (etiqueta, ...hijos) => el('td', { 'data-label': etiqueta }, ...hijos);
     const filas = r.datos.pedidos.map((p) => {

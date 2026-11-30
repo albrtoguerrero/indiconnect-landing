@@ -51,9 +51,9 @@ a:hover { text-decoration-thickness: 2px; }
 .cabecera-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e3); padding-top: var(--e5); padding-bottom: var(--e4); }
 .logo { display: inline-flex; align-items: center; gap: var(--e3); min-height: 2rem; font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; text-decoration: none; }
 .logo img { width: 1.75rem; height: 1.75rem; }
-#menu-cuenta ul { display: flex; flex-wrap: wrap; gap: var(--e5); list-style: none; margin: 0; padding: 0; align-items: center; }
-#menu-cuenta a, .boton-salir { display: inline-block; padding: var(--e1) 0; font: inherit; font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); text-decoration: none; color: var(--texto); background: none; border: 0; border-bottom: 1px solid transparent; cursor: pointer; }
-#menu-cuenta a:hover, .boton-salir:hover, #menu-cuenta a[aria-current="page"] { border-bottom-color: var(--texto); }
+#menu-cuenta ul, .menu-tienda { display: flex; flex-wrap: wrap; gap: var(--e5); list-style: none; margin: 0; padding: 0; align-items: center; }
+#menu-cuenta a, .menu-tienda a, .boton-salir { display: inline-block; padding: var(--e1) 0; font: inherit; font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); text-decoration: none; color: var(--texto); background: none; border: 0; border-bottom: 1px solid transparent; cursor: pointer; }
+#menu-cuenta a:hover, .menu-tienda a:hover, .boton-salir:hover, #menu-cuenta a[aria-current="page"], .menu-tienda a[aria-current] { border-bottom-color: var(--texto); }
 .boton-salir { color: var(--texto-suave); }
 .boton-salir:hover { color: var(--texto); }
 .boton-salir[disabled] { opacity: .65; cursor: wait; }
@@ -179,11 +179,6 @@ td.num, th.num { text-align: right; padding-right: 0; }
 .datos .total dt { color: var(--texto); }
 .datos .total dd { font-size: 1.25rem; font-weight: 700; }
 
-/* ---------- Portada provisional ---------- */
-.portada { padding: var(--e8) 0; text-align: center; }
-.portada p { color: var(--texto-suave); margin: var(--e4) 0 var(--e6); }
-.portada .acciones { justify-content: center; }
-
 @keyframes giro { to { transform: rotate(360deg); } }
 
 /* ---------- Adaptación (RNF-37) ---------- */
@@ -198,7 +193,7 @@ td.num, th.num { text-align: right; padding-right: 0; }
   .contenedor { padding: 0 var(--e4); }
   main.contenedor { padding-top: var(--e6); }
   .acceso { padding: var(--e7) var(--e4) 0; }
-  #menu-cuenta ul { gap: var(--e4); }
+  #menu-cuenta ul, .menu-tienda { gap: var(--e4); }
   .tabla-pedidos, .tabla-pedidos tbody { display: block; }
   .tabla-pedidos { border-top: 1px solid var(--texto); }
   .tabla-pedidos thead { position: absolute; left: -9999px; }
@@ -209,6 +204,14 @@ td.num, th.num { text-align: right; padding-right: 0; }
   .tabla-pedidos td:nth-child(3) { grid-area: 2 / 2; text-align: right; }
   .tabla-pedidos td:nth-child(4) { grid-area: 1 / 2; text-align: right; }
   .tabla-pedidos td:nth-child(5) { grid-area: 3 / 1 / 4 / 3; margin-top: var(--e2); }
+}
+
+/* El menú de cuenta cabe en una línea; si no, «Cerrar sesión» queda a la derecha */
+@media (max-width: 460px) {
+  #menu-cuenta { width: 100%; }
+  #menu-cuenta ul { gap: var(--e2); }
+  #menu-cuenta a, .boton-salir { letter-spacing: .02em; }
+  #menu-cuenta li:last-child { margin-left: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

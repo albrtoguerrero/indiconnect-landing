@@ -1,0 +1,62 @@
+// Utilidades compartidas por el listado (UI1) y la ficha (UI2) del catálogo.
+import { el } from './ui.js';
+import { sesionVigente } from './servidor-demo.js';
+import { consultarCatalogo } from './catalogo-demo.js';
+
+// Textos exactos del diseño (bloque A1)
+export const TEXTOS_A1 = {
+  'E-01': 'No hay resultados con estos filtros.',
+  'E-02': 'No hemos encontrado este producto.',
+  'E-04': 'Talla agotada.',
+  'E-06': 'Imagen no disponible',
+  'E-07': 'No hemos podido cargar el catálogo. Inténtalo de nuevo.',
+};
+
+// "19.95" → "19,95 €" sin pasar por coma flotante (RNF-76). Miles con punto.
+export function formatearPrecio(texto) {
+  const [enteros, decimales = '00'] = String(texto).split('.');
+  const conMiles = enteros.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `${conMiles},${decimales.padEnd(2, '0').slice(0, 2)} €`;
+}
+
+// Demostración: el catálogo se consulta en este navegador (catalogo-demo.js).
+export async function pedir(ruta) {
+  const { status, datos } = consultarCatalogo(ruta);
+  return { ok: status < 400, status, datos };
+}
+
+// Imagen sintética con su alt (RNF-41). Si no carga → marcador con el texto alternativo (E-06).
+export function imagen({ ruta, texto_alternativo: alt }, clase = '', { diferida = true } = {}) {
+  const marcador = () => el('div', { class: `marcador-imagen ${clase}`, role: 'img', 'aria-label': `${TEXTOS_A1['E-06']}: ${alt}` },
+    el('span', { class: 'marcador-titulo' }, TEXTOS_A1['E-06']), el('span', {}, alt));
+  if (!ruta) return marcador();
+  const img = el('img', { src: ruta, alt, class: clase, loading: diferida ? 'lazy' : 'eager', width: '400', height: '400' });
+  img.addEventListener('error', () => img.replaceWith(marcador()), { once: true });
+  return img;
+}
+
+// Cabecera: «Mi cuenta» si hay sesión, «Iniciar sesión» si no (sin redirigir).
+export function prepararCabecera() {
+  const enlace = document.getElementById('enlace-cuenta');
+  let conSesion = false;
+  // Tras iniciar sesión se vuelve a la página actual, con sus filtros.
+  const rutaLogin = () => `login.html?destino=${encodeURIComponent(location.pathname + location.search)}`;
+  const pintar = () => {
+    enlace.textContent = conSesion ? 'Mi cuenta' : 'Iniciar sesión';
+    enlace.href = conSesion ? 'mis-pedidos.html' : rutaLogin();
+  };
+  const comprobar = async () => {
+    conSesion = sesionVigente();
+    pintar();
+  };
+  // Los filtros cambian la dirección después de pintar la cabecera.
+  enlace.addEventListener('click', pintar);
+  // Cierre de sesión en otra pestaña, o vuelta con «Atrás».
+  if ('BroadcastChannel' in window) {
+    new BroadcastChannel('indiconnect-sesion').addEventListener('message', comprobar);
+  }
+  window.addEventListener('pageshow', (e) => { if (e.persisted) comprobar(); });
+  window.addEventListener('storage', comprobar); // el almacenamiento puede llegar después del aviso
+  pintar();
+  comprobar();
+}

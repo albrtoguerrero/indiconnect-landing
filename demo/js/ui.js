@@ -211,7 +211,7 @@ export async function cerrarSesion(boton) {
   mostrarError(document.getElementById('error-global'), r.error.mensaje);
 }
 
-// Menú de cuenta en toda pantalla autenticada: «Mis pedidos · Perfil · Cerrar sesión».
+// Menú de cuenta en toda pantalla autenticada: «Catálogo · Mis pedidos · Perfil · Cerrar sesión».
 export function montarMenu() {
   const nav = document.getElementById('menu-cuenta');
   if (!nav) return;
@@ -223,7 +223,7 @@ export function montarMenu() {
   };
   const salir = el('button', { type: 'button', class: 'boton-salir' }, 'Cerrar sesión');
   salir.addEventListener('click', () => cerrarSesion(salir));
-  nav.replaceChildren(el('ul', {}, enlace('mis-pedidos.html', 'Mis pedidos'), enlace('perfil.html', 'Perfil'), el('li', {}, salir)));
+  nav.replaceChildren(el('ul', {}, enlace('catalogo.html', 'Catálogo'), enlace('mis-pedidos.html', 'Mis pedidos'), enlace('perfil.html', 'Perfil'), el('li', {}, salir)));
 
   if ('BroadcastChannel' in window) {
     canalSesion = new BroadcastChannel('indiconnect-sesion');
