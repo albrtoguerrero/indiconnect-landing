@@ -319,7 +319,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
         status: "En curso",
-        note: "As of 30 November, the main branch of the application brings together accounts (A5), test data (A7, partly) and the catalogue (A1, Phase 1), with 107 automated tests passing. The review of the screens by another member and the acceptance tests are still pending."
+        note: "As of 1 December, the main branch of the application brings together accounts (A5), test data (A7, partly), the catalogue (A1, Phase 1) and the cart (A2, Phase 1), with 140 automated tests passing. The review of the screens by another member and the acceptance tests are still pending."
       },
       {
         name: "Sprint 5",
@@ -1684,6 +1684,12 @@ window.CONTENT_EN = {
         title: "First version of the application: accounts and catalogue joined",
         what: "Accounts (A5: RF-71 to RF-76), loading and resetting test data (A7: RF-92 and RF-93; RF-95 partly) and the Phase 1 catalogue (A1: RF-01, RF-02, RF-03 and RF-10) were merged into the main branch of the application. Mikel Moriel built the server, the data and the first catalogue screens; Alberto Guerrero redesigned the account screens, adapted the catalogue to that style and linked the navigation between both. All 107 automated tests pass. “My orders” uses demonstration data, password recovery is simulated and there is no cart yet.",
         why: "To have an application that can be run and tested during Milestone 4. Before the blocks count as verified, the screens need a review by another member, acceptance tests have to be run and the catalogue criteria approved."
+      },
+      {
+        date: "2026-12-01", who: "Alberto Guerrero",
+        title: "The unified cart joins the application",
+        what: "The Phase 1 cart (A2: RF-19 to RF-23 and RF-28 to RF-32) was added to the main branch of the application: a single cart for products from several brands, with no need to sign in, grouped by brand with subtotal, shipping, delivery time, conditions and total. Mikel Moriel developed the server and the first screens; Alberto Guerrero adapted them to the minimalist style, added the counter to every menu and fixed keyboard focus and the out-of-date data shown when going back in the browser. All 140 automated tests pass. The checkout screen is provisional and the public demo now includes the cart, simulated in the browser.",
+        why: "A common cart for several brands is the core of the project and the step before payment and splitting into sub-orders. Before it can be considered verified, it still needs review by another member, acceptance tests, testing with a screen reader and other browsers, and the Product Owner's confirmation of the provisional decisions: a maximum of 10 units per line, the counter as the sum of quantities, one shipping cost per brand and some texts."
       }
     ]
   },

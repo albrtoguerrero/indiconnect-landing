@@ -17,7 +17,7 @@ window.CONTENT = {
     tagline: "Proyecto universitario · Ingeniería del Software"
   },
 
-  lastUpdated: "2026-11-30", // formato AAAA-MM-DD
+  lastUpdated: "2026-12-01", // formato AAAA-MM-DD
 
   legal: "Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.",
 
@@ -310,7 +310,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 30 de noviembre, la rama principal de la aplicación reúne cuentas (A5), datos de prueba (A7, en parte) y catálogo (A1, Fase 1), con 107 pruebas automáticas superadas. Quedan pendientes la revisión de las pantallas por otro miembro y las pruebas de aceptación."
+        note: "A 1 de diciembre, la rama principal de la aplicación reúne cuentas (A5), datos de prueba (A7, en parte), catálogo (A1, Fase 1) y carrito (A2, Fase 1), con 140 pruebas automáticas superadas. Quedan pendientes la revisión de las pantallas por otro miembro y las pruebas de aceptación."
       },
       {
         name: "Sprint 5",
@@ -1679,6 +1679,12 @@ window.CONTENT = {
         title: "Primera versión de la aplicación: cuentas y catálogo unidos",
         what: "Se unieron en la rama principal de la aplicación las cuentas (A5: RF-71 a RF-76), la carga y el reinicio de datos de prueba (A7: RF-92 y RF-93; RF-95 en parte) y el catálogo de la Fase 1 (A1: RF-01, RF-02, RF-03 y RF-10). Mikel Moriel desarrolló el servidor, los datos y las primeras pantallas del catálogo; Alberto Guerrero rediseñó las pantallas de cuentas, adaptó el catálogo a ese estilo y enlazó la navegación entre ambos. Pasan las 107 pruebas automáticas. «Mis pedidos» usa datos de demostración, la recuperación de contraseña es simulada y todavía no hay carrito.",
         why: "Tener una aplicación que se pueda ejecutar y probar durante el Hito 4. Antes de dar los bloques por verificados faltan la revisión de las pantallas por otro miembro, las pruebas de aceptación y la aprobación de los criterios del catálogo."
+      },
+      {
+        date: "2026-12-01", who: "Alberto Guerrero",
+        title: "El carrito unificado se incorpora a la aplicación",
+        what: "Se incorporó a la rama principal de la aplicación el carrito de la Fase 1 (A2: RF-19 a RF-23 y RF-28 a RF-32): un único carrito para productos de varias marcas, sin necesidad de iniciar sesión, agrupado por marca con subtotal, envío, plazo, condiciones y total. Mikel Moriel desarrolló el servidor y las primeras pantallas; Alberto Guerrero las adaptó al estilo minimalista, añadió el contador a todos los menús y corrigió el foco del teclado y los datos atrasados al volver con «Atrás». Pasan las 140 pruebas automáticas. La pantalla de pago es provisional y la demo pública ya incluye el carrito, simulado en el navegador.",
+        why: "El carrito común para varias marcas es la base del proyecto y el paso previo al pago y a la división en subpedidos. Antes de darlo por verificado faltan la revisión por otro miembro, las pruebas de aceptación, las pruebas con lector de pantalla y otros navegadores, y que el Product Owner confirme las decisiones provisionales: máximo de 10 unidades por línea, contador como suma de cantidades, un coste de envío por marca y algunos textos."
       }
     ]
   },
