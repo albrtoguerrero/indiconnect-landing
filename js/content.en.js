@@ -319,7 +319,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
         status: "En curso",
-        note: "As of 1 December, the main branch of the application brings together accounts (A5), test data (A7, partly), the catalogue (A1, Phase 1), the cart (A2, Phase 1) and the simulated payment (A3, Phase 1), with 176 automated tests passing. The Product Owner has approved requirement changes CR-01 to CR-09. The review of the screens by another member and the acceptance tests are still pending."
+        note: "As of 1 December, the main branch of the application brings together accounts (A5), test data (A7, partly), the catalogue (A1, Phase 1), the cart (A2, Phase 1) and the simulated payment (A3, Phase 1), with 192 automated tests passing. The Product Owner has approved requirement changes CR-01 to CR-09 and the beta test fixes (CR-13 to CR-22). The review of the screens by another member and the acceptance tests are still pending."
       },
       {
         name: "Sprint 5",
@@ -436,7 +436,7 @@ window.CONTENT_EN = {
   changes: {
     "title": "Modified requirements",
     "status": "En revisión",
-    "intro": "Changes to the requirements of the customer account (block A5), compared with the «Login: defined requirements» document of 20 November and with the first coded version, and of the checkout (block A3). Each one states what there was, what there is now and why. They are in the main branch of the application. The Product Owner has approved changes CR-01 to CR-09; team review is still missing.",
+    "intro": "Changes to the requirements of the customer account (block A5), compared with the «Login: defined requirements» document of 20 November and with the first coded version, and of the cart, the checkout and the sample orders (blocks A2, A3 and A5). Each one states what there was, what there is now and why. They are in the main branch of the application. The Product Owner has approved changes CR-01 to CR-09 and the beta test fixes, CR-13 to CR-22 (CR-23); team review is still missing.",
     "versioned": {
       "title": "Versions by requirement",
       "hint": "Open a requirement to see its history. v1 is the original text (for RF-73 to RF-76, the «Login: defined requirements» document of 20 November, translated from Spanish); later versions highlight what is new or changed. Each version can be downloaded as a Word file. A further change adds another version without removing earlier ones.",
@@ -473,9 +473,13 @@ window.CONTENT_EN = {
       {
         "id": "PEN-04",
         "text": "Acceptance criteria CA-A5-01 to CA-A5-10 are still an unapproved proposal."
+      },
+      {
+        "id": "PEN-05",
+        "text": "Confirm what was settled while coding the beta test fixes (CR-13, CR-14, CR-15, CR-18, CR-20 and CR-22): new messages, the fingerprint required to pay, closing already paid carts and the data erased on sign-out."
       }
     ],
-    "evidence": "Check: 176 automated tests of the application passed on 1 December on the code that is in the main branch. Review by the person in charge of testing is still missing.",
+    "evidence": "Check: 192 automated tests of the application passed on 1 December on the code that is in the main branch. Review by the person in charge of testing is still missing.",
     "demoLabel": "Try the screens in the demo (simulated, in Spanish)"
   },
 
@@ -1702,6 +1706,12 @@ window.CONTENT_EN = {
         title: "The Product Owner approves the requirement changes",
         what: "The email error at checkout now says the same as the one at sign-in, a generic message asking for a valid email address, in the main branch of the application and in the public demo (CR-09). Mikel Moriel, as Product Owner, approved requirement changes CR-01 to CR-09; the approvals appear in the «Changes» section (CR-10 to CR-12).",
         why: "Both screens use the same text and the recorded changes now have the Product Owner's approval. Review by the person in charge of testing and the acceptance tests are still missing. There is no approval on record for the provisional decisions of the cart and the checkout."
+      },
+      {
+        date: "2026-12-01", who: "Alberto Guerrero",
+        title: "Beta test of the demo and fixes",
+        what: "A beta test of the public demo ran 260 automated checks in a browser: it found nine faults and four questions needing a decision. Mikel Moriel, as Product Owner, approved fixing all of them. The main ones: no second purchase was possible after paying, an amount different from the one shown could be authorised, and delivery details stayed visible after signing out. The fixes were merged into the main branch of the application, without review by another member, and reached the demo; the 192 automated tests pass and they appear in the «Changes» section (CR-13 to CR-23).",
+        why: "These were visible faults in the purchase journey that will be shown at the defence. The beta test does not replace the team's acceptance tests, still pending, as is confirmation of the texts settled while coding."
       }
     ]
   },

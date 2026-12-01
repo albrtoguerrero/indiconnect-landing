@@ -36,6 +36,7 @@ Cada cambio se escribe **una sola vez** en `cambios.json`. A partir de él se ge
 - Cada cambio crea una versión nueva. Para que varios cambios formen una sola versión, dales el mismo `batch`.
 - Un requisito sin ficha en [base.json](base.json) toma como v1 su enunciado del catálogo de requisitos.
 - Un cambio sin `edits` (por ejemplo, de diseño) solo aparece en el registro de cambios.
+- `es.status` es opcional: indica en el Word el estado al emitirse (por ejemplo, «corrección aprobada por el Product Owner»). Sin él, consta como pendiente de aprobación. Solo se escribe una aprobación que se haya dado.
 
 2. Sube el fichero a `main`. La acción **Requisitos** de GitHub genera los documentos y la web.
 

@@ -310,7 +310,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 1 de diciembre, la rama principal de la aplicación reúne cuentas (A5), datos de prueba (A7, en parte), catálogo (A1, Fase 1), carrito (A2, Fase 1) y pago simulado (A3, Fase 1), con 176 pruebas automáticas superadas. El Product Owner ha aprobado los cambios de requisitos CR-01 a CR-09. Quedan pendientes la revisión de las pantallas por otro miembro y las pruebas de aceptación."
+        note: "A 1 de diciembre, la rama principal de la aplicación reúne cuentas (A5), datos de prueba (A7, en parte), catálogo (A1, Fase 1), carrito (A2, Fase 1) y pago simulado (A3, Fase 1), con 192 pruebas automáticas superadas. El Product Owner ha aprobado los cambios de requisitos CR-01 a CR-09 y las correcciones de la prueba beta (CR-13 a CR-22). Quedan pendientes la revisión de las pantallas por otro miembro y las pruebas de aceptación."
       },
       {
         name: "Sprint 5",
@@ -431,7 +431,7 @@ window.CONTENT = {
   changes: {
     "title": "Requisitos modificados",
     "status": "En revisión",
-    "intro": "Cambios sobre los requisitos de la cuenta del cliente (bloque A5), respecto al documento «Login: requisitos definidos» del 20 de noviembre y a la primera versión programada, y del pago (bloque A3). Cada uno indica qué había, qué hay ahora y por qué. Están integrados en la rama principal de la aplicación. El Product Owner ha aprobado los cambios CR-01 a CR-09; falta la revisión del equipo.",
+    "intro": "Cambios sobre los requisitos de la cuenta del cliente (bloque A5), respecto al documento «Login: requisitos definidos» del 20 de noviembre y a la primera versión programada, y del carrito, el pago y los pedidos de ejemplo (bloques A2, A3 y A5). Cada uno indica qué había, qué hay ahora y por qué. Están integrados en la rama principal de la aplicación. El Product Owner ha aprobado los cambios CR-01 a CR-09 y las correcciones de la prueba beta, CR-13 a CR-22 (CR-23); falta la revisión del equipo.",
     "versioned": {
       "title": "Versiones por requisito",
       "hint": "Pulse un requisito para ver su historial. La v1 es el texto original (en RF-73 a RF-76, el documento «Login: requisitos definidos» del 20 de noviembre); en las siguientes se destaca lo nuevo o cambiado. Cada versión se puede descargar en Word. Un cambio posterior añade otra versión sin borrar las anteriores.",
@@ -468,9 +468,13 @@ window.CONTENT = {
       {
         "id": "PEN-04",
         "text": "Los criterios de aceptación CA-A5-01 a CA-A5-10 siguen siendo una propuesta sin aprobar."
+      },
+      {
+        "id": "PEN-05",
+        "text": "Confirmar lo fijado al programar las correcciones de la prueba beta (CR-13, CR-14, CR-15, CR-18, CR-20 y CR-22): textos nuevos, huella obligatoria al pagar, cierre de los carritos ya pagados y datos que se borran al cerrar sesión."
       }
     ],
-    "evidence": "Comprobación: 176 pruebas automáticas de la aplicación superadas el 1 de diciembre con el código que está en la rama principal. Falta la revisión del responsable de pruebas.",
+    "evidence": "Comprobación: 192 pruebas automáticas de la aplicación superadas el 1 de diciembre con el código que está en la rama principal. Falta la revisión del responsable de pruebas.",
     "demoLabel": "Probar las pantallas en la demo (simulada)"
   },
 
@@ -1697,6 +1701,12 @@ window.CONTENT = {
         title: "El Product Owner aprueba los cambios de requisitos",
         what: "El error de correo del pago pasó a decir lo mismo que el del login, «Escribe un correo electrónico válido.», en la rama principal de la aplicación y en la demo pública (CR-09). Mikel Moriel, como Product Owner, aprobó los cambios de requisitos CR-01 a CR-09; las aprobaciones figuran en el apartado «Cambios» (CR-10 a CR-12).",
         why: "Las dos pantallas usan el mismo texto y los cambios registrados ya cuentan con la aprobación del Product Owner. Faltan la revisión del responsable de pruebas y las pruebas de aceptación. De las decisiones provisionales del carrito y del pago no consta aprobación."
+      },
+      {
+        date: "2026-12-01", who: "Alberto Guerrero",
+        title: "Prueba beta de la demo y correcciones",
+        what: "Se hizo una prueba beta de la demo pública con 260 comprobaciones automatizadas en un navegador: encontró nueve fallos y cuatro cuestiones por decidir. Mikel Moriel, como Product Owner, aprobó corregirlos todos. Los principales: después de pagar no se podía volver a comprar, se podía autorizar un importe distinto del mostrado y los datos de entrega seguían visibles al cerrar sesión. Las correcciones se integraron en la rama principal de la aplicación, sin revisión de otro miembro, y llegaron a la demo; pasan las 192 pruebas automáticas y figuran en el apartado «Cambios» (CR-13 a CR-23).",
+        why: "Eran fallos visibles en el recorrido de compra, que se enseñará en la defensa. La prueba beta no sustituye las pruebas de aceptación del equipo, que siguen pendientes, igual que la confirmación de los textos fijados al programar."
       }
     ]
   },

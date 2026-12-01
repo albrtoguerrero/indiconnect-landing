@@ -128,9 +128,222 @@
     "before": "No constaba la aprobación del Product Owner del formato del correo (CR-02), la entrada no válida al iniciar sesión (CR-03), el cierre de sesión (CR-04), la redirección tras iniciar sesión (CR-05) ni el diseño de las pantallas (CR-07).",
     "after": "Aprobados los cinco por el Product Owner. Nada cambia respecto a lo registrado.",
     "why": "Eran los cambios que quedaban sin aprobación: con ellos están aprobados todos, de CR-01 a CR-09."
+   },
+   {
+    "id": "CR-13",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Volver a comprar después de pagar",
+    "reqs": "RF-36, RF-41",
+    "before": "Tras un pago autorizado el carrito seguía activo: «Ir a pagar» mostraba siempre ese mismo pago, aunque se vaciara y se llenara de nuevo.",
+    "after": "El pago autorizado cierra el carrito. Al recargar se sigue viendo ese pago; al añadir un artículo empieza un carrito nuevo, con su propio pago.",
+    "why": "Solo se podía comprar una vez desde cada navegador (fallo C-01 de la prueba beta).",
+    "note": "Un carrito pagado antes del arreglo se cierra la próxima vez que se entra al pago. Los pedidos siguen sin crearse (bloque A4).",
+    "status": "corrección aprobada por el Product Owner; lo fijado al programarla está pendiente de su confirmación"
+   },
+   {
+    "id": "CR-14",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Solo se paga lo que se ha revisado",
+    "reqs": "A3·RN-05 · RF-40",
+    "before": "Si el carrito cambiaba en otra pestaña, «Pagar» autorizaba el importe nuevo aunque la pantalla mostrara el anterior.",
+    "after": "Al pagar se comprueba que artículos, cantidades, precios y total son los revisados. Si no, no se paga: se vuelve a mostrar la revisión con «Tu carrito ha cambiado. Revisa el total antes de pagar.»",
+    "why": "Nadie debe pagar un importe que no ha visto (fallo C-02).",
+    "note": "El texto es nuevo (A3-CAMBIO) y cambia el contrato de la API: la huella de la revisión es obligatoria al pagar.",
+    "status": "corrección aprobada por el Product Owner; lo fijado al programarla está pendiente de su confirmación"
+   },
+   {
+    "id": "CR-15",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Datos de entrega al cerrar sesión",
+    "reqs": "RF-37, RF-74 · RNF-27",
+    "before": "Tras cerrar sesión el pago seguía mostrando la dirección y el contacto, y otra cuenta que entrara en el mismo navegador los recibía.",
+    "after": "Al cerrar sesión, el pago sin terminar olvida nombre, correo y dirección, y un carrito ya comprado deja de estar en el navegador. El pago de una cuenta no pasa a otra.",
+    "why": "En un equipo compartido quedaban a la vista datos de otra persona (fallo C-03).",
+    "note": "Los artículos de un carrito sin pagar se conservan. En la base de datos la dirección queda desvinculada del pago, pero no se borra.",
+    "status": "corrección aprobada por el Product Owner; lo fijado al programarla está pendiente de su confirmación"
+   },
+   {
+    "id": "CR-16",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Pedidos de ejemplo acordes con el catálogo",
+    "reqs": "RF-72 · RNF-47",
+    "before": "Los pedidos de ejemplo usaban marcas que no existen en la tienda y líneas sin nombre de producto («Variante …00b001»).",
+    "after": "Usan marcas, productos, tallas, colores y precios de los datos de prueba, y cada línea muestra producto, talla, color y cantidad.",
+    "why": "El detalle del pedido no se entendía ni coincidía con el catálogo (fallo C-04).",
+    "note": "Siguen siendo datos de demostración hasta el bloque de pedidos (A4): cambian números de unidades e importes.",
+    "status": "corrección aprobada por el Product Owner"
+   },
+   {
+    "id": "CR-17",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Pago ya resuelto en otra pestaña",
+    "reqs": "A3·I-08 · RF-41",
+    "before": "Una segunda pestaña ofrecía «Reintentar» un pago ya autorizado, o un carrito ya vacío junto al total antiguo.",
+    "after": "La pantalla vuelve a leer el estado: muestra el pago autorizado o «Tu carrito está vacío.» con enlace al catálogo.",
+    "why": "Invitaba a pagar dos veces, aunque no se cobraba (fallo C-05).",
+    "status": "corrección aprobada por el Product Owner"
+   },
+   {
+    "id": "CR-18",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Detalles de las pantallas",
+    "reqs": "RNF-32, RNF-46, RNF-47 · guía de diseño",
+    "before": "«1 artículos de 1 marca»; la ficha de un producto inexistente no tenía encabezado; el pie de las pantallas de cuenta era distinto; dos zonas pulsables medían menos de 24 px de alto.",
+    "after": "«1 artículo de 1 marca»; la ficha inexistente tiene encabezado y la pestaña dice «Producto no encontrado»; el aviso de proyecto académico es el completo en todas las pantallas; esas zonas miden al menos 24 px.",
+    "why": "Redacción, accesibilidad y coherencia (fallos C-06 a C-09).",
+    "note": "El título de la pestaña es nuevo.",
+    "status": "corrección aprobada por el Product Owner; lo fijado al programarla está pendiente de su confirmación"
+   },
+   {
+    "id": "CR-19",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Textos de stock y precio",
+    "reqs": "A2·E-02, A3·E-02, A3·E-03 · RF-19, RF-21, RF-40",
+    "before": "«Solo quedan 1 unidades de este artículo.», «Ya no queda stock suficiente de la {producto}.» y «El precio de las {producto} ha cambiado.»",
+    "after": "«Solo queda 1 unidad de este artículo.», «Ya no queda stock suficiente de «{producto}».» y «El precio de «{producto}» ha cambiado. Revisa el total antes de pagar.»",
+    "why": "El artículo no concordaba con el nombre del producto ni con el singular (decisión D-01).",
+    "note": "Cambia mensajes literales definidos en el diseño.",
+    "status": "corrección aprobada por el Product Owner"
+   },
+   {
+    "id": "CR-20",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Mensaje al abrir una página sin haber iniciado sesión",
+    "reqs": "E-05 · RF-74",
+    "before": "A quien nunca había iniciado sesión se le decía «Tu sesión ha caducado. Inicia sesión para continuar.»",
+    "after": "Ese texto solo aparece si en el navegador había una sesión; si no, se dice «Inicia sesión para continuar.»",
+    "why": "Anunciar una caducidad que no ha ocurrido confunde (decisión D-02).",
+    "note": "El texto es nuevo. Para distinguir los dos casos se guarda en el navegador una marca sin datos personales.",
+    "status": "corrección aprobada por el Product Owner; lo fijado al programarla está pendiente de su confirmación"
+   },
+   {
+    "id": "CR-21",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Los enlaces de recuperación anteriores dejan de valer",
+    "reqs": "A5·RN-06 · RF-76",
+    "before": "Tras cambiar la contraseña, otro enlace pedido antes y sin usar seguía permitiendo cambiarla hasta que caducara.",
+    "after": "Al cambiar la contraseña, con un enlace o desde el perfil, se anulan todos los enlaces pendientes.",
+    "why": "Un enlace antiguo no debe servir para volver a entrar en la cuenta (decisión D-03).",
+    "status": "corrección aprobada por el Product Owner"
+   },
+   {
+    "id": "CR-22",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Dirección completa y contacto en la revisión",
+    "reqs": "RF-37, RF-40",
+    "before": "La revisión del pago mostraba la calle y la ciudad, sin código postal, nombre ni correo.",
+    "after": "Muestra «Entrega en:» con calle, código postal y ciudad, y «Contacto:» con nombre y correo, junto a «editar».",
+    "why": "Antes de pagar hay que poder comprobar todos los datos (decisión D-04).",
+    "note": "La etiqueta «Contacto» y su formato son nuevos.",
+    "status": "corrección aprobada por el Product Owner; lo fijado al programarla está pendiente de su confirmación"
+   },
+   {
+    "id": "CR-23",
+    "date": "2026-12-01",
+    "who": "Mikel Moriel",
+    "title": "Aprobación de las correcciones de la prueba beta por el Product Owner",
+    "reqs": "CR-13 a CR-22",
+    "before": "La prueba beta del 1 de diciembre dejó nueve fallos (C-01 a C-09) y cuatro decisiones (D-01 a D-04) que necesitaban al Product Owner.",
+    "after": "El Product Owner aprobó corregirlos todos; la aprobación la comunicó Alberto Guerrero el 1 de diciembre.",
+    "why": "Cambian textos y comportamientos de requisitos.",
+    "note": "Quedan por confirmar los textos y las decisiones fijados al programar (CR-13, CR-14, CR-15, CR-18, CR-20 y CR-22). Falta la revisión del responsable de pruebas."
    }
   ],
   "requirements": [
+   {
+    "id": "RF-19",
+    "source": "catalogue",
+    "title": "El cliente puede añadir productos de varias marcas a un único carrito",
+    "statement": "El cliente puede añadir productos de varias marcas a un único carrito",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-19_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-19_v2.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-19",
+        "text": "A2·E-02 · sin stock suficiente: «Solo quedan {n} unidades de este artículo.», o «Solo queda 1 unidad de este artículo.»"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-21",
+    "source": "catalogue",
+    "title": "El cliente puede modificar la cantidad de un artículo",
+    "statement": "El cliente puede modificar la cantidad de un artículo",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-21_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-21_v2.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-19",
+        "text": "A2·E-02 · cantidad por encima del stock: «Solo quedan {n} unidades de este artículo.», o «Solo queda 1 unidad de este artículo.»"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-36",
+    "source": "catalogue",
+    "title": "El cliente inicia un único checkout para todo el carrito",
+    "statement": "El cliente inicia un único checkout para todo el carrito",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-36_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-36_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-13",
+        "text": "Un pago autorizado cierra el carrito: la siguiente compra usa un carrito y un pago nuevos."
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "RF-37",
     "source": "catalogue",
@@ -154,6 +367,94 @@
         "section": "errors",
         "cr": "CR-09",
         "text": "A3·E-04 · correo vacío o mal escrito: «Escribe un correo electrónico válido.», sin ejemplo de formato."
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-37_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-15",
+        "text": "Los datos de contacto y entrega no se conservan al cerrar sesión ni pasan a otra cuenta."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-40",
+    "source": "catalogue",
+    "title": "El cliente revisa un resumen del pedido antes de pagar",
+    "statement": "El cliente revisa un resumen del pedido antes de pagar",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-40_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-40_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-14",
+        "text": "Solo se paga lo revisado: si los artículos, las cantidades, los precios o el total han cambiado, no se cobra y se muestra la revisión actualizada con «Tu carrito ha cambiado. Revisa el total antes de pagar.»"
+       },
+       {
+        "section": "errors",
+        "cr": "CR-19",
+        "text": "A3·E-02 · sin stock suficiente al revisar: «Ya no queda stock suficiente de «{producto}».»"
+       },
+       {
+        "section": "errors",
+        "cr": "CR-19",
+        "text": "A3·E-03 · precio cambiado: «El precio de «{producto}» ha cambiado. Revisa el total antes de pagar.»"
+       },
+       {
+        "section": "rules",
+        "cr": "CR-22",
+        "text": "Antes de pagar se ven la dirección completa (calle, código postal y ciudad) y el contacto (nombre y correo), con la opción de editarlos."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-41",
+    "source": "catalogue",
+    "title": "El pago es simulado, con resultado de éxito o fallo",
+    "statement": "El pago es simulado, con resultado de éxito o fallo",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-41_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-41_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-13",
+        "text": "Al autorizar el pago el carrito queda comprado; recargar muestra ese mismo pago sin cobrar otra vez."
+       },
+       {
+        "section": "rules",
+        "cr": "CR-17",
+        "text": "Si en otra pestaña el pago ya se ha autorizado o el carrito se ha vaciado, no se ofrece «Reintentar»: se muestra el estado actual."
        }
       ]
      }
@@ -182,6 +483,34 @@
         "section": "errors",
         "cr": "CR-09",
         "text": "A3·E-04 · correo vacío o mal escrito: «Escribe un correo electrónico válido.», sin ejemplo de formato."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-72",
+    "source": "catalogue",
+    "title": "El cliente puede ver el detalle de cada subpedido y su estado",
+    "statement": "El cliente puede ver el detalle de cada subpedido y su estado",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-72_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-72_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-16",
+        "text": "Cada línea muestra producto, talla, color y cantidad; los pedidos de ejemplo usan marcas, productos y precios del catálogo de prueba."
        }
       ]
      }
@@ -334,6 +663,24 @@
         "line": 11
        }
       ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-74_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-15",
+        "text": "Al cerrar sesión, el pago sin terminar olvida contacto y dirección, y un carrito ya comprado deja de estar en el navegador."
+       },
+       {
+        "section": "errors",
+        "cr": "CR-20",
+        "text": "E-05 · sin sesión válida: se redirige al inicio de sesión («Tu sesión ha caducado. Inicia sesión para continuar.» si había una sesión; «Inicia sesión para continuar.» si no) y se recuerda a qué página quería ir; solo se vuelve a ella si es del mismo sitio y, si no, se abre «Mis pedidos».",
+        "line": 3
+       }
+      ]
      }
     ]
    },
@@ -470,6 +817,18 @@
         "line": 7
        }
       ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-76_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-21",
+        "text": "Al cambiar la contraseña, con un enlace o desde el perfil, dejan de valer todos los enlaces de recuperación pendientes."
+       }
+      ]
      }
     ]
    }
@@ -602,9 +961,222 @@
     "before": "There was no Product Owner approval on record for the email format (CR-02), invalid input at sign-in (CR-03), sign-out (CR-04), redirection after sign-in (CR-05) or the screen design (CR-07).",
     "after": "All five approved by the Product Owner. Nothing changes from what was recorded.",
     "why": "These were the changes still without approval: with them, all of CR-01 to CR-09 are approved."
+   },
+   {
+    "id": "CR-13",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Buying again after paying",
+    "reqs": "RF-36, RF-41",
+    "before": "After an authorised payment the cart stayed active: going to checkout always showed that same payment, even after emptying and refilling the cart.",
+    "after": "An authorised payment closes the cart. Reloading still shows that payment; adding an item starts a new cart with its own payment.",
+    "why": "Only one purchase was possible from each browser (beta test fault C-01).",
+    "note": "A cart paid before the fix is closed the next time checkout is opened. Orders are still not created (block A4).",
+    "status": "fix approved by the Product Owner; what was settled while coding it is pending confirmation"
+   },
+   {
+    "id": "CR-14",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Only what was reviewed gets paid",
+    "reqs": "A3·RN-05 · RF-40",
+    "before": "If the cart changed in another tab, paying authorised the new amount while the screen still showed the old one.",
+    "after": "On payment, items, quantities, prices and total are checked against what was reviewed. If they differ nothing is paid: the review is shown again with a message saying the cart has changed.",
+    "why": "Nobody should pay an amount they have not seen (fault C-02).",
+    "note": "The message is new (A3-CAMBIO) and the API contract changes: the review fingerprint is required to pay.",
+    "status": "fix approved by the Product Owner; what was settled while coding it is pending confirmation"
+   },
+   {
+    "id": "CR-15",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Delivery details on sign-out",
+    "reqs": "RF-37, RF-74 · RNF-27",
+    "before": "After signing out, checkout still showed the address and contact, and another account signing in on the same browser received them.",
+    "after": "On sign-out the unfinished checkout forgets name, email and address, and an already bought cart leaves the browser. One account's checkout never passes to another.",
+    "why": "On a shared computer someone else's details stayed visible (fault C-03).",
+    "note": "Items in an unpaid cart are kept. In the database the address is unlinked from the checkout but not deleted.",
+    "status": "fix approved by the Product Owner; what was settled while coding it is pending confirmation"
+   },
+   {
+    "id": "CR-16",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Sample orders consistent with the catalogue",
+    "reqs": "RF-72 · RNF-47",
+    "before": "Sample orders used brands that do not exist in the store and lines without a product name.",
+    "after": "They use brands, products, sizes, colours and prices from the test data, and each line shows product, size, colour and quantity.",
+    "why": "The order detail was unreadable and did not match the catalogue (fault C-04).",
+    "note": "They remain demo data until the orders block (A4): unit counts and amounts change.",
+    "status": "fix approved by the Product Owner"
+   },
+   {
+    "id": "CR-17",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Payment already settled in another tab",
+    "reqs": "A3·I-08 · RF-41",
+    "before": "A second tab offered to retry an already authorised payment, or showed an emptied cart next to the old total.",
+    "after": "The screen reads the state again: it shows the authorised payment, or the empty-cart message with a link to the catalogue.",
+    "why": "It invited paying twice, although nothing was charged (fault C-05).",
+    "status": "fix approved by the Product Owner"
+   },
+   {
+    "id": "CR-18",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Screen details",
+    "reqs": "RNF-32, RNF-46, RNF-47 · design guide",
+    "before": "Wrong plural for one item; the page of a missing product had no heading; account screens had a different footer; two tap targets were under 24 px tall.",
+    "after": "The plural is correct; the missing-product page has a heading and its own tab title; every screen shows the full academic-project notice; those targets are at least 24 px.",
+    "why": "Wording, accessibility and consistency (faults C-06 to C-09).",
+    "note": "The tab title is new.",
+    "status": "fix approved by the Product Owner; what was settled while coding it is pending confirmation"
+   },
+   {
+    "id": "CR-19",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Stock and price messages",
+    "reqs": "A2·E-02, A3·E-02, A3·E-03 · RF-19, RF-21, RF-40",
+    "before": "The Spanish messages disagreed in number or gender with the product name or with a single unit.",
+    "after": "There is a singular form for one unit, and the product name goes in quotation marks without an article.",
+    "why": "The article did not agree with the product name or the singular (decision D-01).",
+    "note": "It changes literal messages defined in the design.",
+    "status": "fix approved by the Product Owner"
+   },
+   {
+    "id": "CR-20",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Message when opening a page without having signed in",
+    "reqs": "E-05 · RF-74",
+    "before": "Someone who had never signed in was told the session had expired.",
+    "after": "That message only appears if there was a session in the browser; otherwise it just asks to sign in.",
+    "why": "Announcing an expiry that never happened is confusing (decision D-02).",
+    "note": "The message is new. A marker without personal data is stored in the browser to tell both cases apart.",
+    "status": "fix approved by the Product Owner; what was settled while coding it is pending confirmation"
+   },
+   {
+    "id": "CR-21",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Earlier recovery links stop working",
+    "reqs": "A5·RN-06 · RF-76",
+    "before": "After changing the password, another unused link requested earlier could still change it until it expired.",
+    "after": "Changing the password, through a link or from the profile, cancels every pending link.",
+    "why": "An old link must not give access to the account again (decision D-03).",
+    "status": "fix approved by the Product Owner"
+   },
+   {
+    "id": "CR-22",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Full address and contact in the review",
+    "reqs": "RF-37, RF-40",
+    "before": "The checkout review showed street and city, without postcode, name or email.",
+    "after": "It shows the delivery street, postcode and city, plus the contact name and email, next to an edit link.",
+    "why": "All details must be checkable before paying (decision D-04).",
+    "note": "The contact label and its layout are new.",
+    "status": "fix approved by the Product Owner; what was settled while coding it is pending confirmation"
+   },
+   {
+    "id": "CR-23",
+    "date": "2026-12-01",
+    "who": "Mikel Moriel",
+    "title": "Product Owner approval of the beta test fixes",
+    "reqs": "CR-13 to CR-22",
+    "before": "The beta test of 1 December left nine faults (C-01 to C-09) and four decisions (D-01 to D-04) that needed the Product Owner.",
+    "after": "The Product Owner approved fixing all of them; Alberto Guerrero reported the approval on 1 December.",
+    "why": "They change requirement texts and behaviour.",
+    "note": "The texts and decisions settled while coding are still to be confirmed (CR-13, CR-14, CR-15, CR-18, CR-20 and CR-22). Review by the testing lead is pending."
    }
   ],
   "requirements": [
+   {
+    "id": "RF-19",
+    "source": "catalogue",
+    "title": "El cliente puede añadir productos de varias marcas a un único carrito",
+    "statement": "El cliente puede añadir productos de varias marcas a un único carrito",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-19_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-19_v2.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-19",
+        "text": "A2·E-02 · not enough stock: a message with the units left, with its own singular form for one unit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-21",
+    "source": "catalogue",
+    "title": "El cliente puede modificar la cantidad de un artículo",
+    "statement": "El cliente puede modificar la cantidad de un artículo",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-21_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-21_v2.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-19",
+        "text": "A2·E-02 · quantity above stock: a message with the units left, with its own singular form for one unit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-36",
+    "source": "catalogue",
+    "title": "El cliente inicia un único checkout para todo el carrito",
+    "statement": "El cliente inicia un único checkout para todo el carrito",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-36_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-36_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-13",
+        "text": "An authorised payment closes the cart: the next purchase uses a new cart and a new payment."
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "RF-37",
     "source": "catalogue",
@@ -628,6 +1200,94 @@
         "section": "errors",
         "cr": "CR-09",
         "text": "A3·E-04 · empty or mistyped email: «Escribe un correo electrónico válido.» (enter a valid email address), with no format example."
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-37_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-15",
+        "text": "Contact and delivery details are not kept on sign-out and never pass to another account."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-40",
+    "source": "catalogue",
+    "title": "El cliente revisa un resumen del pedido antes de pagar",
+    "statement": "El cliente revisa un resumen del pedido antes de pagar",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-40_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-40_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-14",
+        "text": "Only what was reviewed is paid: if items, quantities, prices or total have changed, nothing is charged and the updated review is shown with «Tu carrito ha cambiado. Revisa el total antes de pagar.» (your cart has changed, check the total before paying)."
+       },
+       {
+        "section": "errors",
+        "cr": "CR-19",
+        "text": "A3·E-02 · not enough stock at review: a message naming the product in quotation marks."
+       },
+       {
+        "section": "errors",
+        "cr": "CR-19",
+        "text": "A3·E-03 · price changed: a message naming the product in quotation marks and asking to check the total."
+       },
+       {
+        "section": "rules",
+        "cr": "CR-22",
+        "text": "Before paying, the full address (street, postcode and city) and the contact (name and email) are shown, with an option to edit them."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-41",
+    "source": "catalogue",
+    "title": "El pago es simulado, con resultado de éxito o fallo",
+    "statement": "El pago es simulado, con resultado de éxito o fallo",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-41_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-41_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-13",
+        "text": "When the payment is authorised the cart is marked as bought; reloading shows that same payment without charging again."
+       },
+       {
+        "section": "rules",
+        "cr": "CR-17",
+        "text": "If in another tab the payment was already authorised or the cart emptied, no retry is offered: the current state is shown."
        }
       ]
      }
@@ -656,6 +1316,34 @@
         "section": "errors",
         "cr": "CR-09",
         "text": "A3·E-04 · empty or mistyped email: «Escribe un correo electrónico válido.» (enter a valid email address), with no format example."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-72",
+    "source": "catalogue",
+    "title": "El cliente puede ver el detalle de cada subpedido y su estado",
+    "statement": "El cliente puede ver el detalle de cada subpedido y su estado",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-72_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-72_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-16",
+        "text": "Each line shows product, size, colour and quantity; sample orders use brands, products and prices from the test catalogue."
        }
       ]
      }
@@ -808,6 +1496,24 @@
         "line": 11
        }
       ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-74_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-15",
+        "text": "On sign-out the unfinished checkout forgets contact and address, and an already bought cart leaves the browser."
+       },
+       {
+        "section": "errors",
+        "cr": "CR-20",
+        "text": "E-05 · no valid session: redirect to sign-in (the expired-session message if there was a session; otherwise just a request to sign in) and remember the intended page; return to it only if it is on the same site, otherwise open «Mis pedidos».",
+        "line": 3
+       }
+      ]
      }
     ]
    },
@@ -942,6 +1648,18 @@
         "cr": "CR-08",
         "text": "The email format error reads «Escribe un correo electrónico válido.» (enter a valid email address), with no example: it does not have to end in .com.",
         "line": 7
+       }
+      ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-76_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-21",
+        "text": "Changing the password, through a link or from the profile, invalidates every pending recovery link."
        }
       ]
      }

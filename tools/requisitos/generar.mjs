@@ -134,6 +134,12 @@ const origen = (r) => (r.source === 'document'
   ? 'Original · documento «Login: requisitos definidos» (propuesta)'
   : 'Original · catálogo de requisitos');
 
+// Estado de una versión al emitirse. Un cambio sin «es.status» está pendiente de aprobación.
+function estadoEmision(cambios) {
+  const estados = cambios.map((c) => c.es.status ?? 'pendiente de aprobación del Product Owner');
+  return new Set(estados).size === 1 ? estados[0] : cambios.map((c, i) => `${c.id}, ${estados[i]}`).join('. ');
+}
+
 // Documento de una versión: solo contiene información conocida cuando se emitió.
 function documento(requisito, versiones, version) {
   const hasta = versiones.slice(0, version.v);
@@ -147,7 +153,7 @@ function documento(requisito, versiones, version) {
   const bloques = [
     parrafo(`${requisito.id} · ${requisito.es.title}`, { estilo: 'Title' }),
     parrafo(`IndiConnect · Proyecto académico ficticio · Versión ${version.v} · ${fecha(version.date)}`, { estilo: 'Subtitulo' }),
-    parrafo(version.v === 1 ? origen(requisito) : 'Versión modificada. Estado al emitirse: pendiente de aprobación del Product Owner.'),
+    parrafo(version.v === 1 ? origen(requisito) : `Versión modificada. Estado al emitirse: ${estadoEmision(version.changes)}.`),
     parrafo('Control de versiones', { estilo: 'Heading1' }),
     tabla([1000, 2200, 2200, 4238], [
       ['Versión', 'Fecha', 'Responsable', 'Cambios'],
