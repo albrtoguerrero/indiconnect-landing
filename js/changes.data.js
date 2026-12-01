@@ -87,9 +87,76 @@
     "after": "«Escribe un correo electrónico válido.», sin ejemplo. Las reglas de formato no cambian: se admite cualquier extensión de 2 letras o más.",
     "why": "El ejemplo daba a entender que el correo debía ser .com o seguir un nombre concreto.",
     "note": "Cambia el mensaje literal E-02 definido en el diseño; pendiente de que lo apruebe el PO."
+   },
+   {
+    "id": "CR-09",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Texto del error de correo en el pago",
+    "reqs": "A3·E-04 · RF-37, RF-46",
+    "before": "Con el correo vacío o mal escrito, el pago mostraba un ejemplo de formato («nombre@dominio»), distinto del texto del login.",
+    "after": "«Escribe un correo electrónico válido.», el mismo texto que en el login, tanto en la pantalla como en el servidor. Las reglas de formato no cambian.",
+    "why": "El ejemplo ya se había quitado del login porque daba a entender que el correo debía seguir un nombre concreto; las dos pantallas deben decir lo mismo.",
+    "note": "Cambia el mensaje literal A3·E-04 definido para el pago; pendiente de que lo apruebe el PO."
    }
   ],
   "requirements": [
+   {
+    "id": "RF-37",
+    "source": "catalogue",
+    "title": "El cliente introduce datos de contacto sintéticos",
+    "statement": "El cliente introduce datos de contacto sintéticos",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-37_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-37_v2.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-09",
+        "text": "A3·E-04 · correo vacío o mal escrito: «Escribe un correo electrónico válido.», sin ejemplo de formato."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-46",
+    "source": "catalogue",
+    "title": "Se informa claramente de errores de validación en el formulario",
+    "statement": "Se informa claramente de errores de validación en el formulario",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-46_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-46_v2.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-09",
+        "text": "A3·E-04 · correo vacío o mal escrito: «Escribe un correo electrónico válido.», sin ejemplo de formato."
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "RF-73",
     "source": "document",
@@ -464,9 +531,76 @@
     "after": "A generic message asking for a valid email address, with no example. The format rules do not change: any extension of 2 letters or more is accepted.",
     "why": "The example suggested the address had to be .com or follow a particular name.",
     "note": "It changes the literal E-02 message defined in the design; pending PO approval."
+   },
+   {
+    "id": "CR-09",
+    "date": "2026-12-01",
+    "who": "Alberto Guerrero",
+    "title": "Email error text at checkout",
+    "reqs": "A3·E-04 · RF-37, RF-46",
+    "before": "With an empty or mistyped address, the checkout showed a format example («name@domain»), different from the sign-in text.",
+    "after": "The same generic message as at sign-in, asking for a valid email address, both on screen and on the server. The format rules do not change.",
+    "why": "The example had already been removed from sign-in because it suggested the address had to follow a particular name; both screens should say the same.",
+    "note": "It changes the literal A3·E-04 message defined for the checkout; pending PO approval."
    }
   ],
   "requirements": [
+   {
+    "id": "RF-37",
+    "source": "catalogue",
+    "title": "El cliente introduce datos de contacto sintéticos",
+    "statement": "El cliente introduce datos de contacto sintéticos",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-37_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-37_v2.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-09",
+        "text": "A3·E-04 · empty or mistyped email: «Escribe un correo electrónico válido.» (enter a valid email address), with no format example."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-46",
+    "source": "catalogue",
+    "title": "Se informa claramente de errores de validación en el formulario",
+    "statement": "Se informa claramente de errores de validación en el formulario",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-46_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-01",
+      "file": "docs/requisitos/RF-46_v2.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-09",
+        "text": "A3·E-04 · empty or mistyped email: «Escribe un correo electrónico válido.» (enter a valid email address), with no format example."
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "RF-73",
     "source": "document",
@@ -756,7 +890,7 @@
   ]
  }
 };
-  var ultimo = "2026-11-30";
+  var ultimo = "2026-12-01";
   [[window.CONTENT, datos.es], [window.CONTENT_EN, datos.en]].forEach(function (par) {
     if (!par[0]) { return; }
     par[0].changes.items = par[1].items;

@@ -335,6 +335,41 @@
           "en": "The email format error reads «Escribe un correo electrónico válido.» (enter a valid email address), with no example: it does not have to end in .com."
         }
       ]
+    },
+    {
+      "id": "CR-09",
+      "date": "2026-12-01",
+      "who": "Alberto Guerrero",
+      "es": {
+        "title": "Texto del error de correo en el pago",
+        "reqs": "A3·E-04 · RF-37, RF-46",
+        "before": "Con el correo vacío o mal escrito, el pago mostraba un ejemplo de formato («nombre@dominio»), distinto del texto del login.",
+        "after": "«Escribe un correo electrónico válido.», el mismo texto que en el login, tanto en la pantalla como en el servidor. Las reglas de formato no cambian.",
+        "why": "El ejemplo ya se había quitado del login porque daba a entender que el correo debía seguir un nombre concreto; las dos pantallas deben decir lo mismo.",
+        "note": "Cambia el mensaje literal A3·E-04 definido para el pago; pendiente de que lo apruebe el PO."
+      },
+      "en": {
+        "title": "Email error text at checkout",
+        "reqs": "A3·E-04 · RF-37, RF-46",
+        "before": "With an empty or mistyped address, the checkout showed a format example («name@domain»), different from the sign-in text.",
+        "after": "The same generic message as at sign-in, asking for a valid email address, both on screen and on the server. The format rules do not change.",
+        "why": "The example had already been removed from sign-in because it suggested the address had to follow a particular name; both screens should say the same.",
+        "note": "It changes the literal A3·E-04 message defined for the checkout; pending PO approval."
+      },
+      "edits": [
+        {
+          "req": "RF-37",
+          "section": "errors",
+          "es": "A3·E-04 · correo vacío o mal escrito: «Escribe un correo electrónico válido.», sin ejemplo de formato.",
+          "en": "A3·E-04 · empty or mistyped email: «Escribe un correo electrónico válido.» (enter a valid email address), with no format example."
+        },
+        {
+          "req": "RF-46",
+          "section": "errors",
+          "es": "A3·E-04 · correo vacío o mal escrito: «Escribe un correo electrónico válido.», sin ejemplo de formato.",
+          "en": "A3·E-04 · empty or mistyped email: «Escribe un correo electrónico válido.» (enter a valid email address), with no format example."
+        }
+      ]
     }
   ]
 }
