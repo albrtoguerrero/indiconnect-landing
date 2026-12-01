@@ -319,7 +319,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
         status: "En curso",
-        note: "As of 1 December, the main branch of the application brings together accounts (A5), test data (A7, partly), the catalogue (A1, Phase 1), the cart (A2, Phase 1) and the simulated payment (A3, Phase 1), with 176 automated tests passing. The review of the screens by another member and the acceptance tests are still pending."
+        note: "As of 1 December, the main branch of the application brings together accounts (A5), test data (A7, partly), the catalogue (A1, Phase 1), the cart (A2, Phase 1) and the simulated payment (A3, Phase 1), with 176 automated tests passing. The Product Owner has approved requirement changes CR-01 to CR-09. The review of the screens by another member and the acceptance tests are still pending."
       },
       {
         name: "Sprint 5",
@@ -1696,6 +1696,12 @@ window.CONTENT_EN = {
         title: "The simulated payment joins the application",
         what: "The Phase 1 checkout (A3: RF-36 to RF-38, RF-40 to RF-42 and RF-44 to RF-46) was added to the main branch of the application: test contact and address details, a review by brand with shipping and total, the group as the seller and a simulated payment that can be made to fail in the demonstration. Mikel Moriel developed the server and the first screens; Alberto Guerrero adapted them to the minimalist style and fixed the out-of-date data shown when going back in the browser and a rejection notice that did not go away. All 176 automated tests pass and the public demo now includes the payment, simulated in the browser. No order is created yet (A4).",
         why: "The purchase can now be followed from the catalogue to the authorised payment. Review by another member, acceptance tests and testing with a screen reader and other browsers are still missing. Two server points also remain: if the cart changes in another tab, the new amount is paid without warning, and a cart that has been paid cannot be paid again until the orders block exists. The Product Owner has to confirm the provisional decisions, such as the fixed country and the accepted postcodes."
+      },
+      {
+        date: "2026-12-01", who: "Alberto Guerrero",
+        title: "The Product Owner approves the requirement changes",
+        what: "The email error at checkout now says the same as the one at sign-in, a generic message asking for a valid email address, in the main branch of the application and in the public demo (CR-09). Mikel Moriel, as Product Owner, approved requirement changes CR-01 to CR-09; the approvals appear in the «Changes» section (CR-10 to CR-12).",
+        why: "Both screens use the same text and the recorded changes now have the Product Owner's approval. Review by the person in charge of testing and the acceptance tests are still missing. There is no approval on record for the provisional decisions of the cart and the checkout."
       }
     ]
   },

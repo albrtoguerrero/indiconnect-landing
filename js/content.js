@@ -310,7 +310,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 1 de diciembre, la rama principal de la aplicación reúne cuentas (A5), datos de prueba (A7, en parte), catálogo (A1, Fase 1), carrito (A2, Fase 1) y pago simulado (A3, Fase 1), con 176 pruebas automáticas superadas. Quedan pendientes la revisión de las pantallas por otro miembro y las pruebas de aceptación."
+        note: "A 1 de diciembre, la rama principal de la aplicación reúne cuentas (A5), datos de prueba (A7, en parte), catálogo (A1, Fase 1), carrito (A2, Fase 1) y pago simulado (A3, Fase 1), con 176 pruebas automáticas superadas. El Product Owner ha aprobado los cambios de requisitos CR-01 a CR-09. Quedan pendientes la revisión de las pantallas por otro miembro y las pruebas de aceptación."
       },
       {
         name: "Sprint 5",
@@ -1691,6 +1691,12 @@ window.CONTENT = {
         title: "El pago simulado se incorpora a la aplicación",
         what: "Se incorporó a la rama principal de la aplicación el pago de la Fase 1 (A3: RF-36 a RF-38, RF-40 a RF-42 y RF-44 a RF-46): contacto y dirección de prueba, revisión por marcas con envíos y total, el grupo como vendedor y un pago simulado que se puede hacer fallar en la demostración. Mikel Moriel desarrolló el servidor y las primeras pantallas; Alberto Guerrero las adaptó al estilo minimalista y corrigió los datos atrasados al volver con «Atrás» y un aviso de rechazo que no desaparecía. Pasan las 176 pruebas automáticas y la demo pública ya incluye el pago, simulado en el navegador. Todavía no se crea el pedido (A4).",
         why: "Permite recorrer la compra desde el catálogo hasta el pago autorizado. Faltan la revisión por otro miembro, las pruebas de aceptación y las pruebas con lector de pantalla y otros navegadores. Quedan además dos puntos del servidor: si el carrito cambia en otra pestaña, se paga el importe nuevo sin avisar, y un carrito ya pagado no puede volver a pagarse hasta que exista el bloque de pedidos. El Product Owner debe confirmar las decisiones provisionales, como el país fijo y los códigos postales admitidos."
+      },
+      {
+        date: "2026-12-01", who: "Alberto Guerrero",
+        title: "El Product Owner aprueba los cambios de requisitos",
+        what: "El error de correo del pago pasó a decir lo mismo que el del login, «Escribe un correo electrónico válido.», en la rama principal de la aplicación y en la demo pública (CR-09). Mikel Moriel, como Product Owner, aprobó los cambios de requisitos CR-01 a CR-09; las aprobaciones figuran en el apartado «Cambios» (CR-10 a CR-12).",
+        why: "Las dos pantallas usan el mismo texto y los cambios registrados ya cuentan con la aprobación del Product Owner. Faltan la revisión del responsable de pruebas y las pruebas de aceptación. De las decisiones provisionales del carrito y del pago no consta aprobación."
       }
     ]
   },
