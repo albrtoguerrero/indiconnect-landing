@@ -1,0 +1,285 @@
+// W-A3-1 / W-A3-3 / W-A3-4 / W-A3-5 / W-A3-6 · Checkout de Fase 1 en dos pasos (UI1 y UI3).
+// RF-36 · RF-37 · RF-38 · RF-40 · RF-41 · RF-42 · RF-44 · RF-45 · RF-46. Todo el texto con textContent (RNF-22).
+import { el } from './ui.js';
+import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';
+import { pedirCarrito } from './cabecera-carrito.js';
+
+prepararCabecera();
+
+const $ = (id) => document.getElementById(id);
+const titulo = $('titulo-pago');
+const anuncio = $('anuncio');
+const aviso = $('aviso');
+const cargando = $('cargando');
+const pasos = { contacto: $('paso-contacto'), revision: $('paso-revision'), exito: $('paso-exito') };
+const form = $('form-contacto');
+const resumenErrores = $('resumen-errores');
+const botonPagar = $('pagar');
+const forzarFallo = $('forzar-fallo');
+
+const CAMPOS = ['nombre', 'correo', 'calle', 'ciudad', 'codigoPostal'];
+// PROVISIONAL: textos que no están en el catálogo de mensajes
+const ERROR_RED = 'No hemos podido conectar. Inténtalo de nuevo.';
+const RECHAZADO = 'El pago simulado ha sido rechazado. No se ha creado ningún pedido y no se ha realizado ningún cargo. Tu carrito se conserva.';
+
+let checkout = null; // vista del servidor
+
+// ---------- utilidades de interfaz ----------
+const icono = (c) => el('span', { class: 'icono-aviso', 'aria-hidden': 'true' }, c);
+
+function anunciar(texto) { anuncio.replaceChildren(texto ? el('span', {}, texto) : ''); }
+
+function mostrarAviso(...contenido) {
+  aviso.replaceChildren(el('div', { class: 'aviso-checkout' }, ...contenido));
+}
+
+function irA(paso) {
+  for (const [nombre, seccion] of Object.entries(pasos)) seccion.hidden = nombre !== paso;
+  // Cabecera de cada paso (Fase 1: dos pasos; el de envío se omite)
+  titulo.textContent = paso === 'contacto' ? 'Pago · paso 1 de 2' : paso === 'revision' ? 'Pago · revisión' : 'Pago';
+  document.title = `${titulo.textContent} · IndiConnect`;
+}
+
+// ---------- validación en el navegador (al salir del campo). Manda el servidor. ----------
+const CORREO = /^[^@\s]+@[^@\s]+\.[^@\s]+$/; // mismo criterio que el validador del login
+const REGLAS = {
+  nombre: (v) => (!v ? 'Escribe tu nombre.' : v.length > 100 ? 'Escribe un nombre de 100 caracteres como máximo.' : ''),
+  correo: (v) => (!v || v.length > 254 || !CORREO.test(v) ? 'Escribe un correo con formato nombre@dominio.' : ''),
+  calle: (v) => (!v ? 'Escribe la calle y el número.' : v.length > 120 ? 'Escribe una calle de 120 caracteres como máximo.' : ''),
+  ciudad: (v) => (!v ? 'Escribe la ciudad.' : v.length > 120 ? 'Escribe una ciudad de 120 caracteres como máximo.' : ''),
+  codigoPostal: (v) => (/^\d{5}$/.test(v) && Number(v) >= 1000 && Number(v) <= 52999 ? '' : 'Escribe un código postal válido.'),
+};
+
+function errorCampo(campo, mensaje) {
+  const input = form.elements[campo];
+  const p = $(`error-${campo}`);
+  if (!input || !p) return;
+  if (mensaje) {
+    input.setAttribute('aria-invalid', 'true');
+    p.replaceChildren(icono('✕ '), mensaje);
+    p.hidden = false;
+  } else {
+    input.removeAttribute('aria-invalid');
+    p.replaceChildren();
+    p.hidden = true;
+  }
+}
+
+// Al salir del campo. Si el foco va a «Continuar», se valida al enviar: pintar el error ahora movería el
+// botón bajo el puntero y el clic se perdería. En los demás casos se pinta un instante después por lo mismo.
+let enviandoContacto = false;
+for (const campo of CAMPOS) {
+  form.elements[campo].addEventListener('blur', (e) => {
+    if (e.relatedTarget?.type === 'submit') return;
+    setTimeout(() => { if (!enviandoContacto) errorCampo(campo, REGLAS[campo](form.elements[campo].value.trim())); }, 200);
+  });
+}
+
+// U-14: resumen arriba + error junto a cada campo + foco en el primero; lo escrito se conserva.
+function mostrarErrores(errores, resumen) {
+  for (const c of CAMPOS) errorCampo(c, '');
+  for (const e of errores) errorCampo(e.campo, e.mensaje);
+  resumenErrores.replaceChildren(icono('✕ '), el('strong', {}, resumen.titulo), ' ', resumen.detalle);
+  resumenErrores.hidden = false;
+  form.elements[errores[0].campo]?.focus();
+}
+
+function rellenarFormulario(v) {
+  form.elements.nombre.value = v.contacto?.nombre ?? form.elements.nombre.value;
+  form.elements.correo.value = v.contacto?.correo ?? form.elements.correo.value;
+  if (v.direccion) {
+    form.elements.calle.value = v.direccion.calle;
+    form.elements.ciudad.value = v.direccion.ciudad;
+    form.elements.codigoPostal.value = v.direccion.codigoPostal;
+  }
+  form.elements.pais.value = v.pais ?? 'España';
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  enviandoContacto = true;
+  for (const c of CAMPOS) errorCampo(c, REGLAS[c](form.elements[c].value.trim()));
+  const datos = Object.fromEntries(CAMPOS.map((c) => [c, form.elements[c].value]));
+  datos.pais = form.elements.pais.value;
+  const boton = form.querySelector('button[type=submit]');
+  boton.disabled = true;
+  const r = await pedirCarrito('PUT', `/api/checkout/${checkout.id}/contacto`, datos);
+  boton.disabled = false;
+  enviandoContacto = false;
+  if (r.status === 400 && r.datos?.errores) return mostrarErrores(r.datos.errores, r.datos.resumen);
+  if (!r.ok) return mostrarAviso(icono('✕ '), r.datos?.mensaje ?? ERROR_RED);
+  resumenErrores.hidden = true;
+  checkout = r.datos;
+  await cargarRevision();
+});
+
+// ---------- avisos que bloquean: E-01, E-02, E-03, E-06 ----------
+function avisoPrecios(cambios) {
+  const confirmar = el('button', { type: 'button', class: 'boton' }, 'Confirmar y continuar');
+  confirmar.addEventListener('click', async () => {
+    confirmar.disabled = true;
+    const r = await pedirCarrito('POST', `/api/checkout/${checkout.id}/confirmar-precios`);
+    if (!r.ok) { confirmar.disabled = false; return mostrarAviso(icono('✕ '), r.datos?.mensaje ?? ERROR_RED); }
+    aviso.replaceChildren();
+    checkout = r.datos;
+    anunciar('Precios confirmados.'); // PROVISIONAL
+    continuar();
+  });
+  mostrarAviso(...cambios.map((c) => el('p', {}, icono('! '), c.mensaje, ' ',
+    el('span', { class: 'precios' }, `Antes ${formatearPrecio(c.anterior)} · ahora ${formatearPrecio(c.nuevo)}`))), confirmar);
+}
+
+function avisoSinEnvio(lista) {
+  mostrarAviso(...lista.map((x) => el('p', {}, icono('✕ '), x.mensaje)), el('a', { class: 'boton', href: 'carrito.html' }, 'Volver al carrito'));
+}
+
+// Errores al iniciar o revisar: carrito vacío o sin stock.
+function avisoError(datos) {
+  if (datos?.codigo === 'A3-E-01') {
+    return aviso.replaceChildren(el('div', { class: 'vacio' },
+      el('p', {}, datos.mensaje), el('a', { class: 'boton', href: 'catalogo.html' }, 'Ir al catálogo')));
+  }
+  if (datos?.codigo === 'A3-E-02') {
+    return mostrarAviso(el('p', {}, icono('✕ '), datos.mensaje), el('a', { class: 'boton', href: 'carrito.html' }, 'Volver al carrito'));
+  }
+  return mostrarAviso(el('p', {}, icono('✕ '), datos?.mensaje ?? ERROR_RED));
+}
+
+// ---------- paso 2: revisión y pago ----------
+function bloque(b) {
+  const id = `marca-${b.marca.id}`;
+  return el('section', { class: 'bloque-marca', 'aria-labelledby': id },
+    el('h2', { id }, b.marca.nombre),
+    el('ul', { class: 'lineas-resumen' }, ...b.lineas.map((l) => el('li', {},
+      el('span', {}, `${l.nombre} (${l.talla}, ${l.color}) × ${l.cantidad}`),
+      el('span', { class: 'importe' }, formatearPrecio(l.importe))))),
+    el('p', { class: 'envio-marca' }, b.envio === null ? 'Envío no disponible'
+      : `Envío ${formatearPrecio(b.envio)} · Entrega ${b.plazo.min} a ${b.plazo.max} días`),
+    el('p', { class: 'subtotal-marca' }, `Subtotal ${formatearPrecio(b.subtotal)}`),
+    el('a', { href: 'carrito.html', class: 'editar' }, `Editar el carrito (${b.marca.nombre})`));
+}
+
+function pintarRevision(r) {
+  $('bloques').replaceChildren(...r.marcas.map(bloque));
+  const dato = (t, v, clase) => el('div', clase ? { class: clase } : {}, el('dt', {}, t), el('dd', {}, v === null ? 'No disponible' : formatearPrecio(v)));
+  $('totales').replaceChildren(
+    dato('Subtotal de productos', r.resumen.subtotalProductos),
+    dato('Envío total', r.resumen.envioTotal),
+    dato('Total', r.resumen.total, 'total'));
+  $('vendedor').textContent = r.textoVendedor; // CA-06 · U-09
+  const editar = el('button', { type: 'button', class: 'enlace-boton' }, 'editar');
+  editar.addEventListener('click', () => { irA('contacto'); form.elements.nombre.focus(); });
+  $('entrega').replaceChildren(`Entrega en: ${r.direccion.calle}, ${r.direccion.ciudad} (`, editar, ')');
+  $('enlace-condiciones').replaceChildren(r.condicionesCompra
+    ? el('a', { href: r.condicionesCompra.enlace, target: '_blank', rel: 'noopener' }, `Condiciones de compra (versión ${r.condicionesCompra.version}, se abren en otra pestaña)`)
+    : '');
+  // W-A3-4 · CA-A3-09: el interruptor solo existe en la demo
+  $('modo-demo').hidden = !r.modoDemo;
+  $('pago-rechazado').hidden = true;
+  botonPagar.hidden = false;
+  botonPagar.disabled = !r.puedePagar;
+  botonPagar.textContent = 'Pagar';
+  $('motivo-pagar').textContent = r.puedePagar ? '' : 'Revisa los avisos de arriba antes de pagar.'; // PROVISIONAL
+}
+
+async function cargarRevision() {
+  const r = await pedirCarrito('GET', `/api/checkout/${checkout.id}/resumen`);
+  if (!r.ok) return avisoError(r.datos);
+  if (r.datos.estado === 'pagado') return mostrarExito(r.datos.pago?.mensaje);
+  if (!r.datos.contactoCompleto) { irA('contacto'); return; }
+  irA('revision');
+  pintarRevision(r.datos);
+  if (r.datos.preciosCambiados.length) avisoPrecios(r.datos.preciosCambiados);
+  else if (r.datos.envioNoDisponible.length) avisoSinEnvio(r.datos.envioNoDisponible);
+  titulo.focus();
+}
+
+function mostrarExito(mensaje) {
+  aviso.replaceChildren();
+  $('mensaje-exito').textContent = mensaje;
+  irA('exito');
+  titulo.focus();
+}
+
+// W-A3-4: aviso U-12 visible solo con el interruptor activado
+forzarFallo.addEventListener('change', () => { $('aviso-demo').hidden = !forzarFallo.checked; });
+
+// U-11 · RF-41 · A3·RN-08: una clave nueva por intento; botón desactivado mientras se procesa (RA-01).
+async function pagar() {
+  const clave = crypto.randomUUID();
+  const cuerpo = !$('modo-demo').hidden && forzarFallo.checked ? { forzarFallo: true } : {};
+  $('pago-rechazado').hidden = true;
+  botonPagar.hidden = false;
+  botonPagar.disabled = true;
+  botonPagar.textContent = 'Procesando…'; // I-07
+  botonPagar.setAttribute('aria-busy', 'true');
+  anunciar('Procesando el pago…');
+  // Demostración: el pago se simula en este navegador (checkout-demo.js).
+  const res = await pedirCarrito('POST', `/api/checkout/${checkout.id}/pago`, { ...cuerpo, clave });
+  const datos = res.datos;
+  botonPagar.removeAttribute('aria-busy');
+  // U-13: el interruptor se desactiva tras un intento (el fallo forzado afecta a un solo intento)
+  forzarFallo.checked = false;
+  $('aviso-demo').hidden = true;
+
+  if (res?.ok) { anunciar(''); return mostrarExito(datos.mensaje); }
+  if (res?.status === 402) {
+    // W-A3-6 · I-08 · U-15
+    anunciar('');
+    const panel = $('pago-rechazado');
+    const reintentar = el('button', { type: 'button', class: 'boton' }, 'Reintentar');
+    reintentar.addEventListener('click', pagar);
+    panel.replaceChildren(
+      el('p', {}, icono('✕ '), RECHAZADO),
+      ...(datos?.codigo === 'A3-E-10' ? [el('p', {}, datos.mensaje)] : []),
+      el('div', { class: 'acciones' }, reintentar, el('a', { class: 'boton secundario', href: 'carrito.html' }, 'Volver al carrito')));
+    panel.hidden = false;
+    botonPagar.hidden = true;
+    botonPagar.textContent = 'Pagar';
+    reintentar.focus();
+    return;
+  }
+  if (res?.status === 409 && datos?.codigo === 'A3-E-09') {
+    anunciar(datos.mensaje);
+    setTimeout(cargarRevision, 2000);
+    return;
+  }
+  botonPagar.textContent = 'Reintentar';
+  botonPagar.disabled = false;
+  anunciar('');
+  if (datos?.codigo === 'A3-E-03') { await cargarRevision(); return; }
+  mostrarAviso(icono('✕ '), datos?.mensaje ?? ERROR_RED);
+}
+botonPagar.addEventListener('click', pagar);
+
+// ---------- inicio: P1 ----------
+function continuar() {
+  if (checkout.estado === 'pagado') return mostrarExito(checkout.pago?.mensaje);
+  if (checkout.preciosCambiados.length) { irA(checkout.contactoCompleto ? 'revision' : 'contacto'); return avisoPrecios(checkout.preciosCambiados); }
+  if (checkout.envioNoDisponible.length) avisoSinEnvio(checkout.envioNoDisponible);
+  rellenarFormulario(checkout);
+  if (checkout.contactoCompleto) return cargarRevision();
+  irA('contacto');
+}
+
+async function iniciar() {
+  const r = await pedirCarrito('POST', '/api/checkout');
+  cargando.hidden = true;
+  if (!r.ok) return avisoError(r.datos);
+  checkout = r.datos;
+  continuar();
+}
+
+// Al volver con «Atrás», el navegador puede mostrar la página tal como la guardó, con un total o un carrito
+// antiguos. Se oculta y se vuelve a pedir al servidor; lo escrito sin enviar se conserva.
+window.addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  anunciar('');
+  aviso.replaceChildren();
+  resumenErrores.hidden = true;
+  irA(null);
+  cargando.hidden = false;
+  iniciar();
+});
+
+iniciar();

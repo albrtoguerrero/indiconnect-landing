@@ -3,8 +3,8 @@
 Uso:  python tools/demo/generar.py <carpeta de la aplicación> [--api URL]
 
 Necesita la aplicación en marcha con los datos de prueba cargados: de ella salen los datos del catálogo.
-El stock y las condiciones de las marcas del carrito salen de la semilla de `origin/main`.
-No toca demo/js/api.js, servidor-demo.js ni carrito-demo.js, que son propios de la demo.
+El stock, las condiciones y los envíos del carrito y del pago salen de la semilla de `origin/main`.
+No toca demo/js/api.js, servidor-demo.js, carrito-demo.js ni checkout-demo.js, que son propios de la demo.
 
 Cada sustitución se comprueba y no se escribe nada hasta el final: si la aplicación ha cambiado de una
 forma que el script no conoce, se detiene y la demo se queda como estaba.
@@ -18,24 +18,36 @@ import urllib.request
 from pathlib import Path
 
 DEMO = Path(__file__).resolve().parents[2] / 'demo'
-PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js', 'js/carrito-demo.js']
+PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js', 'js/carrito-demo.js', 'js/checkout-demo.js']
 
-PAGINAS = ['catalogo', 'producto', 'carrito', 'checkout', 'login', 'registro', 'recuperar', 'perfil',
-           'mis-pedidos', 'pedido']
-ESTILOS = ['css/estilos.css', 'css/catalogo.css', 'css/carrito.css']
+PAGINAS = ['catalogo', 'producto', 'carrito', 'checkout', 'condiciones', 'login', 'registro', 'recuperar',
+           'perfil', 'mis-pedidos', 'pedido']
+ESTILOS = ['css/estilos.css', 'css/catalogo.css', 'css/carrito.css', 'css/checkout.css']
 
-# Lógica del servidor que carrito-demo.js imita a mano. Si cambia, hay que revisar la demo.
+# Lógica del servidor que carrito-demo.js y checkout-demo.js imitan a mano. Si cambia, hay que revisar la demo.
 # fichero de la aplicación → huella de Git con la que se escribió la imitación
 IMITADOS = {
-    'src/carrito/api/rutas.js': '90cb3c0e8d625842a779860444c4677855fd0608',
+    'src/carrito/api/rutas.js': 'ade9fd7bbd2b5be288a2c9351b22cc7144d80851',
     'src/carrito/dominio/servicioCarrito.js': '2caaa38dceb0dec6844f0d23a5c20c490df0204a',
     'src/carrito/dominio/errores.js': 'cb3a07f16b947e6be3738f3ace4073cc1a256ab5',
+    'src/checkout/api/rutas.js': '22028853318807e1cafc156bf16f1700d9036cd1',
+    'src/checkout/dominio/servicioCheckout.js': 'f79e029a2f39551b7aa6a9c926c706db88825b81',
+    'src/checkout/dominio/puertoPago.js': '12d3ca8187c79e604f38d68d395f02f7a5f49ff6',
+    'src/checkout/dominio/errores.js': 'a142f97c8c9539c8d5c172a588ca9d4281f1ecfe',
+    'src/checkout/externo/pasarelaSimulada.js': 'fb3dd3f98226d3d6cff358a4c960b6344594715d',
 }
-# Cálculo de totales: se copia tal cual. origen → (destino, sustituciones)
+# Cálculo de totales y validación del pago: se copian tal cual. origen → (destino, sustituciones)
 COPIADOS = {
     'src/carrito/dominio/calculadora.js': ('js/calculadora-carrito.js',
                                            [("from './importes.js';", "from './importes-carrito.js';", 1)]),
     'src/carrito/dominio/importes.js': ('js/importes-carrito.js', []),
+    'src/cuentas/dominio/correo.js': ('js/correo-checkout.js', []),
+    'src/checkout/dominio/validador.js': ('js/validador-checkout.js',
+                                          [("from '../../cuentas/dominio/correo.js';",
+                                            "from './correo-checkout.js';", 1)]),
+    'src/checkout/dominio/resumen.js': ('js/resumen-checkout.js',
+                                        [("from '../../carrito/dominio/calculadora.js';",
+                                          "from './calculadora-carrito.js';", 1)]),
 }
 CSP = ('  <meta name="robots" content="noindex">\n'
        '  <meta http-equiv="Content-Security-Policy" content="default-src \'self\'">\n')
@@ -114,10 +126,12 @@ SCRIPTS = {
     return { ok: false, status: 0, datos: null };
   }
 }
-''', '''// Demostración: el carrito se guarda en este navegador (carrito-demo.js).
+''', '''// Demostración: el carrito y el pago se guardan en este navegador (carrito-demo.js y checkout-demo.js).
 import { consultarCarrito } from './carrito-demo.js';
+import { consultarCheckout } from './checkout-demo.js';
 
 export async function pedirCarrito(metodo, ruta, cuerpo) {
+  if (ruta.startsWith('/api/checkout')) return consultarCheckout(metodo, ruta, cuerpo);
   return consultarCarrito(metodo, ruta, cuerpo);
 }
 ''', 1),
@@ -128,6 +142,22 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
         ("href: '/catalogo'", "href: 'catalogo.html'", 1),
         ("href: '/checkout'", "href: 'checkout.html'", 1),
     ],
+    'checkout.js': [
+        ('''  const res = await fetch(`/api/checkout/${checkout.id}/pago`, {
+    method: 'POST', credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'Idempotency-Key': clave },
+    body: JSON.stringify(cuerpo),
+  }).catch(() => null);
+  const datos = res ? await res.json().catch(() => null) : null;
+''', '''  // Demostración: el pago se simula en este navegador (checkout-demo.js).
+  const res = await pedirCarrito('POST', `/api/checkout/${checkout.id}/pago`, { ...cuerpo, clave });
+  const datos = res.datos;
+''', 1),
+        ("href: '/catalogo'", "href: 'catalogo.html'", 1),
+        ("href: '/carrito' }", "href: 'carrito.html' }", 3),
+        ("{ href: '/carrito', class: 'editar' }", "{ href: 'carrito.html', class: 'editar' }", 1),
+    ],
+    'condiciones.js': [],
     'catalogo.js': [
         ('href: `/producto/${p.id}`', 'href: `producto.html?id=${p.id}`', 1),
     ],
@@ -226,8 +256,8 @@ def comprobar_imitados(app):
     cambiados = [r for r, huella in IMITADOS.items()
                  if git(app, 'rev-parse', f'origin/main:{r}').strip() != huella]
     if cambiados:
-        fallar(f'Ha cambiado la lógica del carrito ({", ".join(cambiados)}). Revisa demo/js/carrito-demo.js '
-               'y actualiza las huellas de IMITADOS.')
+        fallar(f'Ha cambiado la lógica del carrito o del pago ({", ".join(cambiados)}). Revisa '
+               'demo/js/carrito-demo.js y checkout-demo.js y actualiza las huellas de IMITADOS.')
 
 
 def datos_del_carrito(app, fichas):
@@ -253,6 +283,27 @@ def datos_del_carrito(app, fichas):
             f'export const MAXIMO_POR_LINEA = {maximo[0]};\n'
             f'export const STOCK = {compacto(stock)};\n'
             'export const CONDICIONES = [\n' + ''.join(f'  {compacto(c)},\n' for c in condiciones) + '];\n')
+
+
+def datos_del_checkout(app, fichas):
+    """Métodos de envío de las marcas visibles y condiciones de compra vigentes, de la semilla."""
+    def semilla(nombre):
+        return json.loads(fuente(app, f'datos/semilla/v1/{nombre}.json'))
+
+    marcas = {f['marca']['id'] for f in fichas.values()}
+    campos = ['id', 'marca_id', 'nombre', 'coste', 'plazo_dias_min', 'plazo_dias_max']
+    envios = [{c: fila[c] for c in campos} for fila in semilla('metodos-envio') if fila['marca_id'] in marcas]
+    vigentes = [c for c in semilla('condiciones-compra') if c['vigente']]
+    if len(vigentes) != 1:
+        fallar('La semilla v1 debe tener una sola versión vigente de las condiciones de compra.')
+
+    def compacto(valor):
+        return json.dumps(valor, ensure_ascii=False, separators=(',', ':'))
+
+    condiciones = {c: vigentes[0][c] for c in ['version', 'texto']}
+    return ('// Datos sintéticos de la semilla de la aplicación para el pago simulado.\n'
+            f'export const CONDICIONES_COMPRA = {compacto(condiciones)};\n'
+            'export const METODOS_ENVIO = [\n' + ''.join(f'  {compacto(m)},\n' for m in envios) + '];\n')
 
 
 def comprobar_ficheros(app):
@@ -354,6 +405,7 @@ def main():
     salida['js/catalogo-datos.js'], fichas, marcas = datos_del_catalogo(opciones.api)
     salida['js/catalogo-demo.js'] = SIMULADOR
     salida['js/carrito-datos.js'] = datos_del_carrito(app, fichas)
+    salida['js/checkout-datos.js'] = datos_del_checkout(app, fichas)
     for ruta_app, (destino, cambios) in COPIADOS.items():
         t = fuente(app, ruta_app)
         for viejo, nuevo, veces in cambios:

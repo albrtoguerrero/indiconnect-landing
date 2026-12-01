@@ -17,7 +17,7 @@ assets/favicon.svg  Icono propio en SVG
 assets/og.png        Imagen de vista previa al compartir el enlace (1200x630)
 comercial/           Landing comercial en tres páginas (ver abajo)
 requisitos/          Requisitos y sus cambios; generan los documentos Word y el apartado «Cambios»
-demo/                Demostración pública del catálogo, el carrito y las cuentas, con servidor simulado en el navegador (se genera con tools/demo)
+demo/                Demostración pública del catálogo, el carrito, el pago y las cuentas, con servidor simulado en el navegador (se genera con tools/demo)
 bitacora/            Bitácora de prompts del equipo (datos en bitacora/data/, ver tools/prompt-log)
 .nojekyll           Evita que GitHub Pages procese el sitio con Jekyll
 ```
@@ -61,7 +61,7 @@ La demo (`demo/`) es una copia de las pantallas de la aplicación y no se actual
 
 3. Revisa los cambios con `git diff`, prueba la demo en local (`python -m http.server 8000` y <http://localhost:8000/demo/>) y publica.
 
-El script no modifica `demo/js/api.js`, `demo/js/servidor-demo.js` ni `demo/js/carrito-demo.js`, que son propios de la demo: si cambia la API de cuentas o la del carrito, hay que actualizarlos a mano (con el carrito el script lo detecta y se detiene). Los totales del carrito los calcula una copia de la calculadora de la aplicación, y el stock y las condiciones de las marcas salen de su semilla. Si la aplicación tiene pantallas nuevas o ha cambiado un texto que el script sustituye, se detiene y deja la demo como estaba. No borra de `demo/` los ficheros que desaparezcan de la aplicación.
+El script no modifica `demo/js/api.js`, `demo/js/servidor-demo.js`, `demo/js/carrito-demo.js` ni `demo/js/checkout-demo.js`, que son propios de la demo: si cambia la API de cuentas, la del carrito o la del pago, hay que actualizarlos a mano (con el carrito y el pago el script lo detecta y se detiene). Los totales, la validación y el resumen del pago usan copias del código de la aplicación, y el stock, las condiciones y los envíos salen de su semilla. Si la aplicación tiene pantallas nuevas o ha cambiado un texto que el script sustituye, se detiene y deja la demo como estaba. No borra de `demo/` los ficheros que desaparezcan de la aplicación.
 
 ## Actualizar el contenido (al cierre de cada sprint)
 

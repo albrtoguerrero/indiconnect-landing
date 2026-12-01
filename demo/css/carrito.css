@@ -62,7 +62,7 @@
 .boton.boton-peligro { background: var(--error); border-color: var(--error); }
 .boton.boton-peligro:hover { color: var(--error); background: var(--fondo); }
 
-.carrito-vacio, .checkout-vacio { margin-top: var(--e6); }
+.carrito-vacio { margin-top: var(--e6); }
 .checkout h1 { margin-bottom: var(--e6); }
 
 /* Móvil · I-07: una columna, resumen después de los bloques, botones a todo el ancho */

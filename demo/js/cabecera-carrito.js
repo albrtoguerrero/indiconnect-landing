@@ -2,10 +2,12 @@
 // Se carga en todas las páginas. Si la cabecera no tiene el enlace (páginas del login), lo añade.
 
 // Llamada a la API del carrito. Nunca lanza: devuelve { ok, status, datos }.
-// Demostración: el carrito se guarda en este navegador (carrito-demo.js).
+// Demostración: el carrito y el pago se guardan en este navegador (carrito-demo.js y checkout-demo.js).
 import { consultarCarrito } from './carrito-demo.js';
+import { consultarCheckout } from './checkout-demo.js';
 
 export async function pedirCarrito(metodo, ruta, cuerpo) {
+  if (ruta.startsWith('/api/checkout')) return consultarCheckout(metodo, ruta, cuerpo);
   return consultarCarrito(metodo, ruta, cuerpo);
 }
 

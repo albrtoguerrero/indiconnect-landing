@@ -304,11 +304,16 @@ async function resolver(datos, metodo, ruta, e) {
   return respuesta(200, { demo: true, ...resumen(pedido), subpedidos: pedido.subpedidos });
 }
 
-// Solo lectura, para la cabecera de la tienda: si escribiera, una pestaña podría recuperar
+// Solo lectura, para la cabecera de la tienda y el pago: si escribiera, una pestaña podría recuperar
 // una sesión que otra acaba de cerrar.
-export function sesionVigente() {
+export function cuentaVigente() {
   const { sesion, cuentas } = cargar();
-  return Boolean(sesion && sesion.caducaEn > Date.now() && cuentas.some((c) => c.id === sesion.cuentaId));
+  const cuenta = sesion && sesion.caducaEn > Date.now() && cuentas.find((c) => c.id === sesion.cuentaId);
+  return cuenta ? { nombre: cuenta.nombre, correo: cuenta.correo } : null;
+}
+
+export function sesionVigente() {
+  return Boolean(cuentaVigente());
 }
 
 export async function atender(metodo, ruta, cuerpo = {}) {

@@ -1,0 +1,70 @@
+/* Checkout (UI1 y UI3). Piezas del bloque A3 sobre los tokens de estilos.css (docs/diseno/guia-diseno.md)
+   y los bloques de carrito.css. RNF-37 / RNF-50: dos columnas en escritorio y una en móvil desde 360 px. */
+
+.checkout h1:focus { outline: none; }
+
+/* Paso 1 · contacto y entrega */
+#paso-contacto { max-width: 28rem; }
+#paso-contacto fieldset { margin-bottom: var(--e5); padding-top: var(--e4); border-top: 1px solid var(--texto); }
+.paso input[readonly] { color: var(--texto-suave); border-bottom-style: dashed; }
+
+/* U-14 · resumen de errores: línea fina, signo y texto, no solo color (RNF-48) */
+.resumen-errores { margin-bottom: var(--e6); padding: var(--e3) var(--e4); color: var(--error); border: 1px solid currentColor; font-size: .875rem; }
+.resumen-errores:focus { outline: 2px solid var(--error); outline-offset: 2px; }
+
+/* E-02 · E-03 · E-06 */
+.aviso-checkout { margin-bottom: var(--e6); padding: var(--e4); color: var(--aviso); border: 1px solid currentColor; font-size: .875rem; }
+.aviso-checkout p { margin: 0 0 var(--e3); }
+.aviso-checkout > :last-child { margin-bottom: 0; }
+.precios { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Paso 2 · revisión */
+.checkout-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--e7); align-items: start; }
+.columna-bloques #bloques { display: grid; gap: var(--e7); }
+.lineas-resumen { list-style: none; margin: 0; padding: 0; }
+.lineas-resumen li { display: flex; justify-content: space-between; gap: var(--e4); padding: var(--e3) 0; border-top: 1px solid var(--borde); font-size: .875rem; }
+.lineas-resumen .importe { white-space: nowrap; }
+.envio-marca { margin: 0; padding-top: var(--e3); border-top: 1px solid var(--borde); color: var(--texto-suave); font-size: var(--mini); }
+.subtotal-marca { margin: var(--e1) 0; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.editar { display: inline-block; padding: var(--e1) 0; font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); color: var(--texto-suave); text-decoration: none; border-bottom: 1px solid transparent; }
+.editar:hover { color: var(--texto); border-bottom-color: var(--texto); }
+.entrega { margin: 0; padding-top: var(--e4); border-top: 1px solid var(--texto); font-size: .875rem; }
+
+/* Total y pago */
+.vendedor { margin: 0 0 var(--e2); font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); }
+#enlace-condiciones { margin: 0; font-size: .8125rem; }
+#enlace-condiciones a { display: inline-block; padding: var(--e1) 0; }
+#pagar { margin-top: var(--e5); }
+.motivo-pagar { margin: var(--e3) 0 0; color: var(--texto-suave); font-size: var(--mini); }
+.motivo-pagar:empty { display: none; }
+
+/* I-06 · modo demo */
+.modo-demo { margin-top: var(--e5); padding: var(--e4); border: 1px dashed var(--borde-campo); font-size: .8125rem; }
+.interruptor { display: flex; align-items: center; gap: var(--e3); }
+.interruptor input { flex: none; width: 1rem; height: 1rem; min-height: 0; margin: 0; padding: 0; accent-color: var(--texto); }
+.interruptor input:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; box-shadow: none; }
+.interruptor label { color: var(--texto); }
+.nota-demo { margin: var(--e2) 0 0; color: var(--texto-suave); font-size: var(--mini); }
+.aviso-demo { margin: var(--e3) 0 0; color: var(--aviso); }
+
+/* W-A3-6 · pago rechazado */
+.pago-rechazado { margin-top: var(--e5); padding: var(--e4); color: var(--error); border: 1px solid currentColor; font-size: .875rem; }
+.pago-rechazado p { margin: 0 0 var(--e3); }
+.pago-rechazado .boton { flex: 1 1 100%; }
+
+/* Pago autorizado */
+.exito p { color: var(--texto); }
+
+/* Condiciones de compra */
+.condiciones h1 { margin-bottom: var(--e6); }
+.texto-condiciones { max-width: 46rem; white-space: pre-wrap; }
+
+@media (max-width: 860px) {
+  .checkout-cuerpo { grid-template-columns: minmax(0, 1fr); gap: var(--e6); }
+}
+@media (max-width: 560px) {
+  .boton-ancho-movil, .aviso-checkout .boton, .exito .boton { width: 100%; }
+}
+
+/* Que «hidden» oculte siempre, aunque otra regla ponga display (p. ej. .boton.ancho) */
+.checkout [hidden] { display: none !important; }

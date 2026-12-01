@@ -6,12 +6,14 @@
   <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
   <meta name="theme-color" content="#ffffff">
-  <title>Checkout · IndiConnect</title>
+  <title>Pago · IndiConnect</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
   <link rel="stylesheet" href="css/catalogo.css">
   <link rel="stylesheet" href="css/carrito.css">
+  <link rel="stylesheet" href="css/checkout.css">
   <script type="module" src="js/cabecera-carrito.js"></script>
+  <script type="module" src="js/checkout.js"></script>
 </head>
 <body>
   <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -29,11 +31,93 @@
   </header>
   <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>.</p>
   <main id="principal" class="contenedor checkout">
-    <h1>Checkout</h1>
-    <div class="vacio checkout-vacio">
-      <p>El checkout estará disponible próximamente.</p>
-      <a class="boton" href="carrito.html">Volver al carrito</a>
-    </div>
+    <h1 id="titulo-pago" tabindex="-1">Pago</h1>
+    <div id="anuncio" class="anuncio" role="status" aria-live="polite"></div>
+    <div id="cargando" class="cargando" role="status">Cargando…</div>
+    <div id="aviso" role="alert"></div>
+
+    <!-- W-A3-1 · Paso 1: contacto y entrega (UI1) -->
+    <section id="paso-contacto" class="paso" aria-labelledby="titulo-pago" hidden>
+      <p class="aviso" role="note"><span aria-hidden="true">i </span>Usa datos de prueba; no escribas datos reales.</p>
+      <div id="resumen-errores" class="resumen-errores" role="alert" tabindex="-1" hidden></div>
+      <form id="form-contacto" novalidate>
+        <fieldset>
+          <legend>Contacto (datos de prueba)</legend>
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" aria-describedby="error-nombre">
+            <p id="error-nombre" class="error-campo" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="error-correo">
+            <p id="error-correo" class="error-campo" hidden></p>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Dirección de entrega (datos de prueba)</legend>
+          <div class="campo">
+            <label for="calle">Calle y número</label>
+            <input id="calle" name="calle" type="text" autocomplete="street-address" aria-describedby="error-calle">
+            <p id="error-calle" class="error-campo" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="ciudad">Ciudad</label>
+            <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" aria-describedby="error-ciudad">
+            <p id="error-ciudad" class="error-campo" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="codigoPostal">Código postal</label>
+            <input id="codigoPostal" name="codigoPostal" type="text" autocomplete="postal-code" aria-describedby="error-codigoPostal" inputmode="numeric" maxlength="5">
+            <p id="error-codigoPostal" class="error-campo" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="pais">País</label>
+            <input id="pais" name="pais" type="text" autocomplete="country-name" aria-describedby="error-pais" readonly value="España">
+            <p id="error-pais" class="error-campo" hidden></p>
+          </div>
+        </fieldset>
+        <button type="submit" class="boton boton-ancho-movil">Continuar</button>
+      </form>
+    </section>
+
+    <!-- W-A3-3 · Paso 2: revisión y pago (UI3) -->
+    <section id="paso-revision" class="paso" aria-labelledby="titulo-pago" hidden>
+      <div class="checkout-cuerpo">
+        <div class="columna-bloques">
+          <div id="bloques"></div>
+          <p class="entrega" id="entrega"></p>
+        </div>
+        <aside class="columna-resumen" aria-label="Total y pago">
+          <section class="panel-resumen" aria-labelledby="titulo-total">
+            <h2 id="titulo-total">Total</h2>
+            <dl id="totales" class="datos"></dl>
+            <p class="vendedor" id="vendedor">Vendedor: el grupo</p>
+            <p id="enlace-condiciones"></p>
+            <p class="nota-pago">Pago simulado: no se cobra nada ni se usan datos reales.</p>
+            <div id="modo-demo" class="modo-demo" hidden>
+              <div class="interruptor">
+                <input type="checkbox" id="forzar-fallo" role="switch" aria-describedby="nota-demo">
+                <label for="forzar-fallo">Forzar fallo del pago simulado</label>
+              </div>
+              <p id="nota-demo" class="nota-demo">Solo disponible en el entorno de demostración.</p>
+              <p id="aviso-demo" class="aviso-demo" role="status" hidden><span aria-hidden="true">i </span>Modo demo activo. El próximo pago simulado fallará a propósito para probar el error.</p>
+            </div>
+            <button type="button" id="pagar" class="boton ancho">Pagar</button>
+            <p id="motivo-pagar" class="motivo-pagar"></p>
+            <div id="pago-rechazado" class="pago-rechazado" role="alert" hidden></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pago autorizado (provisional hasta A4, RF-65) -->
+    <section id="paso-exito" class="paso" hidden>
+      <div class="vacio exito" role="status">
+        <p id="mensaje-exito"></p>
+        <a class="boton" href="catalogo.html">Volver al catálogo</a>
+      </div>
+    </section>
   </main>
   <footer class="pie contenedor">
     <p>Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>

@@ -50,8 +50,9 @@ function persistir(carrito) {
   } catch { /* almacenamiento bloqueado: se usa la memoria */ }
 }
 
-function componer({ id, lineas }) {
-  const filas = lineas.map((l) => {
+// Líneas con los datos del producto, con los mismos nombres que usa el servidor.
+function filasDe(lineas) {
+  return lineas.map((l) => {
     const { ficha, v } = VARIANTES.get(l.varianteId);
     const imagen = ficha.imagenes[0];
     return {
@@ -67,10 +68,27 @@ function componer({ id, lineas }) {
       marca_nombre: ficha.marca.nombre,
       cantidad: l.cantidad,
       precio_mostrado: l.precio,
+      precio_vigente: v.precio,
       stock: STOCK[v.id],
+      visible: true,
     };
   });
-  return { id, ...calcularCarrito(filas, CONDICIONES_POR_MARCA) };
+}
+
+function componer({ id, lineas }) {
+  return { id, ...calcularCarrito(filasDe(lineas), CONDICIONES_POR_MARCA) };
+}
+
+// Para el pago simulado (checkout-demo.js).
+export function leerCarritoDemo() {
+  const { id, lineas } = cargar();
+  return { id, lineas: filasDe(lineas) };
+}
+
+export function aceptarPreciosDemo() {
+  const carrito = cargar();
+  for (const l of carrito.lineas) l.precio = VARIANTES.get(l.varianteId).v.precio;
+  persistir(carrito);
 }
 
 function validarCantidad(cantidad) {
