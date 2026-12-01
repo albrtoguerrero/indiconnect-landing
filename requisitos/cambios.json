@@ -389,6 +389,25 @@
         "after": "Both approved by the Product Owner. The text and the rules do not change.",
         "why": "Both changes altered literal messages already defined and needed that approval."
       }
+    },
+    {
+      "id": "CR-11",
+      "date": "2026-12-01",
+      "who": "Mikel Moriel",
+      "es": {
+        "title": "Aprobación de CR-01 y CR-06 por el Product Owner",
+        "reqs": "CR-01 (A5·RN-02, E-02 · RF-73 a RF-76) · CR-06 (RNF-16, RNF-42, RNF-48 · E-02, I-02)",
+        "before": "La longitud de la contraseña (CR-01) y los textos nuevos de los formularios (CR-06) estaban pendientes de que los aprobara el Product Owner.",
+        "after": "Aprobados los dos por el Product Owner: contraseña de 8 a 64 caracteres y textos de los formularios. Nada cambia respecto a lo registrado.",
+        "why": "El mínimo de 8 caracteres y los textos nuevos eran provisionales y necesitaban su visto bueno."
+      },
+      "en": {
+        "title": "Product Owner approval of CR-01 and CR-06",
+        "reqs": "CR-01 (A5·RN-02, E-02 · RF-73 to RF-76) · CR-06 (RNF-16, RNF-42, RNF-48 · E-02, I-02)",
+        "before": "The password length (CR-01) and the new form texts (CR-06) were waiting for the Product Owner's approval.",
+        "after": "Both approved by the Product Owner: password of 8 to 64 characters and the form texts. Nothing changes from what was recorded.",
+        "why": "The 8-character minimum and the new texts were provisional and needed that approval."
+      }
     }
   ]
 }

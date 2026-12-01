@@ -436,7 +436,7 @@ window.CONTENT_EN = {
   changes: {
     "title": "Modified requirements",
     "status": "En revisión",
-    "intro": "Changes to the requirements of block A5 (customer account) compared with the «Login: defined requirements» document of 20 November and with the first coded version. Each one states what there was, what there is now and why. They are implemented on a branch of the application, awaiting team review and Product Owner approval.",
+    "intro": "Changes to the requirements of the customer account (block A5), compared with the «Login: defined requirements» document of 20 November and with the first coded version, and of the checkout (block A3). Each one states what there was, what there is now and why. They are in the main branch of the application. The Product Owner has approved CR-01, CR-06, CR-08 and CR-09; approval of the others is not yet on record and team review is still missing.",
     "versioned": {
       "title": "Versions by requirement",
       "hint": "Open a requirement to see its history. v1 is the original text (for RF-73 to RF-76, the «Login: defined requirements» document of 20 November, translated from Spanish); later versions highlight what is new or changed. Each version can be downloaded as a Word file. A further change adds another version without removing earlier ones.",
@@ -464,7 +464,7 @@ window.CONTENT_EN = {
       },
       {
         "id": "PEN-02",
-        "text": "Provisional values the PO must set: password of 8 to 64 characters, 5 attempts, 15 minutes of lockout, 30 minutes of session and 30 for the recovery link."
+        "text": "Provisional values the PO must set: 5 attempts, 15 minutes of lockout, 30 minutes of session and 30 for the recovery link."
       },
       {
         "id": "PEN-03",
@@ -475,7 +475,7 @@ window.CONTENT_EN = {
         "text": "Acceptance criteria CA-A5-01 to CA-A5-10 are still an unapproved proposal."
       }
     ],
-    "evidence": "Check: 54 automated tests passed on 30 November on that branch. Review by the person in charge of testing and the merge into the main branch are still missing.",
+    "evidence": "Check: 176 automated tests of the application passed on 1 December on the code that is in the main branch. Review by the person in charge of testing is still missing.",
     "demoLabel": "Try the screens in the demo (simulated, in Spanish)"
   },
 

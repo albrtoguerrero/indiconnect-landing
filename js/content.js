@@ -431,7 +431,7 @@ window.CONTENT = {
   changes: {
     "title": "Requisitos modificados",
     "status": "En revisión",
-    "intro": "Cambios sobre los requisitos del bloque A5 (cuenta del cliente) respecto al documento «Login: requisitos definidos» del 20 de noviembre y a la primera versión programada. Cada uno indica qué había, qué hay ahora y por qué. Están implementados en una rama de la aplicación, pendientes de que el equipo los revise y de que el Product Owner los apruebe.",
+    "intro": "Cambios sobre los requisitos de la cuenta del cliente (bloque A5), respecto al documento «Login: requisitos definidos» del 20 de noviembre y a la primera versión programada, y del pago (bloque A3). Cada uno indica qué había, qué hay ahora y por qué. Están integrados en la rama principal de la aplicación. El Product Owner ha aprobado CR-01, CR-06, CR-08 y CR-09; la aprobación de los demás no consta todavía y falta la revisión del equipo.",
     "versioned": {
       "title": "Versiones por requisito",
       "hint": "Pulse un requisito para ver su historial. La v1 es el texto original (en RF-73 a RF-76, el documento «Login: requisitos definidos» del 20 de noviembre); en las siguientes se destaca lo nuevo o cambiado. Cada versión se puede descargar en Word. Un cambio posterior añade otra versión sin borrar las anteriores.",
@@ -459,7 +459,7 @@ window.CONTENT = {
       },
       {
         "id": "PEN-02",
-        "text": "Valores provisionales que debe fijar el PO: contraseña de 8 a 64 caracteres, 5 intentos, 15 minutos de bloqueo, 30 minutos de sesión y 30 del enlace de recuperación."
+        "text": "Valores provisionales que debe fijar el PO: 5 intentos, 15 minutos de bloqueo, 30 minutos de sesión y 30 del enlace de recuperación."
       },
       {
         "id": "PEN-03",
@@ -470,7 +470,7 @@ window.CONTENT = {
         "text": "Los criterios de aceptación CA-A5-01 a CA-A5-10 siguen siendo una propuesta sin aprobar."
       }
     ],
-    "evidence": "Comprobación: 54 pruebas automáticas superadas el 30 de noviembre sobre esa rama. Falta la revisión del responsable de pruebas y su integración en la rama principal.",
+    "evidence": "Comprobación: 176 pruebas automáticas de la aplicación superadas el 1 de diciembre con el código que está en la rama principal. Falta la revisión del responsable de pruebas.",
     "demoLabel": "Probar las pantallas en la demo (simulada)"
   },
 
