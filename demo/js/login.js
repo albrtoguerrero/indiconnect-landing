@@ -1,5 +1,5 @@
 // W-A5-2 · UI1 · RF-74 · Estados I-03 / I-04 / I-05 / I-11
-import { api } from './api.js';
+import { api, recordarSesion } from './api.js';
 import {
   TEXTOS, mostrarError, mostrarEstado, ocultar, limpiarErrores, mostrarErroresCampo, ocupado,
   destinoSeguro, montarContrasenas, montarValidacion, REGLAS,
@@ -11,6 +11,7 @@ const estado = document.getElementById('estado');
 const params = new URLSearchParams(location.search);
 
 if (params.has('caducada')) mostrarError(errorGlobal, TEXTOS['E-05']); // I-11
+else if (params.has('requerida')) mostrarError(errorGlobal, TEXTOS.requerida);
 if (params.has('registrado')) mostrarEstado(estado, TEXTOS.registrado);
 if (params.has('salida')) mostrarEstado(estado, TEXTOS.salida);
 montarContrasenas();
@@ -28,6 +29,7 @@ form.addEventListener('submit', async (e) => {
   ocupado(form, false);
 
   if (r.ok) {
+    recordarSesion(true);
     location.assign(destinoSeguro(params.get('destino')));
     return;
   }

@@ -1,5 +1,5 @@
 // Utilidades de interfaz compartidas (UI1–UI3).
-import { api } from './api.js';
+import { api, recordarSesion } from './api.js';
 import {
   CONTRASENA_MIN, CONTRASENA_MAX, nombreValido, correoValido, longitudContrasenaValida,
 } from './validacion.js';
@@ -9,6 +9,7 @@ export const TEXTOS = {
   'E-05': 'Tu sesión ha caducado. Inicia sesión para continuar.',
   'E-08': 'Aún no tienes pedidos.',
   // PROVISIONAL · pendiente PO: textos no definidos en la Vista 4
+  requerida: 'Inicia sesión para continuar.',
   registrado: 'Cuenta creada. Ya puedes iniciar sesión.',
   guardado: 'Cambios guardados.',
   salida: 'Has cerrado sesión.',
@@ -202,6 +203,7 @@ export async function cerrarSesion(boton) {
   boton.textContent = TEXTOS.cerrando;
   const r = await api('DELETE', '/api/sesion');
   if (r.ok) {
+    recordarSesion(false);
     canalSesion?.postMessage('cerrada'); // avisa a las demás pestañas
     location.replace('login.html?salida=1');
     return;

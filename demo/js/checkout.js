@@ -23,6 +23,7 @@ const ERROR_RED = 'No hemos podido conectar. Inténtalo de nuevo.';
 const RECHAZADO = 'El pago simulado ha sido rechazado. No se ha creado ningún pedido y no se ha realizado ningún cargo. Tu carrito se conserva.';
 
 let checkout = null; // vista del servidor
+let revisionMostrada; // huella de lo que se está revisando: se envía al pagar (RF-40)
 
 // ---------- utilidades de interfaz ----------
 const icono = (c) => el('span', { class: 'icono-aviso', 'aria-hidden': 'true' }, c);
@@ -106,6 +107,7 @@ form.addEventListener('submit', async (e) => {
   const r = await pedirCarrito('PUT', `/api/checkout/${checkout.id}/contacto`, datos);
   boton.disabled = false;
   enviandoContacto = false;
+  if (cambiado(r.datos)) return;
   if (r.status === 400 && r.datos?.errores) return mostrarErrores(r.datos.errores, r.datos.resumen);
   if (!r.ok) return mostrarAviso(icono('✕ '), r.datos?.mensaje ?? ERROR_RED);
   resumenErrores.hidden = true;
@@ -119,6 +121,7 @@ function avisoPrecios(cambios) {
   confirmar.addEventListener('click', async () => {
     confirmar.disabled = true;
     const r = await pedirCarrito('POST', `/api/checkout/${checkout.id}/confirmar-precios`);
+    if (cambiado(r.datos)) return;
     if (!r.ok) { confirmar.disabled = false; return mostrarAviso(icono('✕ '), r.datos?.mensaje ?? ERROR_RED); }
     aviso.replaceChildren();
     checkout = r.datos;
@@ -136,6 +139,7 @@ function avisoSinEnvio(lista) {
 // Errores al iniciar o revisar: carrito vacío o sin stock.
 function avisoError(datos) {
   if (datos?.codigo === 'A3-E-01') {
+    irA(null); // sin artículos no queda nada que revisar
     return aviso.replaceChildren(el('div', { class: 'vacio' },
       el('p', {}, datos.mensaje), el('a', { class: 'boton', href: 'catalogo.html' }, 'Ir al catálogo')));
   }
@@ -169,7 +173,11 @@ function pintarRevision(r) {
   $('vendedor').textContent = r.textoVendedor; // CA-06 · U-09
   const editar = el('button', { type: 'button', class: 'enlace-boton' }, 'editar');
   editar.addEventListener('click', () => { irA('contacto'); form.elements.nombre.focus(); });
-  $('entrega').replaceChildren(`Entrega en: ${r.direccion.calle}, ${r.direccion.ciudad} (`, editar, ')');
+  // RF-37: antes de pagar se ven la dirección completa y el contacto.
+  $('entrega').replaceChildren(
+    `Entrega en: ${r.direccion.calle}, ${r.direccion.codigoPostal} ${r.direccion.ciudad}`, el('br'),
+    `Contacto: ${r.contacto.nombre} · ${r.contacto.correo} (`, editar, ')');
+  revisionMostrada = r.revision;
   $('enlace-condiciones').replaceChildren(r.condicionesCompra
     ? el('a', { href: r.condicionesCompra.enlace, target: '_blank', rel: 'noopener' }, `Condiciones de compra (versión ${r.condicionesCompra.version}, se abren en otra pestaña)`)
     : '');
@@ -184,7 +192,7 @@ function pintarRevision(r) {
 
 async function cargarRevision() {
   const r = await pedirCarrito('GET', `/api/checkout/${checkout.id}/resumen`);
-  if (!r.ok) return avisoError(r.datos);
+  if (!r.ok) return cambiado(r.datos) || avisoError(r.datos);
   if (r.datos.estado === 'pagado') return mostrarExito(r.datos.pago?.mensaje);
   if (!r.datos.contactoCompleto) { irA('contacto'); return; }
   irA('revision');
@@ -207,7 +215,8 @@ forzarFallo.addEventListener('change', () => { $('aviso-demo').hidden = !forzarF
 // U-11 · RF-41 · A3·RN-08: una clave nueva por intento; botón desactivado mientras se procesa (RA-01).
 async function pagar() {
   const clave = crypto.randomUUID();
-  const cuerpo = !$('modo-demo').hidden && forzarFallo.checked ? { forzarFallo: true } : {};
+  const cuerpo = { revision: revisionMostrada };
+  if (!$('modo-demo').hidden && forzarFallo.checked) cuerpo.forzarFallo = true;
   $('pago-rechazado').hidden = true;
   botonPagar.hidden = false;
   botonPagar.disabled = true;
@@ -247,7 +256,14 @@ async function pagar() {
   botonPagar.textContent = 'Reintentar';
   botonPagar.disabled = false;
   anunciar('');
+  if (cambiado(datos)) return;
+  if (datos?.codigo === 'A3-E-01') return avisoError(datos);
   if (datos?.codigo === 'A3-E-03') { await cargarRevision(); return; }
+  if (datos?.codigo === 'A3-CAMBIO') {
+    await cargarRevision(); // primero el total nuevo, después el motivo
+    if (!pasos.revision.hidden) mostrarAviso(icono('! '), datos.mensaje);
+    return;
+  }
   mostrarAviso(icono('✕ '), datos?.mensaje ?? ERROR_RED);
 }
 botonPagar.addEventListener('click', pagar);
@@ -266,20 +282,33 @@ async function iniciar() {
   const r = await pedirCarrito('POST', '/api/checkout');
   cargando.hidden = true;
   if (!r.ok) return avisoError(r.datos);
+  // Otro checkout (cierre de sesión, otra cuenta): no se arrastra lo escrito en el anterior.
+  if (checkout && checkout.id !== r.datos.id) form.reset();
   checkout = r.datos;
   continuar();
 }
 
-// Al volver con «Atrás», el navegador puede mostrar la página tal como la guardó, con un total o un carrito
-// antiguos. Se oculta y se vuelve a pedir al servidor; lo escrito sin enviar se conserva.
-window.addEventListener('pageshow', (e) => {
-  if (!e.persisted) return;
+// Oculta lo que se veía y vuelve a pedirlo todo al servidor.
+function recargar() {
   anunciar('');
   aviso.replaceChildren();
   resumenErrores.hidden = true;
   irA(null);
   cargando.hidden = false;
-  iniciar();
+  return iniciar();
+}
+
+// El checkout ya no es el que se está viendo (pagado o cerrado desde otra pestaña): se vuelve a leer.
+function cambiado(datos) {
+  if (datos?.codigo !== 'E-06' && datos?.codigo !== 'A3-PAGADO') return false;
+  recargar();
+  return true;
+}
+
+// Al volver con «Atrás», el navegador puede mostrar la página tal como la guardó, con un total o un carrito
+// antiguos. Se oculta y se vuelve a pedir al servidor; lo escrito sin enviar se conserva.
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) recargar();
 });
 
 iniciar();

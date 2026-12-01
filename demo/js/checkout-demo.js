@@ -1,7 +1,7 @@
 // Pago simulado para la demostración pública. Imita /api/checkout (docs/api/checkout.md de la
 // aplicación) guardando los datos en este navegador; no cobra nada, no sustituye al servidor ni sirve
 // para probarlo. El validador y el resumen son copias de la aplicación.
-import { leerCarritoDemo, aceptarPreciosDemo } from './carrito-demo.js';
+import { leerCarritoDemo, aceptarPreciosDemo, cerrarCarritoDemo, borrarCarritoDemo } from './carrito-demo.js';
 import { cuentaVigente } from './servidor-demo.js';
 import { validarContacto, PAIS } from './validador-checkout.js';
 import { calcularResumen, metodoPredefinido, VENDEDOR, TEXTO_VENDEDOR } from './resumen-checkout.js';
@@ -15,8 +15,8 @@ const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 // Errores de la API: código → [estado HTTP, mensaje].
 const ERRORES = {
   'A3-E-01': [409, () => 'Tu carrito está vacío.'],
-  'A3-E-02': [409, ({ producto }) => `Ya no queda stock suficiente de la ${producto}.`],
-  'A3-E-03': [409, ({ producto }) => `El precio de las ${producto} ha cambiado. Revisa el total antes de pagar.`],
+  'A3-E-02': [409, ({ producto }) => `Ya no queda stock suficiente de «${producto}».`],
+  'A3-E-03': [409, ({ producto }) => `El precio de «${producto}» ha cambiado. Revisa el total antes de pagar.`],
   'A3-E-04': [400, ({ mensaje }) => mensaje],
   'A3-E-05': [400, ({ mensaje }) => mensaje],
   'A3-E-06': [409, ({ marca }) => `La ${marca} no tiene envío disponible. Quita sus artículos o inténtalo más tarde.`],
@@ -24,6 +24,7 @@ const ERRORES = {
   'A3-E-10': [402, () => 'Prueba de fallo: el pago simulado se ha rechazado a propósito.'],
   'A3-DATOS': [409, () => 'Completa tus datos de contacto y entrega antes de pagar.'],
   'A3-PAGADO': [409, () => 'Este pago ya está autorizado.'],
+  'A3-CAMBIO': [409, () => 'Tu carrito ha cambiado. Revisa el total antes de pagar.'],
   'E-05': [400, () => 'Petición no válida: revisa el campo indicado.'],
   'E-06': [404, () => 'No se ha encontrado el recurso.'],
 };
@@ -89,6 +90,22 @@ function envios(lineas) {
 
 const autorizado = (c) => c.intentos.findLast((i) => i.resultado === 'autorizado');
 
+// Un checkout con cuenta solo es de esa cuenta; el de invitado, de quien tenga el carrito.
+const delMismoComprador = (c, cuenta) => !c.cuentaId || c.cuentaId === cuenta?.id;
+
+// Los checkouts sin pagar se cierran y pierden el contacto y la dirección.
+function cerrarSinPagar(checkouts, carritoId) {
+  for (const c of checkouts) {
+    if (c.carritoId !== carritoId || (c.estado !== 'abierto' && c.estado !== 'fallido')) continue;
+    Object.assign(c, { estado: 'cerrado', nombre: null, correo: null, direccion: null });
+  }
+}
+
+// Lo que se revisa antes de pagar: variantes, cantidades, precios vigentes y total.
+function huellaRevision(lineas, total) {
+  return JSON.stringify([lineas.map((l) => `${l.variante_id}:${l.cantidad}:${l.precio_vigente}`).sort(), total]);
+}
+
 function vista(c, extra = {}) {
   const pago = c.estado === 'pagado' ? autorizado(c) : null;
   return {
@@ -107,20 +124,37 @@ function vista(c, extra = {}) {
 }
 
 function iniciar(checkouts, carrito) {
+  const cuenta = cuentaVigente();
+  const pagadoPropio = () => checkouts.findLast((x) => x.carritoId === carrito.id && x.estado === 'pagado'
+    && delMismoComprador(x, cuenta));
+  // Carrito ya comprado: al recargar se vuelve a ver su pago autorizado.
+  if (carrito.estado === 'convertido') {
+    const pagado = pagadoPropio();
+    if (pagado) return vista(pagado);
+    throw new Fallo('A3-E-01');
+  }
   if (!carrito.lineas.length) throw new Fallo('A3-E-01');
   revisarStock(carrito.lineas);
-  const cuenta = cuentaVigente();
-  let c = checkouts.findLast((x) => x.carritoId === carrito.id && x.estado !== 'pagado');
+  let c = checkouts.findLast((x) => x.carritoId === carrito.id && (x.estado === 'abierto' || x.estado === 'fallido'));
+  // El checkout de otra cuenta no se hereda.
+  if (c && !delMismoComprador(c, cuenta)) {
+    cerrarSinPagar(checkouts, carrito.id);
+    c = null;
+  }
   if (!c) {
-    // El carrito no se convierte en pedido (A4): si ya está pagado, se muestra ese pago.
-    const pagado = checkouts.findLast((x) => x.carritoId === carrito.id);
-    if (pagado) return vista(pagado);
+    // Carrito pagado antes de que el pago lo cerrara: se cierra ahora y se muestra ese pago.
+    const pagado = pagadoPropio();
+    if (pagado) {
+      cerrarCarritoDemo();
+      return vista(pagado);
+    }
     c = {
-      id: crypto.randomUUID(), carritoId: carrito.id, estado: 'abierto',
+      id: crypto.randomUUID(), carritoId: carrito.id, estado: 'abierto', cuentaId: cuenta?.id ?? null,
       nombre: cuenta?.nombre ?? null, correo: cuenta?.correo ?? null, direccion: null, intentos: [],
     };
     checkouts.push(c);
   } else if (cuenta) {
+    c.cuentaId ??= cuenta.id;
     c.nombre ??= cuenta.nombre;
     c.correo ??= cuenta.correo;
   }
@@ -155,6 +189,7 @@ function resumen(c, carrito) {
   return {
     ...base,
     ...calculo,
+    revision: huellaRevision(carrito.lineas, calculo.resumen.total),
     vendedor: VENDEDOR,
     textoVendedor: TEXTO_VENDEDOR,
     condicionesCompra: { version: CONDICIONES_COMPRA.version, enlace: 'condiciones.html' },
@@ -175,7 +210,7 @@ function respuestaPago(c, intento) {
   });
 }
 
-function pagar(c, carrito, { clave, forzarFallo } = {}) {
+function pagar(c, carrito, { clave, forzarFallo, revision } = {}) {
   if (typeof clave !== 'string' || !UUID.test(clave)) throw new Fallo('E-05', { campo: 'Idempotency-Key' });
   if (forzarFallo !== undefined && typeof forzarFallo !== 'boolean') throw new Fallo('E-05', { campo: 'forzarFallo' });
   // Repetir la clave devuelve el mismo resultado, sin un segundo pago.
@@ -191,13 +226,17 @@ function pagar(c, carrito, { clave, forzarFallo } = {}) {
     if (!vista(c).contactoCompleto) throw new Fallo('A3-DATOS');
     const { selecciones, sinEnvio } = envios(carrito.lineas);
     if (sinEnvio.length) throw new Fallo('A3-E-06', { datos: { marca: sinEnvio[0].marca } });
+    const { total } = calcularResumen(carrito.lineas, selecciones).resumen;
+    // Solo se cobra lo que se ha revisado (otra pestaña puede cambiar el carrito).
+    if (revision !== huellaRevision(carrito.lineas, total)) throw new Fallo('A3-CAMBIO');
     const referencia = `SIM-${[...crypto.getRandomValues(new Uint8Array(8))].map((b) => LETRAS[b % LETRAS.length]).join('')}`;
     intento = {
-      clave, referencia, importe: calcularResumen(carrito.lineas, selecciones).resumen.total,
+      clave, referencia, importe: total,
       falloForzado: forzarFallo === true, resultado: forzarFallo === true ? 'rechazado' : 'autorizado',
     };
     c.intentos.push(intento);
     c.estado = intento.resultado === 'autorizado' ? 'pagado' : 'fallido';
+    if (c.estado === 'pagado') cerrarCarritoDemo();
   }
   return intento;
 }
@@ -209,7 +248,7 @@ function resolver(checkouts, metodo, ruta, cuerpo) {
 
   const [, id, accion] = ruta.match(/^\/api\/checkout\/([^/]+)\/([^/]+)$/) ?? [];
   // Un checkout solo se ve desde su carrito.
-  const c = checkouts.find((x) => x.id === id && x.carritoId === carrito.id);
+  const c = checkouts.find((x) => x.id === id && x.carritoId === carrito.id && x.estado !== 'cerrado');
   if (!c) throw new Fallo('E-06');
   if (accion === 'contacto' && metodo === 'PUT') return guardarContacto(c, cuerpo);
   if (accion === 'resumen' && metodo === 'GET') return resumen(c, carrito);
@@ -220,6 +259,16 @@ function resolver(checkouts, metodo, ruta, cuerpo) {
   }
   if (accion === 'pago' && metodo === 'POST') return respuestaPago(c, pagar(c, carrito, cuerpo));
   throw new Fallo('E-06');
+}
+
+// Cierre de sesión: el pago olvida contacto y dirección; un carrito ya comprado se descarta.
+export function olvidarComprador() {
+  const { id, estado } = leerCarritoDemo();
+  if (!id) return;
+  const checkouts = cargar();
+  cerrarSinPagar(checkouts, id);
+  persistir(checkouts);
+  if (estado === 'convertido') borrarCarritoDemo();
 }
 
 // Devuelve { ok, status, datos } como pedirCarrito() en la aplicación y nunca lanza.

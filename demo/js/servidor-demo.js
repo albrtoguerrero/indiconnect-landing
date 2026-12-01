@@ -30,26 +30,32 @@ const PEDIDOS = [
     "numero": "IC-DEMO-0001",
     "clienteCorreo": "cliente.demo@indiconnect.test",
     "creadoEn": "2026-10-02T09:15:00Z",
-    "importeTotal": 3450,
+    "importeTotal": 3493,
     "estadoGlobal": "Entregado",
     "subpedidos": [
       {
         "id": "5d1e0a2b-0000-4000-8000-000000000101",
-        "marca": "Marca Ficticia Norte",
-        "importe": 3450,
+        "marca": "Aurora",
+        "importe": 3493,
         "estado": "Entregado",
         "lineas": [
           {
             "id": "9a000000-0000-4000-8000-000000001011",
-            "varianteId": "7f000000-0000-4000-8000-00000000a001",
+            "varianteId": "a7400000-0000-4000-8000-000000000111",
+            "producto": "Camiseta básica de algodón",
+            "talla": "S",
+            "color": "blanco",
             "cantidad": 1,
-            "precioCompra": 2450
+            "precioCompra": 1495
           },
           {
             "id": "9a000000-0000-4000-8000-000000001012",
-            "varianteId": "7f000000-0000-4000-8000-00000000a002",
+            "varianteId": "a7400000-0000-4000-8000-000000000161",
+            "producto": "Pañuelo estampado",
+            "talla": "Única",
+            "color": "rosa palo",
             "cantidad": 2,
-            "precioCompra": 500
+            "precioCompra": 999
           }
         ]
       }
@@ -60,40 +66,49 @@ const PEDIDOS = [
     "numero": "IC-DEMO-0002",
     "clienteCorreo": "cliente.demo@indiconnect.test",
     "creadoEn": "2026-11-05T17:40:00Z",
-    "importeTotal": 7980,
+    "importeTotal": 6889,
     "estadoGlobal": "En preparación",
     "subpedidos": [
       {
         "id": "5d1e0a2b-0000-4000-8000-000000000201",
-        "marca": "Marca Ficticia Sur",
-        "importe": 4990,
+        "marca": "Brisa",
+        "importe": 3499,
         "estado": "Enviado",
         "lineas": [
           {
             "id": "9a000000-0000-4000-8000-000000002011",
-            "varianteId": "7f000000-0000-4000-8000-00000000b001",
+            "varianteId": "a7400000-0000-4000-8000-000000000212",
+            "producto": "Camisa de lino",
+            "talla": "M",
+            "color": "blanco",
             "cantidad": 1,
-            "precioCompra": 4990
+            "precioCompra": 3499
           }
         ]
       },
       {
         "id": "5d1e0a2b-0000-4000-8000-000000000202",
-        "marca": "Marca Ficticia Este",
-        "importe": 2990,
+        "marca": "Cobalto",
+        "importe": 3390,
         "estado": "En preparación",
         "lineas": [
           {
             "id": "9a000000-0000-4000-8000-000000002021",
-            "varianteId": "7f000000-0000-4000-8000-00000000c001",
+            "varianteId": "a7400000-0000-4000-8000-000000000341",
+            "producto": "Cinturón trenzado",
+            "talla": "Única",
+            "color": "marrón",
             "cantidad": 1,
-            "precioCompra": 1990
+            "precioCompra": 1595
           },
           {
             "id": "9a000000-0000-4000-8000-000000002022",
-            "varianteId": "7f000000-0000-4000-8000-00000000c002",
+            "varianteId": "a7400000-0000-4000-8000-000000000311",
+            "producto": "Camiseta de manga larga",
+            "talla": "S",
+            "color": "negro",
             "cantidad": 1,
-            "precioCompra": 1000
+            "precioCompra": 1795
           }
         ]
       }
@@ -104,20 +119,23 @@ const PEDIDOS = [
     "numero": "IC-DEMO-0003",
     "clienteCorreo": "cliente.demo@indiconnect.test",
     "creadoEn": "2026-11-18T11:05:00Z",
-    "importeTotal": 1500,
+    "importeTotal": 9885,
     "estadoGlobal": "Pagado",
     "subpedidos": [
       {
         "id": "5d1e0a2b-0000-4000-8000-000000000301",
-        "marca": "Marca Ficticia Oeste",
-        "importe": 1500,
+        "marca": "Duna",
+        "importe": 9885,
         "estado": "Pagado",
         "lineas": [
           {
             "id": "9a000000-0000-4000-8000-000000003011",
-            "varianteId": "7f000000-0000-4000-8000-00000000d001",
+            "varianteId": "a7400000-0000-4000-8000-000000000441",
+            "producto": "Mochila de lona",
+            "talla": "Única",
+            "color": "verde salvia",
             "cantidad": 3,
-            "precioCompra": 500
+            "precioCompra": 3295
           }
         ]
       }
@@ -128,20 +146,23 @@ const PEDIDOS = [
     "numero": "IC-DEMO-0004",
     "clienteCorreo": "otro.demo@indiconnect.test",
     "creadoEn": "2026-11-10T08:00:00Z",
-    "importeTotal": 2200,
+    "importeTotal": 3995,
     "estadoGlobal": "Pagado",
     "subpedidos": [
       {
         "id": "5d1e0a2b-0000-4000-8000-000000000401",
-        "marca": "Marca Ficticia Norte",
-        "importe": 2200,
+        "marca": "Aurora",
+        "importe": 3995,
         "estado": "Pagado",
         "lineas": [
           {
             "id": "9a000000-0000-4000-8000-000000004011",
-            "varianteId": "7f000000-0000-4000-8000-00000000a003",
+            "varianteId": "a7400000-0000-4000-8000-000000000151",
+            "producto": "Sudadera con capucha",
+            "talla": "S",
+            "color": "gris",
             "cantidad": 1,
-            "precioCompra": 2200
+            "precioCompra": 3995
           }
         ]
       }
@@ -231,6 +252,12 @@ function pedirEnlace(datos, e) {
   return respuesta(202, { mensaje: MENSAJES.OK_RECUPERACION, enlaceDemo: `recuperar.html#token=${token}` });
 }
 
+function anularEnlaces(datos, cuentaId) {
+  for (const [token, enlace] of Object.entries(datos.enlaces)) {
+    if (enlace.cuentaId === cuentaId) delete datos.enlaces[token];
+  }
+}
+
 async function restablecer(datos, token, e) {
   const enlace = datos.enlaces[token];
   const cuenta = enlace && enlace.caducaEn > Date.now() && datos.cuentas.find((c) => c.id === enlace.cuentaId);
@@ -238,7 +265,7 @@ async function restablecer(datos, token, e) {
   if (!contrasenaValida(e.contrasenaNueva)) return fallo(400, 'E-02', { contrasenaNueva: 'longitud' });
   cuenta.sal = aleatorio();
   cuenta.hash = await resumir(cuenta.sal, e.contrasenaNueva);
-  delete datos.enlaces[token];
+  anularEnlaces(datos, cuenta.id); // también los demás pedidos antes del cambio
   delete datos.intentos[cuenta.correo];
   if (datos.sesion?.cuentaId === cuenta.id) datos.sesion = null;
   return respuesta(200, { mensaje: MENSAJES.OK_CONTRASENA });
@@ -262,6 +289,7 @@ async function editarPerfil(datos, cuenta, e) {
   if (e.contrasenaNueva) {
     cuenta.sal = aleatorio();
     cuenta.hash = await resumir(cuenta.sal, e.contrasenaNueva);
+    anularEnlaces(datos, cuenta.id);
   }
   return respuesta(200, { nombre: cuenta.nombre, correo });
 }
@@ -309,7 +337,7 @@ async function resolver(datos, metodo, ruta, e) {
 export function cuentaVigente() {
   const { sesion, cuentas } = cargar();
   const cuenta = sesion && sesion.caducaEn > Date.now() && cuentas.find((c) => c.id === sesion.cuentaId);
-  return cuenta ? { nombre: cuenta.nombre, correo: cuenta.correo } : null;
+  return cuenta ? { id: cuenta.id, nombre: cuenta.nombre, correo: cuenta.correo } : null;
 }
 
 export function sesionVigente() {

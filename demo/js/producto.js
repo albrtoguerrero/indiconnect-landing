@@ -136,8 +136,9 @@ async function cargar() {
 
   if (r.status === 404) {
     // E-02
+    document.title = 'Producto no encontrado · IndiConnect';
     aviso.replaceChildren(el('div', { class: 'vacio' },
-      el('p', {}, TEXTOS_A1['E-02']), el('a', { class: 'boton', href: 'catalogo.html' }, 'Ir al catálogo')));
+      el('h1', { class: 'vacio-titulo' }, TEXTOS_A1['E-02']), el('a', { class: 'boton', href: 'catalogo.html' }, 'Ir al catálogo')));
     return;
   }
   if (!r.ok || !r.datos) {

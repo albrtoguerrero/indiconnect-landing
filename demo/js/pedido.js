@@ -39,8 +39,8 @@ if (!r.ok) {
 
   const linea = (l) => el('li', { class: 'linea' },
     el('span', { class: 'linea-datos' },
-      el('span', { class: 'linea-nombre', title: l.varianteId }, `Variante …${l.varianteId.slice(-6)}`),
-      el('span', { class: 'linea-cantidad' }, `Cantidad: ${l.cantidad}`)),
+      el('span', { class: 'linea-nombre', title: l.varianteId }, l.producto),
+      el('span', { class: 'linea-cantidad' }, `Talla ${l.talla} · ${l.color} · Cantidad: ${l.cantidad}`)),
     el('span', { class: 'linea-precio' },
       formatearImporte(l.precioCompra),
       el('small', {}, 'por unidad')));

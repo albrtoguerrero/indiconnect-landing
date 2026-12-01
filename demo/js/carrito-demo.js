@@ -11,7 +11,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Errores de la API: código → [estado HTTP, mensaje, campo].
 const ERRORES = {
   'A2-E-01': [409, () => 'Ya no queda stock de esa talla.'],
-  'A2-E-02': [409, (n) => `Solo quedan ${n} unidades de este artículo.`],
+  'A2-E-02': [409, (n) => (n === 1 ? 'Solo queda 1 unidad de este artículo.' : `Solo quedan ${n} unidades de este artículo.`)],
   'A2-E-03': [400, () => 'Escribe una cantidad entera mayor que 0.'],
   'A2-MAXIMO': [409, (n) => `Puedes añadir como máximo ${n} unidades de cada artículo.`],
   'E-06': [404, () => 'No se ha encontrado el recurso.'],
@@ -81,8 +81,18 @@ function componer({ id, lineas }) {
 
 // Para el pago simulado (checkout-demo.js).
 export function leerCarritoDemo() {
-  const { id, lineas } = cargar();
-  return { id, lineas: filasDe(lineas) };
+  const { id, lineas, estado = 'activo' } = cargar();
+  return { id, estado, lineas: filasDe(lineas) };
+}
+
+// Pago autorizado: el carrito queda comprado y la siguiente compra empieza en otro.
+export function cerrarCarritoDemo() {
+  persistir({ ...cargar(), estado: 'convertido' });
+}
+
+// Cierre de sesión con un carrito ya comprado: deja de estar en este navegador.
+export function borrarCarritoDemo() {
+  persistir(vacio());
 }
 
 export function aceptarPreciosDemo() {
@@ -145,7 +155,9 @@ function resolver(carrito, metodo, ruta, cuerpo) {
 
 // Devuelve { ok, status, datos } como pedirCarrito() en la aplicación y nunca lanza.
 export function consultarCarrito(metodo, ruta, cuerpo) {
-  const carrito = cargar();
+  const guardado = cargar();
+  // Un carrito comprado se ve vacío; al añadir un artículo se empieza otro.
+  const carrito = guardado.estado === 'convertido' ? vacio() : guardado;
   try {
     const status = resolver(carrito, metodo, ruta, cuerpo);
     if (metodo !== 'GET') persistir(carrito); // consultar no escribe

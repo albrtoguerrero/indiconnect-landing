@@ -57,6 +57,8 @@ async function operar(metodo, ruta, cuerpo, { exito, foco, alFallar } = {}) {
   if (r.ok) ocupado = false; // pintar() sustituye los botones
   else bloquear(false);
   if (!r.ok) {
+    // La línea o el carrito ya no existen (cambiado o pagado en otra pestaña): se vuelve a leer.
+    if (r.status === 404) { await cargar(); return false; }
     if (document.activeElement === document.body && activo?.isConnected) activo.focus();
     const mensaje = r.datos?.mensaje ?? TEXTOS['E-07'];
     if (alFallar) alFallar(mensaje); else anunciar(mensaje, 'error');
@@ -199,7 +201,7 @@ function pintar(c) {
     return;
   }
   contenido.replaceChildren(
-    el('p', { id: 'titulo-carrito', class: 'solo-lector', tabindex: '-1' }, `${c.numeroArticulos} artículos de ${c.marcas.length} ${c.marcas.length === 1 ? 'marca' : 'marcas'}`),
+    el('p', { id: 'titulo-carrito', class: 'solo-lector', tabindex: '-1' }, `${c.numeroArticulos} ${c.numeroArticulos === 1 ? 'artículo' : 'artículos'} de ${c.marcas.length} ${c.marcas.length === 1 ? 'marca' : 'marcas'}`),
     el('div', { class: 'carrito-cuerpo' },
       el('div', { class: 'columna-bloques' }, ...c.marcas.map(bloqueMarca)),
       resumen(c)));

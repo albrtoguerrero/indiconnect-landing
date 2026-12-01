@@ -27,14 +27,15 @@ ESTILOS = ['css/estilos.css', 'css/catalogo.css', 'css/carrito.css', 'css/checko
 # Lógica del servidor que carrito-demo.js y checkout-demo.js imitan a mano. Si cambia, hay que revisar la demo.
 # fichero de la aplicación → huella de Git con la que se escribió la imitación
 IMITADOS = {
-    'src/carrito/api/rutas.js': 'ade9fd7bbd2b5be288a2c9351b22cc7144d80851',
+    'src/carrito/api/rutas.js': '5c567b95ac63afc769cd9c1f925872a03ff4ca4e',
     'src/carrito/dominio/servicioCarrito.js': '2caaa38dceb0dec6844f0d23a5c20c490df0204a',
-    'src/carrito/dominio/errores.js': 'cb3a07f16b947e6be3738f3ace4073cc1a256ab5',
-    'src/checkout/api/rutas.js': '22028853318807e1cafc156bf16f1700d9036cd1',
-    'src/checkout/dominio/servicioCheckout.js': 'f79e029a2f39551b7aa6a9c926c706db88825b81',
-    'src/checkout/dominio/puertoPago.js': '12d3ca8187c79e604f38d68d395f02f7a5f49ff6',
-    'src/checkout/dominio/errores.js': 'a142f97c8c9539c8d5c172a588ca9d4281f1ecfe',
+    'src/carrito/dominio/errores.js': 'f76b26a02bf05f4cc899ca37a1e2b1bff9eced97',
+    'src/checkout/api/rutas.js': '493b716acba449d44ec323b1f25990eb0542f1e7',
+    'src/checkout/dominio/servicioCheckout.js': '5e38abc15425ca40511b0bf6d91621b55313c9ed',
+    'src/checkout/dominio/puertoPago.js': '206e81a1421c49931d8eb6e45cc4e7ca5f98d7df',
+    'src/checkout/dominio/errores.js': 'a16ab38272510e6e0e6c2595c904f820368a2b10',
     'src/checkout/externo/pasarelaSimulada.js': 'fb3dd3f98226d3d6cff358a4c960b6344594715d',
+    'src/checkout/dominio/revision.js': '896b16f7fee41441dac38e82d79b8a4095b5b622',
 }
 # Cálculo de totales y validación del pago: se copian tal cual. origen → (destino, sustituciones)
 COPIADOS = {
