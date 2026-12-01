@@ -1,0 +1,71 @@
+// Copia de src/carrito/dominio/calculadora.js de la aplicación.
+// DOM2 · Calculadora de totales (función pura). RF-20 · RF-23 · RF-29 · RF-32 · A2·AD-02 · A2·AD-03
+// Agrupa por marca y calcula subtotales, envíos, total y contador. No guarda nada (A2·IN-05).
+import { aCentimos, deCentimos } from './importes-carrito.js';
+
+const porNombre = (a, b) => (a.marca.nombre < b.marca.nombre ? -1 : a.marca.nombre > b.marca.nombre ? 1 : 0);
+
+/**
+ * @param {Array} lineas  filas con marca_id, marca_nombre, cantidad, precio_mostrado, stock, …
+ * @param {Map} condiciones  marca_id → { coste_envio, plazo_dias_min, plazo_dias_max, politica_devolucion }
+ */
+export function calcularCarrito(lineas, condiciones = new Map()) {
+  const grupos = new Map();
+  for (const l of lineas) {
+    if (!grupos.has(l.marca_id)) grupos.set(l.marca_id, { marca: { id: l.marca_id, nombre: l.marca_nombre }, lineas: [] });
+    const importe = aCentimos(l.precio_mostrado) * l.cantidad;
+    grupos.get(l.marca_id).lineas.push({
+      id: l.id,
+      varianteId: l.variante_id,
+      productoId: l.producto_id,
+      nombre: l.nombre,
+      talla: l.talla,
+      color: l.color,
+      imagen: l.imagen_ruta ? { ruta: l.imagen_ruta, textoAlternativo: l.imagen_alt } : null,
+      cantidad: l.cantidad,
+      precio: deCentimos(aCentimos(l.precio_mostrado)), // A2·RN-07: precio mostrado al añadir
+      importe: deCentimos(importe),
+      stockDisponible: l.stock >= l.cantidad, // informativo; los avisos son de Fase 2 (RF-26)
+      _importe: importe,
+    });
+  }
+
+  let subtotalProductos = 0;
+  let envioTotal = 0;
+  let condicionesCompletas = true;
+  const marcas = [...grupos.values()].sort(porNombre).map((g) => {
+    // A2·RN-04: subtotal de marca = suma de cantidad × precio de sus líneas
+    const subtotal = g.lineas.reduce((t, l) => t + l._importe, 0);
+    subtotalProductos += subtotal;
+    const c = condiciones.get(g.marca.id);
+    let envio = null;
+    if (c) {
+      // A2·RN-05 (PROVISIONAL): un coste de envío por marca presente, sin gratis ni descuentos
+      envio = aCentimos(c.coste_envio);
+      envioTotal += envio;
+    } else {
+      condicionesCompletas = false; // A2·E-08
+    }
+    return {
+      marca: g.marca,
+      lineas: g.lineas.map(({ _importe, ...l }) => l),
+      subtotal: deCentimos(subtotal),
+      envio: envio === null ? null : deCentimos(envio),
+      plazo: c ? { min: c.plazo_dias_min, max: c.plazo_dias_max } : null, // RF-28
+      condiciones: c ? { devolucion: c.politica_devolucion } : null, // RF-30
+    };
+  });
+
+  return {
+    marcas,
+    resumen: {
+      subtotalProductos: deCentimos(subtotalProductos),
+      // Sin las condiciones de alguna marca, el envío y el total no se pueden calcular con seguridad.
+      envioTotal: condicionesCompletas ? deCentimos(envioTotal) : null,
+      total: condicionesCompletas ? deCentimos(subtotalProductos + envioTotal) : null,
+      condicionesCompletas,
+    },
+    // RF-32 (PROVISIONAL): número de artículos = suma de cantidades
+    numeroArticulos: lineas.reduce((t, l) => t + l.cantidad, 0),
+  };
+}

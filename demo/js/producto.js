@@ -56,7 +56,21 @@ function pintar(p) {
   const zonaSelectores = el('div', {});
   const ayuda = el('p', { id: 'ayuda-anadir', class: 'ayuda-seleccion' });
   const boton = el('button', { type: 'button', class: 'boton ancho', 'aria-describedby': 'ayuda-anadir' }, 'Añadir al carrito');
-  boton.addEventListener('click', () => { if (elegida?.disponible) anadirAlCarrito(elegida.id); });
+  // A2 · RNF-10: el botón se deshabilita mientras la petición está en curso (doble clic).
+  let enviando = false;
+  boton.addEventListener('click', async () => {
+    if (!elegida?.disponible || enviando) return;
+    enviando = true;
+    const teniaFoco = document.activeElement === boton;
+    boton.disabled = true;
+    boton.setAttribute('aria-busy', 'true');
+    await anadirAlCarrito(elegida.id);
+    enviando = false;
+    boton.removeAttribute('aria-busy');
+    boton.disabled = !elegida?.disponible;
+    // Al deshabilitarse, el navegador le quita el foco: se le devuelve (RNF-39).
+    if (teniaFoco && document.activeElement === document.body) boton.focus();
+  });
 
   function actualizar() {
     // A1·RN-06: precio de la variante elegida o «desde» mientras no haya ninguna.

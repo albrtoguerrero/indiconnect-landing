@@ -3,7 +3,8 @@
 Uso:  python tools/demo/generar.py <carpeta de la aplicación> [--api URL]
 
 Necesita la aplicación en marcha con los datos de prueba cargados: de ella salen los datos del catálogo.
-No toca demo/js/api.js ni demo/js/servidor-demo.js, que son propios de la demo.
+El stock y las condiciones de las marcas del carrito salen de la semilla de `origin/main`.
+No toca demo/js/api.js, servidor-demo.js ni carrito-demo.js, que son propios de la demo.
 
 Cada sustitución se comprueba y no se escribe nada hasta el final: si la aplicación ha cambiado de una
 forma que el script no conoce, se detiene y la demo se queda como estaba.
@@ -17,10 +18,25 @@ import urllib.request
 from pathlib import Path
 
 DEMO = Path(__file__).resolve().parents[2] / 'demo'
-PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js']
+PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js', 'js/carrito-demo.js']
 
-PAGINAS = ['catalogo', 'producto', 'login', 'registro', 'recuperar', 'perfil', 'mis-pedidos', 'pedido']
-ESTILOS = ['css/estilos.css', 'css/catalogo.css']
+PAGINAS = ['catalogo', 'producto', 'carrito', 'checkout', 'login', 'registro', 'recuperar', 'perfil',
+           'mis-pedidos', 'pedido']
+ESTILOS = ['css/estilos.css', 'css/catalogo.css', 'css/carrito.css']
+
+# Lógica del servidor que carrito-demo.js imita a mano. Si cambia, hay que revisar la demo.
+# fichero de la aplicación → huella de Git con la que se escribió la imitación
+IMITADOS = {
+    'src/carrito/api/rutas.js': '90cb3c0e8d625842a779860444c4677855fd0608',
+    'src/carrito/dominio/servicioCarrito.js': '2caaa38dceb0dec6844f0d23a5c20c490df0204a',
+    'src/carrito/dominio/errores.js': 'cb3a07f16b947e6be3738f3ace4073cc1a256ab5',
+}
+# Cálculo de totales: se copia tal cual. origen → (destino, sustituciones)
+COPIADOS = {
+    'src/carrito/dominio/calculadora.js': ('js/calculadora-carrito.js',
+                                           [("from './importes.js';", "from './importes-carrito.js';", 1)]),
+    'src/carrito/dominio/importes.js': ('js/importes-carrito.js', []),
+}
 CSP = ('  <meta name="robots" content="noindex">\n'
        '  <meta http-equiv="Content-Security-Policy" content="default-src \'self\'">\n')
 AVISO = ('  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. '
@@ -61,6 +77,7 @@ SCRIPTS = {
         ("enlace('/catalogo', 'Catálogo'), enlace('/mis-pedidos', 'Mis pedidos'), enlace('/perfil', 'Perfil')",
          "enlace('catalogo.html', 'Catálogo'), enlace('mis-pedidos.html', 'Mis pedidos'), enlace('perfil.html', 'Perfil')", 1),
         ("  return '/mis-pedidos';\n", "  return 'mis-pedidos.html';\n", 1),
+        ("href: '/carrito' }", "href: 'carrito.html' }", 1),
     ],
     'mis-pedidos.js': [
         ("href: '/catalogo'", "href: 'catalogo.html'", 1),
@@ -79,7 +96,38 @@ SCRIPTS = {
     'perfil.js': [],
     'pedido.js': [],
     'validacion.js': [],
-    'carrito.js': [],
+    'carrito.js': [
+        ("enlace('/carrito', 'Ver carrito'), ' · ', enlace('/catalogo', 'Seguir comprando')",
+         "enlace('carrito.html', 'Ver carrito'), ' · ', enlace('catalogo.html', 'Seguir comprando')", 1),
+    ],
+    'cabecera-carrito.js': [
+        ('''export async function pedirCarrito(metodo, ruta, cuerpo) {
+  const opciones = { method: metodo, credentials: 'same-origin', headers: { Accept: 'application/json' } };
+  if (cuerpo !== undefined) {
+    opciones.headers['Content-Type'] = 'application/json';
+    opciones.body = JSON.stringify(cuerpo);
+  }
+  try {
+    const res = await fetch(ruta, opciones);
+    return { ok: res.ok, status: res.status, datos: await res.json().catch(() => null) };
+  } catch {
+    return { ok: false, status: 0, datos: null };
+  }
+}
+''', '''// Demostración: el carrito se guarda en este navegador (carrito-demo.js).
+import { consultarCarrito } from './carrito-demo.js';
+
+export async function pedirCarrito(metodo, ruta, cuerpo) {
+  return consultarCarrito(metodo, ruta, cuerpo);
+}
+''', 1),
+        ("a.href = '/carrito';", "a.href = 'carrito.html';", 1),
+    ],
+    'pagina-carrito.js': [
+        ('href: `/producto/${linea.productoId}`', 'href: `producto.html?id=${linea.productoId}`', 1),
+        ("href: '/catalogo'", "href: 'catalogo.html'", 1),
+        ("href: '/checkout'", "href: 'checkout.html'", 1),
+    ],
     'catalogo.js': [
         ('href: `/producto/${p.id}`', 'href: `producto.html?id=${p.id}`', 1),
     ],
@@ -170,6 +218,43 @@ def sustituir(texto, viejo, nuevo, veces, donde):
     return texto.replace(viejo, nuevo)
 
 
+def fuente(app, ruta):
+    return git(app, 'show', f'origin/main:{ruta}').replace('\r\n', '\n')
+
+
+def comprobar_imitados(app):
+    cambiados = [r for r, huella in IMITADOS.items()
+                 if git(app, 'rev-parse', f'origin/main:{r}').strip() != huella]
+    if cambiados:
+        fallar(f'Ha cambiado la lógica del carrito ({", ".join(cambiados)}). Revisa demo/js/carrito-demo.js '
+               'y actualiza las huellas de IMITADOS.')
+
+
+def datos_del_carrito(app, fichas):
+    """Stock y condiciones de la semilla, solo de lo que se ve en el catálogo."""
+    def semilla(nombre):
+        return json.loads(fuente(app, f'datos/semilla/v1/{nombre}.json'))
+
+    visibles = {v['id'] for f in fichas.values() for v in f['variantes']}
+    marcas = {f['marca']['id'] for f in fichas.values()}
+    stock = {v['id']: v['stock'] for v in semilla('variantes') if v['id'] in visibles}
+    if visibles - stock.keys():
+        fallar('La API devuelve variantes que no están en la semilla v1: no se conoce su stock.')
+    campos = ['marca_id', 'coste_envio', 'plazo_dias_min', 'plazo_dias_max', 'politica_devolucion']
+    condiciones = [{c: fila[c] for c in campos} for fila in semilla('condiciones-marca') if fila['marca_id'] in marcas]
+    maximo = re.findall(r"entero\('CARRITO_MAX_POR_LINEA', (\d+)\)", fuente(app, 'src/config/index.js'))
+    if len(maximo) != 1:
+        fallar('No encuentro el máximo por línea en src/config/index.js.')
+
+    def compacto(valor):
+        return json.dumps(valor, ensure_ascii=False, separators=(',', ':'))
+
+    return ('// Datos sintéticos de la semilla de la aplicación para el carrito simulado.\n'
+            f'export const MAXIMO_POR_LINEA = {maximo[0]};\n'
+            f'export const STOCK = {compacto(stock)};\n'
+            'export const CONDICIONES = [\n' + ''.join(f'  {compacto(c)},\n' for c in condiciones) + '];\n')
+
+
 def comprobar_ficheros(app):
     """Una pantalla nueva en la aplicación obliga a decidir cómo se simula: no se omite en silencio."""
     publicados = git(app, 'ls-tree', '-r', '--name-only', 'origin/main', 'public').split()
@@ -231,7 +316,7 @@ def datos_del_catalogo(api):
              'export const PRODUCTOS = [\n' + ''.join(f'  {compacto(p)},\n' for p in listado['productos']) + '];\n'
              'export const FICHAS = {\n'
              + ''.join(f'  {compacto(i)}: {compacto(f)},\n' for i, f in fichas.items()) + '};\n')
-    return texto, len(fichas), len(listado['marcas'])
+    return texto, fichas, len(listado['marcas'])
 
 
 def escribir(ruta, texto):
@@ -253,10 +338,12 @@ def main():
     app = opciones.app.resolve()
 
     imagenes = comprobar_ficheros(app)
+    comprobar_imitados(app)
     salida = {f'{p}.html': pagina(app, p) for p in PAGINAS}
     salida['index.html'] = PORTADA
     salida['css/estilos.css'] = origen(app, 'css/estilos.css').rstrip('\n') + '\n' + ESTILO_AVISO
-    salida['css/catalogo.css'] = origen(app, 'css/catalogo.css')
+    for estilo in ESTILOS[1:]:
+        salida[estilo] = origen(app, estilo)
     for nombre, cambios in SCRIPTS.items():
         t = origen(app, f'js/{nombre}')
         for viejo, nuevo, veces in cambios:
@@ -264,13 +351,19 @@ def main():
         salida[f'js/{nombre}'] = t
     for ruta in imagenes:
         salida[ruta] = origen(app, ruta)
-    salida['js/catalogo-datos.js'], productos, marcas = datos_del_catalogo(opciones.api)
+    salida['js/catalogo-datos.js'], fichas, marcas = datos_del_catalogo(opciones.api)
     salida['js/catalogo-demo.js'] = SIMULADOR
+    salida['js/carrito-datos.js'] = datos_del_carrito(app, fichas)
+    for ruta_app, (destino, cambios) in COPIADOS.items():
+        t = fuente(app, ruta_app)
+        for viejo, nuevo, veces in cambios:
+            t = sustituir(t, viejo, nuevo, veces, ruta_app)
+        salida[destino] = f'// Copia de {ruta_app} de la aplicación.\n{t}'
 
     for ruta, texto in salida.items():
         escribir(ruta, texto)
     commit = git(app, 'rev-parse', '--short', 'origin/main').strip()
-    print(f'Demo generada desde {commit}: {len(salida)} ficheros, {productos} productos y {marcas} marcas.')
+    print(f'Demo generada desde {commit}: {len(salida)} ficheros, {len(fichas)} productos y {marcas} marcas.')
 
 
 if __name__ == '__main__':

@@ -1,7 +1,6 @@
 /* Catálogo (UI1 y UI2). Piezas del bloque A1 sobre los tokens de estilos.css
    (docs/diseno/guia-diseno.md). RNF-37 responsive · RNF-39 teclado · RNF-40 contraste. */
 
-.carrito-fijo { display: inline-block; padding: var(--e1) 0; color: var(--texto-suave); font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); }
 .solo-lector { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ---------- Plantilla P3 · Listado con filtros ---------- */
@@ -71,9 +70,15 @@
 /* Aquí el botón desactivado no significa «espera»: falta elegir talla */
 .ficha-info .boton[disabled] { cursor: not-allowed; }
 .ficha-info .boton[disabled]:hover { color: var(--fondo); background: var(--texto); }
-/* Función aún simulada: mismo borde discontinuo que los avisos de demostración */
+.ficha-info .boton[aria-busy="true"] { cursor: progress; }
+/* Resultado de «Añadir al carrito»: línea fina, signo y texto, no solo color */
 .aviso-carrito { margin: 0; font-size: .8125rem; }
-.aviso-carrito:not(:empty) { margin-top: var(--e4); padding: var(--e3) var(--e4); border: 1px dashed var(--borde-campo); }
+.aviso-carrito:not(:empty) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e1) var(--e3); margin-top: var(--e4); padding: var(--e3) var(--e4); border: 1px solid currentColor; }
+.aviso-ok { color: var(--ok); }
+.aviso-error { color: var(--error); }
+.icono-aviso { font-weight: 700; }
+.acciones-aviso { display: flex; flex-wrap: wrap; gap: 0 var(--e2); width: 100%; color: var(--texto); }
+.acciones-aviso a { display: inline-block; padding: var(--e1) 0; font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); }
 .ficha-descripcion { margin-top: var(--e7); padding-top: var(--e4); border-top: 1px solid var(--borde); }
 
 /* ---------- Móvil (RNF-37 · I-08) ---------- */

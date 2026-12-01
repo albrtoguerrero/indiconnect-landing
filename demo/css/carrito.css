@@ -1,0 +1,78 @@
+/* Carrito (UI1 · W-A2-2 / W-A2-5). Piezas del bloque A2 sobre los tokens de estilos.css
+   (docs/diseno/guia-diseno.md). RNF-37 / RNF-50: dos columnas en escritorio, una en móvil. */
+
+.nota-carrito { margin: var(--e2) 0 var(--e6); color: var(--texto-suave); font-size: .8125rem; }
+
+/* Aviso general: línea fina, signo y texto, no solo color (RNF-48) */
+.anuncio:empty { display: none; }
+.anuncio:not(:empty) { display: flex; align-items: center; gap: var(--e3); margin-bottom: var(--e5); padding: var(--e3) var(--e4); border: 1px solid currentColor; font-size: .8125rem; }
+
+.carrito-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--e7); align-items: start; }
+.columna-bloques { display: grid; gap: var(--e7); }
+
+/* U-03 · bloque por marca */
+.bloque-marca { border-top: 1px solid var(--texto); }
+.bloque-marca h2 { margin: 0; padding: var(--e4) 0; }
+.bloque-marca .linea { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 10rem 6rem; gap: var(--e3) var(--e4); align-items: start; padding: var(--e4) 0; }
+.linea .imagen-linea, .linea .marcador-imagen { width: 5rem; height: 5rem; margin: 0; object-fit: cover; background: var(--fondo-activo); }
+.linea .marcador-imagen { padding: var(--e1); overflow: hidden; font-size: .625rem; }
+.linea-info .linea-nombre { display: inline-block; font-size: .875rem; text-decoration: none; }
+.linea-info .linea-nombre:hover { text-decoration: underline; }
+.linea-detalle { margin: 0; color: var(--texto-suave); font-size: var(--mini); }
+.linea-importe { display: flex; flex-direction: column; align-items: flex-end; gap: var(--e3); }
+.linea-importe .importe { font-size: .875rem; }
+.enlace-boton { min-height: 2rem; padding: var(--e1) 0; font: inherit; font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); color: var(--texto-suave); background: none; border: 0; border-bottom: 1px solid transparent; cursor: pointer; }
+.enlace-boton:hover { color: var(--texto); border-bottom-color: var(--texto); }
+.enlace-boton[disabled] { cursor: wait; opacity: .65; }
+
+/* U-04 · selector de cantidad */
+.cantidad label { margin-bottom: var(--e1); }
+.cantidad-controles { display: flex; align-items: stretch; }
+.cantidad input { width: 3rem; min-height: 2.5rem; padding: 0; font-size: .875rem; text-align: center; font-variant-numeric: tabular-nums; border: 1px solid var(--borde-campo); border-left: 0; border-right: 0; }
+.cantidad input:focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; box-shadow: none; }
+.cantidad input[aria-invalid="true"] { border: 1px solid var(--error); box-shadow: none; }
+.boton-cantidad { width: 2.5rem; height: 2.5rem; padding: 0; font: inherit; font-size: 1rem; color: var(--texto); background: var(--fondo); border: 1px solid var(--borde-campo); cursor: pointer; }
+.boton-cantidad:hover:not(:disabled) { color: var(--fondo); background: var(--texto); border-color: var(--texto); }
+.boton-cantidad:disabled { color: var(--texto-suave); background: var(--fondo-activo); cursor: not-allowed; }
+.error-cantidad { margin: var(--e2) 0 0; color: var(--error); font-size: var(--mini); }
+.error-cantidad:empty { display: none; }
+
+.bloque-totales { margin: 0; padding-top: var(--e3); border-top: 1px solid var(--borde); }
+.bloque-totales div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e4); padding: var(--e1) 0; }
+.bloque-totales dt { color: var(--texto-suave); font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); }
+.bloque-totales dd { margin: 0; font-size: .875rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* U-07 · resumen y U-08 · condiciones */
+.columna-resumen { display: grid; gap: var(--e7); }
+.panel-resumen, .panel-condiciones { border-top: 1px solid var(--texto); padding-top: var(--e4); }
+.panel-resumen h2, .panel-condiciones h2 { margin: 0; }
+.nota-pago { margin: var(--e3) 0 0; color: var(--texto-suave); font-size: var(--mini); }
+.aviso-total { margin: 0 0 var(--e4); padding: var(--e3) var(--e4); color: var(--aviso); border: 1px solid currentColor; font-size: .8125rem; }
+.panel-resumen .ir-pagar { width: 100%; }
+.panel-condiciones ul { list-style: none; margin: var(--e3) 0 0; padding: 0; }
+.panel-condiciones li { padding: var(--e3) 0; border-bottom: 1px solid var(--borde); color: var(--texto-suave); font-size: .8125rem; }
+.panel-condiciones strong { display: block; color: var(--texto); font-size: var(--mini); font-weight: 400; text-transform: uppercase; letter-spacing: var(--espaciado); }
+.sin-condiciones { color: var(--aviso); }
+
+/* U-09 · vaciar con confirmación */
+.zona-vaciar { display: grid; gap: var(--e3); }
+.confirmar-vaciar { padding: var(--e4); border: 1px solid var(--error); }
+.confirmar-vaciar p { margin: 0 0 var(--e3); color: var(--error); font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); }
+.confirmar-vaciar .boton { flex: 1; }
+.boton.boton-peligro { background: var(--error); border-color: var(--error); }
+.boton.boton-peligro:hover { color: var(--error); background: var(--fondo); }
+
+.carrito-vacio, .checkout-vacio { margin-top: var(--e6); }
+.checkout h1 { margin-bottom: var(--e6); }
+
+/* Móvil · I-07: una columna, resumen después de los bloques, botones a todo el ancho */
+@media (max-width: 860px) {
+  .carrito-cuerpo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .bloque-marca .linea { grid-template-columns: 4.5rem minmax(0, 1fr); }
+  .linea .imagen-linea, .linea .marcador-imagen { width: 4.5rem; height: 4.5rem; }
+  .cantidad, .linea-importe { grid-column: 1 / -1; }
+  .linea-importe { flex-direction: row-reverse; justify-content: space-between; align-items: center; }
+  .zona-vaciar .boton { width: 100%; }
+}
