@@ -370,6 +370,25 @@
           "en": "A3·E-04 · empty or mistyped email: «Escribe un correo electrónico válido.» (enter a valid email address), with no format example."
         }
       ]
+    },
+    {
+      "id": "CR-10",
+      "date": "2026-12-01",
+      "who": "Mikel Moriel",
+      "es": {
+        "title": "Aprobación de CR-08 y CR-09 por el Product Owner",
+        "reqs": "CR-08 (E-02 · RF-73 a RF-76) · CR-09 (A3·E-04 · RF-37, RF-46)",
+        "before": "El texto del error de correo en el login (CR-08) y en el pago (CR-09) estaba pendiente de que lo aprobara el Product Owner.",
+        "after": "Aprobados los dos por el Product Owner. El texto y las reglas no cambian.",
+        "why": "Los dos cambios modificaban mensajes literales ya definidos y necesitaban su visto bueno."
+      },
+      "en": {
+        "title": "Product Owner approval of CR-08 and CR-09",
+        "reqs": "CR-08 (E-02 · RF-73 to RF-76) · CR-09 (A3·E-04 · RF-37, RF-46)",
+        "before": "The email error text at sign-in (CR-08) and at checkout (CR-09) was waiting for the Product Owner's approval.",
+        "after": "Both approved by the Product Owner. The text and the rules do not change.",
+        "why": "Both changes altered literal messages already defined and needed that approval."
+      }
     }
   ]
 }

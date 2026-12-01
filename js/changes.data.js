@@ -98,6 +98,16 @@
     "after": "«Escribe un correo electrónico válido.», el mismo texto que en el login, tanto en la pantalla como en el servidor. Las reglas de formato no cambian.",
     "why": "El ejemplo ya se había quitado del login porque daba a entender que el correo debía seguir un nombre concreto; las dos pantallas deben decir lo mismo.",
     "note": "Cambia el mensaje literal A3·E-04 definido para el pago; pendiente de que lo apruebe el PO."
+   },
+   {
+    "id": "CR-10",
+    "date": "2026-12-01",
+    "who": "Mikel Moriel",
+    "title": "Aprobación de CR-08 y CR-09 por el Product Owner",
+    "reqs": "CR-08 (E-02 · RF-73 a RF-76) · CR-09 (A3·E-04 · RF-37, RF-46)",
+    "before": "El texto del error de correo en el login (CR-08) y en el pago (CR-09) estaba pendiente de que lo aprobara el Product Owner.",
+    "after": "Aprobados los dos por el Product Owner. El texto y las reglas no cambian.",
+    "why": "Los dos cambios modificaban mensajes literales ya definidos y necesitaban su visto bueno."
    }
   ],
   "requirements": [
@@ -542,6 +552,16 @@
     "after": "The same generic message as at sign-in, asking for a valid email address, both on screen and on the server. The format rules do not change.",
     "why": "The example had already been removed from sign-in because it suggested the address had to follow a particular name; both screens should say the same.",
     "note": "It changes the literal A3·E-04 message defined for the checkout; pending PO approval."
+   },
+   {
+    "id": "CR-10",
+    "date": "2026-12-01",
+    "who": "Mikel Moriel",
+    "title": "Product Owner approval of CR-08 and CR-09",
+    "reqs": "CR-08 (E-02 · RF-73 to RF-76) · CR-09 (A3·E-04 · RF-37, RF-46)",
+    "before": "The email error text at sign-in (CR-08) and at checkout (CR-09) was waiting for the Product Owner's approval.",
+    "after": "Both approved by the Product Owner. The text and the rules do not change.",
+    "why": "Both changes altered literal messages already defined and needed that approval."
    }
   ],
   "requirements": [
