@@ -310,7 +310,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 1 de diciembre, la rama principal de la aplicación reúne cuentas (A5), datos de prueba (A7, en parte), catálogo (A1, Fase 1) y carrito (A2, Fase 1), con 140 pruebas automáticas superadas. Quedan pendientes la revisión de las pantallas por otro miembro y las pruebas de aceptación."
+        note: "A 1 de diciembre, la rama principal de la aplicación reúne cuentas (A5), datos de prueba (A7, en parte), catálogo (A1, Fase 1), carrito (A2, Fase 1) y pago simulado (A3, Fase 1), con 176 pruebas automáticas superadas. Quedan pendientes la revisión de las pantallas por otro miembro y las pruebas de aceptación."
       },
       {
         name: "Sprint 5",
@@ -1685,6 +1685,12 @@ window.CONTENT = {
         title: "El carrito unificado se incorpora a la aplicación",
         what: "Se incorporó a la rama principal de la aplicación el carrito de la Fase 1 (A2: RF-19 a RF-23 y RF-28 a RF-32): un único carrito para productos de varias marcas, sin necesidad de iniciar sesión, agrupado por marca con subtotal, envío, plazo, condiciones y total. Mikel Moriel desarrolló el servidor y las primeras pantallas; Alberto Guerrero las adaptó al estilo minimalista, añadió el contador a todos los menús y corrigió el foco del teclado y los datos atrasados al volver con «Atrás». Pasan las 140 pruebas automáticas. La pantalla de pago es provisional y la demo pública ya incluye el carrito, simulado en el navegador.",
         why: "El carrito común para varias marcas es la base del proyecto y el paso previo al pago y a la división en subpedidos. Antes de darlo por verificado faltan la revisión por otro miembro, las pruebas de aceptación, las pruebas con lector de pantalla y otros navegadores, y que el Product Owner confirme las decisiones provisionales: máximo de 10 unidades por línea, contador como suma de cantidades, un coste de envío por marca y algunos textos."
+      },
+      {
+        date: "2026-12-01", who: "Alberto Guerrero",
+        title: "El pago simulado se incorpora a la aplicación",
+        what: "Se incorporó a la rama principal de la aplicación el pago de la Fase 1 (A3: RF-36 a RF-38, RF-40 a RF-42 y RF-44 a RF-46): contacto y dirección de prueba, revisión por marcas con envíos y total, el grupo como vendedor y un pago simulado que se puede hacer fallar en la demostración. Mikel Moriel desarrolló el servidor y las primeras pantallas; Alberto Guerrero las adaptó al estilo minimalista y corrigió los datos atrasados al volver con «Atrás» y un aviso de rechazo que no desaparecía. Pasan las 176 pruebas automáticas y la demo pública ya incluye el pago, simulado en el navegador. Todavía no se crea el pedido (A4).",
+        why: "Permite recorrer la compra desde el catálogo hasta el pago autorizado. Faltan la revisión por otro miembro, las pruebas de aceptación y las pruebas con lector de pantalla y otros navegadores. Quedan además dos puntos del servidor: si el carrito cambia en otra pestaña, se paga el importe nuevo sin avisar, y un carrito ya pagado no puede volver a pagarse hasta que exista el bloque de pedidos. El Product Owner debe confirmar las decisiones provisionales, como el país fijo y los códigos postales admitidos."
       }
     ]
   },
