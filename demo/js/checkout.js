@@ -44,7 +44,7 @@ function irA(paso) {
 const CORREO = /^[^@\s]+@[^@\s]+\.[^@\s]+$/; // mismo criterio que el validador del login
 const REGLAS = {
   nombre: (v) => (!v ? 'Escribe tu nombre.' : v.length > 100 ? 'Escribe un nombre de 100 caracteres como máximo.' : ''),
-  correo: (v) => (!v || v.length > 254 || !CORREO.test(v) ? 'Escribe un correo con formato nombre@dominio.' : ''),
+  correo: (v) => (!v || v.length > 254 || !CORREO.test(v) ? 'Escribe un correo electrónico válido.' : ''),
   calle: (v) => (!v ? 'Escribe la calle y el número.' : v.length > 120 ? 'Escribe una calle de 120 caracteres como máximo.' : ''),
   ciudad: (v) => (!v ? 'Escribe la ciudad.' : v.length > 120 ? 'Escribe una ciudad de 120 caracteres como máximo.' : ''),
   codigoPostal: (v) => (/^\d{5}$/.test(v) && Number(v) >= 1000 && Number(v) <= 52999 ? '' : 'Escribe un código postal válido.'),

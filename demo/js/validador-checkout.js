@@ -10,7 +10,7 @@ export const ORDEN_CAMPOS = ['nombre', 'correo', 'calle', 'ciudad', 'codigoPosta
 
 const MENSAJES = {
   nombre: { falta: 'Escribe tu nombre.', largo: `Escribe un nombre de ${LIMITES.nombre} caracteres como máximo.` },
-  correo: { falta: 'Escribe un correo con formato nombre@dominio.', formato: 'Escribe un correo con formato nombre@dominio.' },
+  correo: { falta: 'Escribe un correo electrónico válido.', formato: 'Escribe un correo electrónico válido.' },
   calle: { falta: 'Escribe la calle y el número.', largo: `Escribe una calle de ${LIMITES.calle} caracteres como máximo.` },
   ciudad: { falta: 'Escribe la ciudad.', largo: `Escribe una ciudad de ${LIMITES.ciudad} caracteres como máximo.` },
   codigoPostal: { falta: 'Escribe un código postal válido.', formato: 'Escribe un código postal válido.' },
