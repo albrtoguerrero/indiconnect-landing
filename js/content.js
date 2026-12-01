@@ -431,7 +431,7 @@ window.CONTENT = {
   changes: {
     "title": "Requisitos modificados",
     "status": "En revisión",
-    "intro": "Cambios sobre los requisitos de la cuenta del cliente (bloque A5), respecto al documento «Login: requisitos definidos» del 20 de noviembre y a la primera versión programada, y del pago (bloque A3). Cada uno indica qué había, qué hay ahora y por qué. Están integrados en la rama principal de la aplicación. El Product Owner ha aprobado CR-01, CR-06, CR-08 y CR-09; la aprobación de los demás no consta todavía y falta la revisión del equipo.",
+    "intro": "Cambios sobre los requisitos de la cuenta del cliente (bloque A5), respecto al documento «Login: requisitos definidos» del 20 de noviembre y a la primera versión programada, y del pago (bloque A3). Cada uno indica qué había, qué hay ahora y por qué. Están integrados en la rama principal de la aplicación. El Product Owner ha aprobado los cambios CR-01 a CR-09; falta la revisión del equipo.",
     "versioned": {
       "title": "Versiones por requisito",
       "hint": "Pulse un requisito para ver su historial. La v1 es el texto original (en RF-73 a RF-76, el documento «Login: requisitos definidos» del 20 de noviembre); en las siguientes se destaca lo nuevo o cambiado. Cada versión se puede descargar en Word. Un cambio posterior añade otra versión sin borrar las anteriores.",

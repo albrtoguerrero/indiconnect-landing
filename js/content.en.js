@@ -436,7 +436,7 @@ window.CONTENT_EN = {
   changes: {
     "title": "Modified requirements",
     "status": "En revisión",
-    "intro": "Changes to the requirements of the customer account (block A5), compared with the «Login: defined requirements» document of 20 November and with the first coded version, and of the checkout (block A3). Each one states what there was, what there is now and why. They are in the main branch of the application. The Product Owner has approved CR-01, CR-06, CR-08 and CR-09; approval of the others is not yet on record and team review is still missing.",
+    "intro": "Changes to the requirements of the customer account (block A5), compared with the «Login: defined requirements» document of 20 November and with the first coded version, and of the checkout (block A3). Each one states what there was, what there is now and why. They are in the main branch of the application. The Product Owner has approved changes CR-01 to CR-09; team review is still missing.",
     "versioned": {
       "title": "Versions by requirement",
       "hint": "Open a requirement to see its history. v1 is the original text (for RF-73 to RF-76, the «Login: defined requirements» document of 20 November, translated from Spanish); later versions highlight what is new or changed. Each version can be downloaded as a Word file. A further change adds another version without removing earlier ones.",

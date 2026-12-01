@@ -118,6 +118,16 @@
     "before": "La longitud de la contraseña (CR-01) y los textos nuevos de los formularios (CR-06) estaban pendientes de que los aprobara el Product Owner.",
     "after": "Aprobados los dos por el Product Owner: contraseña de 8 a 64 caracteres y textos de los formularios. Nada cambia respecto a lo registrado.",
     "why": "El mínimo de 8 caracteres y los textos nuevos eran provisionales y necesitaban su visto bueno."
+   },
+   {
+    "id": "CR-12",
+    "date": "2026-12-01",
+    "who": "Mikel Moriel",
+    "title": "Aprobación de CR-02 a CR-05 y CR-07 por el Product Owner",
+    "reqs": "CR-02 a CR-05 · CR-07",
+    "before": "No constaba la aprobación del Product Owner del formato del correo (CR-02), la entrada no válida al iniciar sesión (CR-03), el cierre de sesión (CR-04), la redirección tras iniciar sesión (CR-05) ni el diseño de las pantallas (CR-07).",
+    "after": "Aprobados los cinco por el Product Owner. Nada cambia respecto a lo registrado.",
+    "why": "Eran los cambios que quedaban sin aprobación: con ellos están aprobados todos, de CR-01 a CR-09."
    }
   ],
   "requirements": [
@@ -582,6 +592,16 @@
     "before": "The password length (CR-01) and the new form texts (CR-06) were waiting for the Product Owner's approval.",
     "after": "Both approved by the Product Owner: password of 8 to 64 characters and the form texts. Nothing changes from what was recorded.",
     "why": "The 8-character minimum and the new texts were provisional and needed that approval."
+   },
+   {
+    "id": "CR-12",
+    "date": "2026-12-01",
+    "who": "Mikel Moriel",
+    "title": "Product Owner approval of CR-02 to CR-05 and CR-07",
+    "reqs": "CR-02 to CR-05 · CR-07",
+    "before": "There was no Product Owner approval on record for the email format (CR-02), invalid input at sign-in (CR-03), sign-out (CR-04), redirection after sign-in (CR-05) or the screen design (CR-07).",
+    "after": "All five approved by the Product Owner. Nothing changes from what was recorded.",
+    "why": "These were the changes still without approval: with them, all of CR-01 to CR-09 are approved."
    }
   ],
   "requirements": [
