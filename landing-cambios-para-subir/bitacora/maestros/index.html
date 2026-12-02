@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Prompts maestros que el equipo pasó a Claude Code para programar IndiConnect, con las estadísticas de cada uno. Proyecto académico ficticio.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <title>Prompts maestros · IndiConnect</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../bitacora.css">
+  <link rel="stylesheet" href="maestros.css">
+  <script src="../../js/lang.js"></script>
+  <script src="maestros.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" id="pm-skip">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../"><span class="brand-dot" aria-hidden="true"></span><span>IndiConnect</span></a>
+      <a class="log-back" href="../" id="pm-back">Volver a la bitácora</a>
+      <button type="button" class="theme-toggle lang-toggle" id="lang-toggle">English</button>
+      <button type="button" class="theme-toggle" id="theme-toggle">Modo oscuro</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="part--log">
+      <div class="container">
+        <p class="eyebrow" id="pm-eyebrow">Registro de trabajo</p>
+        <h1 class="log-h1" id="pm-title">Prompts maestros</h1>
+        <p class="lead" id="pm-intro"></p>
+        <dl class="log-stats" id="pm-stats"></dl>
+        <div class="log-tools">
+          <label class="sr-only" for="pm-q" id="pm-qlabel">Buscar</label>
+          <input type="search" id="pm-q" autocomplete="off">
+        </div>
+        <div class="log-filters">
+          <div class="log-chips" id="pm-phases" role="group" aria-label="Fase"></div>
+        </div>
+        <p class="log-count" id="pm-count" aria-live="polite"></p>
+        <div id="pm-list" class="log-list"></div>
+        <p class="log-note" id="pm-note"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="legal" id="pm-legal">Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real. Equipo: Alberto Guerrero, Lucía Guerra y Mikel Moriel.</p>
+    </div>
+  </footer>
+</body>
+</html>
