@@ -64,3 +64,14 @@ git pull --rebase && git push
 ```
 
 `index.json` lo regenera cada persona al guardar; si hay conflicto, basta con ejecutar `status` y volver a guardarlo.
+
+## Con el Optimizador de Claude Code (registro y publicación automáticos)
+
+El Optimizador de Claude Code (de Mikel) hace lo mismo que estos hooks y además añade a cada prompt sus **estadísticas**:
+tokens del prompt (estimados) y tokens del turno (medidos en la transcripción), modelo, duración y herramientas usadas.
+Usa el mismo almacén privado y el mismo formato, así que se puede usar a la vez que `prompt_log.py` sin duplicar nada.
+Al cerrar cada sesión publica solo (commit y push de `bitacora/data/<autor>.json` e `index.json`).
+Se configura en su panel, sección «Bitácora» (ver `docs/BITACORA.md` del optimizador).
+
+La bitácora muestra esas estadísticas en cada prompt, y la página [Prompts maestros](../../bitacora/maestros/) recoge los
+prompts largos que se pasaron a Claude Code para programar la aplicación, con las suyas.

@@ -898,7 +898,9 @@
         })));
       }
       if (a.logLink) {
-        c.appendChild(el("p", {}, [el("a", { "class": "btn btn--ghost", href: a.logLink.href, text: a.logLink.label })]));
+        var links = [el("a", { "class": "btn btn--ghost", href: a.logLink.href, text: a.logLink.label })];
+        if (a.masterLink) { links.push(document.createTextNode(" ")); links.push(el("a", { "class": "btn btn--ghost", href: a.masterLink.href, text: a.masterLink.label })); }
+        c.appendChild(el("p", {}, links));
       }
     });
   }

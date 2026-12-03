@@ -17,7 +17,7 @@
       actsOf: "Instrucciones emitidas ({n})", cmd: "Detalle", untagged: "Sin entregable",
       openDoc: "Ver el entregable", share: "Copiar enlace a esta vista", copied: "Enlace copiado",
       note: "Registro generado automáticamente. Se eliminan correos y claves, y los textos largos se abrevian.",
-      err: "No se ha podido cargar la bitácora.", back: "Volver a la documentación", skip: "Saltar al contenido", langBtn: "English", langAria: "Cambiar el idioma a inglés", toDark: "Modo oscuro", toLight: "Modo claro", themeAria: "Tema", legal: "Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real. Equipo: Alberto Guerrero, Lucía Guerra y Mikel Moriel.", docTitle: "Bitácora de prompts · IndiConnect", min: "{n} min", h: "{n} h", d: "{n} d", s: "{n} s"
+      err: "No se ha podido cargar la bitácora.", back: "Volver a la documentación", skip: "Saltar al contenido", langBtn: "English", langAria: "Cambiar el idioma a inglés", toDark: "Modo oscuro", toLight: "Modo claro", themeAria: "Tema", legal: "Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real. Equipo: Alberto Guerrero, Lucía Guerra y Mikel Moriel.", docTitle: "Bitácora de prompts · IndiConnect", ptok: "≈ {n} tokens del prompt", turn: "turno: {n} tokens medidos", model: "modelo {m}", dur: "duró {d}", tools: "herramientas: {n}", measured: "Tokens medidos", min: "{n} min", h: "{n} h", d: "{n} d", s: "{n} s"
     },
     en: {
       eyebrow: "Work record", title: "Prompt log",
@@ -32,7 +32,7 @@
       actsOf: "Instructions issued ({n})", cmd: "Details", untagged: "No deliverable",
       openDoc: "Open the deliverable", share: "Copy link to this view", copied: "Link copied",
       note: "Automatically generated record. Emails and keys are removed, and long texts are shortened.",
-      err: "The log could not be loaded.", back: "Back to the documentation", skip: "Skip to content", langBtn: "Español", langAria: "Switch language to Spanish", toDark: "Dark mode", toLight: "Light mode", themeAria: "Theme", legal: "Fictional academic project, not affiliated with Inditex or any other real company or brand. Team: Alberto Guerrero, Lucía Guerra and Mikel Moriel.", docTitle: "Prompt log · IndiConnect", min: "{n} min", h: "{n} h", d: "{n} d", s: "{n} s"
+      err: "The log could not be loaded.", back: "Back to the documentation", skip: "Skip to content", langBtn: "Español", langAria: "Switch language to Spanish", toDark: "Dark mode", toLight: "Light mode", themeAria: "Theme", legal: "Fictional academic project, not affiliated with Inditex or any other real company or brand. Team: Alberto Guerrero, Lucía Guerra and Mikel Moriel.", docTitle: "Prompt log · IndiConnect", ptok: "≈ {n} prompt tokens", turn: "turn: {n} measured tokens", model: "model {m}", dur: "took {d}", tools: "tools: {n}", measured: "Measured tokens", min: "{n} min", h: "{n} h", d: "{n} d", s: "{n} s"
     }
   };
 
@@ -96,15 +96,16 @@
   }
 
   function renderStats(list) {
-    var words = 0, days = {}, acts = 0, who = {};
+    var words = 0, days = {}, acts = 0, who = {}, meas = 0;
     list.forEach(function (e) {
       words += e.words; days[dayKey(e.ts)] = 1; who[e.author] = 1;
+      if (e.stats && e.stats.turn) { meas += e.stats.turn.total || 0; }
       acts += (actions[e.author + "|" + e.n] || []).length;
     });
     var dl = $("lg-stats");
     dl.textContent = "";
     [[t("total"), list.length], [t("acts"), acts.toLocaleString(loc())], [t("authors"), Object.keys(who).length],
-      [t("days"), Object.keys(days).length], [t("words"), words.toLocaleString(loc())]].forEach(function (r) {
+      [t("days"), Object.keys(days).length], [t("words"), words.toLocaleString(loc())]].concat(meas ? [[t("measured"), meas.toLocaleString(loc())]] : []).forEach(function (r) {
       var d = node("div");
       d.appendChild(node("dt", "", r[0]));
       d.appendChild(node("dd", "", String(r[1])));
@@ -165,6 +166,20 @@
     return box;
   }
 
+  /* Estadísticas que añade el Optimizador de Claude Code (si el prompt las tiene) */
+  function statsText(st) {
+    if (!st) { return []; }
+    var out = [], n = function (v) { return Number(v).toLocaleString(loc()); };
+    if (st.promptTokens) { out.push(t("ptok", { n: n(st.promptTokens) })); }
+    if (st.turn && st.turn.total) {
+      out.push(t("turn", { n: n(st.turn.total) }));
+      if (st.turn.model) { out.push(t("model", { m: st.turn.model })); }
+      if (st.turn.ms) { out.push(t("dur", { d: gapText(Math.max(1, Math.round(st.turn.ms / 1000))) })); }
+      if (st.turn.tools) { out.push(t("tools", { n: st.turn.tools })); }
+    }
+    return out;
+  }
+
   function renderList(items) {
     var list = $("lg-list"), last = "";
     list.textContent = "";
@@ -202,6 +217,7 @@
       });
       [t("chars", { n: e.chars }), t("wordsN", { n: e.words }), t("session", { s: e.session })]
         .concat(e.mode ? [t("mode", { m: e.mode })] : [])
+        .concat(statsText(e.stats))
         .forEach(function (m) { meta.appendChild(node("span", "", m)); });
       card.appendChild(meta);
       if (e.truncated) { card.appendChild(node("p", "log-note", t("cut", { p: 700, n: e.chars }))); }
@@ -212,10 +228,10 @@
   }
 
   function csv() {
-    var rows = [["author", "n", "utc", "madrid", "deliverables", "chars", "words", "gap_seconds", "session", "mode", "instructions", "text"]];
+    var rows = [["author", "n", "utc", "madrid", "deliverables", "chars", "words", "gap_seconds", "session", "mode", "instructions", "prompt_tokens_est", "turn_tokens_measured", "model", "text"]];
     visible().forEach(function (e) {
       rows.push([e.author, e.n, e.ts, new Intl.DateTimeFormat("sv-SE", { timeZone: TZ, dateStyle: "short", timeStyle: "medium" }).format(new Date(e.ts)),
-        (e.topics || []).join(" "), e.chars, e.words, e.gap, e.session, e.mode, e.actions || 0, e.text]);
+        (e.topics || []).join(" "), e.chars, e.words, e.gap, e.session, e.mode, e.actions || 0, (e.stats && e.stats.promptTokens) || "", (e.stats && e.stats.turn && e.stats.turn.total) || "", (e.stats && e.stats.turn && e.stats.turn.model) || "", e.text]);
     });
     var body = rows.map(function (r) {
       return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
