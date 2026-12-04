@@ -1744,6 +1744,14 @@ window.CONTENT = {
       { title: "Autoría y decisiones", text: "El equipo firma y responde de todo lo que entrega: commits y documentos no se atribuyen a la herramienta. Las decisiones de diseño las toma el equipo; la IA propone y redacta." },
       { title: "Revisión cruzada y trazabilidad", text: "Los tres miembros revisan lo generado (R-06, RNF-65), y la bitácora de prompts permite auditar qué se pidió y qué se adoptó." }
     ],
+    master: {
+      title: "Prompts maestros",
+      intro: "Son los prompts completos con los que se programó cada bloque, con su contexto: requisitos, reglas, mensajes y criterios. Hay {used} usados y {alt} versiones alternativas que no se ejecutaron.",
+      show: "Ver la lista de los {n} prompts",
+      caption: "Prompts maestros, en el orden de la bitácora",
+      headers: ["Prompt", "Bloque", "Fase", "Estado"],
+      used: "Usado", alt: "Alternativa", error: "No se ha podido cargar la lista."
+    },
     logLink: { label: "Ver la bitácora de prompts", href: "bitacora/" },
     masterLink: { label: "Ver los prompts maestros", href: "bitacora/maestros/" }
   }

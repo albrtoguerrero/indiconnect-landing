@@ -1749,6 +1749,14 @@ window.CONTENT_EN = {
       { title: "Authorship and decisions", text: "The team signs and answers for everything it delivers: commits and documents are not attributed to the tool. Design decisions are made by the team; the AI proposes and drafts." },
       { title: "Cross-review and traceability", text: "The three members review what is generated (R-06, RNF-65), and the prompt log makes it possible to audit what was asked and what was adopted." }
     ],
+    master: {
+      title: "Master prompts",
+      intro: "The full prompts used to code each block, with their context: requirements, rules, messages and criteria. There are {used} used ones and {alt} alternative versions that were not run.",
+      show: "See the list of {n} prompts",
+      caption: "Master prompts, in log order (titles in Spanish)",
+      headers: ["Prompt", "Block", "Phase", "Status"],
+      used: "Used", alt: "Alternative", error: "The list could not be loaded."
+    },
     logLink: { label: "See the prompt log", href: "bitacora/" },
     masterLink: { label: "See the master prompts", href: "bitacora/maestros/" }
   }

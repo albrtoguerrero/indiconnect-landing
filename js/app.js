@@ -869,6 +869,24 @@
     });
   }
 
+  // Resumen de los prompts maestros; la lista sale del mismo fichero que usa su página.
+  function masterSummary(m) {
+    var box = el("div", {}, [subTitle(m.title)]);
+    fetch("bitacora/maestros/maestros.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+      .then(function (d) {
+        box.appendChild(el("p", { "class": "lead", text: m.intro.replace("{used}", d.totals.prompts).replace("{alt}", d.totals.alternatives) }));
+        box.appendChild(el("details", { "class": "subnote" }, [
+          el("summary", { text: m.show.replace("{n}", d.prompts.length) }),
+          textTable({ caption: m.caption, headers: m.headers, rows: d.prompts.map(function (p) {
+            return [p.title, p.block, p.phase, p.status === "usado" ? m.used : m.alt];
+          }) })
+        ]));
+      })
+      .catch(function () { box.appendChild(el("p", { "class": "note", text: m.error })); });
+    return box;
+  }
+
   function renderAiUse() {
     fill("uso-ia", function (c, hid) {
       var a = C.aiUse;
@@ -897,6 +915,7 @@
           ]);
         })));
       }
+      if (a.master) { c.appendChild(masterSummary(a.master)); }
       if (a.logLink) {
         var links = [el("a", { "class": "btn btn--ghost", href: a.logLink.href, text: a.logLink.label })];
         if (a.masterLink) { links.push(document.createTextNode(" ")); links.push(el("a", { "class": "btn btn--ghost", href: a.masterLink.href, text: a.masterLink.label })); }
