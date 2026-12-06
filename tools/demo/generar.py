@@ -35,6 +35,7 @@ ESTILOS = ['css/estilos.css', 'css/catalogo.css', 'css/carrito.css', 'css/checko
 
 # Lógica del servidor que carrito-demo.js y checkout-demo.js imitan a mano. Si cambia, hay que revisar la demo.
 # fichero de la aplicación → huella de Git con la que se escribió la imitación
+SEMILLA = 'v1'  # versión de la semilla de la app con la que se carga la API (opción --semilla)
 IMITADOS = {
     'src/carrito/api/rutas.js': '4f486f9f1bfec9cbbbdfb8bef147f2f4c59aa757',
     'src/carrito/dominio/servicioCarrito.js': '54ef98eb0e28ad9fe0f352305db0cb002adb45dc',
@@ -421,13 +422,13 @@ def comprobar_imitados(app):
 def datos_del_carrito(app, fichas):
     """Stock y condiciones de la semilla, solo de lo que se ve en el catálogo."""
     def semilla(nombre):
-        return json.loads(fuente(app, f'datos/semilla/v1/{nombre}.json'))
+        return json.loads(fuente(app, f'datos/semilla/{SEMILLA}/{nombre}.json'))
 
     visibles = {v['id'] for f in fichas.values() for v in f['variantes']}
     marcas = {f['marca']['id'] for f in fichas.values()}
     stock = {v['id']: v['stock'] for v in semilla('variantes') if v['id'] in visibles}
     if visibles - stock.keys():
-        fallar('La API devuelve variantes que no están en la semilla v1: no se conoce su stock.')
+        fallar(f'La API devuelve variantes que no están en la semilla {SEMILLA}: no se conoce su stock.')
     campos = ['marca_id', 'coste_envio', 'plazo_dias_min', 'plazo_dias_max', 'politica_devolucion']
     condiciones = [{c: fila[c] for c in campos} for fila in semilla('condiciones-marca') if fila['marca_id'] in marcas]
     maximo = re.findall(r"entero\('CARRITO_MAX_POR_LINEA', (\d+)\)", fuente(app, 'src/config/index.js'))
@@ -446,14 +447,14 @@ def datos_del_carrito(app, fichas):
 def datos_del_checkout(app, fichas):
     """Métodos de envío de las marcas visibles y condiciones de compra vigentes, de la semilla."""
     def semilla(nombre):
-        return json.loads(fuente(app, f'datos/semilla/v1/{nombre}.json'))
+        return json.loads(fuente(app, f'datos/semilla/{SEMILLA}/{nombre}.json'))
 
     marcas = {f['marca']['id'] for f in fichas.values()}
     campos = ['id', 'marca_id', 'nombre', 'coste', 'plazo_dias_min', 'plazo_dias_max']
     envios = [{c: fila[c] for c in campos} for fila in semilla('metodos-envio') if fila['marca_id'] in marcas]
     vigentes = [c for c in semilla('condiciones-compra') if c['vigente']]
     if len(vigentes) != 1:
-        fallar('La semilla v1 debe tener una sola versión vigente de las condiciones de compra.')
+        fallar(f'La semilla {SEMILLA} debe tener una sola versión vigente de las condiciones de compra.')
 
     def compacto(valor):
         return json.dumps(valor, ensure_ascii=False, separators=(',', ':'))
@@ -468,11 +469,11 @@ def datos_de_pedidos(app, fichas):
     """Porcentaje de comisión vigente de cada marca visible, de la semilla (ilustrativo, hipótesis N-09)."""
     marcas = {f['marca']['id'] for f in fichas.values()}
     vigentes = {}
-    for c in json.loads(fuente(app, 'datos/semilla/v1/comisiones.json')):
+    for c in json.loads(fuente(app, f'datos/semilla/{SEMILLA}/comisiones.json')):
         if c['marca_id'] in marcas and (c['marca_id'] not in vigentes or c['vigente_desde'] > vigentes[c['marca_id']]['vigente_desde']):
             vigentes[c['marca_id']] = c
     if marcas - vigentes.keys():
-        fallar('Hay marcas visibles sin porcentaje de comisión en la semilla v1.')
+        fallar(f'Hay marcas visibles sin porcentaje de comisión en la semilla {SEMILLA}.')
 
     def compacto(valor):
         return json.dumps(valor, ensure_ascii=False, separators=(',', ':'))
@@ -484,11 +485,11 @@ def datos_de_pedidos(app, fichas):
 def datos_de_gestion(app):
     """Cuentas internas, contraseña de prueba y categorías de la semilla para los portales de marca y de operador."""
     def semilla(nombre):
-        return json.loads(fuente(app, f'datos/semilla/v1/{nombre}.json'))
+        return json.loads(fuente(app, f'datos/semilla/{SEMILLA}/{nombre}.json'))
 
     usuarios = [{'correo': u['correo'], 'rol': u['rol'], 'marcaId': u['marca_id']} for u in semilla('usuarios') if u['activo']]
     if not any(u['rol'] == 'operador' for u in usuarios) or not any(u['rol'] == 'marca' for u in usuarios):
-        fallar('La semilla v1 debe tener al menos un operador y una cuenta de marca.')
+        fallar(f'La semilla {SEMILLA} debe tener al menos un operador y una cuenta de marca.')
     categorias = [{'id': c['id'], 'nombre': c['nombre']} for c in semilla('categorias')]
 
     def compacto(valor):
@@ -599,9 +600,11 @@ def main():
     argumentos.add_argument('app', type=Path, help='carpeta del repositorio de la aplicación')
     argumentos.add_argument('--api', default='http://localhost:3000/api/productos', help='API del catálogo')
     argumentos.add_argument('--rama', default='origin/main', help='rama de la aplicación de la que se leen las pantallas')
+    argumentos.add_argument('--semilla', default='v1', help='versión de la semilla con la que está cargada la API (v1, v2…)')
     opciones = argumentos.parse_args()
-    global RAMA
+    global RAMA, SEMILLA
     RAMA = opciones.rama
+    SEMILLA = opciones.semilla
     app = opciones.app.resolve()
 
     imagenes = comprobar_ficheros(app)

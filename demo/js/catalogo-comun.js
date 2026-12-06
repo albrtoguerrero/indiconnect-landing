@@ -39,7 +39,7 @@ export function imagen({ ruta, texto_alternativo: alt }, clase = '', { diferida 
 // Un color que no esté aquí se muestra como botón de texto, nunca se inventa un tono.
 const TONOS = {
   'azul claro': '#a9c4de', 'azul marino': '#1f2a44', beige: '#d8c8aa', blanco: '#ffffff', caqui: '#8a8450',
-  crudo: '#efe9dc', gris: '#9a9a9a', 'marrón': '#6b4a35', mostaza: '#c9a227', negro: '#111111',
+  crudo: '#efe9dc', gris: '#9a9a9a', 'marrón': '#6b4a35', mostaza: '#c9a227', negro: '#111111', verde: '#1e6b3a', rojo: '#8e1b25', 'azul y blanco': '#3b5bdb', cuadros: '#b9a384',
   'rosa palo': '#e8c4c4', terracota: '#b5603f', 'verde salvia': '#9caf88',
 };
 export const tonoDe = (color) => TONOS[String(color).toLowerCase()] ?? null;
