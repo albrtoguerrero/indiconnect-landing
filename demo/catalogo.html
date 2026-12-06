@@ -42,6 +42,12 @@
         <div class="barra-resultados">
           <p id="contador" class="contador" role="status" aria-live="polite"></p>
           <ul id="chips" class="chips" aria-label="Filtros aplicados"></ul>
+          <div class="vista" role="group" aria-label="Productos por fila">
+            <span class="vista-titulo">Vista</span>
+            <button type="button" class="vista-boton" data-columnas="2" aria-pressed="false">2</button>
+            <button type="button" class="vista-boton" data-columnas="3" aria-pressed="false">3</button>
+            <button type="button" class="vista-boton" data-columnas="4" aria-pressed="true">4</button>
+          </div>
         </div>
         <div id="aviso" role="alert"></div>
         <div id="cargando" class="cargando" role="status" hidden>Cargando catálogo…</div>

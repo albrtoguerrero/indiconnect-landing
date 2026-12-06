@@ -30,10 +30,19 @@ export function imagen({ ruta, texto_alternativo: alt }, clase = '', { diferida 
   const marcador = () => el('div', { class: `marcador-imagen ${clase}`, role: 'img', 'aria-label': `${TEXTOS_A1['E-06']}: ${alt}` },
     el('span', { class: 'marcador-titulo' }, TEXTOS_A1['E-06']), el('span', {}, alt));
   if (!ruta) return marcador();
-  const img = el('img', { src: ruta, alt, class: clase, loading: diferida ? 'lazy' : 'eager', width: '400', height: '400' });
+  const img = el('img', { src: ruta, alt, class: clase, loading: diferida ? 'lazy' : 'eager', width: '400', height: '600' });
   img.addEventListener('error', () => img.replaceWith(marcador()), { once: true });
   return img;
 }
+
+// Tono de cada color de la semilla, solo para pintar las muestras cuadradas de la ficha.
+// Un color que no esté aquí se muestra como botón de texto, nunca se inventa un tono.
+const TONOS = {
+  'azul claro': '#a9c4de', 'azul marino': '#1f2a44', beige: '#d8c8aa', blanco: '#ffffff', caqui: '#8a8450',
+  crudo: '#efe9dc', gris: '#9a9a9a', 'marrón': '#6b4a35', mostaza: '#c9a227', negro: '#111111',
+  'rosa palo': '#e8c4c4', terracota: '#b5603f', 'verde salvia': '#9caf88',
+};
+export const tonoDe = (color) => TONOS[String(color).toLowerCase()] ?? null;
 
 // U-07: tarjeta de producto idéntica para todas las marcas (RNF-47). Toda la tarjeta enlaza a la ficha.
 export function tarjetaProducto(p) {

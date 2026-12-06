@@ -33,7 +33,7 @@ function cambiarFiltros(marcas) {
 
 // U-05: una casilla por marca con su número de productos.
 function pintarFiltroMarca(marcas, elegidas) {
-  const opciones = marcas.map((m) => {
+  const opciones = marcas.map((m, i) => {
     const id = `marca-${m.id}`;
     const casilla = el('input', { type: 'checkbox', id, value: m.id });
     casilla.checked = elegidas.includes(m.id);
@@ -42,7 +42,8 @@ function pintarFiltroMarca(marcas, elegidas) {
       cambiarFiltros(casilla.checked ? [...actuales, m.id] : actuales.filter((x) => x !== m.id));
     });
     return el('div', { class: 'opcion-filtro' }, casilla,
-      el('label', { for: id }, m.nombre, ' ', el('span', { class: 'numero' }, `(${m.productos})`)));
+      el('label', { for: id }, el('span', { class: 'orden', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')), m.nombre, ' ',
+        el('span', { class: 'numero' }, `(${m.productos})`)));
   });
   fieldsetMarca.replaceChildren(el('legend', {}, 'Marca'), ...opciones);
 }
@@ -101,6 +102,23 @@ async function cargar() {
     quitar.addEventListener('click', () => cambiarFiltros([]));
     mostrarAviso(TEXTOS_A1['E-01'], quitar);
   }
+}
+
+// Vista de 2, 3 o 4 productos por fila (se recuerda en este navegador; en móvil manda la hoja de estilos).
+const CLAVE_VISTA = 'indiconnect-vista-catalogo';
+const botonesVista = [...document.querySelectorAll('.vista-boton')];
+function fijarVista(columnas) {
+  rejilla.style.setProperty('--columnas', columnas);
+  for (const b of botonesVista) b.setAttribute('aria-pressed', String(b.dataset.columnas === String(columnas)));
+}
+let vistaGuardada = '4';
+try { vistaGuardada = localStorage.getItem(CLAVE_VISTA) ?? '4'; } catch { /* almacenamiento bloqueado: vista por defecto */ }
+fijarVista(['2', '3', '4'].includes(vistaGuardada) ? vistaGuardada : '4');
+for (const b of botonesVista) {
+  b.addEventListener('click', () => {
+    fijarVista(b.dataset.columnas);
+    try { localStorage.setItem(CLAVE_VISTA, b.dataset.columnas); } catch { /* sin almacenamiento: dura hasta recargar */ }
+  });
 }
 
 // Móvil: panel de filtros plegable.

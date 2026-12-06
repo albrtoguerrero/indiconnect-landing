@@ -1749,6 +1749,12 @@ window.CONTENT = {
         title: "Investigación de referentes y decisiones para acercar la tienda a una real",
         what: "Se estudiaron las páginas públicas de Zara, Bershka y Pull&Bear (envíos, devoluciones, pagos, estados del pedido y aspecto visual) y se hicieron maquetas del catálogo, la ficha de producto y la cesta y el pago. El Product Owner decidió mantener que no hay envío gratis, fijar la devolución a 30 días (gratis en punto de entrega) e incluir ficha ampliada, rediseño visual, estado Entregado y cancelación, favoritos y pago ampliado.",
         why: "Hacer la tienda lo más real posible. Los cambios constan en CR-33 a CR-37 y la investigación en docs/investigacion. Quedan por implementar en la aplicación y en la demo; las cifras son hipótesis de diseño."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Catálogo y ficha de producto rediseñados (CR-34 y CR-35) y demo al día",
+        what: "Se rediseñó el catálogo (rejilla fluida con vista de 2, 3 o 4 productos por fila, fotos 2:3, texto en mayúsculas finas y menú lateral numerado de marcas) y la ficha de producto (miniaturas, muestras de color cuadradas, tallas en una fila, líneas de envío y devolución y bloques plegables). La demo pública se regeneró con el nuevo diseño.",
+        why: "Acercar la tienda a una real. Solo cambia el front: no hay migraciones. Quedan fuera la etiqueta «New», el añadido rápido, el punto de entrega y los datos ampliados (medidas, composición), que necesitan cambios de API y base de datos."
       }
     ]
   },

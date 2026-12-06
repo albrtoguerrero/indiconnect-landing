@@ -1754,6 +1754,12 @@ window.CONTENT_EN = {
         title: "Research on references and decisions to bring the shop closer to a real one",
         what: "The public pages of Zara, Bershka and Pull&Bear were studied (shipping, returns, payments, order statuses and visual look) and mock-ups were made of the catalogue, the product page and the cart and checkout. The Product Owner decided to keep no free shipping, set returns at 30 days (free at a drop-off point) and include an extended product page, visual redesign, Delivered status and cancellation, favourites and extended payment.",
         why: "To make the shop as real as possible. The changes are recorded in CR-33 to CR-37 and the research in docs/investigacion. They remain to be implemented in the application and the demo; the figures are design hypotheses."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Catalogue and product page redesigned (CR-34 and CR-35) and demo up to date",
+        what: "The catalogue was redesigned (fluid grid with a 2, 3 or 4 per row view, 2:3 photos, light uppercase text and a numbered brand side menu) along with the product page (thumbnails, square colour swatches, sizes in one row, shipping and returns lines and collapsible sections). The public demo was regenerated with the new design.",
+        why: "To bring the shop closer to a real one. Only the front end changes: no migrations. The New tag, quick add, drop-off point and extended data (measurements, composition) are left out, as they need API and database changes."
       }
     ]
   },

@@ -1,6 +1,6 @@
 // W-A1-4 · UI2 · Ficha de producto (RF-10). Estados I-04 e I-05, errores E-02, E-04, E-06 y E-07.
 import { el } from './ui.js';
-import { TEXTOS_A1, formatearPrecio, pedir, imagen, tarjetaProducto, prepararCabecera } from './catalogo-comun.js';
+import { TEXTOS_A1, formatearPrecio, pedir, imagen, tarjetaProducto, prepararCabecera, tonoDe } from './catalogo-comun.js';
 import { anadirAlCarrito } from './carrito.js';
 
 prepararCabecera();
@@ -11,31 +11,39 @@ const ficha = document.getElementById('ficha');
 const relacionados = document.getElementById('relacionados');
 const id = new URLSearchParams(location.search).get('id') ?? '';
 
-// Galería con contador «1 de N» si hay varias imágenes.
+// Galería: imagen grande y miniaturas a su lado (debajo en móvil). Con varias imágenes mantiene «‹ 1 de N ›».
 function galeria(imagenes, nombre) {
-  if (!imagenes.length) return el('div', { class: 'galeria' }, imagen({ ruta: null, texto_alternativo: nombre }));
+  if (!imagenes.length) return el('div', { class: 'galeria' }, el('div', { class: 'galeria-marco' }, imagen({ ruta: null, texto_alternativo: nombre })));
   let actual = 0;
   const marco = el('div', { class: 'galeria-marco' }, imagen(imagenes[0], '', { diferida: false }));
   const contenedor = el('div', { class: 'galeria' }, marco);
   if (imagenes.length > 1) {
     const contador = el('span', { 'aria-live': 'polite' }, `1 de ${imagenes.length}`);
+    const miniaturas = imagenes.map((im, n) => {
+      const b = el('button', { type: 'button', class: 'miniatura', 'aria-label': `Ver imagen ${n + 1} de ${imagenes.length}`, 'aria-pressed': String(n === 0) },
+        imagen(im, '', { diferida: false }));
+      b.addEventListener('click', () => ir(n - actual));
+      return b;
+    });
     const ir = (paso) => {
       actual = (actual + paso + imagenes.length) % imagenes.length;
       marco.replaceChildren(imagen(imagenes[actual], '', { diferida: false }));
       contador.textContent = `${actual + 1} de ${imagenes.length}`;
+      miniaturas.forEach((m, n) => m.setAttribute('aria-pressed', String(n === actual)));
     };
     const anterior = el('button', { type: 'button', class: 'boton secundario', 'aria-label': 'Imagen anterior' }, '‹');
     const siguiente = el('button', { type: 'button', class: 'boton secundario', 'aria-label': 'Imagen siguiente' }, '›');
     anterior.addEventListener('click', () => ir(-1));
     siguiente.addEventListener('click', () => ir(1));
+    contenedor.prepend(el('div', { class: 'miniaturas' }, ...miniaturas));
     contenedor.append(el('div', { class: 'galeria-controles' }, anterior, contador, siguiente));
   }
   return contenedor;
 }
 
 // Grupo de botones de opción accesible (fieldset + legend + radios con etiqueta).
-function grupo(nombre, leyenda, opciones, alElegir) {
-  return el('fieldset', { class: 'selector' },
+function grupo(nombre, leyenda, opciones, alElegir, clase = '') {
+  return el('fieldset', { class: `selector ${clase}`.trim() },
     el('legend', {}, leyenda),
     el('div', { class: 'opciones' }, ...opciones.map((o, i) => {
       const idInput = `${nombre}-${i}`;
@@ -47,10 +55,22 @@ function grupo(nombre, leyenda, opciones, alElegir) {
     })));
 }
 
+// Muestra cuadrada del color; si no hay tono conocido, el nombre en texto.
+function muestra(c) {
+  const tono = tonoDe(c);
+  if (!tono) return el('span', { class: 'talla' }, c);
+  const m = el('span', { class: 'muestra', title: c }, el('span', { class: 'solo-lector' }, c));
+  m.style.background = tono; // por CSSOM: la política de contenido no admite estilos en línea
+  return m;
+}
+
+// Bloque plegable de la ficha (details/summary: teclado y lectores de pantalla sin código extra).
+const plegable = (titulo, ...contenido) => el('details', { class: 'plegable' }, el('summary', {}, titulo), el('div', { class: 'plegable-cuerpo' }, ...contenido));
+
 function pintar(p) {
   document.title = `${p.nombre} · IndiConnect`;
   const colores = [...new Set(p.variantes.map((v) => v.color))];
-  let color = colores.length === 1 ? colores[0] : null; // varios colores: primero se elige color
+  let color = colores[0]; // se parte del primer color: la talla se elige en un solo paso
   let elegida = null;
 
   const precio = el('p', { class: 'ficha-precio' });
@@ -78,18 +98,17 @@ function pintar(p) {
     precio.textContent = elegida ? formatearPrecio(elegida.precio) : `Desde ${formatearPrecio(p.precio_desde)}`;
     // U-13: exige una talla disponible.
     boton.disabled = !elegida?.disponible;
-    ayuda.textContent = elegida ? '' : (color ? 'Elige una talla disponible.' : 'Elige primero un color y después una talla.');
+    ayuda.textContent = elegida ? '' : 'Elige una talla disponible.';
 
     const selectores = [];
+    selectores.push(el('p', { class: 'color-actual' }, el('strong', {}, 'Color'), ` ${color}`));
     if (colores.length > 1) {
-      selectores.push(grupo('color', 'Color', colores.map((c) => ({ valor: c, contenido: [c], elegida: c === color })), (c) => {
+      selectores.push(grupo('color', 'Color', colores.map((c) => ({ valor: c, contenido: [muestra(c)], elegida: c === color })), (c) => {
         color = c;
         elegida = null;
         actualizar();
         document.querySelector('input[name="color"]:checked')?.focus();
-      }));
-    } else {
-      selectores.push(el('p', {}, el('strong', {}, 'Color: '), colores[0]));
+      }, 'selector-color'));
     }
     if (color) {
       const delColor = p.variantes.filter((v) => v.color === color);
@@ -121,9 +140,14 @@ function pintar(p) {
       ayuda,
       boton,
       el('p', { id: 'aviso-carrito', class: 'aviso-carrito', role: 'status' }),
-      el('section', { class: 'ficha-descripcion', 'aria-labelledby': 'titulo-descripcion' },
-        el('h2', { id: 'titulo-descripcion' }, 'Descripción'),
-        el('p', {}, p.descripcion))));
+      el('ul', { class: 'info-compra' },
+        el('li', {}, 'Envío a domicilio: cada marca fija su coste y plazo, que ves antes de pagar.'),
+        el('li', {}, 'Devolución en 30 días desde el envío.')),
+      el('div', { class: 'ficha-descripcion' },
+        plegable('Descripción', el('p', {}, p.descripcion)),
+        plegable('Envíos, cambios y devoluciones',
+          el('p', {}, 'Cada marca prepara y envía sus propios productos, con su coste y plazo de envío, que se muestran al tramitar el pedido.'),
+          el('p', {}, 'Dispones de 30 días desde el envío para devolver tu compra.')))));
   actualizar();
   ficha.hidden = false;
 }
@@ -133,7 +157,7 @@ async function cargarRelacionados() {
   const r = await pedir(`/api/productos/${encodeURIComponent(id)}/relacionados`);
   if (!r.ok || !r.datos?.productos?.length) return;
   relacionados.replaceChildren(
-    el('h2', { id: 'titulo-relacionados' }, 'También te puede gustar'),
+    el('h2', { id: 'titulo-relacionados' }, 'Completa tu look'),
     el('ul', { class: 'rejilla' }, ...r.datos.productos.map(tarjetaProducto)));
   relacionados.hidden = false;
 }
