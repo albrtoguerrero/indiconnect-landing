@@ -305,6 +305,18 @@
     "why": "Comentario de la exposición: poner fotos de ropa reales.",
     "note": "Se buscaron fotos de los 24 productos y solo se incorporaron las que mostraban la prenda sola, sin personas ni marcas legibles y con el color de la variante; el resto se descartó tras verlas una a una. Esto modifica la regla de que las imágenes de la semilla son sintéticas (A7·RN-02, RNF-33), por lo que necesita la aprobación del Product Owner. Autoría: Juno Cho (camiseta), TuanAnh Blue (vaquero) y personalgraphic.com (gorra), en Unsplash.",
     "status": "cambio propuesto en los comentarios de la exposición del 4 de diciembre; pendiente de aprobación del Product Owner"
+   },
+   {
+    "id": "CR-28",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Nuevos nombres de las marcas de la semilla",
+    "reqs": "RF-10",
+    "before": "Las cuatro marcas ficticias de la semilla se llamaban Aurora, Brisa, Cobalto y Duna, nombres provisionales (D-08).",
+    "after": "Se llaman Sara, PushAndBear, Tradivarus y Reska, en ese mismo orden, en el catálogo, las fichas, los pedidos de ejemplo, los textos alternativos de las imágenes y las cuentas de marca de la semilla.",
+    "why": "Petición de Alberto Guerrero tras la exposición.",
+    "note": "Los cuatro nombres recuerdan a marcas reales de Inditex. Esto roza A7·RN-02 y RNF-33 (ningún nombre ni marca reales) y el aviso del pie de la aplicación, «sin vinculación con Inditex ni con ninguna otra marca real»; por eso necesita la decisión expresa del Product Owner. La prueba automática de nombres prohibidos busca coincidencias exactas y no detecta imitaciones. Los informes históricos de la aplicación conservan los nombres antiguos.",
+    "status": "cambio pedido por Alberto Guerrero tras el 4 de diciembre; pendiente de aprobación del Product Owner"
    }
   ],
   "requirements": [
@@ -336,6 +348,18 @@
         "section": "rules",
         "cr": "CR-27",
         "text": "Las imágenes de los productos de la semilla son siluetas sintéticas, salvo las fotografías con licencia libre que se incorporen tras revisarlas (prenda sola, sin personas ni marcas legibles y con el color de la variante), que citan su autoría."
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-10_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-28",
+        "text": "Las marcas ficticias de la semilla se llaman Sara, PushAndBear, Tradivarus y Reska (pendiente de la decisión del Product Owner sobre su parecido con marcas reales)."
        }
       ]
      }
@@ -1351,6 +1375,18 @@
     "why": "Presentation feedback: use real clothing photos.",
     "note": "Photos were searched for all 24 products and only those showing the garment alone, with no people or legible brands and in the variant's colour were added; the rest were discarded after viewing them one by one. This changes the rule that seed images are synthetic (A7·RN-02, RNF-33), so it needs Product Owner approval. Credits: Juno Cho (t-shirt), TuanAnh Blue (jeans) and personalgraphic.com (cap), on Unsplash.",
     "status": "change proposed in the feedback from the 4 December presentation; pending Product Owner approval"
+   },
+   {
+    "id": "CR-28",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "New names for the seed brands",
+    "reqs": "RF-10",
+    "before": "The four fictitious seed brands were called Aurora, Brisa, Cobalto and Duna, provisional names (D-08).",
+    "after": "They are called Sara, PushAndBear, Tradivarus and Reska, in that same order, in the catalogue, the product pages, the sample orders, the image alternative texts and the seed brand accounts.",
+    "why": "Request from Alberto Guerrero after the presentation.",
+    "note": "The four names resemble real Inditex brands. This brushes against A7·RN-02 and RNF-33 (no real names or brands) and the notice in the application footer, «no link with Inditex or any other real brand», so it needs the Product Owner's explicit decision. The automated forbidden-names check looks for exact matches and does not detect imitations. The application's historical reports keep the old names.",
+    "status": "change requested by Alberto Guerrero after 4 December; pending Product Owner approval"
    }
   ],
   "requirements": [
@@ -1382,6 +1418,18 @@
         "section": "rules",
         "cr": "CR-27",
         "text": "The seed product images are synthetic silhouettes, except for freely licensed photographs added after review (garment alone, no people or legible brands, matching the variant's colour), which credit their author."
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-10_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-28",
+        "text": "The fictitious seed brands are called Sara, PushAndBear, Tradivarus and Reska (pending the Product Owner's decision on their resemblance to real brands)."
        }
       ]
      }

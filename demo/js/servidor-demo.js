@@ -36,7 +36,7 @@ const PEDIDOS = [
     "subpedidos": [
       {
         "id": "5d1e0a2b-0000-4000-8000-000000000101",
-        "marca": "Aurora",
+        "marca": "Sara",
         "importe": 3493,
         "estado": "Entregado",
         "lineas": [
@@ -72,7 +72,7 @@ const PEDIDOS = [
     "subpedidos": [
       {
         "id": "5d1e0a2b-0000-4000-8000-000000000201",
-        "marca": "Brisa",
+        "marca": "PushAndBear",
         "importe": 3499,
         "estado": "Enviado",
         "lineas": [
@@ -89,7 +89,7 @@ const PEDIDOS = [
       },
       {
         "id": "5d1e0a2b-0000-4000-8000-000000000202",
-        "marca": "Cobalto",
+        "marca": "Tradivarus",
         "importe": 3390,
         "estado": "En preparación",
         "lineas": [
@@ -125,7 +125,7 @@ const PEDIDOS = [
     "subpedidos": [
       {
         "id": "5d1e0a2b-0000-4000-8000-000000000301",
-        "marca": "Duna",
+        "marca": "Reska",
         "importe": 9885,
         "estado": "Pagado",
         "lineas": [
@@ -152,7 +152,7 @@ const PEDIDOS = [
     "subpedidos": [
       {
         "id": "5d1e0a2b-0000-4000-8000-000000000401",
-        "marca": "Aurora",
+        "marca": "Sara",
         "importe": 3995,
         "estado": "Pagado",
         "lineas": [
