@@ -5,13 +5,14 @@ import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';
 import { pedirCarrito } from './cabecera-carrito.js';
 
 prepararCabecera();
+document.getElementById('entrar-checkout').href = `login.html?destino=${encodeURIComponent(location.pathname)}`;
 
 const $ = (id) => document.getElementById(id);
 const titulo = $('titulo-pago');
 const anuncio = $('anuncio');
 const aviso = $('aviso');
 const cargando = $('cargando');
-const pasos = { contacto: $('paso-contacto'), revision: $('paso-revision'), exito: $('paso-exito') };
+const pasos = { contacto: $('paso-contacto'), envio: $('paso-envio'), revision: $('paso-revision'), exito: $('paso-exito') };
 const form = $('form-contacto');
 const resumenErrores = $('resumen-errores');
 const botonPagar = $('pagar');
@@ -22,7 +23,8 @@ const CAMPOS = ['nombre', 'correo', 'calle', 'ciudad', 'codigoPostal'];
 const ERROR_RED = 'No hemos podido conectar. Inténtalo de nuevo.';
 const RECHAZADO = 'El pago simulado ha sido rechazado. No se ha creado ningún pedido y no se ha realizado ningún cargo. Tu carrito se conserva.';
 
-const TITULOS = { contacto: 'Tramitar pedido · paso 1 de 2', revision: 'Realizar pago · paso 2 de 2', exito: 'Pedido realizado' };
+// Fase 2 (RF-39): tres pasos — contacto y entrega → envío → revisión y pago
+const TITULOS = { contacto: 'Tramitar pedido · paso 1 de 3', envio: 'Tramitar pedido · paso 2 de 3', revision: 'Realizar pago · paso 3 de 3', exito: 'Pedido realizado' };
 
 let checkout = null; // vista del servidor
 let revisionMostrada; // huella de lo que se está revisando: se envía al pagar (RF-40)
@@ -38,7 +40,6 @@ function mostrarAviso(...contenido) {
 
 function irA(paso) {
   for (const [nombre, seccion] of Object.entries(pasos)) seccion.hidden = nombre !== paso;
-  // Cabecera de cada paso (Fase 1: dos pasos; el de envío se omite)
   titulo.textContent = TITULOS[paso] ?? 'Tramitar pedido';
   document.title = `${titulo.textContent} · IndiConnect`;
 }
@@ -104,6 +105,7 @@ form.addEventListener('submit', async (e) => {
   for (const c of CAMPOS) errorCampo(c, REGLAS[c](form.elements[c].value.trim()));
   const datos = Object.fromEntries(CAMPOS.map((c) => [c, form.elements[c].value]));
   datos.pais = form.elements.pais.value;
+  if (!$('bloque-guardar').hidden && $('guardar-direccion').checked) datos.guardarDireccion = true; // RF-48 · A3·RN-12
   const boton = form.querySelector('button[type=submit]');
   boton.disabled = true;
   const r = await pedirCarrito('PUT', `/api/checkout/${checkout.id}/contacto`, datos);
@@ -114,7 +116,114 @@ form.addEventListener('submit', async (e) => {
   if (!r.ok) return mostrarAviso(icono('✕ '), r.datos?.mensaje ?? ERROR_RED);
   resumenErrores.hidden = true;
   checkout = r.datos;
-  await cargarRevision();
+  await cargarEnvio(); // paso 2 de 3
+});
+
+// ---------- RF-47 · RF-48: invitado y direcciones guardadas ----------
+$('como-invitado').addEventListener('click', () => {
+  $('como-invitado').setAttribute('aria-pressed', 'true');
+  anunciar('Compras como invitado: no necesitas cuenta.'); // PROVISIONAL
+  form.elements.nombre.focus();
+});
+
+async function prepararCuenta() {
+  // U-04: con sesión iniciada no se ofrece la compra como invitado
+  $('bloque-invitado').hidden = !checkout.invitado;
+  $('bloque-guardar').hidden = checkout.invitado;
+  $('guardar-direccion').checked = false;
+  if (checkout.invitado) return;
+  const r = await pedirCarrito('GET', '/api/direcciones');
+  const lista = r.ok ? r.datos.direcciones : [];
+  $('bloque-guardadas').hidden = !lista.length;
+  $('direcciones-guardadas').replaceChildren(el('option', { value: '' }, 'Escribir una dirección nueva'),
+    ...lista.map((d) => el('option', { value: d.id }, `${d.calle}, ${d.ciudad} (${d.codigoPostal})`)));
+  $('direcciones-guardadas').onchange = () => {
+    const d = lista.find((x) => x.id === $('direcciones-guardadas').value);
+    if (!d) return;
+    // U-05: rellena el formulario (el checkout guardará su propia copia)
+    form.elements.calle.value = d.calle;
+    form.elements.ciudad.value = d.ciudad;
+    form.elements.codigoPostal.value = d.codigoPostal;
+    form.elements.pais.value = d.pais;
+    anunciar('Dirección guardada aplicada al formulario.'); // PROVISIONAL
+  };
+}
+
+// ---------- RF-39 · W-A3-2: envío por marca ----------
+let envioActual = null;
+function grupoEnvio(g) {
+  const idLeyenda = `envio-${g.marca.id}`;
+  if (g.unico) {
+    const m = g.metodos[0];
+    return el('fieldset', { class: 'grupo-envio' }, el('legend', { id: idLeyenda }, g.marca.nombre),
+      el('p', {}, `${m.nombre} ${formatearPrecio(m.coste)} · Entrega ${m.plazo.min} a ${m.plazo.max} días · único método disponible`));
+  }
+  return el('fieldset', { class: 'grupo-envio' }, el('legend', { id: idLeyenda }, g.marca.nombre),
+    ...g.metodos.map((m) => {
+      const id = `metodo-${m.id}`;
+      const radio = el('input', { type: 'radio', id, name: `envio-${g.marca.id}`, value: m.id });
+      radio.checked = m.id === g.elegido;
+      radio.addEventListener('change', () => elegirEnvio());
+      return el('div', { class: 'opcion-envio' }, radio,
+        el('label', { for: id }, `Envío ${m.nombre.toLowerCase()} ${formatearPrecio(m.coste)} · Entrega ${m.plazo.min} a ${m.plazo.max} días`));
+    }));
+}
+
+function pintarEnvio(v) {
+  envioActual = v;
+  $('grupos-envio').replaceChildren(...v.marcas.map(grupoEnvio));
+  $('envio-total').textContent = v.envioTotal === null ? 'No disponible' : formatearPrecio(v.envioTotal);
+  $('continuar-envio').disabled = v.envioNoDisponible.length > 0;
+  if (v.envioNoDisponible.length) avisoSinEnvio(v.envioNoDisponible); // E-06: el pago queda bloqueado
+}
+
+async function elegirEnvio() {
+  // «Envío total» se recalcula en el servidor al cambiar cualquier opción
+  const selecciones = envioActual.marcas.map((g) => ({
+    marcaId: g.marca.id,
+    metodoEnvioId: g.unico ? g.metodos[0].id : (document.querySelector(`input[name="envio-${g.marca.id}"]:checked`)?.value ?? g.elegido),
+  }));
+  const r = await pedirCarrito('PUT', `/api/checkout/${checkout.id}/envio`, { selecciones });
+  if (!r.ok) return mostrarAviso(icono('✕ '), r.datos?.mensaje ?? ERROR_RED);
+  const foco = document.activeElement?.id;
+  pintarEnvio(r.datos);
+  if (foco) $(foco)?.focus();
+  $('estado-envio').textContent = `Envío total: ${formatearPrecio(r.datos.envioTotal)}`;
+}
+
+async function cargarEnvio() {
+  const r = await pedirCarrito('GET', `/api/checkout/${checkout.id}/envio`);
+  if (!r.ok) return avisoError(r.datos);
+  aviso.replaceChildren();
+  irA('envio');
+  pintarEnvio(r.datos);
+  titulo.focus();
+}
+$('form-envio').addEventListener('submit', (e) => { e.preventDefault(); cargarRevision(); });
+$('volver-envio').addEventListener('click', () => { irA('contacto'); form.elements.nombre.focus(); });
+$('cambiar-envio').addEventListener('click', () => cargarEnvio());
+
+// ---------- RF-43 · U-10: aceptación de las condiciones ----------
+let versionVigente = null;
+$('aceptar-condiciones').addEventListener('change', async () => {
+  const caja = $('aceptar-condiciones');
+  if (!caja.checked) {
+    // al desmarcarla se desactiva Pagar (I-05)
+    botonPagar.disabled = true;
+    $('motivo-pagar').textContent = 'Acepta las condiciones de compra para poder pagar.';
+    return;
+  }
+  caja.disabled = true;
+  const r = await pedirCarrito('POST', `/api/checkout/${checkout.id}/aceptacion`, { version: versionVigente });
+  caja.disabled = false;
+  if (!r.ok) { caja.checked = false; return mostrarAviso(icono('! '), r.datos?.mensaje ?? ERROR_RED); }
+  await cargarRevision({ enfocar: false });
+  caja.focus();
+});
+$('panel-condiciones').addEventListener('toggle', async () => {
+  if (!$('panel-condiciones').open || $('texto-condiciones').textContent) return;
+  const r = await pedirCarrito('GET', '/api/checkout/condiciones');
+  $('texto-condiciones').replaceChildren(el('p', {}, r.ok ? `Versión ${r.datos.version}. ${r.datos.texto}` : ERROR_RED));
 });
 
 // ---------- avisos que bloquean: E-01, E-02, E-03, E-06 ----------
@@ -192,12 +301,18 @@ function pintarRevision(r) {
   $('modo-demo').hidden = !r.modoDemo;
   $('pago-rechazado').hidden = true;
   botonPagar.hidden = false;
+  // RF-39: el total puede ser mayor que el del carrito si se elige otro envío (PROVISIONAL)
+  $('notas-envio').replaceChildren(...(r.notasEnvio ?? []).map((n) => el('li', {}, el('span', { 'aria-hidden': 'true' }, 'i '), n)));
+  // RF-43: casilla según la aceptación de la versión vigente
+  versionVigente = r.condicionesCompra?.version ?? null;
+  $('aceptar-condiciones').checked = Boolean(r.condicionesCompra?.aceptadas);
   botonPagar.disabled = !r.puedePagar;
   botonPagar.textContent = 'Realizar pago';
-  $('motivo-pagar').textContent = r.puedePagar ? '' : 'Revisa los avisos de arriba antes de pagar.'; // PROVISIONAL
+  // I-05 · E-07: el motivo va junto al botón
+  $('motivo-pagar').textContent = r.puedePagar ? '' : (r.motivoNoPagar ?? 'Revisa los avisos de arriba antes de pagar.');
 }
 
-async function cargarRevision() {
+async function cargarRevision({ enfocar = true } = {}) {
   const r = await pedirCarrito('GET', `/api/checkout/${checkout.id}/resumen`);
   if (!r.ok) return cambiado(r.datos) || avisoError(r.datos);
   if (r.datos.estado === 'pagado') return mostrarExito(r.datos.pago?.mensaje, r.datos.pago?.pedido);
@@ -206,7 +321,7 @@ async function cargarRevision() {
   pintarRevision(r.datos);
   if (r.datos.preciosCambiados.length) avisoPrecios(r.datos.preciosCambiados);
   else if (r.datos.envioNoDisponible.length) avisoSinEnvio(r.datos.envioNoDisponible);
-  titulo.focus();
+  if (enfocar) titulo.focus();
 }
 
 // RF-65: con cuenta, el pedido queda guardado y se ofrece verlo en «Mis pedidos».
@@ -270,6 +385,11 @@ async function pagar() {
     botonPagar.hidden = true;
     botonPagar.textContent = 'Realizar pago';
     reintentar.focus();
+    return;
+  }
+  if (datos?.codigo === 'A3-E-07') { // E-07: sin aceptación vigente
+    await cargarRevision({ enfocar: false });
+    $('aceptar-condiciones').focus();
     return;
   }
   if (res?.status === 409 && datos?.codigo === 'A3-E-09') {
@@ -380,6 +500,7 @@ function mostrarMarcaRechazo(datos) {
 // ---------- inicio: P1 ----------
 function continuar() {
   if (checkout.estado === 'pagado' || checkout.estado === 'cerrado') return mostrarExito(checkout.pago?.mensaje);
+  prepararCuenta(); // RF-47 · RF-48: invitado o cuenta, también si hay que confirmar precios
   if (checkout.preciosCambiados.length) { irA(checkout.contactoCompleto ? 'revision' : 'contacto'); return avisoPrecios(checkout.preciosCambiados); }
   if (checkout.envioNoDisponible.length) avisoSinEnvio(checkout.envioNoDisponible);
   rellenarFormulario(checkout);

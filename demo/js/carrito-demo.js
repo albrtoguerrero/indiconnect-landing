@@ -2,6 +2,7 @@
 // aplicación) guardando las líneas en este navegador; no sustituye al servidor ni sirve para probarlo.
 // Las sumas las hace la misma calculadora que la aplicación (calculadora-carrito.js, copiada de ella).
 import { calcularCarrito } from './calculadora-carrito.js';
+import { avisoDeLinea, causaNoDisponible } from './verificador-carrito.js';
 import { MAXIMO_POR_LINEA } from './carrito-datos.js';
 import { stockDe, variantesConFicha, condicionesTodas } from './gestion-estado.js';
 
@@ -53,11 +54,12 @@ function persistir(carrito) {
 }
 
 // Líneas con los datos del producto, con los mismos nombres que usa el servidor.
+// Fase 2 (RF-26 · RF-27): cada línea lleva su aviso, que se recalcula en cada lectura con el catálogo vigente.
 function filasDe(lineas) {
   return lineas.map((l) => {
     const { ficha, v, visible } = VARIANTES.get(l.varianteId);
     const imagen = ficha.imagenes[0];
-    return {
+    const fila = {
       id: l.id,
       variante_id: v.id,
       producto_id: ficha.id,
@@ -74,11 +76,34 @@ function filasDe(lineas) {
       stock: STOCK[v.id],
       visible,
     };
+    return { ...fila, aviso: avisoDeLinea(fila) };
   });
 }
 
+// W-A2-3 · E-04: con una línea no disponible se dice la causa y la acción posible (F16).
 function componer({ id, lineas }) {
-  return { id, ...calcularCarrito(filasDe(lineas), condicionesPorMarca()) };
+  const filas = filasDe(lineas);
+  const c = calcularCarrito(filas, condicionesPorMarca());
+  const porId = new Map(filas.map((f) => [f.id, f]));
+  for (const b of c.marcas) {
+    for (const l of b.lineas) if (l.aviso === 'no_disponible') Object.assign(l, causaNoDisponible(porId.get(l.id)));
+  }
+  return { id, ...c };
+}
+
+// F16 · GET /api/carrito/avisos: solo las líneas con aviso, con su causa y la acción posible.
+function avisosDe(carrito) {
+  const c = componer(carrito);
+  const lineas = c.marcas.flatMap((b) => b.lineas.map((l) => ({ ...l, marca: b.marca })));
+  return {
+    avisos: lineas.filter((l) => l.aviso !== 'ninguno').map((l) => ({
+      lineaId: l.id, varianteId: l.varianteId, nombre: l.nombre, marca: l.marca, aviso: l.aviso,
+      ...(l.aviso === 'no_disponible'
+        ? { causa: l.causa, accion: l.accion, ...(l.maximo ? { maximo: l.maximo } : {}) }
+        : { precioAnterior: l.precioAnterior, precioActual: l.precioActual, accion: 'revisar_total' }),
+    })),
+    puedePagar: c.resumen.puedePagar,
+  };
 }
 
 // Para el pago simulado (checkout-demo.js).
@@ -122,6 +147,7 @@ function lineaDe(carrito, id) {
 }
 
 function resolver(carrito, metodo, ruta, cuerpo) {
+  if (ruta === '/api/carrito/avisos' && metodo === 'GET') return 200;
   if (ruta === '/api/carrito') {
     if (metodo === 'DELETE') carrito.lineas = [];
     return 200;
@@ -163,7 +189,7 @@ export function consultarCarrito(metodo, ruta, cuerpo) {
   try {
     const status = resolver(carrito, metodo, ruta, cuerpo);
     if (metodo !== 'GET') persistir(carrito); // consultar no escribe
-    return { ok: true, status, datos: componer(carrito) };
+    return { ok: true, status, datos: ruta === '/api/carrito/avisos' ? avisosDe(carrito) : componer(carrito) };
   } catch (e) {
     if (!(e instanceof Fallo)) throw e;
     return { ok: false, status: e.status, datos: e.datos };

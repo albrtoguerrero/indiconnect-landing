@@ -7,7 +7,7 @@ import { consultarCarrito } from './carrito-demo.js';
 import { consultarCheckout } from './checkout-demo.js';
 
 export async function pedirCarrito(metodo, ruta, cuerpo) {
-  if (ruta.startsWith('/api/checkout')) return consultarCheckout(metodo, ruta, cuerpo);
+  if (ruta.startsWith('/api/checkout') || ruta.startsWith('/api/direcciones')) return consultarCheckout(metodo, ruta, cuerpo);
   return consultarCarrito(metodo, ruta, cuerpo);
 }
 
@@ -61,3 +61,20 @@ window.addEventListener('pageshow', async (e) => {
 // Al cargar la página: número real desde el servidor (no se anuncia).
 const r = await pedirCarrito('GET', '/api/carrito');
 actualizarContador(r.ok ? r.datos.numeroArticulos : 0, { anunciar: false });
+
+// W-A2-4 · RF-25: aviso breve en la página a la que se vuelve tras iniciar sesión (el completo está en el carrito)
+let recuperado = null;
+try { recuperado = sessionStorage.getItem('ic-carrito-recuperado'); sessionStorage.removeItem('ic-carrito-recuperado'); } catch { /* sin almacenamiento */ }
+if (recuperado && r.ok && r.datos.recuperado && location.pathname !== '/carrito') {
+  const p = document.createElement('p');
+  p.className = 'aviso-recuperado contenedor';
+  p.setAttribute('role', 'status');
+  const i = document.createElement('span');
+  i.setAttribute('aria-hidden', 'true');
+  i.textContent = 'i ';
+  const enlaceCarrito = document.createElement('a');
+  enlaceCarrito.href = '/carrito';
+  enlaceCarrito.textContent = 'Ver carrito';
+  p.append(i, 'Hemos recuperado tu carrito. Revisa las cantidades. ', enlaceCarrito);
+  document.querySelector('header')?.insertAdjacentElement('afterend', p);
+}

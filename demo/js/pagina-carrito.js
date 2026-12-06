@@ -116,12 +116,25 @@ function filaLinea(linea) {
   quitar.addEventListener('click', () => operar('DELETE', `/api/carrito/lineas/${linea.id}`, undefined, {
     exito: TEXTOS.quitado, foco: '#titulo-carrito',
   }));
-  return el('li', { class: 'linea' },
+  // U-10 · RF-26 · RF-27: aviso de línea con icono, texto y borde (no modifica el carrito, A2·AD-05)
+  const avisos = [];
+  if (linea.aviso === 'no_disponible') {
+    avisos.push(el('p', { class: 'aviso-linea no-disponible' }, el('span', { 'aria-hidden': 'true' }, '✕ '), 'No disponible'));
+    if (linea.causa === 'stock_insuficiente') {
+      const ajustar = el('button', { type: 'button', class: 'enlace-boton' }, `Ajustar a ${linea.maximo}`);
+      ajustar.addEventListener('click', () => operar('PATCH', `/api/carrito/lineas/${linea.id}`, { cantidad: linea.maximo }, { exito: TEXTOS.cantidad, foco: `#cantidad-${linea.id}` }));
+      avisos.push(el('p', { class: 'aviso-linea-detalle' }, `Solo quedan ${linea.maximo} unidades de este artículo. `, ajustar));
+    }
+  } else if (linea.aviso === 'precio_cambiado') {
+    avisos.push(el('p', { class: 'aviso-linea precio-cambiado' }, el('span', { 'aria-hidden': 'true' }, '! '), `Antes ${formatearPrecio(linea.precioAnterior)}`));
+  }
+  const claseAviso = linea.aviso === 'no_disponible' ? ' linea-no-disponible' : linea.aviso === 'precio_cambiado' ? ' linea-precio-cambiado' : '';
+  return el('li', { class: `linea${claseAviso}` },
     imagen(linea.imagen ? { ruta: linea.imagen.ruta, texto_alternativo: linea.imagen.textoAlternativo } : { ruta: null, texto_alternativo: linea.nombre }, 'imagen-linea'),
     el('div', { class: 'linea-info' },
       el('a', { href: `producto.html?id=${linea.productoId}`, class: 'linea-nombre' }, linea.nombre),
       el('p', { class: 'linea-detalle' }, `Talla ${linea.talla} · ${linea.color}`),
-      el('p', { class: 'linea-detalle' }, `${formatearPrecio(linea.precio)} / unidad`)),
+      el('p', { class: 'linea-detalle' }, `${formatearPrecio(linea.precio)} / unidad`), ...avisos),
     selectorCantidad(linea),
     el('div', { class: 'linea-importe' },
       el('span', { class: 'importe' }, formatearPrecio(linea.importe)),
@@ -186,10 +199,36 @@ function resumen(c) {
       el('h2', { id: 'titulo-resumen' }, 'Resumen'),
       el('dl', { class: 'datos' }, ...filas),
       ...aviso,
-      el('a', { class: 'boton ancho ir-pagar', href: 'checkout.html' }, 'Tramitar pedido'), // lleva a /checkout: datos de entrega y, después, el pago
+      // E-04: con líneas no disponibles «Tramitar pedido» se desactiva, con su nota
+      ...(r.puedePagar
+        ? [el('a', { class: 'boton ancho ir-pagar', href: 'checkout.html' }, 'Tramitar pedido')] // lleva a /checkout: datos de entrega y, después, el pago
+        : [el('button', { type: 'button', class: 'boton ancho ir-pagar', disabled: '', 'aria-describedby': 'nota-no-pagar' }, 'Tramitar pedido'),
+          el('p', { id: 'nota-no-pagar', class: 'nota-pago' }, 'Tramitar se activa cuando no queden líneas no disponibles.')]),
       el('p', { class: 'nota-pago' }, 'Pago simulado: no se cobra nada ni se usan datos reales.')),
     panelCondiciones(c.marcas),
     zonaVaciar());
+}
+
+// W-A2-3 (E-04, E-05) y W-A2-4 (U-11): avisos arriba del carrito, con icono y texto
+function avisosCarrito(c) {
+  const todas = c.marcas.flatMap((b) => b.lineas);
+  const avisos = [];
+  if (c.recuperado) {
+    avisos.push(el('div', { class: 'aviso-arriba arriba-info', role: 'status' },
+      el('p', {}, el('span', { 'aria-hidden': 'true' }, 'i '), 'Hemos recuperado tu carrito. Se ha unido el carrito de tu sesión anterior con el actual. Revisa las cantidades.'),
+      ...(c.recuperado.recortes ?? []).map((x) => el('p', {}, `Solo quedan ${x.final} unidades de ${x.nombre}: hemos dejado ${x.final} en lugar de ${x.pedida}.`))));
+  }
+  for (const l of todas.filter((x) => x.aviso === 'no_disponible')) {
+    avisos.push(el('p', { class: 'aviso-arriba arriba-error', role: 'alert' }, el('span', { 'aria-hidden': 'true' }, '✕ '),
+      ...(l.causa === 'stock_insuficiente'
+        ? [el('strong', {}, l.nombre), `: solo quedan ${l.maximo} unidades de este artículo. Ajusta la cantidad para poder pagar.`]
+        : [el('strong', {}, l.nombre), ' ya no está disponible. Quítala o elige otra talla para poder pagar.'])));
+  }
+  for (const l of todas.filter((x) => x.aviso === 'precio_cambiado')) {
+    avisos.push(el('p', { class: 'aviso-arriba arriba-precio', role: 'status' }, el('span', { 'aria-hidden': 'true' }, '! '),
+      'El precio de ', el('strong', {}, l.nombre), ` ha cambiado. Antes ${formatearPrecio(l.precioAnterior)} · ahora ${formatearPrecio(l.precioActual)}. El total ya refleja el nuevo precio.`));
+  }
+  return avisos;
 }
 
 function pintar(c) {
@@ -201,6 +240,7 @@ function pintar(c) {
     return;
   }
   contenido.replaceChildren(
+    ...avisosCarrito(c),
     el('p', { id: 'titulo-carrito', class: 'solo-lector', tabindex: '-1' }, `${c.numeroArticulos} ${c.numeroArticulos === 1 ? 'artículo' : 'artículos'} de ${c.marcas.length} ${c.marcas.length === 1 ? 'marca' : 'marcas'}`),
     el('div', { class: 'carrito-cuerpo' },
       el('div', { class: 'columna-bloques' }, ...c.marcas.map(bloqueMarca)),

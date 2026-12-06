@@ -1742,6 +1742,12 @@ window.CONTENT_EN = {
         title: "Brand and operations block (A6) integrated and public demo up to date",
         what: "Mikel Moriel's A6 block was integrated on top of orders phase 2 and its proposal was opened in the application (PR 14). The public demo was regenerated with the brand portal, the operator panel and role-based access control; the sample operations panel is removed and catalogue, stock, brand and commission changes show in the demo shop.",
         why: "To keep the demo and the application showing the same flow. Mikel Moriel's review and the Product Owner's decision (CR-31) are pending. Demo passwords are test ones and everything lives in the browser."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Cart and checkout phase 2 (A2/A3) integrated and public demo up to date",
+        what: "Mikel Moriel's cart and checkout phase 2 was integrated on top of the brands and operations block and its proposal was opened in the application (PR 15). The public demo was regenerated with the three-step checkout, per-brand shipping, acceptance of the terms of purchase, per-line availability and price warnings in the cart, and the account's saved addresses.",
+        why: "To keep the demo and the application showing the same flow. Mikel Moriel's review and the Product Owner's decision (CR-32) are pending. The demo has no account cart and no merge on sign-in: everything lives in the browser."
       }
     ]
   },

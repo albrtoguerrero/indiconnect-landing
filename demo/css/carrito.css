@@ -76,3 +76,18 @@
   .linea-importe { flex-direction: row-reverse; justify-content: space-between; align-items: center; }
   .zona-vaciar .boton { width: 100%; }
 }
+
+/* A2 · Fase 2 · W-A2-3 (U-10) y W-A2-4 (U-11): avisos con icono, texto y borde (no solo color) */
+.linea-no-disponible { border-left: 4px solid var(--error); padding-left: .5rem; }
+.linea-precio-cambiado { border-left: 4px solid var(--aviso-texto); padding-left: .5rem; }
+.aviso-linea { margin: .25rem 0 0; font-weight: 700; }
+.aviso-linea.no-disponible { color: var(--error); }
+.aviso-linea.precio-cambiado { color: var(--aviso-texto); }
+.aviso-linea-detalle { margin: .15rem 0 0; font-size: .92rem; }
+.aviso-arriba { padding: .75rem 1rem; border-radius: 6px; border-left: 4px solid; margin: 0 0 .75rem; }
+.aviso-arriba p { margin: .15rem 0; }
+.aviso-arriba.arriba-error { background: var(--error-fondo); color: var(--error); }
+.aviso-arriba.arriba-precio { background: var(--aviso-fondo); color: var(--aviso-texto); }
+.aviso-arriba.arriba-info { background: #eff6ff; color: var(--primario-oscuro); }
+.aviso-recuperado { background: #eff6ff; color: var(--primario-oscuro); border-left: 4px solid; padding: .6rem 1rem; margin: .5rem auto; }
+button.ir-pagar[disabled] { opacity: .55; cursor: not-allowed; }

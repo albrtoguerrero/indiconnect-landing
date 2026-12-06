@@ -13,7 +13,9 @@ export function calcularCarrito(lineas, condiciones = new Map()) {
   const grupos = new Map();
   for (const l of lineas) {
     if (!grupos.has(l.marca_id)) grupos.set(l.marca_id, { marca: { id: l.marca_id, nombre: l.marca_nombre }, lineas: [] });
-    const importe = aCentimos(l.precio_mostrado) * l.cantidad;
+    // A2 · Fase 2 · E-05 · W-A2-3: con «precio_cambiado» el total usa el precio VIGENTE (sin tocar precio_mostrado)
+    const precio = l.aviso === 'precio_cambiado' ? l.precio_vigente : l.precio_mostrado;
+    const importe = aCentimos(precio) * l.cantidad;
     grupos.get(l.marca_id).lineas.push({
       id: l.id,
       varianteId: l.variante_id,
@@ -23,9 +25,12 @@ export function calcularCarrito(lineas, condiciones = new Map()) {
       color: l.color,
       imagen: l.imagen_ruta ? { ruta: l.imagen_ruta, textoAlternativo: l.imagen_alt } : null,
       cantidad: l.cantidad,
-      precio: deCentimos(aCentimos(l.precio_mostrado)), // A2·RN-07: precio mostrado al añadir
+      precio: deCentimos(aCentimos(precio)),
       importe: deCentimos(importe),
-      stockDisponible: l.stock >= l.cantidad, // informativo; los avisos son de Fase 2 (RF-26)
+      // RF-26 · RF-27: aviso de la línea y datos para mostrarlo
+      aviso: l.aviso ?? 'ninguno',
+      ...(l.aviso === 'precio_cambiado' ? { precioAnterior: deCentimos(aCentimos(l.precio_mostrado)), precioActual: deCentimos(aCentimos(l.precio_vigente)) } : {}),
+      stockDisponible: l.visible === false ? 0 : l.stock,
       _importe: importe,
     });
   }
@@ -64,6 +69,8 @@ export function calcularCarrito(lineas, condiciones = new Map()) {
       envioTotal: condicionesCompletas ? deCentimos(envioTotal) : null,
       total: condicionesCompletas ? deCentimos(subtotalProductos + envioTotal) : null,
       condicionesCompletas,
+      // RF-26 · E-04: no se puede pagar con alguna línea no disponible
+      puedePagar: lineas.length > 0 && lineas.every((l) => (l.aviso ?? 'ninguno') !== 'no_disponible'),
     },
     // RF-32 (PROVISIONAL): número de artículos = suma de cantidades
     numeroArticulos: lineas.reduce((t, l) => t + l.cantidad, 0),

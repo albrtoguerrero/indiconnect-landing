@@ -1123,6 +1123,29 @@
         "note": "Requirements RF-80 to RF-91 are not yet in the base documents, so this change edits no existing section and awaits the Product Owner's decision. In the demo everything lives in the browser: internal accounts use a public test password, passwords of new brands are stored in plain text, and stock is not decremented on purchase. New brands use a standard shipping method with the cost and lead times given by the operator. Integration pending Mikel Moriel's review."
       },
       "edits": []
+    },
+    {
+      "id": "CR-32",
+      "date": "2026-12-06",
+      "who": "Alberto Guerrero",
+      "batch": "a2-a3-fase2-2026-12-06",
+      "es": {
+        "title": "Fase 2 de carrito y checkout (A2/A3) en la demo pública",
+        "reqs": "RF-26, RF-27, RF-39, RF-43, RF-47, RF-48",
+        "before": "La demo pública tenía un pago en dos pasos (datos y revisión), un único método de envío por marca asignado por defecto, sin aceptación de condiciones y sin avisos de disponibilidad ni de precio en el carrito.",
+        "after": "La demo pública muestra el checkout en tres pasos (contacto y entrega, envío y revisión). Cada marca ofrece sus métodos de envío y el cliente elige uno por marca con el envío total recalculado. Hay que aceptar la versión vigente de las condiciones de compra para poder pagar. El carrito avisa por línea cuando el artículo ya no está disponible (retirado, sin stock o con menos stock que la cantidad), con su causa y la acción posible, o cuando su precio ha cambiado, y el total usa el precio vigente. Con una línea no disponible no se puede tramitar el pedido. Quien tiene cuenta puede guardar su dirección y reutilizarla, y quien no la tiene compra como invitado.",
+        "why": "Es la Fase 2 de A2/A3 de Mikel Moriel (RF-26, RF-27, RF-39, RF-43, RF-47 y RF-48), integrada sobre el bloque de marcas y operación (PR 15) y reflejada en la demo para que ambas enseñen el mismo flujo.",
+        "note": "Los requisitos de esta fase aún no están en los documentos base, por lo que este cambio no modifica ninguna sección existente y queda pendiente de la decisión del Product Owner. En la demo el carrito y las direcciones guardadas viven en el navegador: no hay carrito de cuenta que se conserve entre dispositivos ni fusión al iniciar sesión (RF-25), y el stock no se descuenta al comprar. La semántica de la línea con menos stock que la cantidad (aviso de no disponible) es provisional y debe confirmarla Mikel Moriel."
+      },
+      "en": {
+        "title": "Cart and checkout phase 2 (A2/A3) in the public demo",
+        "reqs": "RF-26, RF-27, RF-39, RF-43, RF-47, RF-48",
+        "before": "The public demo had a two-step checkout (details and review), a single shipping method per brand assigned by default, no acceptance of terms, and no availability or price warnings in the cart.",
+        "after": "The public demo shows a three-step checkout (contact and delivery, shipping and review). Each brand offers its shipping methods and the customer picks one per brand with the total shipping recalculated. The current version of the terms of purchase must be accepted before paying. The cart warns per line when an item is no longer available (withdrawn, out of stock or with less stock than the quantity), with its cause and the possible action, or when its price has changed, and the total uses the current price. With an unavailable line the order cannot be placed. Customers with an account can save their address and reuse it, and those without one buy as a guest.",
+        "why": "It is Mikel Moriel's A2/A3 phase 2 (RF-26, RF-27, RF-39, RF-43, RF-47 and RF-48), integrated on top of the brands and operations block (PR 15) and mirrored in the demo so both show the same flow.",
+        "note": "The requirements of this phase are not yet in the base documents, so this change edits no existing section and awaits the Product Owner's decision. In the demo the cart and saved addresses live in the browser: there is no account cart kept across devices and no merge on sign-in (RF-25), and stock is not decremented on purchase. The semantics of a line with less stock than its quantity (unavailable warning) is provisional and must be confirmed by Mikel Moriel."
+      },
+      "edits": []
     }
   ]
 }

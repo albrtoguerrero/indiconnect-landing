@@ -1737,6 +1737,12 @@ window.CONTENT = {
         title: "Bloque A6 (marcas y operación) integrado y demo pública al día",
         what: "Se integró el bloque A6 de Mikel Moriel sobre la Fase 2 de pedidos y se abrió su propuesta en la aplicación (PR 14). La demo pública se regeneró con el portal de marca, el panel del operador y el control de acceso por roles; el panel de operación de ejemplo desaparece y los cambios de catálogo, stock, marcas y comisión se ven en la tienda de la demo.",
         why: "Mantener la demo y la aplicación enseñando el mismo flujo. Falta la revisión de Mikel Moriel y la decisión del Product Owner (CR-31). Las contraseñas de la demo son de prueba y todo vive en el navegador."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Fase 2 de carrito y checkout (A2/A3) integrada y demo pública al día",
+        what: "Se integró la Fase 2 de carrito y checkout de Mikel Moriel sobre el bloque de marcas y operación y se abrió su propuesta en la aplicación (PR 15). La demo pública se regeneró con el checkout en tres pasos, el envío por marca, la aceptación de las condiciones de compra, los avisos de disponibilidad y precio por línea del carrito y las direcciones guardadas de la cuenta.",
+        why: "Mantener la demo y la aplicación enseñando el mismo flujo. Falta la revisión de Mikel Moriel y la decisión del Product Owner (CR-32). En la demo no hay carrito de cuenta ni fusión al iniciar sesión: todo vive en el navegador."
       }
     ]
   },

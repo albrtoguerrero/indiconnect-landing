@@ -40,7 +40,21 @@
     <section id="paso-contacto" class="paso" aria-labelledby="titulo-pago" hidden>
       <p class="aviso" role="note"><span aria-hidden="true">i </span>Usa datos de prueba; no escribas datos reales.</p>
       <div id="resumen-errores" class="resumen-errores" role="alert" tabindex="-1" hidden></div>
+      <!-- U-04 · RF-47: sin sesión se puede comprar como invitado; entrar o crear cuenta vuelve al checkout -->
+      <div id="bloque-invitado" class="bloque-invitado" hidden>
+        <p><strong>¿Tienes cuenta?</strong> No es obligatoria para comprar.</p>
+        <div class="acciones-invitado">
+          <button type="button" id="como-invitado" class="boton" aria-pressed="false">Compra como invitado</button>
+          <a class="boton secundario" id="entrar-checkout" href="login.html">Iniciar sesión</a>
+          <a class="boton secundario" href="registro.html">Crear cuenta</a>
+        </div>
+      </div>
       <form id="form-contacto" novalidate>
+        <!-- U-05 · RF-48: solo con cuenta y direcciones guardadas -->
+        <div id="bloque-guardadas" class="campo" hidden>
+          <label for="direcciones-guardadas">Con cuenta: elegir una dirección guardada</label>
+          <select id="direcciones-guardadas"><option value="">Escribir una dirección nueva</option></select>
+        </div>
         <fieldset>
           <legend>Contacto (datos de prueba)</legend>
           <div class="campo">
@@ -77,11 +91,29 @@
             <p id="error-pais" class="error-campo" hidden></p>
           </div>
         </fieldset>
-        <button type="submit" class="boton boton-ancho-movil">Continuar al pago</button>
+        <!-- U-03 · RF-48 · A3·RN-12: solo con sesión y desmarcado («si la persona lo pide») -->
+        <div id="bloque-guardar" class="interruptor guardar-direccion" hidden>
+          <input type="checkbox" id="guardar-direccion" name="guardarDireccion" role="switch">
+          <label for="guardar-direccion">Guardar esta dirección para próximas compras (requiere cuenta)</label>
+        </div>
+        <button type="submit" class="boton boton-ancho-movil">Continuar</button>
       </form>
     </section>
 
-    <!-- W-A3-3 · Paso 2: revisión y «Realizar pago» con la tarjeta simulada (UI3) -->
+    <!-- W-A3-2 · Paso 2: envío por marca (UI2 · RF-39) -->
+    <section id="paso-envio" class="paso" aria-labelledby="titulo-pago" hidden>
+      <form id="form-envio" novalidate>
+        <div id="grupos-envio"></div>
+        <dl class="envio-total"><div><dt>Envío total</dt><dd id="envio-total">—</dd></div></dl>
+        <p id="estado-envio" class="solo-lector" role="status" aria-live="polite"></p>
+        <div class="acciones-envio">
+          <button type="submit" id="continuar-envio" class="boton boton-ancho-movil">Continuar</button>
+          <button type="button" id="volver-envio" class="boton secundario boton-ancho-movil">Volver</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- W-A3-3 · Paso 3: revisión y «Realizar pago» con la tarjeta simulada (UI3) -->
     <section id="paso-revision" class="paso" aria-labelledby="titulo-pago" hidden>
       <div class="checkout-cuerpo">
         <div class="columna-bloques">
@@ -93,6 +125,17 @@
             <h2 id="titulo-total">Total</h2>
             <dl id="totales" class="datos"></dl>
             <p class="vendedor" id="vendedor">Vendedor: el grupo</p>
+            <ul id="notas-envio" class="notas-envio"></ul>
+            <p><button type="button" id="cambiar-envio" class="enlace-boton">Cambiar el envío</button></p>
+            <!-- U-10 · RF-43: aceptación obligatoria de la versión vigente; el texto se lee sin salir del checkout -->
+            <div class="interruptor aceptar-condiciones">
+              <input type="checkbox" id="aceptar-condiciones" role="switch" aria-describedby="motivo-pagar">
+              <label for="aceptar-condiciones">Acepto las condiciones de compra</label>
+            </div>
+            <details id="panel-condiciones" class="panel-condiciones-compra">
+              <summary>Leer las condiciones de compra</summary>
+              <div id="texto-condiciones"></div>
+            </details>
             <p id="enlace-condiciones"></p>
             <form id="form-tarjeta" class="form-tarjeta" novalidate autocomplete="off">
               <fieldset>

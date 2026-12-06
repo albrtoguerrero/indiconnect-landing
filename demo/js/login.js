@@ -30,6 +30,8 @@ form.addEventListener('submit', async (e) => {
 
   if (r.ok) {
     recordarSesion(true);
+    // W-A2-4: aviso breve en la página a la que se vuelve tras iniciar sesión
+    try { if (r.datos?.carritoRecuperado) sessionStorage.setItem('ic-carrito-recuperado', '1'); } catch { /* sin almacenamiento */ }
     // A6 · RF-90: marca → /marca, operador → /operador (o la página de su rama que pedía antes de entrar)
     const rama = r.datos?.destino;
     if (rama) {

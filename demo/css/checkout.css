@@ -137,3 +137,17 @@
   .tabla-operacion td::before { content: attr(data-col); font-weight: 600; }
   .tabla-operacion .num { text-align: right; }
 }
+
+/* A3 · Fase 2 · W-A3-1 (invitado y direcciones), W-A3-2 (envío por marca) y U-10 (condiciones) */
+.bloque-invitado { border: 1px solid var(--borde); border-radius: 8px; padding: .75rem 1rem; margin: 0 0 1rem; }
+.bloque-invitado p { margin: 0 0 .5rem; }
+.acciones-invitado, .acciones-envio { display: flex; flex-wrap: wrap; gap: .5rem; }
+.guardar-direccion, .aceptar-condiciones { margin: .75rem 0; }
+.grupo-envio { border: 1px solid var(--borde); border-radius: 8px; padding: .5rem 1rem 1rem; margin: 0 0 1rem; }
+.grupo-envio legend { font-weight: 700; padding: 0 .25rem; }
+.opcion-envio { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.opcion-envio input { width: 1.2rem; height: 1.2rem; margin: 0; }
+.envio-total div { display: flex; justify-content: space-between; font-weight: 700; }
+.notas-envio { list-style: none; padding: 0; margin: .5rem 0; font-size: .92rem; }
+.panel-condiciones-compra summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+@media (max-width: 480px) { .acciones-invitado .boton, .acciones-envio .boton { width: 100%; text-align: center; } }

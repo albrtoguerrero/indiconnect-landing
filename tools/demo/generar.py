@@ -36,20 +36,23 @@ ESTILOS = ['css/estilos.css', 'css/catalogo.css', 'css/carrito.css', 'css/checko
 # Lógica del servidor que carrito-demo.js y checkout-demo.js imitan a mano. Si cambia, hay que revisar la demo.
 # fichero de la aplicación → huella de Git con la que se escribió la imitación
 IMITADOS = {
-    'src/carrito/api/rutas.js': '5c567b95ac63afc769cd9c1f925872a03ff4ca4e',
-    'src/carrito/dominio/servicioCarrito.js': '2caaa38dceb0dec6844f0d23a5c20c490df0204a',
-    'src/carrito/dominio/errores.js': 'f76b26a02bf05f4cc899ca37a1e2b1bff9eced97',
-    'src/checkout/api/rutas.js': 'aa3edf90ec2b1004218ec14dbcef880add105f5f',
-    'src/checkout/dominio/servicioCheckout.js': '0b4f33ff37c85c420eae9e2f34f0ba42ac559073',
-    'src/checkout/dominio/puertoPago.js': '3da5c4e7344c4d19bf97f46eedb2c961e4b35132',
-    'src/checkout/dominio/errores.js': '7fc721add6dbdf8bbe5f05cbcd8c60c956952c74',
+    'src/carrito/api/rutas.js': '4f486f9f1bfec9cbbbdfb8bef147f2f4c59aa757',
+    'src/carrito/dominio/servicioCarrito.js': '54ef98eb0e28ad9fe0f352305db0cb002adb45dc',
+    'src/carrito/dominio/errores.js': '06e3d9556cec87eb667513eca1a16fa2ad055161',
+    'src/checkout/api/rutas.js': '9b8e6abc1891c1719893a59ec86056780dea251a',
+    'src/checkout/dominio/servicioCheckout.js': '162f437ae9f8238db5154a77efc9c230de285d98',
+    'src/checkout/dominio/puertoPago.js': '738c7a38759a6e9df4e36b2f05bf7f39cbe3034e',
+    'src/checkout/dominio/errores.js': '7b6918d8fd3573bf433422c14c3be6667590519c',
     'src/checkout/externo/pasarelaSimulada.js': '5770e78daaee78f6a7b12ba0fa292a945d386ad1',
     'src/checkout/dominio/revision.js': '896b16f7fee41441dac38e82d79b8a4095b5b622',
+    # Fase 2 de A2/A3: avisos por línea, envío por marca, aceptación de condiciones y direcciones guardadas
+    'src/carrito/api/resolvedor.js': 'ee5a8c958be797c4c1245b2718052793bcead4e9',
+    'src/checkout/api/rutasDirecciones.js': 'c31e416e959447ad27bc3114ef3cf1139a62691a',
     'src/pedidos/dominio/servicioPedidos.js': '316170a7d1c2ff0689b6ca4705be45d9245f0302',
     'src/pedidos/dominio/divisor.js': '9a7728a617a17eb43f4e252a1714127242a446b8',
     'src/pedidos/dominio/numeracion.js': 'd6c799d9905d5fe4880f3642feb257e21b3efa35',
     'src/pedidos/dominio/servicioEstados.js': '378f4d9b37a822420d76c04a56a763ab408ac8fc',
-    'src/pedidos/api/rutas.js': 'a023f426d95e411284e00058e46010e11094e0e1',
+    'src/pedidos/api/rutas.js': '0c824fc54e059b44d4a209a3e6f3685bd95fc3ec',
     'src/pedidos/dominio/errores.js': 'caaa3e7465a866023cd119848b48c6bfe429821b',
     'src/cuentas/datos/repositorioPedidosCombinado.js': '350723c9d2e3095df0bfb5590e3dd1444b03f78a',
     # A6: control de acceso y API de gestión que gestion-demo.js imita
@@ -67,6 +70,8 @@ COPIADOS = {
     'src/carrito/dominio/calculadora.js': ('js/calculadora-carrito.js',
                                            [("from './importes.js';", "from './importes-carrito.js';", 1)]),
     'src/carrito/dominio/importes.js': ('js/importes-carrito.js', []),
+    'src/carrito/dominio/verificador.js': ('js/verificador-carrito.js',
+                                           [("from './importes.js';", "from './importes-carrito.js';", 1)]),
     'src/cuentas/dominio/correo.js': ('js/correo-checkout.js', []),
     'src/checkout/dominio/validador.js': ('js/validador-checkout.js',
                                           [("from '../../cuentas/dominio/correo.js';",
@@ -219,7 +224,7 @@ import { consultarCarrito } from './carrito-demo.js';
 import { consultarCheckout } from './checkout-demo.js';
 
 export async function pedirCarrito(metodo, ruta, cuerpo) {
-  if (ruta.startsWith('/api/checkout')) return consultarCheckout(metodo, ruta, cuerpo);
+  if (ruta.startsWith('/api/checkout') || ruta.startsWith('/api/direcciones')) return consultarCheckout(metodo, ruta, cuerpo);
   return consultarCarrito(metodo, ruta, cuerpo);
 }
 ''', 1),
@@ -255,6 +260,9 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
          "history.replaceState(null, '', `${location.pathname}?id=${encodeURIComponent(id)}`);", 1),
     ],
     'checkout.js': [
+        ("prepararCabecera();\n",
+         "prepararCabecera();\n"
+         "document.getElementById('entrar-checkout').href = `login.html?destino=${encodeURIComponent(location.pathname)}`;\n", 1),
         ("location.assign(`/pedido/${encodeURIComponent(datos.pedido.id)}${datos.pedido.yaExistia ? '?repetido=1' : '?nuevo=1'}`);",
          "location.assign(`confirmacion-pedido.html?id=${encodeURIComponent(datos.pedido.id)}${datos.pedido.yaExistia ? '&repetido=1' : '&nuevo=1'}`);", 1),
         ('''  const res = await fetch(`/api/checkout/${checkout.id}/pago`, {
@@ -520,12 +528,15 @@ def pagina(app, nombre, aviso=AVISO):
     viewport = '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
     t = sustituir(t, viewport, viewport + CSP, 1, archivo)
     t = sustituir(t, '  </header>\n', '  </header>\n' + aviso, 1, archivo)
+    if nombre == 'checkout':
+        # Fase 2 (RF-47): «Iniciar sesión» vuelve al checkout; el destino lo pone checkout.js (la CSP no admite scripts en línea)
+        t = sustituir(t, 'href="/login?destino=%2Fcheckout"', 'id="entrar-checkout" href="login.html"', 1, archivo)
     if nombre == 'acceso-denegado':
         # La plantilla del servidor lleva {{DETALLE}} y {{PORTAL}}: aquí los rellena js/acceso-denegado.js
         t = sustituir(t, '<p>{{DETALLE}}</p>', '<p id="detalle"></p>', 1, archivo)
         t = sustituir(t, '<a class="boton" href="{{PORTAL}}">', '<a class="boton" id="volver" href="login.html">', 1, archivo)
         t = sustituir(t, '</head>', '  <script type="module" src="/js/acceso-denegado.js"></script>\n</head>', 1, archivo)
-    if gestion:  # las pantallas de gestión no declaran icono: sin él el navegador pide /favicon.ico y falla
+    if gestion or 'rel="icon"' not in t:  # las pantallas de gestión y la confirmación no declaran icono: sin él el navegador pide /favicon.ico y falla
         t = sustituir(t, '</head>', '  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">' + chr(10) + '</head>', 1, archivo)
     for ruta, destino in RUTAS_GESTION.items():
         t = t.replace(f'href="{ruta}"', f'href="{destino}"')
