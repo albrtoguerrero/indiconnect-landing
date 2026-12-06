@@ -1760,6 +1760,12 @@ window.CONTENT_EN = {
         title: "Catalogue and product page redesigned (CR-34 and CR-35) and demo up to date",
         what: "The catalogue was redesigned (fluid grid with a 2, 3 or 4 per row view, 2:3 photos, light uppercase text and a numbered brand side menu) along with the product page (thumbnails, square colour swatches, sizes in one row, shipping and returns lines and collapsible sections). The public demo was regenerated with the new design.",
         why: "To bring the shop closer to a real one. Only the front end changes: no migrations. The New tag, quick add, drop-off point and extended data (measurements, composition) are left out, as they need API and database changes."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Delivered state for orders (CR-36) and demo up to date",
+        what: "A suborder can go from Shipped to Delivered, which is a final state; the brand sets it from its portal. The order state tells Shipped from Delivered and no longer counts cancelled suborders. Commission and sales keep counting delivered items. The public demo includes the new state. Cancellation by the customer already existed and does not change.",
+        why: "To complete tracking through to delivery, as in the reference shops. It includes migration 016, which only widens the allowed states and moves orders that showed as completed to shipped. Still pending: notifying each status change in the customer's order detail, since the customer cannot see the history."
       }
     ]
   },

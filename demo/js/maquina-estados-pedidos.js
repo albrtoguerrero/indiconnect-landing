@@ -3,17 +3,18 @@
 // ÚNICA definición de transiciones: A6 la reutiliza tal cual y no tiene reglas propias.
 // PROVISIONAL (deducido de RN-09 y RN-13): solo se avanza y no se saltan estados.
 
-export const ESTADOS = ['pendiente', 'confirmado', 'preparado', 'enviado', 'cancelado'];
+export const ESTADOS = ['pendiente', 'confirmado', 'preparado', 'enviado', 'entregado', 'cancelado'];
 
 export const TRANSICIONES = Object.freeze({
   pendiente: ['confirmado', 'cancelado'],
   confirmado: ['preparado', 'cancelado'],
   preparado: ['enviado'],
-  enviado: [],
+  enviado: ['entregado'], // CR-36: «Entregado» solo se alcanza desde «Enviado» y es final
+  entregado: [],
   cancelado: [],
 });
 
-export const ETIQUETAS = { pendiente: 'Pendiente', confirmado: 'Confirmado', preparado: 'Preparado', enviado: 'Enviado', cancelado: 'Cancelado' };
+export const ETIQUETAS = { pendiente: 'Pendiente', confirmado: 'Confirmado', preparado: 'Preparado', enviado: 'Enviado', entregado: 'Entregado', cancelado: 'Cancelado' };
 
 export const puedeCambiar = (desde, hacia) => (TRANSICIONES[desde] ?? []).includes(hacia);
 export const siguientes = (desde) => [...(TRANSICIONES[desde] ?? [])];

@@ -1755,6 +1755,12 @@ window.CONTENT = {
         title: "Catálogo y ficha de producto rediseñados (CR-34 y CR-35) y demo al día",
         what: "Se rediseñó el catálogo (rejilla fluida con vista de 2, 3 o 4 productos por fila, fotos 2:3, texto en mayúsculas finas y menú lateral numerado de marcas) y la ficha de producto (miniaturas, muestras de color cuadradas, tallas en una fila, líneas de envío y devolución y bloques plegables). La demo pública se regeneró con el nuevo diseño.",
         why: "Acercar la tienda a una real. Solo cambia el front: no hay migraciones. Quedan fuera la etiqueta «New», el añadido rápido, el punto de entrega y los datos ampliados (medidas, composición), que necesitan cambios de API y base de datos."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Estado «Entregado» en los pedidos (CR-36) y demo al día",
+        what: "Un subpedido puede pasar de «Enviado» a «Entregado», que es un estado final; la marca lo marca desde su portal. El estado del pedido distingue «Enviado» de «Entregado» y deja de contar los subpedidos cancelados. La comisión y las ventas siguen contando lo entregado. La demo pública incluye el nuevo estado. La cancelación por el cliente ya existía y no cambia.",
+        why: "Completar el seguimiento hasta la entrega, como en las tiendas de referencia. Incluye la migración 016, que solo amplía los estados permitidos y pasa a «enviado» los pedidos que figuraban como completados. Queda pendiente avisar de cada cambio de estado en el detalle del pedido del cliente, que no ve el historial."
       }
     ]
   },

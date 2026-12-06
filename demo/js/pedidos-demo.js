@@ -184,7 +184,7 @@ export function cambiarEstadoDeMarca(id, estado, marca) {
 }
 
 const ESTADOS_EN_CURSO = ['pendiente', 'confirmado', 'preparado'];
-const ESTADOS_VALIDOS = ['confirmado', 'preparado', 'enviado'];
+const ESTADOS_VALIDOS = ['confirmado', 'preparado', 'enviado', 'entregado'];
 const dentro = (iso, { desde, hasta }) => (!desde || iso.slice(0, 10) >= desde) && (!hasta || iso.slice(0, 10) <= hasta);
 const masReciente = (a, b) => new Date(b.creadoEn) - new Date(a.creadoEn);
 
@@ -237,7 +237,7 @@ export function historialDe(id) {
   return null;
 }
 
-// GET /api/operador/ventas · A6·RF-87 · RF-88: solo subpedidos confirmados (confirmado, preparado o enviado)
+// GET /api/operador/ventas · A6·RF-87 · RF-88: solo subpedidos confirmados (confirmado, preparado, enviado o entregado)
 export function resumenPorMarca({ desde, hasta }) {
   const resumen = new Map();
   for (const p of cargar()) {

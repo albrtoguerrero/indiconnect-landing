@@ -5,9 +5,12 @@ export function derivarEstadoGlobal(estados) {
   if (!estados.length) throw new Error('Un pedido tiene al menos un subpedido (RN-02)');
   if (estados.every((e) => e === 'pendiente')) return 'pendiente';
   if (estados.every((e) => e === 'cancelado')) return 'cancelado';
-  if (estados.every((e) => e === 'enviado')) return 'completado';
+  // CR-36: lo cancelado no cuenta para saber si el resto está enviado o entregado
+  const vivos = estados.filter((e) => e !== 'cancelado');
+  if (vivos.every((e) => e === 'entregado')) return 'completado';
+  if (vivos.every((e) => e === 'enviado' || e === 'entregado')) return 'enviado';
   return 'en_preparacion';
 }
 
 // Etiquetas que se muestran (RF-59 · W-A4-3).
-export const ETIQUETAS_GLOBAL = { pendiente: 'Pendiente', en_preparacion: 'En preparación', completado: 'Completado', cancelado: 'Cancelado' };
+export const ETIQUETAS_GLOBAL = { pendiente: 'Pendiente', en_preparacion: 'En preparación', enviado: 'Enviado', completado: 'Entregado', cancelado: 'Cancelado' };

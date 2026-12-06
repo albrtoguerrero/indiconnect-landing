@@ -2,7 +2,7 @@
 import { $, el, api, euros, celda, etiqueta, mostrar, prepararCabecera } from './gestion-comun.js';
 
 prepararCabecera();
-const ACCION = { confirmado: 'Marcar confirmado', preparado: 'Marcar preparado', enviado: 'Marcar enviado' };
+const ACCION = { confirmado: 'Marcar confirmado', preparado: 'Marcar preparado', enviado: 'Marcar enviado', entregado: 'Marcar entregado' };
 
 function fila(s) {
   let accion = '—';

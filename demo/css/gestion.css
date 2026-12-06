@@ -24,7 +24,7 @@
 .tabla .num { text-align: right; white-space: nowrap; }
 .etiqueta { display: inline-block; font-weight: 700; border: 1px solid currentColor; border-radius: 999px; padding: 0 .55rem; white-space: nowrap; }
 .etiqueta-baja, .etiqueta-cancelado { color: var(--error); }
-.etiqueta-ok, .etiqueta-enviado, .etiqueta-activa { color: var(--ok); }
+.etiqueta-ok, .etiqueta-enviado, .etiqueta-entregado, .etiqueta-activa { color: var(--ok); }
 .panel { border: 1px solid var(--borde); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
 .panel h2 { margin-top: 0; font-size: 1.15rem; }
 .rejilla-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }

@@ -317,7 +317,7 @@ function ventas(parametros) {
   if (f.error) return f.error;
   const resumen = resumenPorMarca(f);
   return ok({
-    nota: 'Solo cuenta subpedidos confirmados (confirmado, preparado o enviado).',
+    nota: 'Solo cuenta subpedidos confirmados (confirmado, preparado, enviado o entregado).',
     marcas: marcasTodas().map((m) => {
       const r = resumen.get(m.id) ?? { subpedidos: 0, ventas: 0, comision: 0, sinComision: 0 };
       return {

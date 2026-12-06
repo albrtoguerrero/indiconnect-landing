@@ -54,14 +54,14 @@ IMITADOS = {
     'src/pedidos/dominio/servicioEstados.js': '378f4d9b37a822420d76c04a56a763ab408ac8fc',
     'src/pedidos/api/rutas.js': '0c824fc54e059b44d4a209a3e6f3685bd95fc3ec',
     'src/pedidos/dominio/errores.js': 'caaa3e7465a866023cd119848b48c6bfe429821b',
-    'src/cuentas/datos/repositorioPedidosCombinado.js': '350723c9d2e3095df0bfb5590e3dd1444b03f78a',
+    'src/cuentas/datos/repositorioPedidosCombinado.js': '87b12e4bafbc4c00e75af59b2191fd63499d737e',
     # A6: control de acceso y API de gestión que gestion-demo.js imita
     'src/gestion/dominio/controlAcceso.js': '6934a3c69d47f7fa37806d3dd20b6ff567f06cc2',
     'src/gestion/dominio/errores.js': 'f2aa98ef764a12d091dd3dbb2ed34cce0aaa2b93',
     'src/gestion/dominio/validacion.js': 'e751afa81bc6d33abe005582ab3c4f68a5f99869',
     'src/marcas/dominio/servicioMarca.js': '4c08e914067905b48e26f508ef88438234b86a51',
     'src/marcas/api/rutas.js': '2e676df622811682312a75a7d8767d534baffd68',
-    'src/operacion/dominio/servicioOperacion.js': '143ada7a365e3aff424f4788ca725a9e085c8c86',
+    'src/operacion/dominio/servicioOperacion.js': 'c45596c84ef8df7c28fe6b6df1430c182d268983',
     'src/operacion/dominio/registroHistorial.js': 'caede60d78d9d89d24ec29a462d1810a0ac66c4b',
     'src/operacion/api/rutas.js': '2e7b536e21daa3b7a0b357a763791d1426d465df',
 }
