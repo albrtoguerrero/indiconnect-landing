@@ -1266,6 +1266,78 @@
         "note": "Methods are simulated: no real gateway is connected and no real data is requested. Favourites need a new table (a migration to be confirmed at implementation)."
       },
       "edits": []
+    },
+    {
+      "id": "CR-38",
+      "date": "2026-12-06",
+      "who": "Alberto Guerrero",
+      "batch": "implementacion-2026-12-06",
+      "es": {
+        "title": "Catálogo y ficha de producto: alcance implementado",
+        "reqs": "Modificado · catálogo y ficha de producto (A1)",
+        "before": "CR-34 y CR-35 describían la ficha ampliada y el rediseño del catálogo con referencia, medidas, composición, etiqueta «New», acceso rápido para añadir y una línea de punto de entrega.",
+        "after": "El catálogo tiene rejilla fluida con vista de 2, 3 o 4 productos por fila (se recuerda en el navegador), fotos 2:3, texto de 11 px en mayúsculas finas y menú lateral numerado de marcas. La ficha tiene galería con miniaturas, muestras de color cuadradas, tallas en una sola fila con las agotadas marcadas, dos líneas informativas (envío a domicilio con coste y plazo de cada marca, y devolución en 30 días desde el envío), bloques plegables de descripción y de envíos, cambios y devoluciones, y «Completa tu look». Quedan para más adelante la etiqueta «New», el acceso rápido para añadir, la línea del punto de entrega, la referencia, las medidas, la composición, los cuidados y el origen.",
+        "why": "Se implementó primero lo que no necesita cambios de API ni de base de datos. La línea del punto de entrega no se muestra porque la devolución sin coste en punto de entrega (CR-33) aún no existe, y no se promete lo que no funciona.",
+        "note": "No hay migraciones en este cambio. La etiqueta «New» y el acceso rápido necesitan que la API del listado exponga la fecha de alta y las tallas; los datos ampliados necesitan campos nuevos en el catálogo.",
+        "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado en la aplicación (PR 16, 17 y 18) y en la demo"
+      },
+      "en": {
+        "title": "Catalogue and product page: implemented scope",
+        "reqs": "Changed · catalogue and product page (A1)",
+        "before": "CR-34 and CR-35 described the extended product page and the catalogue redesign with a reference, measurements, composition, a New tag, quick add and a drop-off point line.",
+        "after": "The catalogue has a fluid grid with a 2, 3 or 4 per row view (remembered in the browser), 2:3 photos, 11 px light uppercase text and a numbered brand side menu. The product page has a gallery with thumbnails, square colour swatches, sizes in a single row with sold-out ones marked, two info lines (home delivery with each brand's cost and lead time, and a 30-day return from dispatch), collapsible description and shipping, exchanges and returns blocks, and \"Complete the look\". The New tag, quick add, the drop-off point line, the reference, measurements, composition, care and origin are left for later.",
+        "why": "What needs no API or database change was implemented first. The drop-off point line is not shown because free returns at a drop-off point (CR-33) do not exist yet, and we do not promise what does not work.",
+        "note": "This change has no migrations. The New tag and quick add need the listing API to expose the creation date and the sizes; the extended data need new catalogue fields."
+      },
+      "edits": []
+    },
+    {
+      "id": "CR-39",
+      "date": "2026-12-06",
+      "who": "Alberto Guerrero",
+      "batch": "implementacion-2026-12-06",
+      "es": {
+        "title": "Estado global del pedido con «Enviado» y «Entregado»",
+        "reqs": "Modificado · pedidos (A4, regla RN-08)",
+        "before": "El estado del pedido era «Completado» cuando todos sus subpedidos estaban enviados, y un subpedido cancelado hacía que el resto se viera «En preparación».",
+        "after": "Con el estado «Entregado» de los subpedidos (CR-36), el pedido pasa a «Enviado» cuando todo lo que no está cancelado está enviado o entregado, y a «Entregado» cuando todo lo que no está cancelado está entregado. Los subpedidos cancelados no cuentan. Un subpedido entregado sigue contando en las ventas y en la comisión de la marca. La marca marca la entrega desde su portal; el cliente no puede cancelar un subpedido entregado.",
+        "why": "Completar el seguimiento hasta la entrega y resolver el hueco anotado en A4 para el caso de enviado más cancelado.",
+        "note": "La migración 016 amplía los estados permitidos y pasa a «Enviado» los pedidos que figuraban como «Completado», que hasta ahora significaba «todos enviados». Se aplica a la base real por separado. Queda pendiente avisar de cada cambio de estado en el detalle del pedido del cliente.",
+        "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado en la aplicación (PR 16, 17 y 18) y en la demo"
+      },
+      "en": {
+        "title": "Order status with Shipped and Delivered",
+        "reqs": "Changed · orders (A4, rule RN-08)",
+        "before": "The order status was \"Completed\" when all its suborders were shipped, and a cancelled suborder made the rest show as \"In preparation\".",
+        "after": "With the Delivered suborder status (CR-36), the order becomes \"Shipped\" when everything not cancelled is shipped or delivered, and \"Delivered\" when everything not cancelled is delivered. Cancelled suborders do not count. A delivered suborder still counts in the brand's sales and commission. The brand marks delivery from its portal; the customer cannot cancel a delivered suborder.",
+        "why": "To complete tracking through to delivery and to settle the gap noted in A4 for the shipped-plus-cancelled case.",
+        "note": "Migration 016 widens the allowed statuses and moves orders that showed as \"Completed\", which until now meant \"all shipped\", to \"Shipped\". It is applied to the real database separately. Notifying each status change in the customer's order detail is still pending."
+      },
+      "edits": []
+    },
+    {
+      "id": "CR-40",
+      "date": "2026-12-06",
+      "who": "Alberto Guerrero",
+      "batch": "implementacion-2026-12-06",
+      "es": {
+        "title": "Catálogo con fotografías propias y varias vistas por producto",
+        "reqs": "Modificado · datos de demostración y catálogo (A7, A1)",
+        "before": "La semilla tenía 24 productos, casi todos con siluetas sintéticas y solo tres con fotografía.",
+        "after": "La semilla v2 tiene 25 productos, todos con fotografía real: los tres que ya la tenían y 22 nuevos con fotografías propias del equipo, de una o dos vistas cada uno (delante, detrás o detalle). Los productos que solo tenían siluetas se retiran de esta semilla. Cada color de prendas como pantalones, camisetas y mocasines es un producto distinto, porque la foto de un producto no cambia al elegir color. La ficha muestra todas las vistas con miniaturas. La demo pública usa esta semilla.",
+        "why": "Acercar la tienda a una real con fotos de producto propias y sin marcas ni personas, como pide CR-35. Las fotografías las aporta Alberto Guerrero, que confirma que no llevan marcas.",
+        "note": "La semilla v1 se conserva y sigue siendo la de por defecto, porque los tests dependen de ella. La v2 se carga con SEMILLA_VERSION=v2 y reiniciando la base. Los pedidos de ejemplo de «Mis pedidos» siguen nombrando productos de la v1. Las vistas de la camiseta oversize marrón están pendientes de completar.",
+        "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado en la aplicación (PR 16, 17 y 18) y en la demo"
+      },
+      "en": {
+        "title": "Catalogue with own photographs and several views per product",
+        "reqs": "Changed · demo data and catalogue (A7, A1)",
+        "before": "The seed had 24 products, almost all with synthetic silhouettes and only three with a photograph.",
+        "after": "Seed v2 has 25 products, all with a real photograph: the three that already had one and 22 new ones with the team's own photographs, with one or two views each (front, back or detail). Products that only had silhouettes are removed from this seed. Each colour of items such as trousers, t-shirts and loafers is a separate product, because a product's photo does not change with the colour. The product page shows every view with thumbnails. The public demo uses this seed.",
+        "why": "To bring the shop closer to a real one with the team's own product photos, free of brands and people, as CR-35 asks. The photographs are provided by Alberto Guerrero, who confirms they carry no brands.",
+        "note": "Seed v1 is kept and stays the default, because the tests depend on it. v2 is loaded with SEMILLA_VERSION=v2 and a database reset. The sample orders in My orders still name v1 products. The views of the brown oversize t-shirt are still to be completed."
+      },
+      "edits": []
     }
   ]
 }
