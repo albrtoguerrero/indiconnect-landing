@@ -257,9 +257,73 @@
     "after": "El Product Owner aprobó corregirlos todos; la aprobación la comunicó Alberto Guerrero el 1 de diciembre.",
     "why": "Cambian textos y comportamientos de requisitos.",
     "note": "Quedan por confirmar los textos y las decisiones fijados al programar (CR-13, CR-14, CR-15, CR-18, CR-20 y CR-22). Falta la revisión del responsable de pruebas."
+   },
+   {
+    "id": "CR-24",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Productos relacionados en la ficha",
+    "reqs": "RF-10",
+    "before": "La ficha de producto terminaba con la descripción.",
+    "after": "Debajo de la ficha aparece «También te puede gustar» con hasta cuatro productos visibles de la misma categoría o de la misma marca, primero los de la misma categoría y sin repetir el producto actual.",
+    "why": "Comentario de la exposición: al abrir un producto deben salir otros relacionados.",
+    "note": "El criterio de relación (categoría y marca) y el máximo de cuatro los fijó quien programó el cambio; están pendientes de confirmar.",
+    "status": "cambio propuesto en los comentarios de la exposición del 4 de diciembre; pendiente de aprobación del Product Owner"
+   },
+   {
+    "id": "CR-25",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Tramitar pedido y realizar pago en dos pasos",
+    "reqs": "RF-36, RF-37, RF-41, CA-A3-10",
+    "before": "El botón del carrito decía «Ir a pagar» y el pago llevaba los datos de entrega y, a continuación, un botón «Pagar» sin datos de tarjeta.",
+    "after": "El botón del carrito es «Tramitar pedido». El primer paso pide nombre, correo y dirección y termina en «Continuar al pago». El segundo paso, «Realizar pago», muestra el resumen y pide los datos de una tarjeta de prueba (titular, número, caducidad y código); el botón es «Realizar pago».",
+    "why": "Comentario de la exposición: primero tramitar el pedido con los datos de entrega y después realizar el pago con la tarjeta.",
+    "note": "La tarjeta es simulada: se valida solo en el navegador (formato, comprobación Luhn y caducidad), no se envía ni se guarda y no cambia el resultado del pago simulado. Sustituye al criterio CA-A3-10 («ningún campo pide datos de tarjeta»). Los textos y las validaciones los fijó quien programó el cambio y están pendientes de confirmar.",
+    "status": "cambio propuesto en los comentarios de la exposición del 4 de diciembre; pendiente de aprobación del Product Owner"
+   },
+   {
+    "id": "CR-26",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Los pedidos se guardan en la cuenta",
+    "reqs": "RF-51, RF-52, RF-65, RF-71, RF-72",
+    "before": "El pago autorizado no creaba ningún pedido y «Mis pedidos» mostraba pedidos de ejemplo de un fichero.",
+    "after": "Al autorizarse el pago se crea un pedido con número (IC-000001…), dividido en un subpedido por marca, que queda en la cuenta de quien compró. «Mis pedidos» y el detalle leen esos pedidos de la base de datos y, en el detalle, cada subpedido muestra su envío. La confirmación del pago indica el número del pedido; si se compró sin cuenta, lo dice.",
+    "why": "Comentario de la exposición: los pedidos realizados deben guardarse en la cuenta del usuario.",
+    "note": "Estado inicial «Pagado». No se descuenta stock ni se reserva todavía, y la confirmación atómica entre subpedidos (RF-57) solo la garantiza la transacción de creación; el resto del ciclo de estados y las notificaciones siguen pendientes. Se añade una migración (012) con las tablas pedido, subpedido y linea_pedido; es el bloque A4, que corresponde a Mikel Moriel.",
+    "status": "cambio propuesto en los comentarios de la exposición del 4 de diciembre; pendiente de aprobación del Product Owner"
    }
   ],
   "requirements": [
+   {
+    "id": "RF-10",
+    "source": "catalogue",
+    "title": "Existe una ficha de producto con descripción, imágenes sintéticas, precio y tallas",
+    "statement": "Existe una ficha de producto con descripción, imágenes sintéticas, precio y tallas",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-10_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-10_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-24",
+        "text": "Debajo de la ficha se muestran hasta cuatro productos relacionados, visibles, de la misma categoría o de la misma marca (primero los de la misma categoría) y sin repetir el producto que se está viendo. Si no hay ninguno, no se muestra el apartado."
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "RF-19",
     "source": "catalogue",
@@ -341,6 +405,18 @@
         "text": "Un pago autorizado cierra el carrito: la siguiente compra usa un carrito y un pago nuevos."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-36_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-25",
+        "text": "El botón del carrito que inicia el checkout se llama «Tramitar pedido»."
+       }
+      ]
      }
     ]
    },
@@ -379,6 +455,18 @@
         "section": "rules",
         "cr": "CR-15",
         "text": "Los datos de contacto y entrega no se conservan al cerrar sesión ni pasan a otra cuenta."
+       }
+      ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-37_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-25",
+        "text": "Los datos de contacto y entrega se piden en el primer paso, «Tramitar pedido», que termina en «Continuar al pago»."
        }
       ]
      }
@@ -457,6 +545,18 @@
         "text": "Si en otra pestaña el pago ya se ha autorizado o el carrito se ha vaciado, no se ofrece «Reintentar»: se muestra el estado actual."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-41_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-25",
+        "text": "El segundo paso, «Realizar pago», pide los datos de una tarjeta de prueba (titular, número, caducidad y código). Se comprueban solo en el navegador, no se envían ni se guardan, y el resultado del pago sigue siendo simulado."
+       }
+      ]
      }
     ]
    },
@@ -489,6 +589,90 @@
     ]
    },
    {
+    "id": "RF-51",
+    "source": "catalogue",
+    "title": "Al pagar se crea un único pedido del cliente",
+    "statement": "Al pagar se crea un único pedido del cliente",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-51_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-51_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-26",
+        "text": "Al autorizarse el pago se crea el pedido con un número (IC-000001…). Si el pago se rechaza, no se crea ningún pedido. Repetir la misma clave de pago devuelve el mismo pedido."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-52",
+    "source": "catalogue",
+    "title": "El pedido se divide automáticamente en un subpedido por marca",
+    "statement": "El pedido se divide automáticamente en un subpedido por marca",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-52_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-52_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-26",
+        "text": "Cada subpedido guarda el importe de los productos de su marca más su envío, y las líneas con el nombre, la talla, el color, la cantidad y el precio pagado."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-71",
+    "source": "catalogue",
+    "title": "El cliente puede consultar sus pedidos",
+    "statement": "El cliente puede consultar sus pedidos",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-71_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-71_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-26",
+        "text": "Los pedidos hechos con una cuenta se guardan en esa cuenta y «Mis pedidos» los lee de la base de datos, del más reciente al más antiguo. Los pedidos hechos sin cuenta no aparecen en ninguna."
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "RF-72",
     "source": "catalogue",
     "title": "El cliente puede ver el detalle de cada subpedido y su estado",
@@ -511,6 +695,18 @@
         "section": "rules",
         "cr": "CR-16",
         "text": "Cada línea muestra producto, talla, color y cantidad; los pedidos de ejemplo usan marcas, productos y precios del catálogo de prueba."
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-72_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-26",
+        "text": "El detalle de un pedido muestra, en cada subpedido, el envío además del importe. Los pedidos de ejemplo dejan de usarse en la aplicación."
        }
       ]
      }
@@ -1090,9 +1286,73 @@
     "after": "The Product Owner approved fixing all of them; Alberto Guerrero reported the approval on 1 December.",
     "why": "They change requirement texts and behaviour.",
     "note": "The texts and decisions settled while coding are still to be confirmed (CR-13, CR-14, CR-15, CR-18, CR-20 and CR-22). Review by the testing lead is pending."
+   },
+   {
+    "id": "CR-24",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Related products on the product page",
+    "reqs": "RF-10",
+    "before": "The product page ended with the description.",
+    "after": "Below the page, «You may also like» shows up to four visible products of the same category or the same brand, those of the same category first, never repeating the current product.",
+    "why": "Presentation feedback: opening a product should show related ones.",
+    "note": "The relation rule (category and brand) and the limit of four were set by whoever coded the change; they are pending confirmation.",
+    "status": "change proposed in the feedback from the 4 December presentation; pending Product Owner approval"
+   },
+   {
+    "id": "CR-25",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Process the order, then make the payment, in two steps",
+    "reqs": "RF-36, RF-37, RF-41, CA-A3-10",
+    "before": "The cart button read «Ir a pagar» and the payment page asked for the delivery details and then a «Pagar» button, with no card details.",
+    "after": "The cart button is «Tramitar pedido» (process the order). The first step asks for name, email and address and ends with «Continuar al pago». The second step, «Realizar pago», shows the summary and asks for test card details (holder, number, expiry and security code); the button is «Realizar pago».",
+    "why": "Presentation feedback: first process the order with the delivery details, then make the payment with the card.",
+    "note": "The card is simulated: it is checked only in the browser (format, Luhn check and expiry), is neither sent nor stored and does not change the result of the simulated payment. It supersedes criterion CA-A3-10 («no field asks for card data»). The texts and checks were set by whoever coded the change and are pending confirmation.",
+    "status": "change proposed in the feedback from the 4 December presentation; pending Product Owner approval"
+   },
+   {
+    "id": "CR-26",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Orders are saved in the account",
+    "reqs": "RF-51, RF-52, RF-65, RF-71, RF-72",
+    "before": "An authorised payment created no order and «Mis pedidos» showed sample orders from a file.",
+    "after": "When the payment is authorised, an order with a number (IC-000001…) is created, split into one sub-order per brand, and kept in the account of the person who bought. «Mis pedidos» and the detail page read those orders from the database and, in the detail, each sub-order shows its shipping. The payment confirmation gives the order number; if the purchase was made without an account, it says so.",
+    "why": "Presentation feedback: orders placed must be saved in the user's account.",
+    "note": "Initial status «Pagado» (paid). Stock is not yet reserved or reduced, and atomic confirmation across sub-orders (RF-57) is guaranteed only by the creation transaction; the rest of the status cycle and notifications remain pending. A migration (012) adds the pedido, subpedido and linea_pedido tables; this is block A4, which belongs to Mikel Moriel.",
+    "status": "change proposed in the feedback from the 4 December presentation; pending Product Owner approval"
    }
   ],
   "requirements": [
+   {
+    "id": "RF-10",
+    "source": "catalogue",
+    "title": "Existe una ficha de producto con descripción, imágenes sintéticas, precio y tallas",
+    "statement": "Existe una ficha de producto con descripción, imágenes sintéticas, precio y tallas",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-10_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-10_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-24",
+        "text": "Below the product page, up to four related products are shown: visible ones of the same category or the same brand (those of the same category first), never repeating the product being viewed. If there are none, the section is not shown."
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "RF-19",
     "source": "catalogue",
@@ -1174,6 +1434,18 @@
         "text": "An authorised payment closes the cart: the next purchase uses a new cart and a new payment."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-36_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-25",
+        "text": "The cart button that starts the checkout is called «Tramitar pedido» (process the order)."
+       }
+      ]
      }
     ]
    },
@@ -1212,6 +1484,18 @@
         "section": "rules",
         "cr": "CR-15",
         "text": "Contact and delivery details are not kept on sign-out and never pass to another account."
+       }
+      ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-37_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-25",
+        "text": "The contact and delivery details are asked for in the first step, «Tramitar pedido», which ends in «Continuar al pago» (continue to payment)."
        }
       ]
      }
@@ -1290,6 +1574,18 @@
         "text": "If in another tab the payment was already authorised or the cart emptied, no retry is offered: the current state is shown."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-41_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-25",
+        "text": "The second step, «Realizar pago» (make the payment), asks for test card details (holder, number, expiry and code). They are checked only in the browser, are neither sent nor stored, and the payment result is still simulated."
+       }
+      ]
      }
     ]
    },
@@ -1322,6 +1618,90 @@
     ]
    },
    {
+    "id": "RF-51",
+    "source": "catalogue",
+    "title": "Al pagar se crea un único pedido del cliente",
+    "statement": "Al pagar se crea un único pedido del cliente",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-51_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-51_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-26",
+        "text": "When the payment is authorised, the order is created with a number (IC-000001…). If the payment is rejected, no order is created. Repeating the same payment key returns the same order."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-52",
+    "source": "catalogue",
+    "title": "El pedido se divide automáticamente en un subpedido por marca",
+    "statement": "El pedido se divide automáticamente en un subpedido por marca",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-52_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-52_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-26",
+        "text": "Each sub-order keeps the amount of the products of its brand plus its shipping, and the lines with name, size, colour, quantity and the price paid."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-71",
+    "source": "catalogue",
+    "title": "El cliente puede consultar sus pedidos",
+    "statement": "El cliente puede consultar sus pedidos",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-71_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-71_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-26",
+        "text": "Orders placed with an account are saved in that account and «Mis pedidos» reads them from the database, newest first. Orders placed without an account do not appear in any."
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "RF-72",
     "source": "catalogue",
     "title": "El cliente puede ver el detalle de cada subpedido y su estado",
@@ -1344,6 +1724,18 @@
         "section": "rules",
         "cr": "CR-16",
         "text": "Each line shows product, size, colour and quantity; sample orders use brands, products and prices from the test catalogue."
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-72_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-26",
+        "text": "The order detail shows, in each sub-order, the shipping as well as the amount. Sample orders are no longer used in the application."
        }
       ]
      }
@@ -1668,7 +2060,7 @@
   ]
  }
 };
-  var ultimo = "2026-12-01";
+  var ultimo = "2026-12-06";
   [[window.CONTENT, datos.es], [window.CONTENT_EN, datos.en]].forEach(function (par) {
     if (!par[0]) { return; }
     par[0].changes.items = par[1].items;

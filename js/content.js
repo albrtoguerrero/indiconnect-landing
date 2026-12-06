@@ -1707,6 +1707,18 @@ window.CONTENT = {
         title: "Prueba beta de la demo y correcciones",
         what: "Se hizo una prueba beta de la demo pública con 260 comprobaciones automatizadas en un navegador: encontró nueve fallos y cuatro cuestiones por decidir. Mikel Moriel, como Product Owner, aprobó corregirlos todos. Los principales: después de pagar no se podía volver a comprar, se podía autorizar un importe distinto del mostrado y los datos de entrega seguían visibles al cerrar sesión. Las correcciones se integraron en la rama principal de la aplicación, sin revisión de otro miembro, y llegaron a la demo; pasan las 192 pruebas automáticas y figuran en el apartado «Cambios» (CR-13 a CR-23).",
         why: "Eran fallos visibles en el recorrido de compra, que se enseñará en la defensa. La prueba beta no sustituye las pruebas de aceptación del equipo, que siguen pendientes, igual que la confirmación de los textos fijados al programar."
+      },
+      {
+        date: "2026-12-04", who: "Alberto Guerrero",
+        title: "Prompts maestros en la documental y bitácora al día",
+        what: "Se incorporaron los ficheros que aportó Lucía Guerra con la página de prompts maestros (20 usados y 3 alternativas) y su resumen en «Uso de IA». La bitácora de Alberto pasa de 29 a 81 prompts, ahora hasta el 4 de diciembre. El script del registro puede seleccionar por sí solo los prompts de desarrollo, según la opción \"auto\" de cada autor, y deja en privado la conversación con el asistente.",
+        why: "La bitácora se había quedado en el 6 de noviembre. La selección automática es por palabras clave y puede equivocarse, por eso conviene repasarla antes de publicar. No sube nada por sí sola."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Cambios tras los comentarios de la exposición",
+        what: "Tras la exposición del 4 de diciembre se programaron tres de los cuatro cambios pedidos, en una rama de la aplicación que aún no se ha integrado: productos relacionados en la ficha (CR-24), el pago en dos pasos, «Tramitar pedido» y «Realizar pago», con una tarjeta simulada que no se envía ni se guarda (CR-25), y los pedidos guardados en la cuenta, con su subpedido por marca (CR-26). Para esto último se añadió una migración con las tablas de pedidos. Pasan las 203 pruebas automáticas y se recorrió el flujo completo en un navegador, en ordenador y en móvil.",
+        why: "Atender el feedback recibido. Los tres cambios figuran en el apartado «Cambios» y están pendientes de la aprobación del Product Owner. Falta el cuarto, las fotos reales de ropa, que exige decidir su origen y cambiar la semilla de datos, y no se descuenta stock al crear el pedido."
       }
     ]
   },

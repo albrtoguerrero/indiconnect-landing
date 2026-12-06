@@ -1712,6 +1712,18 @@ window.CONTENT_EN = {
         title: "Beta test of the demo and fixes",
         what: "A beta test of the public demo ran 260 automated checks in a browser: it found nine faults and four questions needing a decision. Mikel Moriel, as Product Owner, approved fixing all of them. The main ones: no second purchase was possible after paying, an amount different from the one shown could be authorised, and delivery details stayed visible after signing out. The fixes were merged into the main branch of the application, without review by another member, and reached the demo; the 192 automated tests pass and they appear in the «Changes» section (CR-13 to CR-23).",
         why: "These were visible faults in the purchase journey that will be shown at the defence. The beta test does not replace the team's acceptance tests, still pending, as is confirmation of the texts settled while coding."
+      },
+      {
+        date: "2026-12-04", who: "Alberto Guerrero",
+        title: "Master prompts in the documentation and prompt log up to date",
+        what: "The files supplied by Lucía Guerra with the master prompts page (20 used and 3 alternatives) and its summary in «Use of AI» were added. Alberto's prompt log grows from 29 to 81 prompts, now up to 4 December. The logging script can pick out development prompts by itself, through each author's \"auto\" option, and keeps the conversation with the assistant private.",
+        why: "The log had stopped at 6 November. The automatic selection works on keywords and can be wrong, so it should be reviewed before publishing. It does not upload anything by itself."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Changes after the presentation feedback",
+        what: "After the 4 December presentation, three of the four requested changes were coded on an application branch that has not been merged yet: related products on the product page (CR-24), payment in two steps, «Tramitar pedido» and «Realizar pago», with a simulated card that is neither sent nor stored (CR-25), and orders saved in the account, with one sub-order per brand (CR-26). For the last one a migration adding the order tables was written. The 203 automated tests pass and the whole flow was run in a browser, on desktop and on mobile.",
+        why: "To act on the feedback received. The three changes appear in the «Changes» section and await Product Owner approval. The fourth, real clothing photos, is still missing: it needs a decision on where they come from and a change to the data seed; and stock is not reduced when the order is created."
       }
     ]
   },
