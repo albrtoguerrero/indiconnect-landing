@@ -55,6 +55,13 @@ Requisitos: Python 3 y el repositorio clonado.
 - Todo se guarda en un almacén **privado** (`~/.indiconnect-log-<autor>.json`). El archivo del repo se regenera solo con
   lo publicado, y al guardar se eliminan correos y claves y se acorta la ruta de usuario a `~`.
 
+## Selección automática (opcional)
+
+Con `"auto": true` en `~/.indiconnect-log.json` no hace falta fijar el entregable: se publican solo los prompts que
+piden trabajo sobre el proyecto, etiquetados por palabras clave. La conversación (confirmaciones, dudas, «ábreme esto»,
+temas personales) queda en el almacén privado. No es infalible: antes de publicar, repasa la lista y corrige con `tag`
+o `hide`. Registrar no publica nada; para eso sigue haciendo falta el commit y el push.
+
 ## Publicar tu parte
 
 ```

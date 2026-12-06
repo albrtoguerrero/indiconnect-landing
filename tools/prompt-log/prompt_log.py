@@ -30,6 +30,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -66,6 +67,7 @@ def config():
         "name": c.get("name") or author.capitalize(),
         "paths": [p.lower() for p in c.get("paths", [])] + [ROOT.lower()],
         "sessions": set(c.get("sessions", [])),
+        "auto": bool(c.get("auto")),                  # publicar solo lo reconocido como desarrollo
     }
 
 
@@ -92,6 +94,58 @@ def inline_topics(text):
         return []
     known = set(topic_ids())
     return [t for t in (x.strip().lower() for x in m.group(1).split(",")) if t in known]
+
+
+# ---------- selección automática ----------
+# Con "auto": true en la configuración, se publica solo lo que pide trabajo sobre el proyecto.
+# Ante la duda el prompt queda privado (se recupera con "list pending" y "tag").
+PERSONAL = re.compile(r"\b(brave|chrome|navegador|padel|navidad|novia|caveman|docker|token|secret|mi pantalla|mi ordenador)\b")
+PRIVATE_ACTION = re.compile(r"(?i)(claude\S*projects\S*memory|MEMORY\.md|brave\.exe|navegador-brave|navidad|p[aá]del)")
+FILLER = re.compile(r"^((vale|pues|ahora|bueno|okey|ok)\b[ ,]*)+")
+CHAT = re.compile(r"^(como (puedo|lo|le|hago|consigo|puedo)|cuanto|donde|que (nombre|tengo|me|falta)|dime|pasame el enlace|"
+                  r"dame el (enlace|md)|ensena|abre|abreme|puedes abrir|ya |esto sigue|resume|explica|gracias|perfecto)")
+CONFIRM = re.compile(r"^(si|no|hazlo|haz|publica|fusiona|sube|activa|aprobo|perfecto|hecho|continua|sigue)\b")
+VERB = re.compile(r"\b(quiero|quisiera|necesito|tenemos que|hay que|vamos a|me gustaria|no me gusta|actua como|busquemos|buscar|"
+                  r"toca|adapta\w*|coge|falla\w*|tiene que ser|tenga|que (aparezca|salga|quede)|recuerda que|podemos|subamos|cambia\w*|modific\w*|mejor\w*|corrig\w*|corrige\w*|anad\w*|quit[ae]\w*|implement\w*|crea\w*|disen[ae]\w*|"
+                  r"genera\w*|aplica\w*|actualiz\w*|arregl\w*|pon\w*|meter|hacer\w*|trabajando|comprueb\w*)\b")
+KEYWORDS = {
+    "rf": r"requisito|funcionalidad|login|logout|carrito|checkout|catalogo|paquete|desplazamiento|pago|cuenta|correo|fallo|bug|backend|frontend|rf-?\d",
+    "rnf": r"rendimiento|seguridad|accesib|beta test",
+    "hu": r"historias? de usuario|trazabilidad",
+    "riesgos": r"riesgo",
+    "decisiones": r"decision|hipotesis|validar|simulacion|entrevista|encuesta",
+    "alcance": r"\balcance",
+    "negocio": r"negocio|coste|precio|viabilidad|presupuesto",
+    "planificacion": r"\bhito|sprint|subtarea|asana|planific",
+    "diagramas": r"diagrama|\bvistas\b|drawio|\buml\b",
+    "landing-doc": r"documental|documentad",
+    "landing-com": r"comercial",
+    "demo": r"\bdemo\b",
+    "diseno": r"disen|\blogo|visual|color|minimalista|estilo|\bmenu\b|pantalla|imagen",
+    "despliegue": r"github|despliegue|codespace|landings",
+    "bitacora": r"bitacora|prompts?\b",
+}
+
+
+def plain(text):
+    return "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))
+
+
+def auto_topics(text):
+    """Entregables de un prompt de desarrollo; lista vacía si es conversación y no debe publicarse."""
+    body = plain(re.sub(r'@"[^"]*"', " ", text)).strip()
+    head = FILLER.sub("", body)
+    words = len(body.split())
+    if len(body) < 600 and (PERSONAL.search(body) or CHAT.match(head)):
+        return []
+    if CONFIRM.match(head) and words < 12:
+        return []
+    if words < 5 or (len(body) < 1500 and not VERB.search(body)):
+        return []
+    known = set(topic_ids())
+    sample = plain(text)[:1500]                       # incluye el nombre de los adjuntos
+    score = {t: len(re.findall(rx, sample)) for t, rx in KEYWORDS.items() if t in known}
+    return [t for t in sorted(score, key=score.get, reverse=True) if score[t]][:3]
 
 
 # ---------- limpieza ----------
@@ -219,14 +273,20 @@ def now():
 # ---------- entradas ----------
 def make_entry(cfg, text, ts, session, mode, source, topics):
     clean = redact(text)
+    tagged = inline_topics(clean)
+    if tagged:
+        topics = tagged
+    elif cfg.get("auto"):
+        found = auto_topics(clean)
+        topics = (topics or found) if found else []
     return {
         "id": hashlib.sha1((session + "|" + clean).encode("utf-8")).hexdigest()[:10],
         "ts": ts,
         "session": session[:8],
         "mode": mode or "",
         "source": source or "",
-        "topics": inline_topics(clean) or topics,
-        "public": bool(inline_topics(clean) or topics),   # con entregable activo o [etiqueta] = trabajo publicable
+        "topics": topics,
+        "public": bool(topics),                      # con entregable (manual o automático) = trabajo publicable
         "chars": len(clean),
         "words": len(clean.split()),
         "truncated": len(clean) > PREVIEW,
@@ -286,6 +346,8 @@ def run_action(cfg):
     if p.get("agent_id") or not is_project(cfg, p.get("cwd", ""), p.get("session_id", "")):
         return
     data = load(cfg)
+    if cfg["auto"] and PRIVATE_ACTION.search(json.dumps(p.get("tool_input"), ensure_ascii=False)):
+        return
     if add(data, make_action(p.get("tool_use_id"), p.get("tool_name", ""), p.get("tool_input"), now(), p.get("session_id", "")), "actions"):
         save(cfg, data)
 
