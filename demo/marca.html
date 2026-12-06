@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Subpedidos de la marca · IndiConnect</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+  <link rel="stylesheet" href="css/gestion.css">
+  <script type="module" src="js/gestion-marca.js"></script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="gestion">
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera cabecera-gestion">
+    <div class="contenedor cabecera-fila">
+      <span class="logo">IndiConnect</span>
+      <span class="rol">Portal de marca · <span id="nombre-marca">…</span> · Rol: marca</span>
+      <nav aria-label="Menú de gestión">
+        <ul class="menu-gestion"><li><a href="marca.html">Subpedidos</a></li><li><a href="marca-catalogo.html">Catálogo y stock</a></li><li><button type="button" id="cerrar-sesion" class="enlace-boton">Cerrar sesión</button></li></ul>
+      </nav>
+    </div>
+  </header>
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>. Las cuentas de prueba de marca y de operador están en la <a href="login.html">pantalla de acceso</a>.</p>
+  <main id="principal" class="contenedor gestion-principal">
+    <!-- W-A6-1 · I-01 · I-02 · RF-80 · RF-81 -->
+    <h1 id="titulo" tabindex="-1">Subpedidos de la marca</h1>
+    <form id="filtros" class="filtros" aria-label="Filtros">
+      <div><label for="f-estado">Estado</label><select id="f-estado" name="estado"><option value="">Todos</option><option value="pendiente">Pendiente</option><option value="confirmado">Confirmado</option><option value="preparado">Preparado</option><option value="enviado">Enviado</option><option value="cancelado">Cancelado</option></select></div>
+      <div><label for="f-desde">Desde</label><input id="f-desde" name="desde" type="date"></div>
+      <div><label for="f-hasta">Hasta</label><input id="f-hasta" name="hasta" type="date"></div>
+      <button class="boton" type="submit">Filtrar</button>
+      <button class="boton secundario" type="button" id="quitar-filtros">Quitar filtros</button>
+    </form>
+    <div id="aviso" class="mensaje-aviso" role="alert"></div>
+    <div id="estado" class="mensaje-ok" role="status" aria-live="polite"></div>
+    <div id="vacio" hidden><p class="mensaje-aviso" role="status">! No hay datos para mostrar con estos filtros.</p></div>
+    <table id="tabla" class="tabla" hidden>
+      <caption>Subpedidos (solo de tu marca)</caption>
+      <thead><tr><th scope="col">Subpedido</th><th scope="col">Pedido</th><th scope="col" class="num">Importe</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+  </main>
+  <footer class="pie-tienda">
+    <p class="contenedor">Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>
+  </footer>
+</body>
+</html>

@@ -339,6 +339,17 @@
     "after": "Cada subpedido tiene un estado (Pendiente, Confirmado, Preparado, Enviado o Cancelado) que solo avanza, y el estado del pedido se deriva de ellos. La comisión se calcula al confirmar el subpedido. El cliente puede cancelar un subpedido, o el pedido entero, antes de que la marca lo prepare, desde el detalle del pedido y con un diálogo de confirmación; el importe total no cambia y se muestra el importe vigente. Hay un panel de operación de ejemplo, solo en la demo, para simular lo que haría la marca.",
     "why": "Es la segunda fase del bloque de pedidos (A4) de Mikel Moriel, integrada sobre la versión actual de la aplicación y de la demo pública.",
     "note": "Decisiones tomadas al programar y pendientes de confirmar: las transiciones no saltan estados; un pedido con subpedidos enviados y cancelados queda «En preparación»; cancelar el pedido entero cancela solo los subpedidos aún cancelables; no hay reembolso porque el pago es simulado; el porcentaje de comisión se fija al crear el subpedido y se aplica sobre el importe con envío. La comisión es un ejemplo (hipótesis de negocio N-09, sin validar) y nunca se muestra al cliente. El cambio de estado de la demo no tiene control de rol hasta el bloque A6. El texto «¿Cancelar el subpedido de la {marca}?» arrastra un artículo que no encaja con los nombres nuevos de marca. En la demo pública el stock no se descuenta ni se repone. Integración pendiente de la revisión de Mikel Moriel (PR 13 de la aplicación)."
+   },
+   {
+    "id": "CR-31",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Portal de marca, panel del operador y control de acceso por roles (A6) en la demo pública",
+    "reqs": "RF-80, RF-81, RF-82, RF-83, RF-84, RF-85, RF-86, RF-87, RF-88, RF-89, RF-90, RF-91",
+    "before": "La demo pública tenía un único panel de operación de ejemplo, sin control de rol, para simular lo que haría la marca.",
+    "after": "La demo pública incluye el portal de marca (subpedidos propios con avance de estado, catálogo y stock) y el panel del operador (marcas, comisión, pedidos con historial, comisión y ventas, fallos de confirmación), con inicio de sesión por rol, cuentas de prueba y página de acceso denegado. Los cambios de catálogo, stock, marcas y comisión se reflejan en la tienda pública de la demo. El panel de operación de ejemplo desaparece.",
+    "why": "Es el bloque A6 (marcas y operación) de Mikel Moriel, integrado sobre la versión actual de la aplicación (PR 14) y reflejado en la demo para que ambas enseñen el mismo flujo.",
+    "note": "Los requisitos RF-80 a RF-91 aún no están en los documentos base, por lo que este cambio no modifica ninguna sección existente y queda pendiente de la decisión del Product Owner. En la demo todo vive en el navegador: las cuentas internas usan una contraseña de prueba pública, las contraseñas de las marcas nuevas se guardan en claro y el stock no se descuenta al comprar. Las marcas nuevas usan un envío estándar con el coste y los plazos que indica el operador. Integración pendiente de la revisión de Mikel Moriel."
    }
   ],
   "requirements": [
@@ -1699,6 +1710,17 @@
     "after": "Each sub-order has a status (Pendiente, Confirmado, Preparado, Enviado or Cancelado) that only moves forward, and the order status is derived from them. The commission is calculated when the sub-order is confirmed. The customer can cancel a sub-order, or the whole order, before the brand prepares it, from the order detail and through a confirmation dialog; the total amount does not change and the current amount is shown. A sample operations panel, in the demo only, simulates what the brand would do.",
     "why": "It is the second phase of Mikel Moriel's orders block (A4), integrated on the current application and public demo.",
     "note": "Decisions taken while coding and pending confirmation: transitions do not skip statuses; an order with shipped and cancelled sub-orders stays «En preparación»; cancelling the whole order cancels only the sub-orders that can still be cancelled; there is no refund because the payment is simulated; the commission percentage is fixed when the sub-order is created and applied to the amount including shipping. The commission is an example (business hypothesis N-09, not validated) and is never shown to the customer. The demo status change has no role check until block A6. The text «¿Cancelar el subpedido de la {brand}?» carries an article that does not fit the new brand names. In the public demo stock is neither reduced nor restored. The integration awaits Mikel Moriel's review (application PR 13)."
+   },
+   {
+    "id": "CR-31",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Brand portal, operator panel and role-based access control (A6) in the public demo",
+    "reqs": "RF-80, RF-81, RF-82, RF-83, RF-84, RF-85, RF-86, RF-87, RF-88, RF-89, RF-90, RF-91",
+    "before": "The public demo had a single sample operations panel, with no role control, to simulate what the brand would do.",
+    "after": "The public demo includes the brand portal (own sub-orders with status advancing, catalogue and stock) and the operator panel (brands, commission, orders with history, commission and sales, confirmation failures), with role-based sign-in, test accounts and an access-denied page. Catalogue, stock, brand and commission changes are reflected in the demo's public shop. The sample operations panel is removed.",
+    "why": "It is Mikel Moriel's A6 block (brands and operations), integrated on the current version of the application (PR 14) and mirrored in the demo so both show the same flow.",
+    "note": "Requirements RF-80 to RF-91 are not yet in the base documents, so this change edits no existing section and awaits the Product Owner's decision. In the demo everything lives in the browser: internal accounts use a public test password, passwords of new brands are stored in plain text, and stock is not decremented on purchase. New brands use a standard shipping method with the cost and lead times given by the operator. Integration pending Mikel Moriel's review."
    }
   ],
   "requirements": [

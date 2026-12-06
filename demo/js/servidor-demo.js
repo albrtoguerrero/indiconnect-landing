@@ -3,6 +3,7 @@
 // no sustituye al servidor ni sirve para probarlo.
 import { nombreValido, correoValido, longitudContrasenaValida } from './validacion.js';
 import { pedidosDe } from './pedidos-demo.js';
+import { entrarInterno, cerrarInterna } from './gestion-demo.js';
 
 const CLAVE = 'indiconnect-demo';
 const MINUTO = 60_000;
@@ -231,14 +232,22 @@ async function entrar(datos, e) {
   if (intento.hasta > Date.now()) return fallo(429, 'E-04');
   if (intento.hasta) Object.assign(intento, { fallos: 0, hasta: 0 });
 
+  // A6 · RF-90: las cuentas de marca y de operador entran por aquí y van a su portal (no tienen carrito ni pedidos)
+  const interno = entrarInterno(correo, e.contrasena);
+  if (interno?.ok) {
+    delete datos.intentos[correo];
+    datos.sesion = null; // una sola sesión a la vez, como en la aplicación
+    return respuesta(200, { rol: interno.rol, correo: interno.correo, destino: interno.destino });
+  }
   const cuenta = datos.cuentas.find((c) => c.correo === correo);
-  if (!cuenta || cuenta.hash !== await resumir(cuenta.sal, e.contrasena)) {
+  if (interno || !cuenta || cuenta.hash !== await resumir(cuenta.sal, e.contrasena)) {
     intento.fallos += 1;
     if (intento.fallos >= MAX_INTENTOS) intento.hasta = Date.now() + BLOQUEO_MINUTOS * MINUTO;
     datos.intentos[correo] = intento;
     return intento.hasta ? fallo(429, 'E-04') : fallo(401, 'E-03');
   }
   delete datos.intentos[correo];
+  cerrarInterna();
   datos.sesion = { cuentaId: cuenta.id, caducaEn: Date.now() + SESION_MINUTOS * MINUTO };
   return respuesta(200, { nombre: cuenta.nombre, correo });
 }
@@ -303,6 +312,7 @@ async function resolver(datos, metodo, ruta, e) {
   if (metodo === 'POST' && ruta === '/api/sesion') return entrar(datos, e);
   if (metodo === 'DELETE' && ruta === '/api/sesion') {
     datos.sesion = null;
+    cerrarInterna();
     return respuesta(204);
   }
   if (metodo === 'POST' && ruta === '/api/recuperacion') return pedirEnlace(datos, e);

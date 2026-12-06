@@ -4,7 +4,8 @@ Uso:  python tools/demo/generar.py <carpeta de la aplicación> [--api URL] [--ra
 
 Necesita la aplicación en marcha con los datos de prueba cargados: de ella salen los datos del catálogo.
 El stock, las condiciones y los envíos del carrito y del pago salen de la semilla de `origin/main`.
-No toca demo/js/api.js, servidor-demo.js, carrito-demo.js ni checkout-demo.js, que son propios de la demo.
+No toca demo/js/api.js, servidor-demo.js, carrito-demo.js, checkout-demo.js, pedidos-demo.js, gestion-demo.js ni
+gestion-estado.js, que son propios de la demo.
 
 Cada sustitución se comprueba y no se escribe nada hasta el final: si la aplicación ha cambiado de una
 forma que el script no conoce, se detiene y la demo se queda como estaba.
@@ -19,11 +20,18 @@ from pathlib import Path
 
 DEMO = Path(__file__).resolve().parents[2] / 'demo'
 RAMA = 'origin/main'  # se cambia con --rama (p. ej. una rama con un pull request aún sin fusionar)
-PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js', 'js/carrito-demo.js', 'js/checkout-demo.js', 'js/pedidos-demo.js']
+PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js', 'js/carrito-demo.js', 'js/checkout-demo.js', 'js/pedidos-demo.js',
+                      'js/gestion-demo.js', 'js/gestion-estado.js']
 
 PAGINAS = ['catalogo', 'producto', 'carrito', 'checkout', 'condiciones', 'login', 'registro', 'recuperar',
-           'perfil', 'mis-pedidos', 'pedido', 'confirmacion-pedido', 'operacion']
-ESTILOS = ['css/estilos.css', 'css/catalogo.css', 'css/carrito.css', 'css/checkout.css']
+           'perfil', 'mis-pedidos', 'pedido', 'confirmacion-pedido']
+# A6: portales de marca y de operador. Las pantallas están en src/gestion/paginas (el servidor las sirve con el
+# control de acceso por rol); en la demo son páginas estáticas cuyo acceso comprueba gestion-demo.js.
+PAGINAS_GESTION = ['marca', 'marca-catalogo', 'operador', 'operador-pedidos', 'operador-comision', 'operador-fallos', 'acceso-denegado']
+RUTAS_GESTION = {'/marca': 'marca.html', '/marca/catalogo': 'marca-catalogo.html', '/operador': 'operador.html',
+                 '/operador/pedidos': 'operador-pedidos.html', '/operador/comision': 'operador-comision.html',
+                 '/operador/fallos': 'operador-fallos.html'}
+ESTILOS = ['css/estilos.css', 'css/catalogo.css', 'css/carrito.css', 'css/checkout.css', 'css/gestion.css']
 
 # Lógica del servidor que carrito-demo.js y checkout-demo.js imitan a mano. Si cambia, hay que revisar la demo.
 # fichero de la aplicación → huella de Git con la que se escribió la imitación
@@ -37,13 +45,22 @@ IMITADOS = {
     'src/checkout/dominio/errores.js': '7fc721add6dbdf8bbe5f05cbcd8c60c956952c74',
     'src/checkout/externo/pasarelaSimulada.js': '5770e78daaee78f6a7b12ba0fa292a945d386ad1',
     'src/checkout/dominio/revision.js': '896b16f7fee41441dac38e82d79b8a4095b5b622',
-    'src/pedidos/dominio/servicioPedidos.js': 'a2180aa548eaddea9cee2570859d6c602f7d0e1c',
+    'src/pedidos/dominio/servicioPedidos.js': '316170a7d1c2ff0689b6ca4705be45d9245f0302',
     'src/pedidos/dominio/divisor.js': '9a7728a617a17eb43f4e252a1714127242a446b8',
     'src/pedidos/dominio/numeracion.js': 'd6c799d9905d5fe4880f3642feb257e21b3efa35',
-    'src/pedidos/dominio/servicioEstados.js': '766b50e88235ae3570850a16e5b13bf446a109e8',
-    'src/pedidos/api/rutas.js': 'f4f0d636cf4b00555052e38134db0ef8b85e6987',
+    'src/pedidos/dominio/servicioEstados.js': '378f4d9b37a822420d76c04a56a763ab408ac8fc',
+    'src/pedidos/api/rutas.js': 'a023f426d95e411284e00058e46010e11094e0e1',
     'src/pedidos/dominio/errores.js': 'caaa3e7465a866023cd119848b48c6bfe429821b',
     'src/cuentas/datos/repositorioPedidosCombinado.js': '350723c9d2e3095df0bfb5590e3dd1444b03f78a',
+    # A6: control de acceso y API de gestión que gestion-demo.js imita
+    'src/gestion/dominio/controlAcceso.js': '6934a3c69d47f7fa37806d3dd20b6ff567f06cc2',
+    'src/gestion/dominio/errores.js': 'f2aa98ef764a12d091dd3dbb2ed34cce0aaa2b93',
+    'src/gestion/dominio/validacion.js': 'e751afa81bc6d33abe005582ab3c4f68a5f99869',
+    'src/marcas/dominio/servicioMarca.js': '4c08e914067905b48e26f508ef88438234b86a51',
+    'src/marcas/api/rutas.js': '2e676df622811682312a75a7d8767d534baffd68',
+    'src/operacion/dominio/servicioOperacion.js': '143ada7a365e3aff424f4788ca725a9e085c8c86',
+    'src/operacion/dominio/registroHistorial.js': 'caede60d78d9d89d24ec29a462d1810a0ac66c4b',
+    'src/operacion/api/rutas.js': '2e7b536e21daa3b7a0b357a763791d1426d465df',
 }
 # Cálculo de totales y validación del pago: se copian tal cual. origen → (destino, sustituciones)
 COPIADOS = {
@@ -67,8 +84,12 @@ CSP = ('  <meta name="robots" content="noindex">\n'
        '  <meta http-equiv="Content-Security-Policy" content="default-src \'self\'">\n')
 AVISO = ('  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. '
          'No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con '
-         '<strong>cliente.demo@indiconnect.test</strong>. Para simular que una marca confirma, prepara o envía un '
-         'subpedido, abre el <a href="operacion.html">panel de operación de ejemplo</a>.</p>\n')
+         '<strong>cliente.demo@indiconnect.test</strong>. Las cuentas de prueba de marca y de operador están en la '
+         '<a href="login.html">pantalla de acceso</a>.</p>\n')
+# Solo en la pantalla de acceso: las cuentas internas de la semilla (la contraseña es de prueba y pública, A7·IN-04)
+AVISO_CUENTAS = ('  <p class="aviso-demo">Cuentas de prueba (contraseña <strong>{contrasena}</strong>): {cuentas}. '
+                 'Tras una compra, la marca confirma, prepara y envía sus subpedidos desde su portal, y el operador '
+                 'los ve en su panel.</p>\n')
 
 PORTADA = f'''<!doctype html>
 <html lang="es">
@@ -119,31 +140,61 @@ SCRIPTS = {
         ("href: '/login'", "href: 'login.html'", 1),
         ("href: '/recuperar'", "href: 'recuperar.html'", 1),
     ],
-    'login.js': [],
+    'login.js': [
+        ("location.assign(pedido === rama || pedido.startsWith(`${rama}/`) ? pedido : rama);",
+         "location.assign(pedido.startsWith(new URL(rama, location.href).href.replace(/\\.html$/, '')) ? pedido : rama);", 1),
+    ],
     'perfil.js': [],
     'pedido.js': [
         ("href: `/pedido/${encodeURIComponent(p.id)}`", "href: `confirmacion-pedido.html?id=${encodeURIComponent(p.id)}`", 1),
     ],
-    'operacion.js': [
-        ("import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';\n",
-         "import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';\n"
-         "import { atenderPedidos } from './pedidos-demo.js';\n", 1),
-        ('''  const res = await fetch(`/api/subpedidos/${encodeURIComponent(s.id)}/estado`, {
-    method: 'PATCH', credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ estado }),
-  }).catch(() => null);
+    'gestion-comun.js': [
+        ("import { el } from './ui.js';\n",
+         "import { el } from './ui.js';\n"
+         "import { atenderGestion, cerrarInterna, rolActual } from './gestion-demo.js';\n"
+         "import { cuentaVigente } from './servidor-demo.js';\n", 1),
+        ("""// Petición a la API de gestión con el token CSRF (RNF-23). E-02 → al login recordando la página.
+export async function api(metodo, ruta, cuerpo) {
+  const opciones = { method: metodo, credentials: 'same-origin', headers: { Accept: 'application/json' } };
+  if (metodo !== 'GET') {
+    opciones.headers['Content-Type'] = 'application/json';
+    opciones.headers['X-CSRF-Token'] = leerCookie('csrf');
+    opciones.body = JSON.stringify(cuerpo ?? {});
+  }
+  const res = await fetch(ruta, opciones).catch(() => null);
   const datos = res ? await res.json().catch(() => null) : null;
-''', '''  // Demostración: el estado se cambia en este navegador (pedidos-demo.js).
-  const { ok, datos } = atenderPedidos('PATCH', `/api/subpedidos/${encodeURIComponent(s.id)}/estado`, null, { estado });
-  const res = { ok };
-''', 1),
-        ('''  const res = await fetch('/api/demo/operacion', { credentials: 'same-origin', headers: { Accept: 'application/json' } }).catch(() => null);
-  const datos = res ? await res.json().catch(() => null) : null;
-''', '''  const lectura = atenderPedidos('GET', '/api/demo/operacion', null);
-  const res = { ok: lectura.ok };
-  const datos = lectura.datos;
-''', 1),
+  if (res?.status === 401) {
+    location.assign(`/login?destino=${encodeURIComponent(location.pathname + location.search)}`);
+  }
+  return { ok: !!res?.ok, status: res?.status ?? 0, datos: datos ?? { mensaje: 'No hemos podido conectar. Inténtalo de nuevo.' } };
+}
+""", """// Demostración: la API de gestión se simula en este navegador (gestion-demo.js), con el mismo control de acceso
+// por rol. E-02 → al login recordando la página; E-01 → página de acceso denegado, sin datos.
+export async function api(metodo, ruta, cuerpo) {
+  if (metodo === 'DELETE' && ruta === '/api/sesion') {
+    cerrarInterna();
+    return { ok: true, status: 204, datos: {} };
+  }
+  const cliente = Boolean(cuentaVigente());
+  const r = atenderGestion(metodo, ruta, cuerpo, { clienteConSesion: cliente });
+  if (r.status === 401) location.assign(`login.html?destino=${encodeURIComponent(location.pathname + location.search)}`);
+  if (r.status === 403 && r.datos?.codigo === 'A6-E-01') location.replace(`acceso-denegado.html?rol=${rolActual(cliente)}`);
+  return { ok: r.ok, status: r.status, datos: r.datos };
+}
+""", 1),
+        ("    location.assign('/login');\n", "    location.assign('login.html');\n", 1),
+        ("  const actual = location.pathname;\n"
+         "  document.querySelectorAll('.menu-gestion a').forEach((a) => { if (a.getAttribute('href') === actual) a.setAttribute('aria-current', 'page'); });\n",
+         "  const sinExtension = (ruta) => ruta.replace(/\\.html$/, '');\n"
+         "  const actual = sinExtension(location.pathname);\n"
+         "  document.querySelectorAll('.menu-gestion a').forEach((a) => { if (sinExtension(a.pathname) === actual) a.setAttribute('aria-current', 'page'); });\n", 1),
     ],
+    'gestion-marca.js': [],
+    'gestion-catalogo.js': [],
+    'gestion-operador-marcas.js': [],
+    'gestion-operador-pedidos.js': [],
+    'gestion-operador-comision.js': [],
+    'gestion-operador-fallos.js': [],
     'validacion.js': [],
     'carrito.js': [
         ("enlace('/carrito', 'Ver carrito'), ' · ', enlace('/catalogo', 'Seguir comprando')",
@@ -265,8 +316,9 @@ export async function pedir(ruta) {
 }
 
 SIMULADOR = '''// Catálogo simulado para la demostración pública. Imita GET /api/productos y /api/productos/{id}
-// (docs/api/catalogo.md de la aplicación); no sustituye al servidor ni sirve para probarlo.
-import { MARCAS, PRODUCTOS, FICHAS } from './catalogo-datos.js';
+// (docs/api/catalogo.md de la aplicación); no sustituye al servidor ni sirve para probarlo. Parte de los datos de la
+// semilla y aplica lo que hayan cambiado los portales de marca y de operador (gestion-estado.js).
+import { catalogoPublico } from './gestion-estado.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -274,17 +326,19 @@ function listar(parametros) {
   const marcas = parametros.getAll('marca').flatMap((v) => v.split(',')).map((v) => v.trim()).filter(Boolean);
   if (marcas.some((m) => !UUID.test(m))) return { status: 400, datos: { codigo: 'E-05', campo: 'marca' } };
   const elegidas = new Set(marcas.map((m) => m.toLowerCase()));
-  const productos = elegidas.size ? PRODUCTOS.filter((p) => elegidas.has(p.marca.id)) : PRODUCTOS;
-  return { status: 200, datos: { productos, total: productos.length, marcas: MARCAS } };
+  const { marcas: todasLasMarcas, productos: todos } = catalogoPublico();
+  const productos = elegidas.size ? todos.filter((p) => elegidas.has(p.marca.id)) : todos;
+  return { status: 200, datos: { productos, total: productos.length, marcas: todasLasMarcas } };
 }
 
 // GET /api/productos/{id}/relacionados: hasta cuatro productos visibles de la misma categoría o marca,
 // primero los de la misma categoría, sin repetir el actual (RF-10).
 function relacionados(id) {
-  const actual = PRODUCTOS.find((p) => p.id === id.toLowerCase());
+  const { productos: todos } = catalogoPublico();
+  const actual = todos.find((p) => p.id === id.toLowerCase());
   if (!UUID.test(id) || !actual) return { status: 404, datos: { codigo: 'A1-E-02' } };
   const puntos = (p) => (p.categoria.id === actual.categoria.id ? 2 : 0) + (p.marca.id === actual.marca.id ? 1 : 0);
-  const productos = PRODUCTOS.filter((p) => p.id !== actual.id && puntos(p) > 0)
+  const productos = todos.filter((p) => p.id !== actual.id && puntos(p) > 0)
     .sort((a, b) => puntos(b) - puntos(a) || (a.nombre < b.nombre ? -1 : a.nombre > b.nombre ? 1 : 0))
     .slice(0, 4);
   return { status: 200, datos: { productos } };
@@ -295,9 +349,23 @@ export function consultarCatalogo(ruta) {
   const relacionado = pathname.match(/^\\/api\\/productos\\/([^/]+)\\/relacionados$/);
   if (relacionado) return relacionados(decodeURIComponent(relacionado[1]));
   const id = decodeURIComponent(pathname.slice('/api/productos/'.length)).toLowerCase();
-  if (!Object.hasOwn(FICHAS, id)) return { status: 404, datos: { codigo: 'A1-E-02' } };
-  return { status: 200, datos: FICHAS[id] };
+  const { fichas } = catalogoPublico();
+  if (!Object.hasOwn(fichas, id)) return { status: 404, datos: { codigo: 'A1-E-02' } };
+  return { status: 200, datos: fichas[id] };
 }
+'''
+
+
+ACCESO_DENEGADO_JS = '''// W-A6-7 · RF-90 · E-01: texto fijo según el rol, sin datos (en la demo no hay servidor que rellene la plantilla).
+const DETALLES = {
+  marca: 'Tu rol (marca) no permite abrir el panel del operador. No se muestra información de otras marcas.',
+  operador: 'Tu rol (operador) no permite abrir el portal de marca.',
+  cliente: 'Tu rol (cliente) no permite abrir esta sección.',
+};
+const PORTALES = { marca: 'marca.html', operador: 'operador.html', cliente: 'catalogo.html' };
+const rol = new URLSearchParams(location.search).get('rol');
+document.getElementById('detalle').textContent = DETALLES[rol] ?? DETALLES.cliente;
+document.getElementById('volver').href = PORTALES[rol] ?? 'login.html';
 '''
 
 
@@ -405,10 +473,35 @@ def datos_de_pedidos(app, fichas):
             f"export const COMISIONES = {compacto({m: c['porcentaje'] for m, c in vigentes.items()})};\n")
 
 
+def datos_de_gestion(app):
+    """Cuentas internas, contraseña de prueba y categorías de la semilla para los portales de marca y de operador."""
+    def semilla(nombre):
+        return json.loads(fuente(app, f'datos/semilla/v1/{nombre}.json'))
+
+    usuarios = [{'correo': u['correo'], 'rol': u['rol'], 'marcaId': u['marca_id']} for u in semilla('usuarios') if u['activo']]
+    if not any(u['rol'] == 'operador' for u in usuarios) or not any(u['rol'] == 'marca' for u in usuarios):
+        fallar('La semilla v1 debe tener al menos un operador y una cuenta de marca.')
+    categorias = [{'id': c['id'], 'nombre': c['nombre']} for c in semilla('categorias')]
+
+    def compacto(valor):
+        return json.dumps(valor, ensure_ascii=False, separators=(',', ':'))
+
+    texto = ('// Datos sintéticos de la semilla de la aplicación para los portales de marca y de operador. La contraseña es de\n'
+             '// prueba y pública (A7·IN-04): no sirve en ningún otro sitio.\n'
+             f"export const CONTRASENA_DEMO = {compacto(semilla('credenciales-demo')['contrasena'])};\n"
+             'export const USUARIOS = [\n' + ''.join(f'  {compacto(u)},\n' for u in usuarios) + '];\n'
+             f'export const CATEGORIAS = {compacto(categorias)};\n')
+    return texto, usuarios, semilla('credenciales-demo')['contrasena']
+
+
 def comprobar_ficheros(app):
     """Una pantalla nueva en la aplicación obliga a decidir cómo se simula: no se omite en silencio."""
     publicados = git(app, 'ls-tree', '-r', '--name-only', RAMA, 'public').split()
     publicados = [r.removeprefix('public/') for r in publicados]
+    paginas_gestion = git(app, 'ls-tree', '--name-only', RAMA, 'src/gestion/paginas/').split()
+    desconocidas = [r for r in paginas_gestion if r.removeprefix('src/gestion/paginas/').removesuffix('.html') not in PAGINAS_GESTION]
+    if desconocidas:
+        fallar(f'La aplicación tiene pantallas de gestión que el script no conoce: {", ".join(desconocidas)}.')
     conocidos = ({f'{p}.html' for p in PAGINAS} | {'index.html', 'js/api.js'} | set(ESTILOS)
                  | {f'js/{s}' for s in SCRIPTS})
     nuevos = [r for r in publicados if r.endswith(('.html', '.js', '.css')) and r not in conocidos]
@@ -420,12 +513,22 @@ def comprobar_ficheros(app):
     return [r for r in publicados if r.startswith('img/')]
 
 
-def pagina(app, nombre):
+def pagina(app, nombre, aviso=AVISO):
     archivo = f'{nombre}.html'
-    t = fuente(app, 'src/pedidos/api/operacion.html') if nombre == 'operacion' else origen(app, archivo)
+    gestion = nombre in PAGINAS_GESTION
+    t = fuente(app, f'src/gestion/paginas/{archivo}') if gestion else origen(app, archivo)
     viewport = '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
     t = sustituir(t, viewport, viewport + CSP, 1, archivo)
-    t = sustituir(t, '  </header>\n', '  </header>\n' + AVISO, 1, archivo)
+    t = sustituir(t, '  </header>\n', '  </header>\n' + aviso, 1, archivo)
+    if nombre == 'acceso-denegado':
+        # La plantilla del servidor lleva {{DETALLE}} y {{PORTAL}}: aquí los rellena js/acceso-denegado.js
+        t = sustituir(t, '<p>{{DETALLE}}</p>', '<p id="detalle"></p>', 1, archivo)
+        t = sustituir(t, '<a class="boton" href="{{PORTAL}}">', '<a class="boton" id="volver" href="login.html">', 1, archivo)
+        t = sustituir(t, '</head>', '  <script type="module" src="/js/acceso-denegado.js"></script>\n</head>', 1, archivo)
+    if gestion:  # las pantallas de gestión no declaran icono: sin él el navegador pide /favicon.ico y falla
+        t = sustituir(t, '</head>', '  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">' + chr(10) + '</head>', 1, archivo)
+    for ruta, destino in RUTAS_GESTION.items():
+        t = t.replace(f'href="{ruta}"', f'href="{destino}"')
     t = re.sub(r'(href|src)="/(css|js|img)/', r'\1="\2/', t)
     t = re.sub(r'href="/(' + '|'.join(PAGINAS) + r')"', r'href="\1.html"', t)
     sobra = re.findall(r'(?:href|src|action)="/[^"]*"', t)
@@ -493,7 +596,12 @@ def main():
     imagenes = comprobar_ficheros(app)
     binarios = {}
     comprobar_imitados(app)
-    salida = {f'{p}.html': pagina(app, p) for p in PAGINAS}
+    datos_gestion, usuarios, contrasena = datos_de_gestion(app)
+    cuentas = ', '.join(f'<strong>{u["correo"]}</strong>' for u in usuarios)
+    aviso_login = AVISO + AVISO_CUENTAS.format(contrasena=contrasena, cuentas=cuentas)
+    salida = {f'{p}.html': pagina(app, p, aviso_login if p == 'login' else AVISO) for p in PAGINAS + PAGINAS_GESTION}
+    salida['js/acceso-denegado.js'] = ACCESO_DENEGADO_JS
+    salida['js/gestion-datos.js'] = datos_gestion
     salida['index.html'] = PORTADA
     salida['css/estilos.css'] = origen(app, 'css/estilos.css').rstrip('\n') + '\n' + ESTILO_AVISO
     for estilo in ESTILOS[1:]:

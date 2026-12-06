@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Comisión y ventas · IndiConnect</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+  <link rel="stylesheet" href="css/gestion.css">
+  <script type="module" src="js/gestion-operador-comision.js"></script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="gestion">
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera cabecera-gestion">
+    <div class="contenedor cabecera-fila">
+      <span class="logo">IndiConnect</span>
+      <span class="rol">Panel del operador · Rol: operador</span>
+      <nav aria-label="Menú de gestión">
+        <ul class="menu-gestion"><li><a href="operador.html">Marcas y comisión</a></li><li><a href="operador-pedidos.html">Pedidos</a></li><li><a href="operador-comision.html">Comisión y ventas</a></li><li><a href="operador-fallos.html">Fallos</a></li><li><button type="button" id="cerrar-sesion" class="enlace-boton">Cerrar sesión</button></li></ul>
+      </nav>
+    </div>
+  </header>
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>. Las cuentas de prueba de marca y de operador están en la <a href="login.html">pantalla de acceso</a>.</p>
+  <main id="principal" class="contenedor gestion-principal">
+    <!-- W-A6-5 · I-07 · RF-87 · RF-88 -->
+    <h1 id="titulo" tabindex="-1">Comisión acumulada y ventas</h1>
+    <form id="filtros" class="filtros" aria-label="Filtros">
+      <div><label for="f-desde">Desde</label><input id="f-desde" name="desde" type="date"></div>
+      <div><label for="f-hasta">Hasta</label><input id="f-hasta" name="hasta" type="date"></div>
+      <button class="boton" type="submit">Filtrar</button>
+      <button class="boton secundario" type="button" id="quitar-filtros">Quitar filtros</button>
+    </form>
+    <p class="nota">Solo cuenta subpedidos confirmados (confirmado, preparado o enviado).</p>
+    <div id="error" class="mensaje-error" role="alert"></div>
+    <table class="tabla">
+      <caption>Comisión acumulada por marca</caption>
+      <thead><tr><th scope="col">Marca</th><th scope="col" class="num">Subpedidos</th><th scope="col" class="num">Ventas</th><th scope="col" class="num">Comisión acumulada</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+    <section class="panel" aria-labelledby="titulo-barras">
+      <h2 id="titulo-barras">Ventas por marca</h2>
+      <p class="nota">Gráfico sencillo; la tabla de arriba tiene los mismos datos.</p>
+      <ul id="barras" class="barras" aria-hidden="true"></ul>
+    </section>
+  </main>
+  <footer class="pie-tienda">
+    <p class="contenedor">Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>
+  </footer>
+</body>
+</html>

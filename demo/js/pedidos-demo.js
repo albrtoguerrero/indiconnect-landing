@@ -6,7 +6,7 @@ import { aCentimos } from './importes-carrito.js';
 import { ETIQUETAS, esCancelable, puedeCambiar, siguientes, mensajeTransicion } from './maquina-estados-pedidos.js';
 import { derivarEstadoGlobal, ETIQUETAS_GLOBAL } from './estado-global-pedidos.js';
 import { calcularComision } from './comision-pedidos.js';
-import { COMISIONES } from './pedidos-datos.js';
+import { porcentajeVigente } from './gestion-estado.js';
 
 const CLAVE = 'indiconnect-demo-pedidos-a4'; // la forma de los pedidos cambió con A4: no se reutilizan los anteriores
 let memoria = []; // si el navegador bloquea el almacenamiento, dura hasta recargar
@@ -44,7 +44,7 @@ function letra(indice) {
 }
 
 // Respuesta de GET /api/pedidos/{id}: importes como texto con dos decimales (docs/api/pedidos.md §11).
-// Nunca lleva la comisión: solo la enseña el panel de operación de la demo.
+// Nunca lleva la comisión: solo la enseña el panel del operador.
 function aRespuesta(p, yaExistia = false) {
   return {
     id: p.id,
@@ -91,8 +91,9 @@ export function crearPedidoDemo({ checkoutId, correo, calculo }) {
     importe: aCentimos(b.subtotal) + aCentimos(b.envio),
     envio: aCentimos(b.envio),
     estado: 'pendiente',
+    historial: [{ instante: new Date().toISOString(), de: null, a: 'pendiente', por: 'sistema' }], // A6·RF-91
     comision: null,
-    porcentaje: COMISIONES[b.marca.id] ?? null, // se congela al crear el subpedido (A4·AD-04)
+    porcentaje: porcentajeVigente(b.marca.id), // se congela al crear el subpedido (A4·AD-04)
     lineas: b.lineas.map((l) => ({
       id: crypto.randomUUID(), varianteId: l.varianteId, producto: l.nombre, talla: l.talla, color: l.color,
       cantidad: l.cantidad, precioCompra: aCentimos(l.precio),
@@ -123,6 +124,14 @@ const noEncontrado = () => fallo(404, 'E-06', 'No se ha encontrado el recurso.')
 // CA-A4-10: el de una cuenta, solo con su sesión; el de una compra sin sesión, desde este navegador.
 const esAjeno = (p, correo) => Boolean(p.clienteCorreo) && p.clienteCorreo !== correo;
 const recalcular = (p) => { p.estadoGlobal = derivarEstadoGlobal(p.subpedidos.map((s) => s.estado)); };
+// Cambia el estado de un subpedido con sus efectos: comisión al confirmar con el porcentaje congelado (RF-63 ·
+// CA-12), estado global y una fila de historial con quien lo hizo (A6·RF-91).
+function aplicar(p, s, hacia, por) {
+  s.historial = [...(s.historial ?? []), { instante: new Date().toISOString(), de: s.estado, a: hacia, por }];
+  s.estado = hacia;
+  if (hacia === 'confirmado') s.comision = calcularComision(dinero(s.importe), s.porcentaje);
+  recalcular(p);
+}
 const guardar = (pedidos, p) => persistir(pedidos.map((x) => (x.id === p.id ? p : x)));
 
 // GET /api/pedidos/{id}
@@ -140,8 +149,7 @@ function cancelarSubpedido(id, correo) {
   const s = p.subpedidos.find((x) => x.id === id);
   if (s.estado !== 'cancelado') {
     if (!esCancelable(s.estado)) return fallo(409, 'A4-E-06', 'Este subpedido ya está en preparación y no se puede cancelar.');
-    s.estado = 'cancelado';
-    recalcular(p);
+    aplicar(p, s, 'cancelado', 'cliente');
     guardar(pedidos, p);
   }
   return { ok: true, status: 200, datos: aRespuesta(p) };
@@ -157,41 +165,98 @@ function cancelarPedido(id, correo) {
     if (p.subpedidos.every((s) => s.estado === 'cancelado')) return { ok: true, status: 200, datos: aRespuesta(p) };
     return fallo(409, 'A4-E-06', 'Este pedido ya está en preparación y no se puede cancelar.');
   }
-  for (const s of cancelables) s.estado = 'cancelado';
-  recalcular(p);
+  for (const s of cancelables) aplicar(p, s, 'cancelado', 'cliente');
   guardar(pedidos, p);
   return { ok: true, status: 200, datos: aRespuesta(p) };
 }
 
-// PATCH /api/subpedidos/{id}/estado · RF-60 · solo en la demo: lo que haría la marca. La comisión se calcula
-// al confirmar con el porcentaje congelado y ya no cambia (RF-63 · CA-12).
-function cambiarEstado(id, estado) {
+// PATCH /api/subpedidos/{id}/estado · A6·RF-81: lo que hace una marca con SUS subpedidos. Lo de otra marca es
+// «no encontrado» (A6-E-04); una transición fuera de la tabla no cambia nada (A6-E-03).
+export function cambiarEstadoDeMarca(id, estado, marca) {
   const pedidos = cargar();
   const p = pedidos.find((x) => x.subpedidos.some((s) => s.id === id));
-  if (!p) return noEncontrado();
-  const s = p.subpedidos.find((x) => x.id === id);
-  if (!puedeCambiar(s.estado, estado)) return fallo(409, 'A4-E-07', mensajeTransicion(s.estado, estado));
-  s.estado = estado;
-  if (estado === 'confirmado') s.comision = calcularComision(dinero(s.importe), s.porcentaje);
-  recalcular(p);
+  const s = p?.subpedidos.find((x) => x.id === id);
+  if (!s || s.marca.id !== marca.id) return fallo(404, 'A6-E-04', 'No hemos encontrado ese subpedido.');
+  if (!puedeCambiar(s.estado, estado)) return fallo(409, 'A6-E-03', `${mensajeTransicion(s.estado, estado)}.`);
+  aplicar(p, s, estado, marca.nombre);
   guardar(pedidos, p);
   return { ok: true, status: 200, datos: { subpedidoId: s.id, pedidoId: p.id, estado } };
 }
 
-// GET /api/demo/operacion · W-A4-5: los subpedidos más recientes, con su comisión y los estados siguientes
-function operacion() {
-  const filas = [...cargar()].reverse().flatMap((p) => p.subpedidos.map((s) => ({
-    id: s.id, referencia: s.referencia, numeroPedido: p.numero, marca: s.marca.nombre, importe: dinero(s.importe),
-    estado: s.estado, estadoEtiqueta: ETIQUETAS[s.estado], comision: s.comision ?? null,
-    porcentaje: s.porcentaje ?? null,
-    siguientes: siguientes(s.estado).map((e) => ({ estado: e, etiqueta: ETIQUETAS[e] })),
-  })));
-  return { ok: true, status: 200, datos: { subpedidos: filas.slice(0, 100) } };
+const ESTADOS_EN_CURSO = ['pendiente', 'confirmado', 'preparado'];
+const ESTADOS_VALIDOS = ['confirmado', 'preparado', 'enviado'];
+const dentro = (iso, { desde, hasta }) => (!desde || iso.slice(0, 10) >= desde) && (!hasta || iso.slice(0, 10) <= hasta);
+const masReciente = (a, b) => new Date(b.creadoEn) - new Date(a.creadoEn);
+
+// GET /api/marca/subpedidos · A6·RF-80: solo los de la marca, más recientes primero, con la acción siguiente
+export function subpedidosDeMarca(marcaId, { estado, desde, hasta }) {
+  return cargar().sort(masReciente).flatMap((p) => p.subpedidos
+    .filter((s) => s.marca.id === marcaId && (!estado || s.estado === estado) && dentro(p.creadoEn, { desde, hasta }))
+    .map((s) => ({
+      id: s.id, referencia: s.referencia, numeroPedido: p.numero, importe: dinero(s.importe), estado: s.estado,
+      estadoEtiqueta: ETIQUETAS[s.estado], creadoEn: p.creadoEn,
+      lineas: s.lineas.map((l) => ({ nombre: l.producto, talla: l.talla, color: l.color, cantidad: l.cantidad })),
+      siguiente: siguientes(s.estado).filter((e) => e !== 'cancelado')[0] ?? null,
+    })));
 }
 
+// Subpedidos sin terminar de una marca: la baja pide confirmación si hay alguno (A6·E-07)
+export const contarEnCurso = (marcaId) => cargar()
+  .flatMap((p) => p.subpedidos).filter((s) => s.marca.id === marcaId && ESTADOS_EN_CURSO.includes(s.estado)).length;
+
+// GET /api/operador/pedidos · A6·RF-86
+export function pedidosParaOperador({ estado, desde, hasta }) {
+  return cargar().sort(masReciente)
+    .filter((p) => (!estado || p.estadoGlobal === estado) && dentro(p.creadoEn, { desde, hasta }))
+    .map((p) => ({
+      id: p.id, numero: p.numero, creadoEn: p.creadoEn, importe: dinero(p.importeTotal),
+      estadoGlobal: p.estadoGlobal, estadoGlobalEtiqueta: ETIQUETAS_GLOBAL[p.estadoGlobal],
+      subpedidos: p.subpedidos.map((s) => ({
+        id: s.id, referencia: s.referencia, marca: s.marca.nombre, importe: dinero(s.importe), estado: s.estado,
+        estadoEtiqueta: ETIQUETAS[s.estado], letra: s.referencia.split('-').pop(),
+      })),
+    }));
+}
+
+export const estadosGlobalesValidos = () => Object.keys(ETIQUETAS_GLOBAL);
+
+// GET /api/operador/subpedidos/{id}/historial · A6·RF-91: «por» es sistema, cliente o el nombre de la marca
+export function historialDe(id) {
+  for (const p of cargar()) {
+    const s = p.subpedidos.find((x) => x.id === id);
+    if (!s) continue;
+    const filas = s.historial ?? [{ instante: p.creadoEn, de: null, a: 'pendiente', por: 'sistema' }];
+    return {
+      referencia: s.referencia,
+      historial: filas.map((h) => ({
+        instante: h.instante, de: h.de, deEtiqueta: h.de ? ETIQUETAS[h.de] : '—', a: h.a, aEtiqueta: ETIQUETAS[h.a],
+        origen: ['sistema', 'cliente'].includes(h.por) ? h.por : 'marca', por: h.por,
+      })),
+    };
+  }
+  return null;
+}
+
+// GET /api/operador/ventas · A6·RF-87 · RF-88: solo subpedidos confirmados (confirmado, preparado o enviado)
+export function resumenPorMarca({ desde, hasta }) {
+  const resumen = new Map();
+  for (const p of cargar()) {
+    if (!dentro(p.creadoEn, { desde, hasta })) continue;
+    for (const s of p.subpedidos.filter((x) => ESTADOS_VALIDOS.includes(x.estado))) {
+      const r = resumen.get(s.marca.id) ?? { subpedidos: 0, ventas: 0, comision: 0, sinComision: 0 };
+      r.subpedidos += 1;
+      r.ventas += s.importe;
+      if (s.comision === null || s.comision === undefined) r.sinComision += 1; else r.comision += aCentimos(s.comision);
+      resumen.set(s.marca.id, r);
+    }
+  }
+  return resumen;
+}
+export const aDinero = dinero;
+
 /**
- * Atiende en el navegador las rutas de pedidos de la aplicación (confirmación, cancelaciones y panel de
- * operación). Devuelve { ok, status, datos } y nunca lanza.
+ * Atiende en el navegador las rutas de pedidos del comprador (confirmación y cancelaciones). Los cambios de
+ * estado de la marca y las vistas del operador están en gestion-demo.js. Devuelve { ok, status, datos } y nunca lanza.
  */
 export function atenderPedidos(metodo, ruta, correo, cuerpo) {
   const { pathname } = new URL(ruta, 'https://demo.invalid');
@@ -199,8 +264,6 @@ export function atenderPedidos(metodo, ruta, correo, cuerpo) {
   if (metodo === 'GET' && (m = pathname.match(/^\/api\/pedidos\/([^/]+)$/))) return consultarPedido(decodeURIComponent(m[1]), correo);
   if (metodo === 'POST' && (m = pathname.match(/^\/api\/pedidos\/([^/]+)\/cancelacion$/))) return cancelarPedido(decodeURIComponent(m[1]), correo);
   if (metodo === 'POST' && (m = pathname.match(/^\/api\/subpedidos\/([^/]+)\/cancelacion$/))) return cancelarSubpedido(decodeURIComponent(m[1]), correo);
-  if (metodo === 'PATCH' && (m = pathname.match(/^\/api\/subpedidos\/([^/]+)\/estado$/))) return cambiarEstado(decodeURIComponent(m[1]), cuerpo?.estado);
-  if (metodo === 'GET' && pathname === '/api/demo/operacion') return operacion();
   return noEncontrado();
 }
 

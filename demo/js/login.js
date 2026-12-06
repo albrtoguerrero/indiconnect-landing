@@ -30,6 +30,13 @@ form.addEventListener('submit', async (e) => {
 
   if (r.ok) {
     recordarSesion(true);
+    // A6 · RF-90: marca → /marca, operador → /operador (o la página de su rama que pedía antes de entrar)
+    const rama = r.datos?.destino;
+    if (rama) {
+      const pedido = destinoSeguro(params.get('destino'));
+      location.assign(pedido.startsWith(new URL(rama, location.href).href.replace(/\.html$/, '')) ? pedido : rama);
+      return;
+    }
     location.assign(destinoSeguro(params.get('destino')));
     return;
   }

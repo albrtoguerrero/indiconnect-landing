@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Catálogo y stock · IndiConnect</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+  <link rel="stylesheet" href="css/gestion.css">
+  <script type="module" src="js/gestion-catalogo.js"></script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="gestion">
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera cabecera-gestion">
+    <div class="contenedor cabecera-fila">
+      <span class="logo">IndiConnect</span>
+      <span class="rol">Portal de marca · <span id="nombre-marca">…</span> · Rol: marca</span>
+      <nav aria-label="Menú de gestión">
+        <ul class="menu-gestion"><li><a href="marca.html">Subpedidos</a></li><li><a href="marca-catalogo.html">Catálogo y stock</a></li><li><button type="button" id="cerrar-sesion" class="enlace-boton">Cerrar sesión</button></li></ul>
+      </nav>
+    </div>
+  </header>
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>. Las cuentas de prueba de marca y de operador están en la <a href="login.html">pantalla de acceso</a>.</p>
+  <main id="principal" class="contenedor gestion-principal">
+    <!-- W-A6-2 · I-03 · RF-82 · RF-83 -->
+    <h1 id="titulo" tabindex="-1">Catálogo y stock</h1>
+    <div id="estado" class="mensaje-ok" role="status" aria-live="polite"></div>
+    <div id="error" class="mensaje-error" role="alert"></div>
+    <p><button type="button" id="abrir-alta" class="boton">Añadir producto sintético</button></p>
+    <form id="form-alta" class="panel" hidden novalidate aria-labelledby="titulo-alta">
+      <h2 id="titulo-alta">Añadir producto sintético</h2>
+      <p class="nota">Solo datos sintéticos: no se admiten nombres de marcas reales.</p>
+      <div class="rejilla-2">
+        <div class="campo"><label for="a-nombre">Nombre</label><input id="a-nombre" name="nombre" maxlength="120"></div>
+        <div class="campo"><label for="a-categoria">Categoría</label><select id="a-categoria" name="categoriaId"></select></div>
+      </div>
+      <div class="campo"><label for="a-descripcion">Descripción</label><textarea id="a-descripcion" name="descripcion" rows="2"></textarea></div>
+      <div class="rejilla-2">
+        <div class="campo"><label for="a-talla">Talla</label><input id="a-talla" name="talla" maxlength="20"></div>
+        <div class="campo"><label for="a-color">Color</label><input id="a-color" name="color" maxlength="40"></div>
+        <div class="campo"><label for="a-precio">Precio (€)</label><input id="a-precio" name="precio" inputmode="decimal"></div>
+        <div class="campo"><label for="a-stock">Stock</label><input id="a-stock" name="stock" inputmode="numeric"></div>
+      </div>
+      <div class="acciones"><button class="boton" type="submit">Guardar producto</button><button class="boton secundario" type="button" id="cancelar-alta">Cancelar</button></div>
+    </form>
+    <form id="form-variante" class="panel" hidden novalidate aria-labelledby="titulo-variante">
+      <h2 id="titulo-variante" tabindex="-1">Editar variante</h2>
+      <p id="variante-desc" class="nota"></p>
+      <div class="rejilla-2">
+        <div class="campo"><label for="v-precio">Precio (€)</label><input id="v-precio" name="precio" inputmode="decimal"></div>
+        <div class="campo"><label for="v-stock">Stock</label><input id="v-stock" name="stock" inputmode="numeric"></div>
+      </div>
+      <div class="acciones"><button class="boton" type="submit">Guardar</button><button class="boton secundario" type="button" id="cancelar-variante">Cancelar</button></div>
+    </form>
+    <table id="tabla" class="tabla">
+      <caption>Productos de tu marca</caption>
+      <thead><tr><th scope="col">Producto</th><th scope="col">Variante</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Stock</th><th scope="col">Acciones</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+    <div id="fondo-dialogo" class="fondo-dialogo" hidden>
+      <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+        <h2 id="dialogo-titulo"></h2>
+        <p id="dialogo-texto"></p>
+        <div class="acciones"><button type="button" id="dialogo-si" class="boton peligro"></button><button type="button" id="dialogo-no" class="boton secundario">Cancelar</button></div>
+      </div>
+    </div>
+  </main>
+  <footer class="pie-tienda">
+    <p class="contenedor">Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>
+  </footer>
+</body>
+</html>

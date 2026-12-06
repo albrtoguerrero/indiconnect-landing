@@ -1731,6 +1731,12 @@ window.CONTENT = {
         title: "Fase 2 de pedidos (estados, comisión y cancelaciones) y demo pública al día",
         what: "Se integró la Fase 2 del bloque de pedidos de Mikel Moriel sobre la rama de la exposición y se abrió su propuesta en la aplicación (PR 13). Cada subpedido tiene un estado que solo avanza (Pendiente, Confirmado, Preparado, Enviado, Cancelado), el estado del pedido se deriva de ellos, la comisión se calcula al confirmar y el cliente puede cancelar un subpedido o el pedido entero antes de que la marca lo prepare, con un diálogo de confirmación. La demo pública imita todo esto en el navegador y añade un panel de operación de ejemplo, solo de demostración, para hacer de marca. Queda registrado en CR-30. Pasan los 25 ficheros de pruebas de la aplicación con una base de datos nueva y se recorrió la demo en un navegador, en ordenador y en móvil, con y sin sesión.",
         why: "Mantener la demo y la aplicación enseñando el mismo flujo. La comisión es un ejemplo (hipótesis N-09, sin validar) y nunca se muestra al cliente. Varias decisiones del diseño quedan por confirmar (transiciones, pedido entero parcialmente cancelado, sin reembolso) y falta la revisión de Mikel Moriel. En la demo el stock no se descuenta ni se repone."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Bloque A6 (marcas y operación) integrado y demo pública al día",
+        what: "Se integró el bloque A6 de Mikel Moriel sobre la Fase 2 de pedidos y se abrió su propuesta en la aplicación (PR 14). La demo pública se regeneró con el portal de marca, el panel del operador y el control de acceso por roles; el panel de operación de ejemplo desaparece y los cambios de catálogo, stock, marcas y comisión se ven en la tienda de la demo.",
+        why: "Mantener la demo y la aplicación enseñando el mismo flujo. Falta la revisión de Mikel Moriel y la decisión del Product Owner (CR-31). Las contraseñas de la demo son de prueba y todo vive en el navegador."
       }
     ]
   },

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Marcas y comisión · IndiConnect</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+  <link rel="stylesheet" href="css/gestion.css">
+  <script type="module" src="js/gestion-operador-marcas.js"></script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="gestion">
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera cabecera-gestion">
+    <div class="contenedor cabecera-fila">
+      <span class="logo">IndiConnect</span>
+      <span class="rol">Panel del operador · Rol: operador</span>
+      <nav aria-label="Menú de gestión">
+        <ul class="menu-gestion"><li><a href="operador.html">Marcas y comisión</a></li><li><a href="operador-pedidos.html">Pedidos</a></li><li><a href="operador-comision.html">Comisión y ventas</a></li><li><a href="operador-fallos.html">Fallos</a></li><li><button type="button" id="cerrar-sesion" class="enlace-boton">Cerrar sesión</button></li></ul>
+      </nav>
+    </div>
+  </header>
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>. Las cuentas de prueba de marca y de operador están en la <a href="login.html">pantalla de acceso</a>.</p>
+  <main id="principal" class="contenedor gestion-principal">
+    <!-- W-A6-3 · I-04 · I-05 · RF-84 · RF-85 -->
+    <h1 id="titulo" tabindex="-1">Marcas y comisión</h1>
+    <div id="estado" class="mensaje-ok" role="status" aria-live="polite"></div>
+    <div id="error" class="mensaje-error" role="alert"></div>
+    <div id="secreto" class="panel" hidden role="status"></div>
+    <table class="tabla">
+      <caption>Marcas del grupo</caption>
+      <thead><tr><th scope="col">Marca</th><th scope="col">Estado</th><th scope="col" class="num">Comisión</th><th scope="col">Acción</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+    <div class="rejilla-2">
+      <form id="form-comision" class="panel" novalidate aria-labelledby="titulo-comision">
+        <h2 id="titulo-comision">Configurar comisión de <span id="marca-comision">…</span></h2>
+        <div class="campo"><label for="c-marca">Marca</label><select id="c-marca"></select></div>
+        <div class="campo"><label for="c-porcentaje">Porcentaje</label><input id="c-porcentaje" inputmode="decimal"></div>
+        <button class="boton" type="submit">Guardar</button>
+        <p class="nota">Los cambios afectan a los subpedidos que se creen a partir de ahora. Ejemplo ilustrativo.</p>
+      </form>
+      <form id="form-alta" class="panel" novalidate aria-labelledby="titulo-alta">
+        <h2 id="titulo-alta">Dar de alta una marca</h2>
+        <p class="mensaje-aviso">! La contraseña del usuario de la marca se muestra una sola vez.</p>
+        <div class="campo"><label for="m-nombre">Nombre</label><input id="m-nombre" name="nombre" maxlength="80"></div>
+        <div class="campo"><label for="m-descripcion">Descripción</label><input id="m-descripcion" name="descripcion"></div>
+        <div class="campo"><label for="m-costeEnvio">Coste de envío (€)</label><input id="m-costeEnvio" name="costeEnvio" inputmode="decimal"></div>
+        <div class="campo"><label for="m-plazoMin">Plazo mínimo (días)</label><input id="m-plazoMin" name="plazoMin" inputmode="numeric"></div>
+        <div class="campo"><label for="m-plazoMax">Plazo máximo (días)</label><input id="m-plazoMax" name="plazoMax" inputmode="numeric"></div>
+        <div class="campo"><label for="m-politicaDevolucion">Política de devolución</label><input id="m-politicaDevolucion" name="politicaDevolucion"></div>
+        <div class="campo"><label for="m-porcentaje">Comisión (%)</label><input id="m-porcentaje" name="porcentaje" inputmode="decimal"></div>
+        <div class="campo"><label for="m-correo">Correo del usuario de la marca</label><input id="m-correo" name="correo" type="email"></div>
+        <button class="boton" type="submit">Dar de alta</button>
+      </form>
+    </div>
+    <div id="fondo-dialogo" class="fondo-dialogo" hidden>
+      <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+        <h2 id="dialogo-titulo"></h2>
+        <p id="dialogo-texto"></p>
+        <div class="acciones"><button type="button" id="dialogo-si" class="boton peligro"></button><button type="button" id="dialogo-no" class="boton secundario">Cancelar</button></div>
+      </div>
+    </div>
+  </main>
+  <footer class="pie-tienda">
+    <p class="contenedor">Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>
+  </footer>
+</body>
+</html>

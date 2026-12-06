@@ -2,8 +2,8 @@
 // aplicación) guardando las líneas en este navegador; no sustituye al servidor ni sirve para probarlo.
 // Las sumas las hace la misma calculadora que la aplicación (calculadora-carrito.js, copiada de ella).
 import { calcularCarrito } from './calculadora-carrito.js';
-import { MAXIMO_POR_LINEA, STOCK, CONDICIONES } from './carrito-datos.js';
-import { FICHAS } from './catalogo-datos.js';
+import { MAXIMO_POR_LINEA } from './carrito-datos.js';
+import { stockDe, variantesConFicha, condicionesTodas } from './gestion-estado.js';
 
 const CLAVE = 'indiconnect-demo-carrito';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -26,8 +26,10 @@ class Fallo extends Error {
   }
 }
 
-const VARIANTES = new Map(Object.values(FICHAS).flatMap((ficha) => ficha.variantes.map((v) => [v.id, { ficha, v }])));
-const CONDICIONES_POR_MARCA = new Map(CONDICIONES.map((c) => [c.marca_id, c]));
+// A6: el catálogo, el stock y las marcas pueden haber cambiado desde los portales de marca y de operador.
+const VARIANTES = { get: (id) => variantesConFicha().get(id), has: (id) => variantesConFicha().has(id) };
+const STOCK = new Proxy({}, { get: (_, id) => stockDe(id) });
+const condicionesPorMarca = () => new Map(condicionesTodas().map((c) => [c.marca_id, c]));
 
 const vacio = () => ({ id: null, lineas: [] });
 let memoria = vacio(); // si el navegador bloquea el almacenamiento, dura hasta recargar
@@ -53,7 +55,7 @@ function persistir(carrito) {
 // Líneas con los datos del producto, con los mismos nombres que usa el servidor.
 function filasDe(lineas) {
   return lineas.map((l) => {
-    const { ficha, v } = VARIANTES.get(l.varianteId);
+    const { ficha, v, visible } = VARIANTES.get(l.varianteId);
     const imagen = ficha.imagenes[0];
     return {
       id: l.id,
@@ -70,13 +72,13 @@ function filasDe(lineas) {
       precio_mostrado: l.precio,
       precio_vigente: v.precio,
       stock: STOCK[v.id],
-      visible: true,
+      visible,
     };
   });
 }
 
 function componer({ id, lineas }) {
-  return { id, ...calcularCarrito(filasDe(lineas), CONDICIONES_POR_MARCA) };
+  return { id, ...calcularCarrito(filasDe(lineas), condicionesPorMarca()) };
 }
 
 // Para el pago simulado (checkout-demo.js).

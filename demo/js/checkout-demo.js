@@ -7,6 +7,7 @@ import { crearPedidoDemo, pedidoDeCheckout } from './pedidos-demo.js';
 import { validarContacto, PAIS } from './validador-checkout.js';
 import { calcularResumen, metodoPredefinido, VENDEDOR, TEXTO_VENDEDOR } from './resumen-checkout.js';
 import { METODOS_ENVIO, CONDICIONES_COMPRA } from './checkout-datos.js';
+import { enviosDeMarcasNuevas, registrarFallo } from './gestion-estado.js';
 
 const CLAVE = 'indiconnect-demo-checkout';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -86,7 +87,7 @@ function envios(lineas) {
   const selecciones = [];
   const sinEnvio = [];
   for (const [marcaId, nombre] of marcas) {
-    const m = metodoPredefinido(METODOS_ENVIO.filter((x) => x.marca_id === marcaId));
+    const m = metodoPredefinido([...METODOS_ENVIO, ...enviosDeMarcasNuevas()].filter((x) => x.marca_id === marcaId));
     if (m) selecciones.push({ ...m, metodo: m.nombre, metodo_envio_id: m.id });
     else sinEnvio.push({ marcaId, marca: nombre, mensaje: new Fallo('A3-E-06', { datos: { marca: nombre } }).datos.mensaje });
   }
@@ -258,6 +259,7 @@ function pagar(c, carrito, { clave, forzarFallo, forzarRechazoMarca, revision } 
       if (rechaza) {
         Object.assign(intento, { resultado: 'anulado' });
         c.estado = 'fallido';
+        registrarFallo({ marca: rechaza.marca, causa: 'La marca no confirmó' }); // A6·RF-89: lo ve el operador
         throw new Fallo('A4-E-02', {
           datos: { marca: rechaza.marca },
           extra: { marcas: marcas.map((m) => ({ ...m, confirmo: m !== rechaza })) },
