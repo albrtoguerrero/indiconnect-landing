@@ -361,6 +361,66 @@
     "after": "La demo pública muestra el checkout en tres pasos (contacto y entrega, envío y revisión). Cada marca ofrece sus métodos de envío y el cliente elige uno por marca con el envío total recalculado. Hay que aceptar la versión vigente de las condiciones de compra para poder pagar. El carrito avisa por línea cuando el artículo ya no está disponible (retirado, sin stock o con menos stock que la cantidad), con su causa y la acción posible, o cuando su precio ha cambiado, y el total usa el precio vigente. Con una línea no disponible no se puede tramitar el pedido. Quien tiene cuenta puede guardar su dirección y reutilizarla, y quien no la tiene compra como invitado.",
     "why": "Es la Fase 2 de A2/A3 de Mikel Moriel (RF-26, RF-27, RF-39, RF-43, RF-47 y RF-48), integrada sobre el bloque de marcas y operación (PR 15) y reflejada en la demo para que ambas enseñen el mismo flujo.",
     "note": "Los requisitos de esta fase aún no están en los documentos base, por lo que este cambio no modifica ninguna sección existente y queda pendiente de la decisión del Product Owner. En la demo el carrito y las direcciones guardadas viven en el navegador: no hay carrito de cuenta que se conserve entre dispositivos ni fusión al iniciar sesión (RF-25), y el stock no se descuenta al comprar. La semántica de la línea con menos stock que la cantidad (aviso de no disponible) es provisional y debe confirmarla Mikel Moriel."
+   },
+   {
+    "id": "CR-33",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Política de envíos y devoluciones más realista",
+    "reqs": "Nuevo · envíos y devoluciones (A3, A4)",
+    "before": "Las condiciones de compra decían que no hay envío gratis. La devolución a 30 días solo figuraba en las condiciones de cada marca, sin flujo para pedirla ni coste definido.",
+    "after": "Se mantiene que no hay envío gratis: cada marca cobra su envío (estándar o exprés). La devolución es a 30 días desde el envío, con las etiquetas puestas. Es gratuita en un punto de entrega; la recogida a domicilio cuesta 1,95 € y se descuenta del reembolso. Se pueden devolver juntos artículos de distintos pedidos y el reembolso se hace por el mismo medio de pago.",
+    "why": "Acercar la tienda a lo que hacen Zara, Bershka y Pull&Bear (investigación del 6 de diciembre de 2026) sin cambiar la regla de no tener envío gratis.",
+    "note": "Los importes y plazos son hipótesis de diseño inspiradas en políticas públicas de grandes marcas, no datos validados. Aún no existe el método de entrega en punto de entrega ni el flujo de devolución en la aplicación. La barra de envío gratis de las maquetas queda descartada.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+   },
+   {
+    "id": "CR-34",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Ficha de producto ampliada",
+    "reqs": "Nuevo · ficha de producto (A1)",
+    "before": "La ficha mostraba una foto, nombre, marca, descripción, color y talla en dos pasos.",
+    "after": "La ficha muestra una galería de varias fotos, muestras de color, referencia (por ejemplo 4087/450/800), selector de talla en un solo paso con las agotadas marcadas y la opción de avisar, guía de tallas, medidas del producto, composición, cuidados y origen, tres líneas informativas bajo el botón (envío, punto de entrega y devolución a 30 días) y «Completa tu look» con sugerencias de otras marcas.",
+    "why": "La ficha de Zara y Bershka da esa información antes de comprar; es lo que más separa hoy nuestra ficha de una tienda real.",
+    "note": "Requiere campos nuevos en el catálogo (migración que se confirmará al implementarla) y datos sintéticos de medidas, composición y origen. La referencia y las medidas son requisitos nuevos.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+   },
+   {
+    "id": "CR-35",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Rediseño visual del catálogo, la cesta y el pago",
+    "reqs": "Nuevo · interfaz (A1, A2, A3)",
+    "before": "Contenedor centrado de unos 910 px, fotos cuadradas con pictogramas, texto de 15 px y colores como botones de texto.",
+    "after": "Catálogo con rejilla fluida de 4 columnas, fotos verticales 2:3, texto de 11 a 12 px en mayúsculas y peso ligero, menú lateral numerado, selector de vista, muestras de color cuadradas, etiqueta «New», acceso rápido para añadir y cabecera mínima fija. La cesta se agrupa por marca con su envío y el pago sigue en cuatro pasos (cesta, datos, envío y pago) con resumen fijo. La franja de aviso de la demo pasa a una sola línea. Cada marca conserva su color en detalles.",
+    "why": "Aproximar la estética a Zara, Bershka y Pull&Bear manteniendo el estilo minimalista del proyecto. Se aprobaron las maquetas de catálogo, ficha y cesta y pago.",
+    "note": "Hacen falta fotos de producto con licencia libre o generadas (no se pueden usar las de las marcas reales) y optimizadas; su licencia debe quedar anotada. Se hará en la rama de la aplicación y se regenerará la demo desde ella.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+   },
+   {
+    "id": "CR-36",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Estado «Entregado» y cancelación del pedido",
+    "reqs": "Nuevo · pedidos (A4)",
+    "before": "Los subpedidos terminaban en «Enviado» y solo se podían cancelar subpedidos sueltos.",
+    "after": "Los estados del subpedido pasan a ser Pendiente, Confirmado, Preparado, Enviado, Entregado y Cancelado. «Entregado» solo se alcanza desde «Enviado» y es final. Cada cambio de estado se avisa en el detalle del pedido. El cliente puede cancelar mientras el estado lo permita (Pendiente o Confirmado).",
+    "why": "Zara y Bershka muestran el seguimiento hasta la entrega y permiten cancelar mientras el pedido no haya salido.",
+    "note": "No se envían correos reales: el aviso es el estado visible en la cuenta y en el enlace del pedido. Habrá que comprobar la migración de la máquina de estados y los pedidos ya creados.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+   },
+   {
+    "id": "CR-37",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Favoritos y métodos de pago ampliados",
+    "reqs": "Nuevo · favoritos y pago (A1, A3)",
+    "before": "No había favoritos y el único método de pago simulado era la tarjeta.",
+    "after": "Los clientes con cuenta pueden guardar artículos en favoritos; no reservan stock ni garantizan disponibilidad y se ven en el perfil. El pago simulado admite tarjeta, Bizum y PayPal, siempre sin cobrar nada.",
+    "why": "Zara y Bershka ofrecen favoritos solo a clientes registrados y varios métodos de pago, entre ellos Bizum y PayPal.",
+    "note": "Los métodos son simulados: no se conecta ninguna pasarela real y no se piden datos reales. Los favoritos necesitan una tabla nueva (migración que se confirmará al implementarla).",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
    }
   ],
   "requirements": [
@@ -1743,6 +1803,66 @@
     "after": "The public demo shows a three-step checkout (contact and delivery, shipping and review). Each brand offers its shipping methods and the customer picks one per brand with the total shipping recalculated. The current version of the terms of purchase must be accepted before paying. The cart warns per line when an item is no longer available (withdrawn, out of stock or with less stock than the quantity), with its cause and the possible action, or when its price has changed, and the total uses the current price. With an unavailable line the order cannot be placed. Customers with an account can save their address and reuse it, and those without one buy as a guest.",
     "why": "It is Mikel Moriel's A2/A3 phase 2 (RF-26, RF-27, RF-39, RF-43, RF-47 and RF-48), integrated on top of the brands and operations block (PR 15) and mirrored in the demo so both show the same flow.",
     "note": "The requirements of this phase are not yet in the base documents, so this change edits no existing section and awaits the Product Owner's decision. In the demo the cart and saved addresses live in the browser: there is no account cart kept across devices and no merge on sign-in (RF-25), and stock is not decremented on purchase. The semantics of a line with less stock than its quantity (unavailable warning) is provisional and must be confirmed by Mikel Moriel."
+   },
+   {
+    "id": "CR-33",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "More realistic shipping and returns policy",
+    "reqs": "New · shipping and returns (A3, A4)",
+    "before": "The terms of purchase said there is no free shipping. The 30-day return appeared only in each brand's conditions, with no flow to request it and no defined cost.",
+    "after": "There is still no free shipping: each brand charges its own shipping (standard or express). Returns are within 30 days of dispatch, with the tags on. They are free at a drop-off point; home pick-up costs 1.95 € and is deducted from the refund. Items from different orders can be returned together and the refund goes to the original payment method.",
+    "why": "To bring the shop closer to what Zara, Bershka and Pull&Bear do (research of 6 December 2026) without changing the no-free-shipping rule.",
+    "note": "Amounts and periods are design hypotheses inspired by public policies of large brands, not validated data. The drop-off delivery method and the return flow do not exist in the application yet. The free-shipping bar from the mock-ups is discarded.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+   },
+   {
+    "id": "CR-34",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Extended product page",
+    "reqs": "New · product page (A1)",
+    "before": "The page showed one photo, name, brand, description, colour and size in two steps.",
+    "after": "The page shows a gallery of several photos, colour swatches, a reference (for example 4087/450/800), a one-step size selector with sold-out sizes marked and a notify option, a size guide, product measurements, composition, care and origin, three info lines under the button (shipping, drop-off point and 30-day return) and “Complete the look” with suggestions from other brands.",
+    "why": "The Zara and Bershka pages give that information before buying; it is what most separates our page from a real shop today.",
+    "note": "Needs new catalogue fields (a migration to be confirmed at implementation) and synthetic data for measurements, composition and origin. The reference and measurements are new requirements.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+   },
+   {
+    "id": "CR-35",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Visual redesign of the catalogue, cart and checkout",
+    "reqs": "New · interface (A1, A2, A3)",
+    "before": "A centred container of about 910 px, square photos with pictograms, 15 px text and colours as text buttons.",
+    "after": "Catalogue with a fluid 4-column grid, vertical 2:3 photos, 11 to 12 px uppercase light text, numbered side menu, view selector, square colour swatches, “New” tag, quick add and a minimal fixed header. The cart is grouped by brand with its shipping and checkout stays in four steps (cart, details, shipping and payment) with a fixed summary. The demo notice strip becomes a single line. Each brand keeps its colour in details.",
+    "why": "To bring the look closer to Zara, Bershka and Pull&Bear while keeping the project's minimalist style. The catalogue, product page and cart/checkout mock-ups were approved.",
+    "note": "Product photos with a free licence, or generated ones, are needed (those of real brands cannot be used) and must be optimised; their licence must be recorded. It will be done on the application branch and the demo regenerated from it.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+   },
+   {
+    "id": "CR-36",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "“Delivered” status and order cancellation",
+    "reqs": "New · orders (A4)",
+    "before": "Sub-orders ended at “Shipped” and only individual sub-orders could be cancelled.",
+    "after": "Sub-order statuses become Pending, Confirmed, Prepared, Shipped, Delivered and Cancelled. “Delivered” is reached only from “Shipped” and is final. Each status change is flagged in the order detail. The customer can cancel while the status allows it (Pending or Confirmed).",
+    "why": "Zara and Bershka show tracking up to delivery and allow cancelling while the order has not left.",
+    "note": "No real emails are sent: the notice is the status visible in the account and in the order link. The state-machine migration and existing orders will need checking.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+   },
+   {
+    "id": "CR-37",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Favourites and extended payment methods",
+    "reqs": "New · favourites and payment (A1, A3)",
+    "before": "There were no favourites and the only simulated payment method was the card.",
+    "after": "Customers with an account can save items to favourites; they do not reserve stock or guarantee availability and are shown in the profile. Simulated payment accepts card, Bizum and PayPal, always without charging anything.",
+    "why": "Zara and Bershka offer favourites only to registered customers and several payment methods, including Bizum and PayPal.",
+    "note": "Methods are simulated: no real gateway is connected and no real data is requested. Favourites need a new table (a migration to be confirmed at implementation).",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
    }
   ],
   "requirements": [

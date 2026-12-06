@@ -1743,6 +1743,12 @@ window.CONTENT = {
         title: "Fase 2 de carrito y checkout (A2/A3) integrada y demo pública al día",
         what: "Se integró la Fase 2 de carrito y checkout de Mikel Moriel sobre el bloque de marcas y operación y se abrió su propuesta en la aplicación (PR 15). La demo pública se regeneró con el checkout en tres pasos, el envío por marca, la aceptación de las condiciones de compra, los avisos de disponibilidad y precio por línea del carrito y las direcciones guardadas de la cuenta.",
         why: "Mantener la demo y la aplicación enseñando el mismo flujo. Falta la revisión de Mikel Moriel y la decisión del Product Owner (CR-32). En la demo no hay carrito de cuenta ni fusión al iniciar sesión: todo vive en el navegador."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Investigación de referentes y decisiones para acercar la tienda a una real",
+        what: "Se estudiaron las páginas públicas de Zara, Bershka y Pull&Bear (envíos, devoluciones, pagos, estados del pedido y aspecto visual) y se hicieron maquetas del catálogo, la ficha de producto y la cesta y el pago. El Product Owner decidió mantener que no hay envío gratis, fijar la devolución a 30 días (gratis en punto de entrega) e incluir ficha ampliada, rediseño visual, estado Entregado y cancelación, favoritos y pago ampliado.",
+        why: "Hacer la tienda lo más real posible. Los cambios constan en CR-33 a CR-37 y la investigación en docs/investigacion. Quedan por implementar en la aplicación y en la demo; las cifras son hipótesis de diseño."
       }
     ]
   },

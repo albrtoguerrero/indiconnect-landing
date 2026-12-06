@@ -1748,6 +1748,12 @@ window.CONTENT_EN = {
         title: "Cart and checkout phase 2 (A2/A3) integrated and public demo up to date",
         what: "Mikel Moriel's cart and checkout phase 2 was integrated on top of the brands and operations block and its proposal was opened in the application (PR 15). The public demo was regenerated with the three-step checkout, per-brand shipping, acceptance of the terms of purchase, per-line availability and price warnings in the cart, and the account's saved addresses.",
         why: "To keep the demo and the application showing the same flow. Mikel Moriel's review and the Product Owner's decision (CR-32) are pending. The demo has no account cart and no merge on sign-in: everything lives in the browser."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Research on references and decisions to bring the shop closer to a real one",
+        what: "The public pages of Zara, Bershka and Pull&Bear were studied (shipping, returns, payments, order statuses and visual look) and mock-ups were made of the catalogue, the product page and the cart and checkout. The Product Owner decided to keep no free shipping, set returns at 30 days (free at a drop-off point) and include an extended product page, visual redesign, Delivered status and cancellation, favourites and extended payment.",
+        why: "To make the shop as real as possible. The changes are recorded in CR-33 to CR-37 and the research in docs/investigacion. They remain to be implemented in the application and the demo; the figures are design hypotheses."
       }
     ]
   },
