@@ -3,7 +3,7 @@
 // para probarlo. El validador y el resumen son copias de la aplicación.
 import { leerCarritoDemo, aceptarPreciosDemo, cerrarCarritoDemo, borrarCarritoDemo } from './carrito-demo.js';
 import { cuentaVigente } from './servidor-demo.js';
-import { crearPedidoDemo } from './pedidos-demo.js';
+import { crearPedidoDemo, pedidoDeCheckout } from './pedidos-demo.js';
 import { validarContacto, PAIS } from './validador-checkout.js';
 import { calcularResumen, metodoPredefinido, VENDEDOR, TEXTO_VENDEDOR } from './resumen-checkout.js';
 import { METODOS_ENVIO, CONDICIONES_COMPRA } from './checkout-datos.js';
@@ -26,6 +26,9 @@ const ERRORES = {
   'A3-DATOS': [409, () => 'Completa tus datos de contacto y entrega antes de pagar.'],
   'A3-PAGADO': [409, () => 'Este pago ya está autorizado.'],
   'A3-CAMBIO': [409, () => 'Tu carrito ha cambiado. Revisa el total antes de pagar.'],
+  // A4: una marca no confirma su parte (nada se confirma y el carrito se conserva) y el pago de esa clave se anula.
+  'A4-E-02': [409, ({ marca }) => `La ${marca} no ha podido confirmar su parte. No se ha confirmado ninguna y tu carrito se conserva.`],
+  'A3-ANULADO': [409, () => 'Algo ha fallado. No se ha realizado ningún cargo. Inténtalo de nuevo.'],
   'E-05': [400, () => 'Petición no válida: revisa el campo indicado.'],
   'E-06': [404, () => 'No se ha encontrado el recurso.'],
 };
@@ -39,15 +42,9 @@ class Fallo extends Error {
   }
 }
 
-// RF-65: la pantalla tras un pago autorizado lleva el número del pedido y dice si quedó en una cuenta.
-const mensajeAutorizado = (ref, pedido) => {
-  if (!pedido?.numero) {
-    return `Pago simulado autorizado. Referencia ${ref}. El pedido se creará cuando esté disponible el bloque de pedidos.`;
-  }
-  return pedido.guardado
-    ? `Pago simulado autorizado. Referencia ${ref}. Tu pedido ${pedido.numero} se ha guardado en tu cuenta.`
-    : `Pago simulado autorizado. Referencia ${ref}. Tu pedido ${pedido.numero} se ha registrado, pero no está en ninguna cuenta porque compraste sin iniciar sesión.`;
-};
+// Pantalla provisional tras un pago autorizado (la aplicación redirige a la confirmación del pedido, RF-65).
+const mensajeAutorizado = (ref) =>
+  `Pago simulado autorizado. Referencia ${ref}. El pedido se creará cuando esté disponible el bloque de pedidos.`;
 
 let memoria = []; // si el navegador bloquea el almacenamiento, dura hasta recargar
 
@@ -126,7 +123,7 @@ function vista(c, extra = {}) {
     modoDemo: true,
     preciosCambiados: [],
     envioNoDisponible: [],
-    pago: pago ? { resultado: 'autorizado', referencia: pago.referencia, importe: pago.importe, mensaje: mensajeAutorizado(pago.referencia, pago.pedido), pedido: pago.pedido } : null,
+    pago: pago ? { resultado: 'autorizado', referencia: pago.referencia, importe: pago.importe, mensaje: mensajeAutorizado(pago.referencia) } : null,
     ...extra,
   };
 }
@@ -208,19 +205,28 @@ function resumen(c, carrito) {
 
 function respuestaPago(c, intento) {
   if (intento.resultado === 'autorizado') {
+    // Al repetir la clave se vuelve a entregar el pago a pedidos: devuelve el mismo pedido (A4·E-05).
     return {
       resultado: 'autorizado', referencia: intento.referencia, importe: intento.importe,
-      checkoutId: c.id, estado: 'pagado', mensaje: mensajeAutorizado(intento.referencia, intento.pedido), pedido: intento.pedido,
+      checkoutId: c.id, estado: 'pagado', mensaje: mensajeAutorizado(intento.referencia),
+      pedido: intento.pedido ?? pedidoDeCheckout(c.id),
     };
   }
+  // El pedido no se pudo confirmar y el pago de esta clave se anuló: se reintenta con otra clave.
+  if (intento.resultado === 'anulado') throw new Fallo('A3-ANULADO');
   throw new Fallo(intento.falloForzado ? 'A3-E-10' : 'A3-E-08', {
     extra: { resultado: 'rechazado', referencia: intento.referencia, importe: intento.importe },
   });
 }
 
-function pagar(c, carrito, { clave, forzarFallo, revision } = {}) {
+function pagar(c, carrito, { clave, forzarFallo, forzarRechazoMarca, revision } = {}) {
   if (typeof clave !== 'string' || !UUID.test(clave)) throw new Fallo('E-05', { campo: 'Idempotency-Key' });
   if (forzarFallo !== undefined && typeof forzarFallo !== 'boolean') throw new Fallo('E-05', { campo: 'forzarFallo' });
+  // A4 · control de la demo «Forzar que una marca no confirme»: el id de una marca del pedido.
+  if (forzarRechazoMarca !== undefined && forzarRechazoMarca !== null
+    && (typeof forzarRechazoMarca !== 'string' || !UUID.test(forzarRechazoMarca))) {
+    throw new Fallo('E-05', { campo: 'forzarRechazoMarca' });
+  }
   // Repetir la clave devuelve el mismo resultado, sin un segundo pago.
   let intento = c.intentos.find((i) => i.clave === clave);
   if (!intento) {
@@ -244,6 +250,20 @@ function pagar(c, carrito, { clave, forzarFallo, revision } = {}) {
       falloForzado: forzarFallo === true, resultado: forzarFallo === true ? 'rechazado' : 'autorizado',
     };
     c.intentos.push(intento);
+    if (intento.resultado === 'autorizado') {
+      // A4·E-02: si una marca no confirma, no se confirma ninguna, el pago se anula y el carrito se conserva.
+      const marcas = calculo.marcas.map((b) => ({ marcaId: b.marca.id, marca: b.marca.nombre }))
+        .sort((a, b) => (a.marca < b.marca ? -1 : a.marca > b.marca ? 1 : 0));
+      const rechaza = marcas.find((m) => m.marcaId === forzarRechazoMarca);
+      if (rechaza) {
+        Object.assign(intento, { resultado: 'anulado' });
+        c.estado = 'fallido';
+        throw new Fallo('A4-E-02', {
+          datos: { marca: rechaza.marca },
+          extra: { marcas: marcas.map((m) => ({ ...m, confirmo: m !== rechaza })) },
+        });
+      }
+    }
     c.estado = intento.resultado === 'autorizado' ? 'pagado' : 'fallido';
     if (c.estado === 'pagado') {
       // El pedido queda en la cuenta con sesión; sin sesión se crea igualmente, pero sin cuenta.

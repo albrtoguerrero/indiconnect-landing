@@ -977,6 +977,63 @@
           "en": "The fictitious seed brands are called Sara, PushAndBear, Tradivarus and Reska (pending the Product Owner's decision on their resemblance to real brands)."
         }
       ]
+    },
+    {
+      "id": "CR-29",
+      "date": "2026-12-06",
+      "who": "Alberto Guerrero",
+      "batch": "a4-integracion-2026-12-06",
+      "es": {
+        "title": "Pedidos del bloque A4 integrados en el flujo de compra",
+        "reqs": "RF-51, RF-52, RF-57, RF-71",
+        "before": "El pedido nacía con el estado «Pagado», con número IC-000001…, sin descontar stock, y tras pagar el checkout solo mostraba un mensaje con el número.",
+        "after": "Con el bloque A4 de Mikel Moriel, un pago autorizado crea un pedido único con número IC-AAAA-NNNNNN (secuencia por año) y un subpedido por marca, ordenados por nombre y con referencia -A, -B…, en estado «Pendiente», y descuenta el stock. Después se abre la confirmación del pedido, con su número, sus subpedidos y su estado. Si una marca no confirma su parte, no se crea ningún pedido ni cargo, el carrito se conserva y la persona puede reintentar. «Mis pedidos» y su detalle muestran estos pedidos con producto, talla, color y envío.",
+        "why": "El bloque de pedidos estaba pendiente (CR-26 lo dejó provisional); al integrarlo sobre la versión actual de la aplicación y de la demo pública cambian el estado inicial, la numeración y el fallo de marca.",
+        "note": "Sustituye al estado inicial «Pagado» y a la numeración IC-000001… de CR-26. La demo pública imita este flujo en el navegador (con un control de demostración para forzar que una marca rechace). El resto del ciclo de estados y las notificaciones siguen pendientes. Integración pendiente de la revisión de Mikel Moriel (PR 11 y PR 12 de la aplicación); el texto del aviso de marca que rechaza y las reglas del pedido único fijados al programar están pendientes de confirmar."
+      },
+      "en": {
+        "title": "Block A4 orders integrated into the purchase flow",
+        "reqs": "RF-51, RF-52, RF-57, RF-71",
+        "before": "The order was created with the status «Pagado» (paid), numbered IC-000001…, without reducing stock, and after paying the checkout only showed a message with the number.",
+        "after": "With Mikel Moriel's block A4, an authorised payment creates a single order numbered IC-YYYY-NNNNNN (one sequence per year) and one sub-order per brand, sorted by name and referenced -A, -B…, with the status «Pendiente» (pending), and reduces stock. The order confirmation then opens, with its number, sub-orders and status. If a brand does not confirm its part, no order and no charge are created, the cart is kept and the person can retry. «Mis pedidos» and its detail show these orders with product, size, colour and shipping.",
+        "why": "The orders block was pending (CR-26 left it provisional); integrating it on the current application and public demo changes the initial status, the numbering and the brand failure.",
+        "note": "It replaces the initial status «Pagado» and the IC-000001… numbering of CR-26. The public demo imitates this flow in the browser (with a demo control to force a brand to reject). The rest of the status cycle and notifications remain pending. The integration awaits Mikel Moriel's review (application PRs 11 and 12); the brand-rejection message and the single-order rules set while coding are pending confirmation."
+      },
+      "edits": [
+        {
+          "req": "RF-51",
+          "section": "rules",
+          "line": 1,
+          "es": "Al autorizarse el pago se crea un único pedido con número IC-AAAA-NNNNNN (una secuencia por año), en estado «Pendiente», y se descuenta el stock; si algo falla no se crea nada. Si el pago se rechaza, no se crea ningún pedido. Repetir la misma clave de pago devuelve el mismo pedido.",
+          "en": "When the payment is authorised, a single order is created with number IC-YYYY-NNNNNN (one sequence per year), with the status «Pendiente» (pending), and stock is reduced; if anything fails nothing is created. If the payment is rejected, no order is created. Repeating the same payment key returns the same order."
+        },
+        {
+          "req": "RF-51",
+          "section": "rules",
+          "es": "Tras el pago se abre la confirmación del pedido, con su número, sus subpedidos y su estado.",
+          "en": "After payment, the order confirmation opens, with its number, sub-orders and status."
+        },
+        {
+          "req": "RF-52",
+          "section": "rules",
+          "line": 1,
+          "es": "El pedido se divide en un subpedido por marca, ordenados por nombre, con la referencia del pedido y una letra (-A, -B…). Cada subpedido guarda el importe de los productos de su marca más su envío, y las líneas con el nombre, la talla, el color, la cantidad y el precio pagado.",
+          "en": "The order is split into one sub-order per brand, sorted by name, with the order reference and a letter (-A, -B…). Each sub-order keeps the amount of the products of its brand plus its shipping, and the lines with name, size, colour, quantity and the price paid."
+        },
+        {
+          "req": "RF-57",
+          "section": "rules",
+          "es": "Si una marca no confirma su parte, no se crea ningún pedido ni cargo, el carrito se conserva y la persona puede reintentar.",
+          "en": "If a brand does not confirm its part, no order and no charge are created, the cart is kept and the person can retry."
+        },
+        {
+          "req": "RF-71",
+          "section": "rules",
+          "line": 1,
+          "es": "Los pedidos hechos con una cuenta se guardan en esa cuenta y «Mis pedidos» los lee de la base de datos, del más reciente al más antiguo, con su número IC-AAAA-NNNNNN y su estado. Los pedidos hechos sin cuenta no aparecen en ninguna.",
+          "en": "Orders placed with an account are saved in that account and «Mis pedidos» reads them from the database, newest first, with their IC-YYYY-NNNNNN number and status. Orders placed without an account do not appear in any."
+        }
+      ]
     }
   ]
 }

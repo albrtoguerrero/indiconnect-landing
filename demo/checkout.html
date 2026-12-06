@@ -128,18 +128,24 @@
                 <input type="checkbox" id="forzar-fallo" role="switch" aria-describedby="nota-demo">
                 <label for="forzar-fallo">Forzar fallo del pago simulado</label>
               </div>
+              <!-- A4 · RNF-59: forzar que una marca no confirme su subpedido (solo demo) -->
+              <label for="forzar-marca" class="etiqueta-demo">Forzar que una marca no confirme</label>
+              <select id="forzar-marca" aria-describedby="nota-demo">
+                <option value="">Ninguna</option>
+              </select>
               <p id="nota-demo" class="nota-demo">Solo disponible en el entorno de demostración.</p>
               <p id="aviso-demo" class="aviso-demo" role="status" hidden><span aria-hidden="true">i </span>Modo demo activo. El próximo pago simulado fallará a propósito para probar el error.</p>
             </div>
             <button type="button" id="pagar" class="boton ancho">Realizar pago</button>
             <p id="motivo-pagar" class="motivo-pagar"></p>
             <div id="pago-rechazado" class="pago-rechazado" role="alert" hidden></div>
+            <div id="marca-rechazo" class="pago-rechazado" role="alert" hidden></div>
           </section>
         </aside>
       </div>
     </section>
 
-    <!-- Pago autorizado y pedido creado (RF-65) -->
+    <!-- Respaldo si el pago se autoriza sin pedido que mostrar (A4 redirige a /pedido/{id}) -->
     <section id="paso-exito" class="paso" hidden>
       <div class="vacio exito" role="status">
         <p id="mensaje-exito"></p>

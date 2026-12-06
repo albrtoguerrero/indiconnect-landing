@@ -22,7 +22,7 @@ RAMA = 'origin/main'  # se cambia con --rama (p. ej. una rama con un pull reques
 PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js', 'js/carrito-demo.js', 'js/checkout-demo.js', 'js/pedidos-demo.js']
 
 PAGINAS = ['catalogo', 'producto', 'carrito', 'checkout', 'condiciones', 'login', 'registro', 'recuperar',
-           'perfil', 'mis-pedidos', 'pedido']
+           'perfil', 'mis-pedidos', 'pedido', 'confirmacion-pedido']
 ESTILOS = ['css/estilos.css', 'css/catalogo.css', 'css/carrito.css', 'css/checkout.css']
 
 # Lógica del servidor que carrito-demo.js y checkout-demo.js imitan a mano. Si cambia, hay que revisar la demo.
@@ -31,12 +31,18 @@ IMITADOS = {
     'src/carrito/api/rutas.js': '5c567b95ac63afc769cd9c1f925872a03ff4ca4e',
     'src/carrito/dominio/servicioCarrito.js': '2caaa38dceb0dec6844f0d23a5c20c490df0204a',
     'src/carrito/dominio/errores.js': 'f76b26a02bf05f4cc899ca37a1e2b1bff9eced97',
-    'src/checkout/api/rutas.js': '493b716acba449d44ec323b1f25990eb0542f1e7',
-    'src/checkout/dominio/servicioCheckout.js': '044adbea11da64247f06c086afe904c1c514aa74',
-    'src/checkout/dominio/puertoPago.js': 'fce9a853132bd6bb85c52a3bbb51a003d327fdf5',
-    'src/checkout/dominio/errores.js': 'f2e15d7b8a2c3c55149a204a04272e37d73ffa62',
-    'src/checkout/externo/pasarelaSimulada.js': 'fb3dd3f98226d3d6cff358a4c960b6344594715d',
+    'src/checkout/api/rutas.js': 'aa3edf90ec2b1004218ec14dbcef880add105f5f',
+    'src/checkout/dominio/servicioCheckout.js': '0b4f33ff37c85c420eae9e2f34f0ba42ac559073',
+    'src/checkout/dominio/puertoPago.js': '3da5c4e7344c4d19bf97f46eedb2c961e4b35132',
+    'src/checkout/dominio/errores.js': '816955298223108800c7d2465297c6b454763366',
+    'src/checkout/externo/pasarelaSimulada.js': '5770e78daaee78f6a7b12ba0fa292a945d386ad1',
     'src/checkout/dominio/revision.js': '896b16f7fee41441dac38e82d79b8a4095b5b622',
+    'src/pedidos/dominio/servicioPedidos.js': '085f9a0ebe9a5264d0fad43eb3f5c91b79557293',
+    'src/pedidos/dominio/divisor.js': '9a7728a617a17eb43f4e252a1714127242a446b8',
+    'src/pedidos/dominio/numeracion.js': 'd6c799d9905d5fe4880f3642feb257e21b3efa35',
+    'src/pedidos/dominio/estadoGlobal.js': '0621e3fc12ec05beff42e79d8a85694faa90b834',
+    'src/pedidos/dominio/errores.js': '4cce2bb9e58d15b9e1368721f3849a4e3bdf1070',
+    'src/cuentas/datos/repositorioPedidosCombinado.js': '350723c9d2e3095df0bfb5590e3dd1444b03f78a',
 }
 # Cálculo de totales y validación del pago: se copian tal cual. origen → (destino, sustituciones)
 COPIADOS = {
@@ -144,7 +150,25 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
         ("href: '/catalogo'", "href: 'catalogo.html'", 1),
         ("href: '/checkout'", "href: 'checkout.html'", 1),
     ],
+    'confirmacion-pedido.js': [
+        ("import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';\n",
+         "import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';\n"
+         "import { consultarPedido } from './pedidos-demo.js';\n"
+         "import { cuentaVigente } from './servidor-demo.js';\n", 1),
+        ("const id = decodeURIComponent(location.pathname.split('/').pop());",
+         "const id = new URLSearchParams(location.search).get('id') ?? '';", 1),
+        ('''  const res = await fetch(`/api/pedidos/${encodeURIComponent(id)}`, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).catch(() => null);
+  const p = res ? await res.json().catch(() => null) : null;
+''', '''  // Demostración: el pedido se lee de este navegador (pedidos-demo.js).
+  const res = consultarPedido(id, cuentaVigente()?.correo ?? null);
+  const p = res.datos;
+''', 1),
+        ("href: '/catalogo'", "href: 'catalogo.html'", 1),
+        ("href: `/pedido/${encodeURIComponent(p.id)}`", "href: `confirmacion-pedido.html?id=${encodeURIComponent(p.id)}`", 1),
+    ],
     'checkout.js': [
+        ("location.assign(`/pedido/${encodeURIComponent(datos.pedido.id)}${datos.pedido.yaExistia ? '?repetido=1' : ''}`);",
+         "location.assign(`confirmacion-pedido.html?id=${encodeURIComponent(datos.pedido.id)}${datos.pedido.yaExistia ? '&repetido=1' : ''}`);", 1),
         ('''  const res = await fetch(`/api/checkout/${checkout.id}/pago`, {
     method: 'POST', credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'Idempotency-Key': clave },
@@ -156,7 +180,7 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
   const datos = res.datos;
 ''', 1),
         ("href: '/catalogo'", "href: 'catalogo.html'", 1),
-        ("href: '/carrito' }", "href: 'carrito.html' }", 3),
+        ("href: '/carrito' }", "href: 'carrito.html' }", 4),
         ("{ href: '/carrito', class: 'editar' }", "{ href: 'carrito.html', class: 'editar' }", 1),
     ],
     'condiciones.js': [],

@@ -317,6 +317,17 @@
     "why": "Petición de Alberto Guerrero tras la exposición.",
     "note": "Los cuatro nombres recuerdan a marcas reales de Inditex. Esto roza A7·RN-02 y RNF-33 (ningún nombre ni marca reales) y el aviso del pie de la aplicación, «sin vinculación con Inditex ni con ninguna otra marca real»; por eso necesita la decisión expresa del Product Owner. La prueba automática de nombres prohibidos busca coincidencias exactas y no detecta imitaciones. Los informes históricos de la aplicación conservan los nombres antiguos.",
     "status": "cambio pedido por Alberto Guerrero tras el 4 de diciembre; pendiente de aprobación del Product Owner"
+   },
+   {
+    "id": "CR-29",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Pedidos del bloque A4 integrados en el flujo de compra",
+    "reqs": "RF-51, RF-52, RF-57, RF-71",
+    "before": "El pedido nacía con el estado «Pagado», con número IC-000001…, sin descontar stock, y tras pagar el checkout solo mostraba un mensaje con el número.",
+    "after": "Con el bloque A4 de Mikel Moriel, un pago autorizado crea un pedido único con número IC-AAAA-NNNNNN (secuencia por año) y un subpedido por marca, ordenados por nombre y con referencia -A, -B…, en estado «Pendiente», y descuenta el stock. Después se abre la confirmación del pedido, con su número, sus subpedidos y su estado. Si una marca no confirma su parte, no se crea ningún pedido ni cargo, el carrito se conserva y la persona puede reintentar. «Mis pedidos» y su detalle muestran estos pedidos con producto, talla, color y envío.",
+    "why": "El bloque de pedidos estaba pendiente (CR-26 lo dejó provisional); al integrarlo sobre la versión actual de la aplicación y de la demo pública cambian el estado inicial, la numeración y el fallo de marca.",
+    "note": "Sustituye al estado inicial «Pagado» y a la numeración IC-000001… de CR-26. La demo pública imita este flujo en el navegador (con un control de demostración para forzar que una marca rechace). El resto del ciclo de estados y las notificaciones siguen pendientes. Integración pendiente de la revisión de Mikel Moriel (PR 11 y PR 12 de la aplicación); el texto del aviso de marca que rechaza y las reglas del pedido único fijados al programar están pendientes de confirmar."
    }
   ],
   "requirements": [
@@ -654,6 +665,24 @@
         "text": "Al autorizarse el pago se crea el pedido con un número (IC-000001…). Si el pago se rechaza, no se crea ningún pedido. Repetir la misma clave de pago devuelve el mismo pedido."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-51_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-29",
+        "text": "Al autorizarse el pago se crea un único pedido con número IC-AAAA-NNNNNN (una secuencia por año), en estado «Pendiente», y se descuenta el stock; si algo falla no se crea nada. Si el pago se rechaza, no se crea ningún pedido. Repetir la misma clave de pago devuelve el mismo pedido.",
+        "line": 1
+       },
+       {
+        "section": "rules",
+        "cr": "CR-29",
+        "text": "Tras el pago se abre la confirmación del pedido, con su número, sus subpedidos y su estado."
+       }
+      ]
      }
     ]
    },
@@ -682,6 +711,47 @@
         "text": "Cada subpedido guarda el importe de los productos de su marca más su envío, y las líneas con el nombre, la talla, el color, la cantidad y el precio pagado."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-52_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-29",
+        "text": "El pedido se divide en un subpedido por marca, ordenados por nombre, con la referencia del pedido y una letra (-A, -B…). Cada subpedido guarda el importe de los productos de su marca más su envío, y las líneas con el nombre, la talla, el color, la cantidad y el precio pagado.",
+        "line": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-57",
+    "source": "catalogue",
+    "title": "La confirmación es atómica: si falla un subpedido, no se confirma ninguno",
+    "statement": "La confirmación es atómica: si falla un subpedido, no se confirma ninguno",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-57_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-57_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-29",
+        "text": "Si una marca no confirma su parte, no se crea ningún pedido ni cargo, el carrito se conserva y la persona puede reintentar."
+       }
+      ]
      }
     ]
    },
@@ -708,6 +778,19 @@
         "section": "rules",
         "cr": "CR-26",
         "text": "Los pedidos hechos con una cuenta se guardan en esa cuenta y «Mis pedidos» los lee de la base de datos, del más reciente al más antiguo. Los pedidos hechos sin cuenta no aparecen en ninguna."
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-71_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-29",
+        "text": "Los pedidos hechos con una cuenta se guardan en esa cuenta y «Mis pedidos» los lee de la base de datos, del más reciente al más antiguo, con su número IC-AAAA-NNNNNN y su estado. Los pedidos hechos sin cuenta no aparecen en ninguna.",
+        "line": 1
        }
       ]
      }
@@ -1387,6 +1470,17 @@
     "why": "Request from Alberto Guerrero after the presentation.",
     "note": "The four names resemble real Inditex brands. This brushes against A7·RN-02 and RNF-33 (no real names or brands) and the notice in the application footer, «no link with Inditex or any other real brand», so it needs the Product Owner's explicit decision. The automated forbidden-names check looks for exact matches and does not detect imitations. The application's historical reports keep the old names.",
     "status": "change requested by Alberto Guerrero after 4 December; pending Product Owner approval"
+   },
+   {
+    "id": "CR-29",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Block A4 orders integrated into the purchase flow",
+    "reqs": "RF-51, RF-52, RF-57, RF-71",
+    "before": "The order was created with the status «Pagado» (paid), numbered IC-000001…, without reducing stock, and after paying the checkout only showed a message with the number.",
+    "after": "With Mikel Moriel's block A4, an authorised payment creates a single order numbered IC-YYYY-NNNNNN (one sequence per year) and one sub-order per brand, sorted by name and referenced -A, -B…, with the status «Pendiente» (pending), and reduces stock. The order confirmation then opens, with its number, sub-orders and status. If a brand does not confirm its part, no order and no charge are created, the cart is kept and the person can retry. «Mis pedidos» and its detail show these orders with product, size, colour and shipping.",
+    "why": "The orders block was pending (CR-26 left it provisional); integrating it on the current application and public demo changes the initial status, the numbering and the brand failure.",
+    "note": "It replaces the initial status «Pagado» and the IC-000001… numbering of CR-26. The public demo imitates this flow in the browser (with a demo control to force a brand to reject). The rest of the status cycle and notifications remain pending. The integration awaits Mikel Moriel's review (application PRs 11 and 12); the brand-rejection message and the single-order rules set while coding are pending confirmation."
    }
   ],
   "requirements": [
@@ -1724,6 +1818,24 @@
         "text": "When the payment is authorised, the order is created with a number (IC-000001…). If the payment is rejected, no order is created. Repeating the same payment key returns the same order."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-51_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-29",
+        "text": "When the payment is authorised, a single order is created with number IC-YYYY-NNNNNN (one sequence per year), with the status «Pendiente» (pending), and stock is reduced; if anything fails nothing is created. If the payment is rejected, no order is created. Repeating the same payment key returns the same order.",
+        "line": 1
+       },
+       {
+        "section": "rules",
+        "cr": "CR-29",
+        "text": "After payment, the order confirmation opens, with its number, sub-orders and status."
+       }
+      ]
      }
     ]
    },
@@ -1752,6 +1864,47 @@
         "text": "Each sub-order keeps the amount of the products of its brand plus its shipping, and the lines with name, size, colour, quantity and the price paid."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-52_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-29",
+        "text": "The order is split into one sub-order per brand, sorted by name, with the order reference and a letter (-A, -B…). Each sub-order keeps the amount of the products of its brand plus its shipping, and the lines with name, size, colour, quantity and the price paid.",
+        "line": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-57",
+    "source": "catalogue",
+    "title": "La confirmación es atómica: si falla un subpedido, no se confirma ninguno",
+    "statement": "La confirmación es atómica: si falla un subpedido, no se confirma ninguno",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-57_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-57_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-29",
+        "text": "If a brand does not confirm its part, no order and no charge are created, the cart is kept and the person can retry."
+       }
+      ]
      }
     ]
    },
@@ -1778,6 +1931,19 @@
         "section": "rules",
         "cr": "CR-26",
         "text": "Orders placed with an account are saved in that account and «Mis pedidos» reads them from the database, newest first. Orders placed without an account do not appear in any."
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-71_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-29",
+        "text": "Orders placed with an account are saved in that account and «Mis pedidos» reads them from the database, newest first, with their IC-YYYY-NNNNNN number and status. Orders placed without an account do not appear in any.",
+        "line": 1
        }
       ]
      }

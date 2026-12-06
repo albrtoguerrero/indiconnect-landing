@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Pedido confirmado · IndiConnect</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+  <link rel="stylesheet" href="css/carrito.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script type="module" src="js/cabecera-carrito.js"></script>
+  <script type="module" src="js/confirmacion-pedido.js"></script>
+</head>
+<body class="tienda">
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="logo" href="catalogo.html">IndiConnect</a>
+      <nav aria-label="Menú de la tienda">
+        <ul class="menu-tienda">
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a id="enlace-cuenta" href="login.html">Iniciar sesión</a></li>
+          <li><a id="enlace-carrito" href="carrito.html">Carrito (<span id="contador-carrito">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>.</p>
+  <!-- W-A4-1 · RF-65: confirmación del pedido -->
+  <main id="principal" class="contenedor checkout confirmacion">
+    <div id="cargando" class="cargando" role="status">Cargando…</div>
+    <div id="aviso" role="alert"></div>
+    <section id="pedido" hidden>
+      <div class="banner-ok" role="status">
+        <h1 id="titulo" tabindex="-1"><span aria-hidden="true">✓ </span>Pedido confirmado</h1>
+        <p>Un único pago simulado, dividido en subpedidos.</p>
+      </div>
+      <div id="aviso-e05" class="aviso-e05" role="note" hidden></div>
+      <dl class="datos-pedido">
+        <div><dt>Número de pedido</dt><dd><span id="numero" class="numero-pedido"></span> <button type="button" id="copiar" class="boton secundario">Copiar</button></dd></div>
+        <div><dt>Importe total</dt><dd id="total"></dd></div>
+        <div><dt>Vendedor</dt><dd id="vendedor"></dd></div>
+      </dl>
+      <p id="copiado" class="nota-demo" role="status" aria-live="polite"></p>
+      <h2>Subpedidos</h2>
+      <ul id="subpedidos" class="lista-subpedidos"></ul>
+      <p><a class="boton" href="catalogo.html">Seguir comprando</a></p>
+    </section>
+  </main>
+  <footer class="pie-tienda">
+    <p class="contenedor">Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>
+  </footer>
+</body>
+</html>

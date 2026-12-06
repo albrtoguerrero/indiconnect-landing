@@ -75,3 +75,30 @@
 
 /* Que «hidden» oculte siempre, aunque otra regla ponga display (p. ej. .boton.ancho) */
 .checkout [hidden] { display: none !important; }
+
+/* A4 · control de la demo y W-A4-2 */
+.etiqueta-demo { display: block; margin: var(--e3) 0 var(--e1); color: var(--texto); }
+#forzar-marca { width: 100%; min-height: 44px; }
+.filas-marcas { list-style: none; padding: 0; margin: 0 0 var(--e4); color: var(--texto); }
+.filas-marcas li { display: flex; justify-content: space-between; gap: var(--e4); padding: var(--e2) 0; border-top: 1px solid var(--borde); }
+.filas-marcas .no-confirma { text-decoration: underline; }
+
+/* A4 · W-A4-1 confirmación del pedido */
+.confirmacion { max-width: 760px; }
+.banner-ok { border: 1px solid var(--texto); padding: var(--e4); margin: var(--e4) 0; }
+.banner-ok h1 { margin: 0 0 var(--e1); }
+.banner-ok p { margin: 0; }
+.datos-pedido { display: grid; gap: var(--e2); margin: var(--e4) 0; }
+.datos-pedido div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e2); align-items: center; }
+.datos-pedido dd { margin: 0; white-space: nowrap; }
+.numero-pedido { letter-spacing: .04em; }
+.lista-subpedidos { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--e3); }
+.subpedido { border: 1px solid var(--borde); padding: var(--e3) var(--e4); }
+.subpedido h3 { margin: 0 0 var(--e1); font-size: 1rem; }
+.subpedido p { margin: var(--e1) 0; }
+.subpedido details { margin-top: var(--e2); }
+.subpedido summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.subpedido ul { padding-left: var(--e4); margin: var(--e1) 0 0; }
+.aviso-e05 { border-left: 2px solid var(--texto); padding: var(--e2) var(--e3); margin: var(--e4) 0; }
+.datos-pedido dd:has(#copiar) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2); white-space: normal; }
+@media (max-width: 480px) { .confirmacion .boton { width: 100%; text-align: center; } }

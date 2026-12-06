@@ -167,6 +167,11 @@ function bloque(b) {
 
 function pintarRevision(r) {
   $('bloques').replaceChildren(...r.marcas.map(bloque));
+  // A4: el control de la demo ofrece las marcas de este carrito
+  const sel = $('forzar-marca');
+  const elegida = sel.value;
+  sel.replaceChildren(el('option', { value: '' }, 'Ninguna'), ...r.marcas.map((b) => el('option', { value: b.marca.id }, b.marca.nombre)));
+  sel.value = r.marcas.some((b) => b.marca.id === elegida) ? elegida : '';
   const dato = (t, v, clase) => el('div', clase ? { class: clase } : {}, el('dt', {}, t), el('dd', {}, v === null ? 'No disponible' : formatearPrecio(v)));
   $('totales').replaceChildren(
     dato('Subtotal de productos', r.resumen.subtotalProductos),
@@ -222,7 +227,10 @@ forzarFallo.addEventListener('change', () => { $('aviso-demo').hidden = !forzarF
 async function pagar() {
   const clave = crypto.randomUUID();
   const cuerpo = { revision: revisionMostrada };
-  if (!$('modo-demo').hidden && forzarFallo.checked) cuerpo.forzarFallo = true;
+  const demo = !$('modo-demo').hidden;
+  if (demo && forzarFallo.checked) cuerpo.forzarFallo = true;
+  if (demo && $('forzar-marca').value) cuerpo.forzarRechazoMarca = $('forzar-marca').value;
+  $('marca-rechazo').hidden = true;
   $('pago-rechazado').hidden = true;
   botonPagar.hidden = false;
   botonPagar.disabled = true;
@@ -236,8 +244,18 @@ async function pagar() {
   // U-13: el interruptor se desactiva tras un intento (el fallo forzado afecta a un solo intento)
   forzarFallo.checked = false;
   $('aviso-demo').hidden = true;
+  $('forzar-marca').value = ''; // el control vuelve a «Ninguna» tras cada intento
 
-  if (res?.ok) { anunciar(''); return mostrarExito(datos.mensaje, datos.pedido); }
+  // A4 · W-A4-1: pedido creado → página de confirmación
+  if (res?.ok && datos?.pedido?.id) {
+    location.assign(`confirmacion-pedido.html?id=${encodeURIComponent(datos.pedido.id)}${datos.pedido.yaExistia ? '&repetido=1' : ''}`);
+    return;
+  }
+  if (res?.ok) { anunciar(''); return mostrarExito(datos.mensaje); }
+  // A4 · W-A4-2 · E-02: una marca no confirma → nada confirmado, carrito conservado, sin cargo
+  if (datos?.codigo === 'A4-E-02') return mostrarMarcaRechazo(datos);
+  // E-03 / E-04 (y repetir un pago anulado): mismo bloque con el mensaje genérico y «Reintentar»
+  if (['A4-E-03', 'A4-E-04', 'A3-ANULADO'].includes(datos?.codigo)) return mostrarMarcaRechazo(datos);
   if (res?.status === 402) {
     // W-A3-6 · I-08 · U-15
     anunciar('');
@@ -336,9 +354,32 @@ botonPagar.addEventListener('click', () => {
   pagar();
 });
 
+// W-A4-2: una fila por marca (E-02) o el mensaje genérico (E-03/E-04); Reintentar usa una clave nueva
+function mostrarMarcaRechazo(datos) {
+  anunciar('');
+  const panel = $('marca-rechazo');
+  const reintentar = el('button', { type: 'button', class: 'boton' }, 'Reintentar');
+  reintentar.addEventListener('click', pagar);
+  const marcas = datos.marcas ?? [];
+  const fallo = marcas.find((m) => !m.confirmo);
+  panel.replaceChildren(
+    ...(fallo
+      ? [el('p', { class: 'titulo-rechazo' }, icono('✕ '), `La ${fallo.marca} no ha podido confirmar su parte`),
+        el('p', {}, 'No se ha confirmado ninguna y tu carrito se conserva. No se ha realizado ningún cargo.')]
+      : [el('p', { class: 'titulo-rechazo' }, icono('✕ '), datos.mensaje)]),
+    ...(marcas.length ? [el('ul', { class: 'filas-marcas' }, ...marcas.map((m) => el('li', {},
+      el('span', {}, m.marca),
+      el('span', { class: m.confirmo ? 'revertido' : 'no-confirma' }, m.confirmo ? 'Sin confirmar (revertido)' : '✕ No ha confirmado'))))] : []),
+    el('div', { class: 'acciones' }, reintentar, el('a', { class: 'boton secundario', href: 'carrito.html' }, 'Volver al carrito')));
+  panel.hidden = false;
+  botonPagar.hidden = true;
+  botonPagar.textContent = 'Pagar';
+  reintentar.focus();
+}
+
 // ---------- inicio: P1 ----------
 function continuar() {
-  if (checkout.estado === 'pagado') return mostrarExito(checkout.pago?.mensaje, checkout.pago?.pedido);
+  if (checkout.estado === 'pagado' || checkout.estado === 'cerrado') return mostrarExito(checkout.pago?.mensaje);
   if (checkout.preciosCambiados.length) { irA(checkout.contactoCompleto ? 'revision' : 'contacto'); return avisoPrecios(checkout.preciosCambiados); }
   if (checkout.envioNoDisponible.length) avisoSinEnvio(checkout.envioNoDisponible);
   rellenarFormulario(checkout);
