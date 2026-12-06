@@ -1,4 +1,4 @@
-"""Regenera la demo pública (demo/) a partir de las pantallas de `origin/main` de la aplicación.
+"""Regenera la demo pública (demo/) a partir de las pantallas de una rama de la aplicación (`origin/main` por defecto).
 
 Uso:  python tools/demo/generar.py <carpeta de la aplicación> [--api URL] [--rama origin/otra-rama]
 
@@ -22,7 +22,7 @@ RAMA = 'origin/main'  # se cambia con --rama (p. ej. una rama con un pull reques
 PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js', 'js/carrito-demo.js', 'js/checkout-demo.js', 'js/pedidos-demo.js']
 
 PAGINAS = ['catalogo', 'producto', 'carrito', 'checkout', 'condiciones', 'login', 'registro', 'recuperar',
-           'perfil', 'mis-pedidos', 'pedido', 'confirmacion-pedido']
+           'perfil', 'mis-pedidos', 'pedido', 'confirmacion-pedido', 'operacion']
 ESTILOS = ['css/estilos.css', 'css/catalogo.css', 'css/carrito.css', 'css/checkout.css']
 
 # Lógica del servidor que carrito-demo.js y checkout-demo.js imitan a mano. Si cambia, hay que revisar la demo.
@@ -34,14 +34,15 @@ IMITADOS = {
     'src/checkout/api/rutas.js': 'aa3edf90ec2b1004218ec14dbcef880add105f5f',
     'src/checkout/dominio/servicioCheckout.js': '0b4f33ff37c85c420eae9e2f34f0ba42ac559073',
     'src/checkout/dominio/puertoPago.js': '3da5c4e7344c4d19bf97f46eedb2c961e4b35132',
-    'src/checkout/dominio/errores.js': '816955298223108800c7d2465297c6b454763366',
+    'src/checkout/dominio/errores.js': '7fc721add6dbdf8bbe5f05cbcd8c60c956952c74',
     'src/checkout/externo/pasarelaSimulada.js': '5770e78daaee78f6a7b12ba0fa292a945d386ad1',
     'src/checkout/dominio/revision.js': '896b16f7fee41441dac38e82d79b8a4095b5b622',
-    'src/pedidos/dominio/servicioPedidos.js': '085f9a0ebe9a5264d0fad43eb3f5c91b79557293',
+    'src/pedidos/dominio/servicioPedidos.js': 'a2180aa548eaddea9cee2570859d6c602f7d0e1c',
     'src/pedidos/dominio/divisor.js': '9a7728a617a17eb43f4e252a1714127242a446b8',
     'src/pedidos/dominio/numeracion.js': 'd6c799d9905d5fe4880f3642feb257e21b3efa35',
-    'src/pedidos/dominio/estadoGlobal.js': '0621e3fc12ec05beff42e79d8a85694faa90b834',
-    'src/pedidos/dominio/errores.js': '4cce2bb9e58d15b9e1368721f3849a4e3bdf1070',
+    'src/pedidos/dominio/servicioEstados.js': '766b50e88235ae3570850a16e5b13bf446a109e8',
+    'src/pedidos/api/rutas.js': 'f4f0d636cf4b00555052e38134db0ef8b85e6987',
+    'src/pedidos/dominio/errores.js': 'caaa3e7465a866023cd119848b48c6bfe429821b',
     'src/cuentas/datos/repositorioPedidosCombinado.js': '350723c9d2e3095df0bfb5590e3dd1444b03f78a',
 }
 # Cálculo de totales y validación del pago: se copian tal cual. origen → (destino, sustituciones)
@@ -53,6 +54,11 @@ COPIADOS = {
     'src/checkout/dominio/validador.js': ('js/validador-checkout.js',
                                           [("from '../../cuentas/dominio/correo.js';",
                                             "from './correo-checkout.js';", 1)]),
+    'src/pedidos/dominio/maquinaEstados.js': ('js/maquina-estados-pedidos.js', []),
+    'src/pedidos/dominio/estadoGlobal.js': ('js/estado-global-pedidos.js', []),
+    'src/pedidos/dominio/importes.js': ('js/importes-pedidos.js', []),
+    'src/pedidos/dominio/comision.js': ('js/comision-pedidos.js',
+                                        [("from './importes.js';", "from './importes-pedidos.js';", 1)]),
     'src/checkout/dominio/resumen.js': ('js/resumen-checkout.js',
                                         [("from '../../carrito/dominio/calculadora.js';",
                                           "from './calculadora-carrito.js';", 1)]),
@@ -61,7 +67,8 @@ CSP = ('  <meta name="robots" content="noindex">\n'
        '  <meta http-equiv="Content-Security-Policy" content="default-src \'self\'">\n')
 AVISO = ('  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. '
          'No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con '
-         '<strong>cliente.demo@indiconnect.test</strong>.</p>\n')
+         '<strong>cliente.demo@indiconnect.test</strong>. Para simular que una marca confirma, prepara o envía un '
+         'subpedido, abre el <a href="operacion.html">panel de operación de ejemplo</a>.</p>\n')
 
 PORTADA = f'''<!doctype html>
 <html lang="es">
@@ -114,7 +121,29 @@ SCRIPTS = {
     ],
     'login.js': [],
     'perfil.js': [],
-    'pedido.js': [],
+    'pedido.js': [
+        ("href: `/pedido/${encodeURIComponent(p.id)}`", "href: `confirmacion-pedido.html?id=${encodeURIComponent(p.id)}`", 1),
+    ],
+    'operacion.js': [
+        ("import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';\n",
+         "import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';\n"
+         "import { atenderPedidos } from './pedidos-demo.js';\n", 1),
+        ('''  const res = await fetch(`/api/subpedidos/${encodeURIComponent(s.id)}/estado`, {
+    method: 'PATCH', credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ estado }),
+  }).catch(() => null);
+  const datos = res ? await res.json().catch(() => null) : null;
+''', '''  // Demostración: el estado se cambia en este navegador (pedidos-demo.js).
+  const { ok, datos } = atenderPedidos('PATCH', `/api/subpedidos/${encodeURIComponent(s.id)}/estado`, null, { estado });
+  const res = { ok };
+''', 1),
+        ('''  const res = await fetch('/api/demo/operacion', { credentials: 'same-origin', headers: { Accept: 'application/json' } }).catch(() => null);
+  const datos = res ? await res.json().catch(() => null) : null;
+''', '''  const lectura = atenderPedidos('GET', '/api/demo/operacion', null);
+  const res = { ok: lectura.ok };
+  const datos = lectura.datos;
+''', 1),
+    ],
     'validacion.js': [],
     'carrito.js': [
         ("enlace('/carrito', 'Ver carrito'), ' · ', enlace('/catalogo', 'Seguir comprando')",
@@ -153,22 +182,30 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
     'confirmacion-pedido.js': [
         ("import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';\n",
          "import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';\n"
-         "import { consultarPedido } from './pedidos-demo.js';\n"
+         "import { atenderPedidos } from './pedidos-demo.js';\n"
          "import { cuentaVigente } from './servidor-demo.js';\n", 1),
         ("const id = decodeURIComponent(location.pathname.split('/').pop());",
          "const id = new URLSearchParams(location.search).get('id') ?? '';", 1),
-        ('''  const res = await fetch(`/api/pedidos/${encodeURIComponent(id)}`, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).catch(() => null);
-  const p = res ? await res.json().catch(() => null) : null;
-''', '''  // Demostración: el pedido se lee de este navegador (pedidos-demo.js).
-  const res = consultarPedido(id, cuentaVigente()?.correo ?? null);
-  const p = res.datos;
+        ('''async function peticion(metodo, ruta) {
+  const opciones = { method: metodo, credentials: 'same-origin', headers: { Accept: 'application/json' } };
+  if (metodo !== 'GET') { opciones.headers['Content-Type'] = 'application/json'; opciones.body = '{}'; }
+  const res = await fetch(ruta, opciones).catch(() => null);
+  return { res, datos: res ? await res.json().catch(() => null) : null };
+}
+''', '''async function peticion(metodo, ruta) {
+  // Demostración: el pedido y sus cancelaciones se leen y se guardan en este navegador (pedidos-demo.js).
+  const r = atenderPedidos(metodo, ruta, cuentaVigente()?.correo ?? null);
+  return { res: { ok: r.ok }, datos: r.datos };
+}
 ''', 1),
         ("href: '/catalogo'", "href: 'catalogo.html'", 1),
-        ("href: `/pedido/${encodeURIComponent(p.id)}`", "href: `confirmacion-pedido.html?id=${encodeURIComponent(p.id)}`", 1),
+        ("href: `/pedido/${encodeURIComponent(datos.id)}`", "href: `confirmacion-pedido.html?id=${encodeURIComponent(datos.id)}`", 1),
+        ("history.replaceState(null, '', location.pathname);",
+         "history.replaceState(null, '', `${location.pathname}?id=${encodeURIComponent(id)}`);", 1),
     ],
     'checkout.js': [
-        ("location.assign(`/pedido/${encodeURIComponent(datos.pedido.id)}${datos.pedido.yaExistia ? '?repetido=1' : ''}`);",
-         "location.assign(`confirmacion-pedido.html?id=${encodeURIComponent(datos.pedido.id)}${datos.pedido.yaExistia ? '&repetido=1' : ''}`);", 1),
+        ("location.assign(`/pedido/${encodeURIComponent(datos.pedido.id)}${datos.pedido.yaExistia ? '?repetido=1' : '?nuevo=1'}`);",
+         "location.assign(`confirmacion-pedido.html?id=${encodeURIComponent(datos.pedido.id)}${datos.pedido.yaExistia ? '&repetido=1' : '&nuevo=1'}`);", 1),
         ('''  const res = await fetch(`/api/checkout/${checkout.id}/pago`, {
     method: 'POST', credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'Idempotency-Key': clave },
@@ -351,6 +388,23 @@ def datos_del_checkout(app, fichas):
             'export const METODOS_ENVIO = [\n' + ''.join(f'  {compacto(m)},\n' for m in envios) + '];\n')
 
 
+def datos_de_pedidos(app, fichas):
+    """Porcentaje de comisión vigente de cada marca visible, de la semilla (ilustrativo, hipótesis N-09)."""
+    marcas = {f['marca']['id'] for f in fichas.values()}
+    vigentes = {}
+    for c in json.loads(fuente(app, 'datos/semilla/v1/comisiones.json')):
+        if c['marca_id'] in marcas and (c['marca_id'] not in vigentes or c['vigente_desde'] > vigentes[c['marca_id']]['vigente_desde']):
+            vigentes[c['marca_id']] = c
+    if marcas - vigentes.keys():
+        fallar('Hay marcas visibles sin porcentaje de comisión en la semilla v1.')
+
+    def compacto(valor):
+        return json.dumps(valor, ensure_ascii=False, separators=(',', ':'))
+
+    return ('// Datos sintéticos de la semilla de la aplicación: porcentaje de comisión de cada marca (ilustrativo).\n'
+            f"export const COMISIONES = {compacto({m: c['porcentaje'] for m, c in vigentes.items()})};\n")
+
+
 def comprobar_ficheros(app):
     """Una pantalla nueva en la aplicación obliga a decidir cómo se simula: no se omite en silencio."""
     publicados = git(app, 'ls-tree', '-r', '--name-only', RAMA, 'public').split()
@@ -368,7 +422,7 @@ def comprobar_ficheros(app):
 
 def pagina(app, nombre):
     archivo = f'{nombre}.html'
-    t = origen(app, archivo)
+    t = fuente(app, 'src/pedidos/api/operacion.html') if nombre == 'operacion' else origen(app, archivo)
     viewport = '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
     t = sustituir(t, viewport, viewport + CSP, 1, archivo)
     t = sustituir(t, '  </header>\n', '  </header>\n' + AVISO, 1, archivo)
@@ -458,6 +512,7 @@ def main():
     salida['js/catalogo-demo.js'] = SIMULADOR
     salida['js/carrito-datos.js'] = datos_del_carrito(app, fichas)
     salida['js/checkout-datos.js'] = datos_del_checkout(app, fichas)
+    salida['js/pedidos-datos.js'] = datos_de_pedidos(app, fichas)
     for ruta_app, (destino, cambios) in COPIADOS.items():
         t = fuente(app, ruta_app)
         for viejo, nuevo, veces in cambios:

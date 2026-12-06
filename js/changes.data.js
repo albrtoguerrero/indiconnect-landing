@@ -328,6 +328,17 @@
     "after": "Con el bloque A4 de Mikel Moriel, un pago autorizado crea un pedido único con número IC-AAAA-NNNNNN (secuencia por año) y un subpedido por marca, ordenados por nombre y con referencia -A, -B…, en estado «Pendiente», y descuenta el stock. Después se abre la confirmación del pedido, con su número, sus subpedidos y su estado. Si una marca no confirma su parte, no se crea ningún pedido ni cargo, el carrito se conserva y la persona puede reintentar. «Mis pedidos» y su detalle muestran estos pedidos con producto, talla, color y envío.",
     "why": "El bloque de pedidos estaba pendiente (CR-26 lo dejó provisional); al integrarlo sobre la versión actual de la aplicación y de la demo pública cambian el estado inicial, la numeración y el fallo de marca.",
     "note": "Sustituye al estado inicial «Pagado» y a la numeración IC-000001… de CR-26. La demo pública imita este flujo en el navegador (con un control de demostración para forzar que una marca rechace). El resto del ciclo de estados y las notificaciones siguen pendientes. Integración pendiente de la revisión de Mikel Moriel (PR 11 y PR 12 de la aplicación); el texto del aviso de marca que rechaza y las reglas del pedido único fijados al programar están pendientes de confirmar."
+   },
+   {
+    "id": "CR-30",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Estados del pedido, comisión y cancelaciones (A4 · Fase 2)",
+    "reqs": "RF-59, RF-60, RF-61, RF-62, RF-63, RF-67, RF-68",
+    "before": "Todos los subpedidos nacían «Pendiente» y no había forma de cambiarlos ni de cancelar; el pedido no podía cancelarse y la comisión no se calculaba.",
+    "after": "Cada subpedido tiene un estado (Pendiente, Confirmado, Preparado, Enviado o Cancelado) que solo avanza, y el estado del pedido se deriva de ellos. La comisión se calcula al confirmar el subpedido. El cliente puede cancelar un subpedido, o el pedido entero, antes de que la marca lo prepare, desde el detalle del pedido y con un diálogo de confirmación; el importe total no cambia y se muestra el importe vigente. Hay un panel de operación de ejemplo, solo en la demo, para simular lo que haría la marca.",
+    "why": "Es la segunda fase del bloque de pedidos (A4) de Mikel Moriel, integrada sobre la versión actual de la aplicación y de la demo pública.",
+    "note": "Decisiones tomadas al programar y pendientes de confirmar: las transiciones no saltan estados; un pedido con subpedidos enviados y cancelados queda «En preparación»; cancelar el pedido entero cancela solo los subpedidos aún cancelables; no hay reembolso porque el pago es simulado; el porcentaje de comisión se fija al crear el subpedido y se aplica sobre el importe con envío. La comisión es un ejemplo (hipótesis de negocio N-09, sin validar) y nunca se muestra al cliente. El cambio de estado de la demo no tiene control de rol hasta el bloque A6. El texto «¿Cancelar el subpedido de la {marca}?» arrastra un artículo que no encaja con los nombres nuevos de marca. En la demo pública el stock no se descuenta ni se repone. Integración pendiente de la revisión de Mikel Moriel (PR 13 de la aplicación)."
    }
   ],
   "requirements": [
@@ -750,6 +761,202 @@
         "section": "rules",
         "cr": "CR-29",
         "text": "Si una marca no confirma su parte, no se crea ningún pedido ni cargo, el carrito se conserva y la persona puede reintentar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-59",
+    "source": "catalogue",
+    "title": "El pedido tiene un estado global derivado de los subpedidos",
+    "statement": "El pedido tiene un estado global derivado de los subpedidos",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-59_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-59_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "El estado del pedido se deriva de los estados de sus subpedidos y no se edita a mano: «Pendiente» si todos están pendientes, «Cancelado» si todos están cancelados, «Completado» si todos están enviados y «En preparación» en cualquier otro caso."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-60",
+    "source": "catalogue",
+    "title": "Los subpedidos tienen estados propios (p. ej. pendiente, preparado, enviado)",
+    "statement": "Los subpedidos tienen estados propios (p. ej. pendiente, preparado, enviado)",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-60_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-60_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "Cada subpedido tiene un estado (Pendiente, Confirmado, Preparado, Enviado o Cancelado) que solo avanza, sin saltarse estados: pendiente, confirmado, preparado, enviado. Enviado y Cancelado son finales. Se muestra siempre con texto, no solo con color."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-61",
+    "source": "catalogue",
+    "title": "Se reserva el stock al confirmar el pedido",
+    "statement": "Se reserva el stock al confirmar el pedido",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-61_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-61_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "Al comprar se reserva el stock de las líneas antes de pedir la confirmación a las marcas."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-62",
+    "source": "catalogue",
+    "title": "Se libera el stock reservado si el pedido falla",
+    "statement": "Se libera el stock reservado si el pedido falla",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-62_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-62_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "Si la compra se revierte, la reserva se deshace, el stock queda como estaba y el pago se anula."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-63",
+    "source": "catalogue",
+    "title": "Se calcula la comisión de la plataforma por subpedido confirmado",
+    "statement": "Se calcula la comisión de la plataforma por subpedido confirmado",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-63_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-63_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "La comisión de un subpedido se calcula al confirmarlo: su importe, con el envío de su marca, por el porcentaje de la marca fijado al crear el subpedido, redondeado al céntimo; no cambia después. Nunca se muestra al cliente: solo la enseña el panel de operación de ejemplo (N-09, sin validar)."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-67",
+    "source": "catalogue",
+    "title": "El cliente puede cancelar un pedido antes de su preparación",
+    "statement": "El cliente puede cancelar un pedido antes de su preparación",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-67_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-67_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "El cliente puede cancelar el pedido entero: se cancelan los subpedidos que aún no están en preparación y se mantienen los demás. Si no queda ninguno cancelable, se avisa: «Este pedido ya está en preparación y no se puede cancelar.»"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-68",
+    "source": "catalogue",
+    "title": "El cliente puede cancelar un subpedido concreto",
+    "statement": "El cliente puede cancelar un subpedido concreto",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-68_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-68_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "El cliente puede cancelar un subpedido propio antes de que la marca lo prepare, tras un diálogo de confirmación. Se libera el stock reservado, el importe total no cambia y se muestra también el importe vigente. Si ya está en preparación: «Este subpedido ya está en preparación y no se puede cancelar.» Repetir la cancelación no vuelve a liberar stock."
        }
       ]
      }
@@ -1481,6 +1688,17 @@
     "after": "With Mikel Moriel's block A4, an authorised payment creates a single order numbered IC-YYYY-NNNNNN (one sequence per year) and one sub-order per brand, sorted by name and referenced -A, -B…, with the status «Pendiente» (pending), and reduces stock. The order confirmation then opens, with its number, sub-orders and status. If a brand does not confirm its part, no order and no charge are created, the cart is kept and the person can retry. «Mis pedidos» and its detail show these orders with product, size, colour and shipping.",
     "why": "The orders block was pending (CR-26 left it provisional); integrating it on the current application and public demo changes the initial status, the numbering and the brand failure.",
     "note": "It replaces the initial status «Pagado» and the IC-000001… numbering of CR-26. The public demo imitates this flow in the browser (with a demo control to force a brand to reject). The rest of the status cycle and notifications remain pending. The integration awaits Mikel Moriel's review (application PRs 11 and 12); the brand-rejection message and the single-order rules set while coding are pending confirmation."
+   },
+   {
+    "id": "CR-30",
+    "date": "2026-12-06",
+    "who": "Alberto Guerrero",
+    "title": "Order statuses, commission and cancellations (A4 · Phase 2)",
+    "reqs": "RF-59, RF-60, RF-61, RF-62, RF-63, RF-67, RF-68",
+    "before": "All sub-orders were created «Pendiente» (pending) and could not be changed or cancelled; the order could not be cancelled and no commission was calculated.",
+    "after": "Each sub-order has a status (Pendiente, Confirmado, Preparado, Enviado or Cancelado) that only moves forward, and the order status is derived from them. The commission is calculated when the sub-order is confirmed. The customer can cancel a sub-order, or the whole order, before the brand prepares it, from the order detail and through a confirmation dialog; the total amount does not change and the current amount is shown. A sample operations panel, in the demo only, simulates what the brand would do.",
+    "why": "It is the second phase of Mikel Moriel's orders block (A4), integrated on the current application and public demo.",
+    "note": "Decisions taken while coding and pending confirmation: transitions do not skip statuses; an order with shipped and cancelled sub-orders stays «En preparación»; cancelling the whole order cancels only the sub-orders that can still be cancelled; there is no refund because the payment is simulated; the commission percentage is fixed when the sub-order is created and applied to the amount including shipping. The commission is an example (business hypothesis N-09, not validated) and is never shown to the customer. The demo status change has no role check until block A6. The text «¿Cancelar el subpedido de la {brand}?» carries an article that does not fit the new brand names. In the public demo stock is neither reduced nor restored. The integration awaits Mikel Moriel's review (application PR 13)."
    }
   ],
   "requirements": [
@@ -1903,6 +2121,202 @@
         "section": "rules",
         "cr": "CR-29",
         "text": "If a brand does not confirm its part, no order and no charge are created, the cart is kept and the person can retry."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-59",
+    "source": "catalogue",
+    "title": "El pedido tiene un estado global derivado de los subpedidos",
+    "statement": "El pedido tiene un estado global derivado de los subpedidos",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-59_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-59_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "The order status is derived from the statuses of its sub-orders and is never edited by hand: «Pendiente» if all are pending, «Cancelado» if all are cancelled, «Completado» if all are shipped and «En preparación» in any other case."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-60",
+    "source": "catalogue",
+    "title": "Los subpedidos tienen estados propios (p. ej. pendiente, preparado, enviado)",
+    "statement": "Los subpedidos tienen estados propios (p. ej. pendiente, preparado, enviado)",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-60_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-60_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "Each sub-order has a status (Pendiente, Confirmado, Preparado, Enviado or Cancelado) that only moves forward, without skipping statuses: pending, confirmed, prepared, shipped. Enviado and Cancelado are final. It is always shown as text, not only as colour."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-61",
+    "source": "catalogue",
+    "title": "Se reserva el stock al confirmar el pedido",
+    "statement": "Se reserva el stock al confirmar el pedido",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-61_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-61_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "When buying, the stock of the lines is reserved before asking the brands for confirmation."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-62",
+    "source": "catalogue",
+    "title": "Se libera el stock reservado si el pedido falla",
+    "statement": "Se libera el stock reservado si el pedido falla",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-62_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-62_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "If the purchase is reverted, the reservation is undone, the stock stays as it was and the payment is cancelled."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-63",
+    "source": "catalogue",
+    "title": "Se calcula la comisión de la plataforma por subpedido confirmado",
+    "statement": "Se calcula la comisión de la plataforma por subpedido confirmado",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-63_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-63_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "The commission of a sub-order is calculated when it is confirmed: its amount, including its brand's shipping, times the brand's percentage fixed when the sub-order was created, rounded to the cent; it does not change afterwards. It is never shown to the customer: only the sample operations panel shows it (N-09, not validated)."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-67",
+    "source": "catalogue",
+    "title": "El cliente puede cancelar un pedido antes de su preparación",
+    "statement": "El cliente puede cancelar un pedido antes de su preparación",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-67_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-67_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "The customer can cancel the whole order: the sub-orders not yet in preparation are cancelled and the others are kept. If none can be cancelled, a notice is shown: «Este pedido ya está en preparación y no se puede cancelar.»"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-68",
+    "source": "catalogue",
+    "title": "El cliente puede cancelar un subpedido concreto",
+    "statement": "El cliente puede cancelar un subpedido concreto",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-68_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-06",
+      "file": "docs/requisitos/RF-68_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-30",
+        "text": "The customer can cancel their own sub-order before the brand prepares it, after a confirmation dialog. The reserved stock is released, the total amount does not change and the current amount is also shown. If it is already in preparation: «Este subpedido ya está en preparación y no se puede cancelar.» Repeating the cancellation does not release stock again."
        }
       ]
      }

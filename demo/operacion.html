@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Panel de operación (ejemplo) · IndiConnect</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+  <link rel="stylesheet" href="css/carrito.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script type="module" src="js/cabecera-carrito.js"></script>
+  <script type="module" src="js/operacion.js"></script>
+</head>
+<body class="tienda">
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="logo" href="catalogo.html">IndiConnect</a>
+      <nav aria-label="Menú de la tienda">
+        <ul class="menu-tienda">
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a id="enlace-cuenta" href="login.html">Iniciar sesión</a></li>
+          <li><a id="enlace-carrito" href="carrito.html">Carrito (<span id="contador-carrito">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>. Para simular que una marca confirma, prepara o envía un subpedido, abre el <a href="operacion.html">panel de operación de ejemplo</a>.</p>
+  <!-- W-A4-5 · RF-63 · CA-07 · PROVISIONAL: solo en la demo; el panel real es del bloque A6 -->
+  <main id="principal" class="contenedor checkout">
+    <h1 id="titulo" tabindex="-1">Panel de operación (ejemplo) · Vista ilustrativa</h1>
+    <p class="aviso" role="note">El porcentaje es un ejemplo ilustrativo (hipótesis de negocio N-09, no validada). La consulta completa es del bloque A6.</p>
+    <p class="nota-demo">Control de la demo: cambia el estado de un subpedido como lo haría su marca (solo en el entorno de demostración).</p>
+    <div id="estado" role="status" aria-live="polite"></div>
+    <div id="error" role="alert"></div>
+    <div id="cargando" class="cargando" role="status">Cargando…</div>
+    <table id="tabla" class="tabla-operacion" hidden>
+      <caption class="nota-demo">Subpedidos más recientes</caption>
+      <thead>
+        <tr><th scope="col">Subpedido</th><th scope="col">Marca</th><th scope="col" class="num">Importe</th><th scope="col">Estado</th><th scope="col" class="num">Comisión (ejemplo)</th><th scope="col">Cambiar estado (demo)</th></tr>
+      </thead>
+      <tbody id="filas"></tbody>
+    </table>
+    <p id="vacio" hidden>Aún no hay pedidos. Haz una compra en el catálogo.</p>
+  </main>
+  <footer class="pie-tienda">
+    <p class="contenedor">Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>
+  </footer>
+</body>
+</html>

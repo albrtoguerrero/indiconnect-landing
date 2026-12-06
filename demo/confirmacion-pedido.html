@@ -27,27 +27,49 @@
       </nav>
     </div>
   </header>
-  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>.</p>
-  <!-- W-A4-1 · RF-65: confirmación del pedido -->
+  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>. Para simular que una marca confirma, prepara o envía un subpedido, abre el <a href="operacion.html">panel de operación de ejemplo</a>.</p>
+  <!-- W-A4-1 · RF-65 (recién creado) y W-A4-3 · RF-59 · RF-60 (detalle con estados) -->
   <main id="principal" class="contenedor checkout confirmacion">
     <div id="cargando" class="cargando" role="status">Cargando…</div>
     <div id="aviso" role="alert"></div>
     <section id="pedido" hidden>
-      <div class="banner-ok" role="status">
-        <h1 id="titulo" tabindex="-1"><span aria-hidden="true">✓ </span>Pedido confirmado</h1>
+      <div id="banner" class="banner-ok" role="status" hidden>
+        <h1 id="titulo-banner" tabindex="-1"><span aria-hidden="true">✓ </span>Pedido confirmado</h1>
         <p>Un único pago simulado, dividido en subpedidos.</p>
       </div>
+      <h1 id="titulo-detalle" tabindex="-1" hidden></h1>
       <div id="aviso-e05" class="aviso-e05" role="note" hidden></div>
+      <div id="estado-op" role="status" aria-live="polite"></div>
+      <div id="error-op" role="alert"></div>
       <dl class="datos-pedido">
         <div><dt>Número de pedido</dt><dd><span id="numero" class="numero-pedido"></span> <button type="button" id="copiar" class="boton secundario">Copiar</button></dd></div>
+        <div><dt>Estado del pedido</dt><dd><span id="estado-global" class="etiqueta-estado"></span></dd></div>
         <div><dt>Importe total</dt><dd id="total"></dd></div>
+        <div id="fila-vigente" hidden><dt>Importe vigente</dt><dd id="vigente"></dd></div>
         <div><dt>Vendedor</dt><dd id="vendedor"></dd></div>
       </dl>
+      <p class="nota-demo">Se deriva de los estados de los subpedidos.</p>
       <p id="copiado" class="nota-demo" role="status" aria-live="polite"></p>
       <h2>Subpedidos</h2>
       <ul id="subpedidos" class="lista-subpedidos"></ul>
-      <p><a class="boton" href="catalogo.html">Seguir comprando</a></p>
+      <div class="acciones-pedido">
+        <button type="button" id="cancelar-pedido" class="boton secundario" hidden>Cancelar pedido</button>
+        <a class="boton" href="catalogo.html">Seguir comprando</a>
+      </div>
     </section>
+
+    <!-- W-A4-4 · U-09 · RNF-39: diálogo de cancelación dentro de la página (sin confirm()) -->
+    <div id="fondo-dialogo" class="fondo-dialogo" hidden>
+      <div id="dialogo" class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+        <h2 id="dialogo-titulo"><span aria-hidden="true">! </span><span id="dialogo-pregunta"></span></h2>
+        <p id="dialogo-texto"></p>
+        <ul id="dialogo-resumen" class="dialogo-resumen"></ul>
+        <div class="dialogo-botones">
+          <button type="button" id="dialogo-si" class="boton peligro"></button>
+          <button type="button" id="dialogo-no" class="boton secundario">Mantenerlo</button>
+        </div>
+      </div>
+    </div>
   </main>
   <footer class="pie-tienda">
     <p class="contenedor">Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>

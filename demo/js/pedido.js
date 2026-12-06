@@ -56,6 +56,8 @@ if (!r.ok) {
       el('span', {}, ...(typeof s.envio === 'number' ? [`Envío ${formatearImporte(s.envio)} · `] : []),
         'Importe ', el('strong', {}, formatearImporte(s.importe))))));
 
-  contenido.replaceChildren(el('div', { class: 'dos-columnas' },
+  // A4 · Fase 2: enlace al detalle con estados y cancelación (solo pedidos reales, no los de demostración)
+  const enlace = p.demo ? [] : [el('p', {}, el('a', { href: `confirmacion-pedido.html?id=${encodeURIComponent(p.id)}` }, 'Ver estado y cancelar'))];
+  contenido.replaceChildren(...enlace, el('div', { class: 'dos-columnas' },
     el('section', { class: 'tarjetas', 'aria-label': 'Subpedidos por marca' }, ...tarjetas), resumen));
 }

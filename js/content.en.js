@@ -1730,6 +1730,12 @@ window.CONTENT_EN = {
         title: "Block A4 orders integrated and public demo up to date",
         what: "Mikel Moriel's orders block (A4) was integrated on the current application, together with the presentation changes, and the public demo was regenerated to imitate it: an authorised payment creates a single order numbered IC-YYYY-NNNNNN and one sub-order per brand (-A, -B…) with the status «Pendiente», stock is reduced and the order confirmation opens. If a brand does not confirm its part, no order and no charge are created and the person can retry; the demo includes a control to force that case. «Mis pedidos» shows product, size, colour and shipping. It is recorded in CR-29, which replaces the status «Pagado» and the provisional numbering of CR-26. The demo was checked in a browser, on desktop and on mobile, with and without a session.",
         why: "To keep the application and the demo from showing different flows. Mikel Moriel's review and the Product Owner's decision on CR-24 to CR-29 are pending; the changes are in two application proposals (PR 11 and PR 12) that have not been merged yet."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Orders phase 2 (statuses, commission and cancellations) and public demo up to date",
+        what: "Phase 2 of Mikel Moriel's orders block was integrated on the presentation branch and its proposal was opened in the application (PR 13). Each sub-order has a status that only moves forward (Pendiente, Confirmado, Preparado, Enviado, Cancelado), the order status is derived from them, the commission is calculated on confirmation and the customer can cancel a sub-order or the whole order before the brand prepares it, through a confirmation dialog. The public demo imitates all of this in the browser and adds a sample operations panel, for demonstration only, to play the brand. It is recorded in CR-30. The application's 25 test files pass against a fresh database and the demo was run in a browser, on desktop and on mobile, with and without a session.",
+        why: "To keep the demo and the application showing the same flow. The commission is an example (hypothesis N-09, not validated) and is never shown to the customer. Several design decisions are still to be confirmed (transitions, partially cancelled whole order, no refund) and Mikel Moriel's review is pending. In the demo stock is neither reduced nor restored."
       }
     ]
   },

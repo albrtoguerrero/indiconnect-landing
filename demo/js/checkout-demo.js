@@ -42,9 +42,9 @@ class Fallo extends Error {
   }
 }
 
-// Pantalla provisional tras un pago autorizado (la aplicación redirige a la confirmación del pedido, RF-65).
+// Mensaje de respaldo tras un pago autorizado (la aplicación redirige a la confirmación del pedido, RF-65).
 const mensajeAutorizado = (ref) =>
-  `Pago simulado autorizado. Referencia ${ref}. El pedido se creará cuando esté disponible el bloque de pedidos.`;
+  `Pago simulado autorizado. Referencia ${ref}. Tu pedido ya está creado.`;
 
 let memoria = []; // si el navegador bloquea el almacenamiento, dura hasta recargar
 

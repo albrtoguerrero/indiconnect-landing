@@ -1725,6 +1725,12 @@ window.CONTENT = {
         title: "Pedidos del bloque A4 integrados y demo pública al día",
         what: "El bloque de pedidos de Mikel Moriel (A4) se integró sobre la versión actual de la aplicación, junto con los cambios de la exposición, y la demo pública se regeneró para imitarlo: un pago autorizado crea un pedido único con número IC-AAAA-NNNNNN y un subpedido por marca (-A, -B…) en estado «Pendiente», se descuenta el stock y se abre la confirmación del pedido. Si una marca no confirma su parte no se crea ningún pedido ni cargo y se puede reintentar; la demo incluye un control para forzar ese caso. «Mis pedidos» muestra producto, talla, color y envío. Queda registrado en CR-29, que sustituye al estado «Pagado» y a la numeración provisional de CR-26. Se comprobó la demo en un navegador, en ordenador y en móvil, con y sin sesión.",
         why: "Evitar que la aplicación y la demo enseñen flujos distintos. Falta la revisión de Mikel Moriel y la decisión del Product Owner sobre CR-24 a CR-29; los cambios están en dos propuestas de la aplicación (PR 11 y PR 12) que aún no se han fusionado."
+      },
+      {
+        date: "2026-12-06", who: "Alberto Guerrero",
+        title: "Fase 2 de pedidos (estados, comisión y cancelaciones) y demo pública al día",
+        what: "Se integró la Fase 2 del bloque de pedidos de Mikel Moriel sobre la rama de la exposición y se abrió su propuesta en la aplicación (PR 13). Cada subpedido tiene un estado que solo avanza (Pendiente, Confirmado, Preparado, Enviado, Cancelado), el estado del pedido se deriva de ellos, la comisión se calcula al confirmar y el cliente puede cancelar un subpedido o el pedido entero antes de que la marca lo prepare, con un diálogo de confirmación. La demo pública imita todo esto en el navegador y añade un panel de operación de ejemplo, solo de demostración, para hacer de marca. Queda registrado en CR-30. Pasan los 25 ficheros de pruebas de la aplicación con una base de datos nueva y se recorrió la demo en un navegador, en ordenador y en móvil, con y sin sesión.",
+        why: "Mantener la demo y la aplicación enseñando el mismo flujo. La comisión es un ejemplo (hipótesis N-09, sin validar) y nunca se muestra al cliente. Varias decisiones del diseño quedan por confirmar (transiciones, pedido entero parcialmente cancelado, sin reembolso) y falta la revisión de Mikel Moriel. En la demo el stock no se descuenta ni se repone."
       }
     ]
   },

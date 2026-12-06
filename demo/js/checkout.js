@@ -248,7 +248,7 @@ async function pagar() {
 
   // A4 · W-A4-1: pedido creado → página de confirmación
   if (res?.ok && datos?.pedido?.id) {
-    location.assign(`confirmacion-pedido.html?id=${encodeURIComponent(datos.pedido.id)}${datos.pedido.yaExistia ? '&repetido=1' : ''}`);
+    location.assign(`confirmacion-pedido.html?id=${encodeURIComponent(datos.pedido.id)}${datos.pedido.yaExistia ? '&repetido=1' : '&nuevo=1'}`);
     return;
   }
   if (res?.ok) { anunciar(''); return mostrarExito(datos.mensaje); }
