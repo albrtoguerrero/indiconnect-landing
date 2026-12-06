@@ -53,7 +53,8 @@ if (!r.ok) {
     el('ul', { class: 'lineas', 'aria-label': `Líneas de ${s.marca}` }, ...s.lineas.map(linea)),
     el('p', { class: 'tarjeta-total' },
       el('span', { class: 'referencia', title: s.id }, `Subpedido …${s.id.slice(-6)}`),
-      el('span', {}, 'Importe ', el('strong', {}, formatearImporte(s.importe))))));
+      el('span', {}, ...(typeof s.envio === 'number' ? [`Envío ${formatearImporte(s.envio)} · `] : []),
+        'Importe ', el('strong', {}, formatearImporte(s.importe))))));
 
   contenido.replaceChildren(el('div', { class: 'dos-columnas' },
     el('section', { class: 'tarjetas', 'aria-label': 'Subpedidos por marca' }, ...tarjetas), resumen));

@@ -22,6 +22,8 @@ const CAMPOS = ['nombre', 'correo', 'calle', 'ciudad', 'codigoPostal'];
 const ERROR_RED = 'No hemos podido conectar. Inténtalo de nuevo.';
 const RECHAZADO = 'El pago simulado ha sido rechazado. No se ha creado ningún pedido y no se ha realizado ningún cargo. Tu carrito se conserva.';
 
+const TITULOS = { contacto: 'Tramitar pedido · paso 1 de 2', revision: 'Realizar pago · paso 2 de 2', exito: 'Pedido realizado' };
+
 let checkout = null; // vista del servidor
 let revisionMostrada; // huella de lo que se está revisando: se envía al pagar (RF-40)
 
@@ -37,7 +39,7 @@ function mostrarAviso(...contenido) {
 function irA(paso) {
   for (const [nombre, seccion] of Object.entries(pasos)) seccion.hidden = nombre !== paso;
   // Cabecera de cada paso (Fase 1: dos pasos; el de envío se omite)
-  titulo.textContent = paso === 'contacto' ? 'Pago · paso 1 de 2' : paso === 'revision' ? 'Pago · revisión' : 'Pago';
+  titulo.textContent = TITULOS[paso] ?? 'Tramitar pedido';
   document.title = `${titulo.textContent} · IndiConnect`;
 }
 
@@ -51,8 +53,8 @@ const REGLAS = {
   codigoPostal: (v) => (/^\d{5}$/.test(v) && Number(v) >= 1000 && Number(v) <= 52999 ? '' : 'Escribe un código postal válido.'),
 };
 
-function errorCampo(campo, mensaje) {
-  const input = form.elements[campo];
+function errorCampo(campo, mensaje, formulario = form) {
+  const input = formulario.elements[campo];
   const p = $(`error-${campo}`);
   if (!input || !p) return;
   if (mensaje) {
@@ -186,14 +188,14 @@ function pintarRevision(r) {
   $('pago-rechazado').hidden = true;
   botonPagar.hidden = false;
   botonPagar.disabled = !r.puedePagar;
-  botonPagar.textContent = 'Pagar';
+  botonPagar.textContent = 'Realizar pago';
   $('motivo-pagar').textContent = r.puedePagar ? '' : 'Revisa los avisos de arriba antes de pagar.'; // PROVISIONAL
 }
 
 async function cargarRevision() {
   const r = await pedirCarrito('GET', `/api/checkout/${checkout.id}/resumen`);
   if (!r.ok) return cambiado(r.datos) || avisoError(r.datos);
-  if (r.datos.estado === 'pagado') return mostrarExito(r.datos.pago?.mensaje);
+  if (r.datos.estado === 'pagado') return mostrarExito(r.datos.pago?.mensaje, r.datos.pago?.pedido);
   if (!r.datos.contactoCompleto) { irA('contacto'); return; }
   irA('revision');
   pintarRevision(r.datos);
@@ -202,9 +204,13 @@ async function cargarRevision() {
   titulo.focus();
 }
 
-function mostrarExito(mensaje) {
+// RF-65: con cuenta, el pedido queda guardado y se ofrece verlo en «Mis pedidos».
+function mostrarExito(mensaje, pedido) {
   aviso.replaceChildren();
+  formTarjeta.reset(); // la tarjeta simulada no se conserva
   $('mensaje-exito').textContent = mensaje;
+  $('ver-pedidos').hidden = !pedido?.guardado;
+  $('volver-catalogo').className = pedido?.guardado ? 'boton secundario' : 'boton';
   irA('exito');
   titulo.focus();
 }
@@ -231,7 +237,7 @@ async function pagar() {
   forzarFallo.checked = false;
   $('aviso-demo').hidden = true;
 
-  if (res?.ok) { anunciar(''); return mostrarExito(datos.mensaje); }
+  if (res?.ok) { anunciar(''); return mostrarExito(datos.mensaje, datos.pedido); }
   if (res?.status === 402) {
     // W-A3-6 · I-08 · U-15
     anunciar('');
@@ -244,7 +250,7 @@ async function pagar() {
       el('div', { class: 'acciones' }, reintentar, el('a', { class: 'boton secundario', href: 'carrito.html' }, 'Volver al carrito')));
     panel.hidden = false;
     botonPagar.hidden = true;
-    botonPagar.textContent = 'Pagar';
+    botonPagar.textContent = 'Realizar pago';
     reintentar.focus();
     return;
   }
@@ -266,11 +272,73 @@ async function pagar() {
   }
   mostrarAviso(icono('✕ '), datos?.mensaje ?? ERROR_RED);
 }
-botonPagar.addEventListener('click', pagar);
+// ---------- tarjeta simulada ----------
+// Se valida solo en el navegador y nunca se envía: el servidor recibe únicamente el importe (RNF-29).
+const formTarjeta = $('form-tarjeta');
+const CAMPOS_TARJETA = ['titular', 'numero', 'caducidad', 'cvc'];
+const soloCifras = (v) => v.replace(/[^0-9]/g, '');
+
+function luhn(cifras) {
+  let suma = 0;
+  [...cifras].reverse().forEach((c, i) => {
+    let n = Number(c);
+    if (i % 2 === 1) { n *= 2; if (n > 9) n -= 9; }
+    suma += n;
+  });
+  return suma % 10 === 0;
+}
+
+const REGLAS_TARJETA = {
+  titular: (v) => (v.trim() ? '' : 'Escribe el nombre del titular.'),
+  numero: (v) => {
+    const c = soloCifras(v);
+    return c.length >= 13 && c.length <= 19 && luhn(c) ? '' : 'Escribe un número de tarjeta válido.';
+  },
+  caducidad: (v) => {
+    const m = /^(0[1-9]|1[0-2])\/([0-9]{2})$/.exec(v.trim());
+    if (!m) return 'Escribe la caducidad como MM/AA.';
+    return new Date(2000 + Number(m[2]), Number(m[1]), 1) > new Date() ? '' : 'La tarjeta está caducada.';
+  },
+  cvc: (v) => (/^[0-9]{3,4}$/.test(v) ? '' : 'Escribe 3 o 4 cifras.'),
+};
+
+// Formato al escribir: el número en grupos de 4 y la caducidad con la barra.
+formTarjeta.elements.numero.addEventListener('input', (e) => {
+  e.target.value = (soloCifras(e.target.value).slice(0, 19).match(/.{1,4}/g) ?? []).join(' ');
+});
+formTarjeta.elements.caducidad.addEventListener('input', (e) => {
+  const c = soloCifras(e.target.value).slice(0, 4);
+  e.target.value = c.length > 2 ? `${c.slice(0, 2)}/${c.slice(2)}` : c;
+});
+for (const campo of CAMPOS_TARJETA) {
+  formTarjeta.elements[campo].addEventListener('blur', () => {
+    const v = formTarjeta.elements[campo].value;
+    if (v) errorCampo(campo, REGLAS_TARJETA[campo](v), formTarjeta);
+  });
+  // Un error ya mostrado se revisa al escribir, para que desaparezca en cuanto el campo sea válido.
+  formTarjeta.elements[campo].addEventListener('input', () => {
+    const input = formTarjeta.elements[campo];
+    if (input.hasAttribute('aria-invalid')) errorCampo(campo, REGLAS_TARJETA[campo](input.value), formTarjeta);
+  });
+}
+
+// «Realizar pago»: primero se comprueba la tarjeta; si falta algo, el foco va al primer campo.
+botonPagar.addEventListener('click', () => {
+  const errores = CAMPOS_TARJETA.map((c) => [c, REGLAS_TARJETA[c](formTarjeta.elements[c].value)]);
+  for (const [c, m] of errores) errorCampo(c, m, formTarjeta);
+  const primero = errores.find(([, m]) => m);
+  if (primero) {
+    anunciar('Revisa los datos de la tarjeta.');
+    formTarjeta.elements[primero[0]].focus();
+    return;
+  }
+  anunciar('');
+  pagar();
+});
 
 // ---------- inicio: P1 ----------
 function continuar() {
-  if (checkout.estado === 'pagado') return mostrarExito(checkout.pago?.mensaje);
+  if (checkout.estado === 'pagado') return mostrarExito(checkout.pago?.mensaje, checkout.pago?.pedido);
   if (checkout.preciosCambiados.length) { irA(checkout.contactoCompleto ? 'revision' : 'contacto'); return avisoPrecios(checkout.preciosCambiados); }
   if (checkout.envioNoDisponible.length) avisoSinEnvio(checkout.envioNoDisponible);
   rellenarFormulario(checkout);

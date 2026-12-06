@@ -1,6 +1,6 @@
 """Regenera la demo pública (demo/) a partir de las pantallas de `origin/main` de la aplicación.
 
-Uso:  python tools/demo/generar.py <carpeta de la aplicación> [--api URL]
+Uso:  python tools/demo/generar.py <carpeta de la aplicación> [--api URL] [--rama origin/otra-rama]
 
 Necesita la aplicación en marcha con los datos de prueba cargados: de ella salen los datos del catálogo.
 El stock, las condiciones y los envíos del carrito y del pago salen de la semilla de `origin/main`.
@@ -18,7 +18,8 @@ import urllib.request
 from pathlib import Path
 
 DEMO = Path(__file__).resolve().parents[2] / 'demo'
-PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js', 'js/carrito-demo.js', 'js/checkout-demo.js']
+RAMA = 'origin/main'  # se cambia con --rama (p. ej. una rama con un pull request aún sin fusionar)
+PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js', 'js/carrito-demo.js', 'js/checkout-demo.js', 'js/pedidos-demo.js']
 
 PAGINAS = ['catalogo', 'producto', 'carrito', 'checkout', 'condiciones', 'login', 'registro', 'recuperar',
            'perfil', 'mis-pedidos', 'pedido']
@@ -31,9 +32,9 @@ IMITADOS = {
     'src/carrito/dominio/servicioCarrito.js': '2caaa38dceb0dec6844f0d23a5c20c490df0204a',
     'src/carrito/dominio/errores.js': 'f76b26a02bf05f4cc899ca37a1e2b1bff9eced97',
     'src/checkout/api/rutas.js': '493b716acba449d44ec323b1f25990eb0542f1e7',
-    'src/checkout/dominio/servicioCheckout.js': '5e38abc15425ca40511b0bf6d91621b55313c9ed',
-    'src/checkout/dominio/puertoPago.js': '206e81a1421c49931d8eb6e45cc4e7ca5f98d7df',
-    'src/checkout/dominio/errores.js': 'a16ab38272510e6e0e6c2595c904f820368a2b10',
+    'src/checkout/dominio/servicioCheckout.js': '044adbea11da64247f06c086afe904c1c514aa74',
+    'src/checkout/dominio/puertoPago.js': 'fce9a853132bd6bb85c52a3bbb51a003d327fdf5',
+    'src/checkout/dominio/errores.js': 'f2e15d7b8a2c3c55149a204a04272e37d73ffa62',
     'src/checkout/externo/pasarelaSimulada.js': 'fb3dd3f98226d3d6cff358a4c960b6344594715d',
     'src/checkout/dominio/revision.js': '896b16f7fee41441dac38e82d79b8a4095b5b622',
 }
@@ -159,15 +160,14 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
         ("{ href: '/carrito', class: 'editar' }", "{ href: 'carrito.html', class: 'editar' }", 1),
     ],
     'condiciones.js': [],
-    'catalogo.js': [
-        ('href: `/producto/${p.id}`', 'href: `producto.html?id=${p.id}`', 1),
-    ],
+    'catalogo.js': [],
     'producto.js': [
         ("const id = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() ?? '');",
          "const id = new URLSearchParams(location.search).get('id') ?? '';", 1),
         ("href: '/catalogo'", "href: 'catalogo.html'", 1),
     ],
     'catalogo-comun.js': [
+        ('href: `/producto/${p.id}`', 'href: `producto.html?id=${p.id}`', 1),
         ("import { el } from './ui.js';\n",
          "import { el } from './ui.js';\n"
          "import { sesionVigente } from './servidor-demo.js';\n"
@@ -217,9 +217,22 @@ function listar(parametros) {
   return { status: 200, datos: { productos, total: productos.length, marcas: MARCAS } };
 }
 
+// GET /api/productos/{id}/relacionados: hasta cuatro productos visibles de la misma categoría o marca,
+// primero los de la misma categoría, sin repetir el actual (RF-10).
+function relacionados(id) {
+  const actual = PRODUCTOS.find((p) => p.id === id.toLowerCase());
+  if (!UUID.test(id) || !actual) return { status: 404, datos: { codigo: 'A1-E-02' } };
+  const puntos = (p) => (p.categoria.id === actual.categoria.id ? 2 : 0) + (p.marca.id === actual.marca.id ? 1 : 0);
+  const productos = PRODUCTOS.filter((p) => p.id !== actual.id && puntos(p) > 0)
+    .sort((a, b) => puntos(b) - puntos(a) || (a.nombre < b.nombre ? -1 : a.nombre > b.nombre ? 1 : 0))
+    .slice(0, 4);
+  return { status: 200, datos: { productos } };
+}
 export function consultarCatalogo(ruta) {
   const { pathname, searchParams } = new URL(ruta, 'https://demo.invalid');
   if (pathname === '/api/productos') return listar(searchParams);
+  const relacionado = pathname.match(/^\\/api\\/productos\\/([^/]+)\\/relacionados$/);
+  if (relacionado) return relacionados(decodeURIComponent(relacionado[1]));
   const id = decodeURIComponent(pathname.slice('/api/productos/'.length)).toLowerCase();
   if (!Object.hasOwn(FICHAS, id)) return { status: 404, datos: { codigo: 'A1-E-02' } };
   return { status: 200, datos: FICHAS[id] };
@@ -238,8 +251,15 @@ def git(app, *args):
     return r.stdout.decode('utf-8')
 
 
+def git_binario(app, objeto):
+    r = subprocess.run(['git', '-C', str(app), 'show', objeto], capture_output=True)
+    if r.returncode:
+        fallar(r.stderr.decode('utf-8', 'replace').strip())
+    return r.stdout
+
+
 def origen(app, ruta):
-    return git(app, 'show', f'origin/main:public/{ruta}').replace('\r\n', '\n')
+    return git(app, 'show', f'{RAMA}:public/{ruta}').replace('\r\n', '\n')
 
 
 def sustituir(texto, viejo, nuevo, veces, donde):
@@ -250,12 +270,12 @@ def sustituir(texto, viejo, nuevo, veces, donde):
 
 
 def fuente(app, ruta):
-    return git(app, 'show', f'origin/main:{ruta}').replace('\r\n', '\n')
+    return git(app, 'show', f'{RAMA}:{ruta}').replace('\r\n', '\n')
 
 
 def comprobar_imitados(app):
     cambiados = [r for r, huella in IMITADOS.items()
-                 if git(app, 'rev-parse', f'origin/main:{r}').strip() != huella]
+                 if git(app, 'rev-parse', f'{RAMA}:{r}').strip() != huella]
     if cambiados:
         fallar(f'Ha cambiado la lógica del carrito o del pago ({", ".join(cambiados)}). Revisa '
                'demo/js/carrito-demo.js y checkout-demo.js y actualiza las huellas de IMITADOS.')
@@ -309,7 +329,7 @@ def datos_del_checkout(app, fichas):
 
 def comprobar_ficheros(app):
     """Una pantalla nueva en la aplicación obliga a decidir cómo se simula: no se omite en silencio."""
-    publicados = git(app, 'ls-tree', '-r', '--name-only', 'origin/main', 'public').split()
+    publicados = git(app, 'ls-tree', '-r', '--name-only', RAMA, 'public').split()
     publicados = [r.removeprefix('public/') for r in publicados]
     conocidos = ({f'{p}.html' for p in PAGINAS} | {'index.html', 'js/api.js'} | set(ESTILOS)
                  | {f'js/{s}' for s in SCRIPTS})
@@ -386,10 +406,14 @@ def main():
     argumentos = argparse.ArgumentParser(description='Regenera la demo pública a partir de la aplicación.')
     argumentos.add_argument('app', type=Path, help='carpeta del repositorio de la aplicación')
     argumentos.add_argument('--api', default='http://localhost:3000/api/productos', help='API del catálogo')
+    argumentos.add_argument('--rama', default='origin/main', help='rama de la aplicación de la que se leen las pantallas')
     opciones = argumentos.parse_args()
+    global RAMA
+    RAMA = opciones.rama
     app = opciones.app.resolve()
 
     imagenes = comprobar_ficheros(app)
+    binarios = {}
     comprobar_imitados(app)
     salida = {f'{p}.html': pagina(app, p) for p in PAGINAS}
     salida['index.html'] = PORTADA
@@ -402,7 +426,10 @@ def main():
             t = sustituir(t, viejo, nuevo, veces, nombre)
         salida[f'js/{nombre}'] = t
     for ruta in imagenes:
-        salida[ruta] = origen(app, ruta)
+        if ruta.endswith('.jpg'):
+            binarios[ruta] = git_binario(app, f'{RAMA}:public/{ruta}')
+        elif ruta.endswith(('.svg', '.ico')):
+            salida[ruta] = origen(app, ruta)
     salida['js/catalogo-datos.js'], fichas, marcas = datos_del_catalogo(opciones.api)
     salida['js/catalogo-demo.js'] = SIMULADOR
     salida['js/carrito-datos.js'] = datos_del_carrito(app, fichas)
@@ -415,8 +442,11 @@ def main():
 
     for ruta, texto in salida.items():
         escribir(ruta, texto)
-    commit = git(app, 'rev-parse', '--short', 'origin/main').strip()
-    print(f'Demo generada desde {commit}: {len(salida)} ficheros, {len(fichas)} productos y {marcas} marcas.')
+    for ruta, contenido in binarios.items():
+        (DEMO / ruta).parent.mkdir(parents=True, exist_ok=True)
+        (DEMO / ruta).write_bytes(contenido)
+    commit = git(app, 'rev-parse', '--short', RAMA).strip()
+    print(f'Demo generada desde {RAMA} ({commit}): {len(salida) + len(binarios)} ficheros, {len(fichas)} productos y {marcas} marcas.')
 
 
 if __name__ == '__main__':

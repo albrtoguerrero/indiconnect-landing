@@ -12,9 +12,22 @@ function listar(parametros) {
   return { status: 200, datos: { productos, total: productos.length, marcas: MARCAS } };
 }
 
+// GET /api/productos/{id}/relacionados: hasta cuatro productos visibles de la misma categoría o marca,
+// primero los de la misma categoría, sin repetir el actual (RF-10).
+function relacionados(id) {
+  const actual = PRODUCTOS.find((p) => p.id === id.toLowerCase());
+  if (!UUID.test(id) || !actual) return { status: 404, datos: { codigo: 'A1-E-02' } };
+  const puntos = (p) => (p.categoria.id === actual.categoria.id ? 2 : 0) + (p.marca.id === actual.marca.id ? 1 : 0);
+  const productos = PRODUCTOS.filter((p) => p.id !== actual.id && puntos(p) > 0)
+    .sort((a, b) => puntos(b) - puntos(a) || (a.nombre < b.nombre ? -1 : a.nombre > b.nombre ? 1 : 0))
+    .slice(0, 4);
+  return { status: 200, datos: { productos } };
+}
 export function consultarCatalogo(ruta) {
   const { pathname, searchParams } = new URL(ruta, 'https://demo.invalid');
   if (pathname === '/api/productos') return listar(searchParams);
+  const relacionado = pathname.match(/^\/api\/productos\/([^/]+)\/relacionados$/);
+  if (relacionado) return relacionados(decodeURIComponent(relacionado[1]));
   const id = decodeURIComponent(pathname.slice('/api/productos/'.length)).toLowerCase();
   if (!Object.hasOwn(FICHAS, id)) return { status: 404, datos: { codigo: 'A1-E-02' } };
   return { status: 200, datos: FICHAS[id] };

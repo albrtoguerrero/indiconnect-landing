@@ -1,6 +1,6 @@
 // W-A1-4 · UI2 · Ficha de producto (RF-10). Estados I-04 e I-05, errores E-02, E-04, E-06 y E-07.
 import { el } from './ui.js';
-import { TEXTOS_A1, formatearPrecio, pedir, imagen, prepararCabecera } from './catalogo-comun.js';
+import { TEXTOS_A1, formatearPrecio, pedir, imagen, tarjetaProducto, prepararCabecera } from './catalogo-comun.js';
 import { anadirAlCarrito } from './carrito.js';
 
 prepararCabecera();
@@ -8,6 +8,7 @@ prepararCabecera();
 const cargando = document.getElementById('cargando');
 const aviso = document.getElementById('aviso');
 const ficha = document.getElementById('ficha');
+const relacionados = document.getElementById('relacionados');
 const id = new URLSearchParams(location.search).get('id') ?? '';
 
 // Galería con contador «1 de N» si hay varias imágenes.
@@ -127,9 +128,20 @@ function pintar(p) {
   ficha.hidden = false;
 }
 
+// Productos relacionados, debajo de la ficha. Es un añadido: si falla o no hay ninguno, no se muestra nada.
+async function cargarRelacionados() {
+  const r = await pedir(`/api/productos/${encodeURIComponent(id)}/relacionados`);
+  if (!r.ok || !r.datos?.productos?.length) return;
+  relacionados.replaceChildren(
+    el('h2', { id: 'titulo-relacionados' }, 'También te puede gustar'),
+    el('ul', { class: 'rejilla' }, ...r.datos.productos.map(tarjetaProducto)));
+  relacionados.hidden = false;
+}
+
 async function cargar() {
   aviso.replaceChildren();
   ficha.hidden = true;
+  relacionados.hidden = true;
   cargando.hidden = false;
   const r = await pedir(`/api/productos/${encodeURIComponent(id)}`);
   cargando.hidden = true;
@@ -149,6 +161,7 @@ async function cargar() {
     return;
   }
   pintar(r.datos);
+  cargarRelacionados();
 }
 
 cargar();

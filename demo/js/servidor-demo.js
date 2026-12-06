@@ -2,6 +2,7 @@
 // (docs/api/login.md) guardando todo en el almacenamiento de este navegador. No es seguro:
 // no sustituye al servidor ni sirve para probarlo.
 import { nombreValido, correoValido, longitudContrasenaValida } from './validacion.js';
+import { pedidosDe } from './pedidos-demo.js';
 
 const CLAVE = 'indiconnect-demo';
 const MINUTO = 60_000;
@@ -322,14 +323,16 @@ async function resolver(datos, metodo, ruta, e) {
     if (metodo === 'PUT') return editarPerfil(datos, cuenta, e);
     return respuesta(200, { nombre: cuenta.nombre, correo: cuenta.correo });
   }
-  const propios = PEDIDOS.filter((p) => p.clienteCorreo === cuenta.correo);
+  // Pedidos de ejemplo (solo la cuenta de demostración) y pedidos reales hechos en este navegador.
+  const ejemplos = PEDIDOS.filter((p) => p.clienteCorreo === cuenta.correo);
+  const propios = [...ejemplos, ...pedidosDe(cuenta.correo)];
   if (ruta === '/api/mis-pedidos') {
     const pedidos = propios.map(resumen).sort((a, b) => new Date(b.creadoEn) - new Date(a.creadoEn));
-    return respuesta(200, { demo: true, pedidos });
+    return respuesta(200, { demo: ejemplos.length > 0, pedidos });
   }
   const pedido = propios.find((p) => ruta === `/api/mis-pedidos/${p.id}`);
   if (!pedido) return fallo(404, 'E-07');
-  return respuesta(200, { demo: true, ...resumen(pedido), subpedidos: pedido.subpedidos });
+  return respuesta(200, { demo: ejemplos.includes(pedido), ...resumen(pedido), subpedidos: pedido.subpedidos });
 }
 
 // Solo lectura, para la cabecera de la tienda y el pago: si escribiera, una pestaña podría recuperar

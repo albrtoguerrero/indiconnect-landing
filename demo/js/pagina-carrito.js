@@ -186,7 +186,7 @@ function resumen(c) {
       el('h2', { id: 'titulo-resumen' }, 'Resumen'),
       el('dl', { class: 'datos' }, ...filas),
       ...aviso,
-      el('a', { class: 'boton ancho ir-pagar', href: 'checkout.html' }, 'Ir a pagar'), // A3 sustituirá /checkout
+      el('a', { class: 'boton ancho ir-pagar', href: 'checkout.html' }, 'Tramitar pedido'), // lleva a /checkout: datos de entrega y, después, el pago
       el('p', { class: 'nota-pago' }, 'Pago simulado: no se cobra nada ni se usan datos reales.')),
     panelCondiciones(c.marcas),
     zonaVaciar());

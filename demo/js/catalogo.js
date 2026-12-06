@@ -1,6 +1,6 @@
 // W-A1-2 · UI1 · Listado y filtros (RF-01 · RF-02 · RF-03). Estados I-02 e I-03, errores E-01 y E-07.
 import { el } from './ui.js';
-import { TEXTOS_A1, formatearPrecio, pedir, imagen, prepararCabecera } from './catalogo-comun.js';
+import { TEXTOS_A1, pedir, tarjetaProducto, prepararCabecera } from './catalogo-comun.js';
 
 prepararCabecera();
 
@@ -58,16 +58,6 @@ function pintarChips(elegidas) {
   }));
 }
 
-// U-07: tarjetas idénticas para todas las marcas (RNF-47). Toda la tarjeta enlaza a la ficha.
-function tarjeta(p) {
-  return el('li', {},
-    el('a', { class: 'tarjeta-producto', href: `producto.html?id=${p.id}` },
-      imagen(p.imagen ?? { ruta: null, texto_alternativo: p.nombre }, 'imagen-tarjeta'),
-      el('span', { class: 'tarjeta-nombre' }, p.nombre),
-      el('span', { class: 'tarjeta-marca' }, p.marca.nombre), // RF-02 · A1·RN-01
-      el('span', { class: 'tarjeta-precio' }, `desde ${formatearPrecio(p.precio_desde)}`))); // A1·RN-06
-}
-
 function mostrarAviso(texto, boton) {
   aviso.replaceChildren(el('div', { class: 'vacio' }, el('p', {}, texto), boton));
 }
@@ -103,7 +93,7 @@ async function cargar() {
   pintarFiltroMarca(marcas, elegidas);
   pintarChips(elegidas);
   contador.textContent = `${total} ${total === 1 ? 'resultado' : 'resultados'}`; // U-06
-  rejilla.replaceChildren(...productos.map(tarjeta));
+  rejilla.replaceChildren(...productos.map(tarjetaProducto));
 
   if (total === 0) {
     // E-01 · I-03

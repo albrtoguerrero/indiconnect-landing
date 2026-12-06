@@ -3,6 +3,7 @@
 // para probarlo. El validador y el resumen son copias de la aplicación.
 import { leerCarritoDemo, aceptarPreciosDemo, cerrarCarritoDemo, borrarCarritoDemo } from './carrito-demo.js';
 import { cuentaVigente } from './servidor-demo.js';
+import { crearPedidoDemo } from './pedidos-demo.js';
 import { validarContacto, PAIS } from './validador-checkout.js';
 import { calcularResumen, metodoPredefinido, VENDEDOR, TEXTO_VENDEDOR } from './resumen-checkout.js';
 import { METODOS_ENVIO, CONDICIONES_COMPRA } from './checkout-datos.js';
@@ -38,8 +39,15 @@ class Fallo extends Error {
   }
 }
 
-const mensajeAutorizado = (ref) =>
-  `Pago simulado autorizado. Referencia ${ref}. El pedido se creará cuando esté disponible el bloque de pedidos.`;
+// RF-65: la pantalla tras un pago autorizado lleva el número del pedido y dice si quedó en una cuenta.
+const mensajeAutorizado = (ref, pedido) => {
+  if (!pedido?.numero) {
+    return `Pago simulado autorizado. Referencia ${ref}. El pedido se creará cuando esté disponible el bloque de pedidos.`;
+  }
+  return pedido.guardado
+    ? `Pago simulado autorizado. Referencia ${ref}. Tu pedido ${pedido.numero} se ha guardado en tu cuenta.`
+    : `Pago simulado autorizado. Referencia ${ref}. Tu pedido ${pedido.numero} se ha registrado, pero no está en ninguna cuenta porque compraste sin iniciar sesión.`;
+};
 
 let memoria = []; // si el navegador bloquea el almacenamiento, dura hasta recargar
 
@@ -118,7 +126,7 @@ function vista(c, extra = {}) {
     modoDemo: true,
     preciosCambiados: [],
     envioNoDisponible: [],
-    pago: pago ? { resultado: 'autorizado', referencia: pago.referencia, importe: pago.importe, mensaje: mensajeAutorizado(pago.referencia) } : null,
+    pago: pago ? { resultado: 'autorizado', referencia: pago.referencia, importe: pago.importe, mensaje: mensajeAutorizado(pago.referencia, pago.pedido), pedido: pago.pedido } : null,
     ...extra,
   };
 }
@@ -202,7 +210,7 @@ function respuestaPago(c, intento) {
   if (intento.resultado === 'autorizado') {
     return {
       resultado: 'autorizado', referencia: intento.referencia, importe: intento.importe,
-      checkoutId: c.id, estado: 'pagado', mensaje: mensajeAutorizado(intento.referencia), pedido: { pendienteA4: true },
+      checkoutId: c.id, estado: 'pagado', mensaje: mensajeAutorizado(intento.referencia, intento.pedido), pedido: intento.pedido,
     };
   }
   throw new Fallo(intento.falloForzado ? 'A3-E-10' : 'A3-E-08', {
@@ -226,7 +234,8 @@ function pagar(c, carrito, { clave, forzarFallo, revision } = {}) {
     if (!vista(c).contactoCompleto) throw new Fallo('A3-DATOS');
     const { selecciones, sinEnvio } = envios(carrito.lineas);
     if (sinEnvio.length) throw new Fallo('A3-E-06', { datos: { marca: sinEnvio[0].marca } });
-    const { total } = calcularResumen(carrito.lineas, selecciones).resumen;
+    const calculo = calcularResumen(carrito.lineas, selecciones);
+    const { total } = calculo.resumen;
     // Solo se cobra lo que se ha revisado (otra pestaña puede cambiar el carrito).
     if (revision !== huellaRevision(carrito.lineas, total)) throw new Fallo('A3-CAMBIO');
     const referencia = `SIM-${[...crypto.getRandomValues(new Uint8Array(8))].map((b) => LETRAS[b % LETRAS.length]).join('')}`;
@@ -236,7 +245,11 @@ function pagar(c, carrito, { clave, forzarFallo, revision } = {}) {
     };
     c.intentos.push(intento);
     c.estado = intento.resultado === 'autorizado' ? 'pagado' : 'fallido';
-    if (c.estado === 'pagado') cerrarCarritoDemo();
+    if (c.estado === 'pagado') {
+      // El pedido queda en la cuenta con sesión; sin sesión se crea igualmente, pero sin cuenta.
+      intento.pedido = crearPedidoDemo({ checkoutId: c.id, correo: cuentaVigente()?.correo ?? null, calculo });
+      cerrarCarritoDemo();
+    }
   }
   return intento;
 }

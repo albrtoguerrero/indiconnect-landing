@@ -59,6 +59,13 @@
 .condiciones h1 { margin-bottom: var(--e6); }
 .texto-condiciones { max-width: 46rem; white-space: pre-wrap; }
 
+/* Tarjeta simulada del paso «Realizar pago» */
+.form-tarjeta { margin-top: var(--e5); }
+.form-tarjeta fieldset { padding-top: var(--e4); border-top: 1px solid var(--texto); }
+.form-tarjeta .aviso { margin-bottom: var(--e4); }
+.form-tarjeta .campo { margin-bottom: var(--e4); }
+.fila-tarjeta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e4); }
+
 @media (max-width: 860px) {
   .checkout-cuerpo { grid-template-columns: minmax(0, 1fr); gap: var(--e6); }
 }

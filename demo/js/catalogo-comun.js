@@ -35,6 +35,16 @@ export function imagen({ ruta, texto_alternativo: alt }, clase = '', { diferida 
   return img;
 }
 
+// U-07: tarjeta de producto idéntica para todas las marcas (RNF-47). Toda la tarjeta enlaza a la ficha.
+export function tarjetaProducto(p) {
+  return el('li', {},
+    el('a', { class: 'tarjeta-producto', href: `producto.html?id=${p.id}` },
+      imagen(p.imagen ?? { ruta: null, texto_alternativo: p.nombre }, 'imagen-tarjeta'),
+      el('span', { class: 'tarjeta-nombre' }, p.nombre),
+      el('span', { class: 'tarjeta-marca' }, p.marca.nombre), // RF-02 · A1·RN-01
+      el('span', { class: 'tarjeta-precio' }, `desde ${formatearPrecio(p.precio_desde)}`))); // A1·RN-06
+}
+
 // Cabecera: «Mi cuenta» si hay sesión, «Iniciar sesión» si no (sin redirigir).
 export function prepararCabecera() {
   const enlace = document.getElementById('enlace-cuenta');

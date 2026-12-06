@@ -31,12 +31,12 @@
   </header>
   <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>.</p>
   <main id="principal" class="contenedor checkout">
-    <h1 id="titulo-pago" tabindex="-1">Pago</h1>
+    <h1 id="titulo-pago" tabindex="-1">Tramitar pedido</h1>
     <div id="anuncio" class="anuncio" role="status" aria-live="polite"></div>
     <div id="cargando" class="cargando" role="status">Cargando…</div>
     <div id="aviso" role="alert"></div>
 
-    <!-- W-A3-1 · Paso 1: contacto y entrega (UI1) -->
+    <!-- W-A3-1 · Tramitar pedido, paso 1: contacto y entrega (UI1) -->
     <section id="paso-contacto" class="paso" aria-labelledby="titulo-pago" hidden>
       <p class="aviso" role="note"><span aria-hidden="true">i </span>Usa datos de prueba; no escribas datos reales.</p>
       <div id="resumen-errores" class="resumen-errores" role="alert" tabindex="-1" hidden></div>
@@ -77,11 +77,11 @@
             <p id="error-pais" class="error-campo" hidden></p>
           </div>
         </fieldset>
-        <button type="submit" class="boton boton-ancho-movil">Continuar</button>
+        <button type="submit" class="boton boton-ancho-movil">Continuar al pago</button>
       </form>
     </section>
 
-    <!-- W-A3-3 · Paso 2: revisión y pago (UI3) -->
+    <!-- W-A3-3 · Paso 2: revisión y «Realizar pago» con la tarjeta simulada (UI3) -->
     <section id="paso-revision" class="paso" aria-labelledby="titulo-pago" hidden>
       <div class="checkout-cuerpo">
         <div class="columna-bloques">
@@ -94,7 +94,35 @@
             <dl id="totales" class="datos"></dl>
             <p class="vendedor" id="vendedor">Vendedor: el grupo</p>
             <p id="enlace-condiciones"></p>
-            <p class="nota-pago">Pago simulado: no se cobra nada ni se usan datos reales.</p>
+            <form id="form-tarjeta" class="form-tarjeta" novalidate autocomplete="off">
+              <fieldset>
+                <legend>Datos de la tarjeta (simulado)</legend>
+                <p class="aviso" role="note"><span aria-hidden="true">i </span>Pago simulado: no se cobra nada. No escribas una tarjeta real; para probar, usa 4242 4242 4242 4242, una fecha futura y 3 cifras.</p>
+                <div class="campo">
+                  <label for="tarjeta-titular">Titular</label>
+                  <input id="tarjeta-titular" name="titular" type="text" autocomplete="off" aria-describedby="error-titular">
+                  <p id="error-titular" class="error-campo" hidden></p>
+                </div>
+                <div class="campo">
+                  <label for="tarjeta-numero">Número de tarjeta</label>
+                  <input id="tarjeta-numero" name="numero" type="text" inputmode="numeric" autocomplete="off" maxlength="23" aria-describedby="error-numero">
+                  <p id="error-numero" class="error-campo" hidden></p>
+                </div>
+                <div class="fila-tarjeta">
+                  <div class="campo">
+                    <label for="tarjeta-caducidad">Caducidad (MM/AA)</label>
+                    <input id="tarjeta-caducidad" name="caducidad" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/AA" aria-describedby="error-caducidad">
+                    <p id="error-caducidad" class="error-campo" hidden></p>
+                  </div>
+                  <div class="campo">
+                    <label for="tarjeta-cvc">Código de seguridad</label>
+                    <input id="tarjeta-cvc" name="cvc" type="password" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="error-cvc">
+                    <p id="error-cvc" class="error-campo" hidden></p>
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+            <p class="nota-pago">Pago simulado: no se cobra nada ni se usan datos reales. Los datos de la tarjeta no se guardan ni se envían.</p>
             <div id="modo-demo" class="modo-demo" hidden>
               <div class="interruptor">
                 <input type="checkbox" id="forzar-fallo" role="switch" aria-describedby="nota-demo">
@@ -103,7 +131,7 @@
               <p id="nota-demo" class="nota-demo">Solo disponible en el entorno de demostración.</p>
               <p id="aviso-demo" class="aviso-demo" role="status" hidden><span aria-hidden="true">i </span>Modo demo activo. El próximo pago simulado fallará a propósito para probar el error.</p>
             </div>
-            <button type="button" id="pagar" class="boton ancho">Pagar</button>
+            <button type="button" id="pagar" class="boton ancho">Realizar pago</button>
             <p id="motivo-pagar" class="motivo-pagar"></p>
             <div id="pago-rechazado" class="pago-rechazado" role="alert" hidden></div>
           </section>
@@ -111,11 +139,12 @@
       </div>
     </section>
 
-    <!-- Pago autorizado (provisional hasta A4, RF-65) -->
+    <!-- Pago autorizado y pedido creado (RF-65) -->
     <section id="paso-exito" class="paso" hidden>
       <div class="vacio exito" role="status">
         <p id="mensaje-exito"></p>
-        <a class="boton" href="catalogo.html">Volver al catálogo</a>
+        <a id="ver-pedidos" class="boton" href="mis-pedidos.html" hidden>Ver mis pedidos</a>
+        <a id="volver-catalogo" class="boton" href="catalogo.html">Volver al catálogo</a>
       </div>
     </section>
   </main>

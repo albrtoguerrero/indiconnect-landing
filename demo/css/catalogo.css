@@ -93,3 +93,7 @@
   .menu-tienda { gap: var(--e3); }
   .rejilla { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Productos relacionados bajo la ficha */
+.relacionados { margin-top: var(--e8); padding-top: var(--e4); border-top: 1px solid var(--texto); }
+.relacionados h2 { margin-bottom: var(--e5); }
