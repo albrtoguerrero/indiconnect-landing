@@ -265,11 +265,6 @@ window.CONTENT = {
       },
       {
         kind: "Riesgo",
-        title: "Uso de IA sin comprensión ni revisión",
-        text: "El desarrollo se apoya en herramientas de IA. Existe el riesgo de incorporar código o documentos que el equipo no comprenda ni haya probado. Mitigación: revisión crítica y cruzada entre los tres miembros, criterios de aceptación y pruebas."
-      },
-      {
-        kind: "Riesgo",
         title: "Fragilidad del modelo agregador",
         text: "Según la prensa del sector, Lyst fue adquirida en 2025 por mucho menos de su valoración de 2021. Los agregadores pueden ser negocios frágiles."
       }
@@ -1801,6 +1796,13 @@ window.CONTENT = {
         title: "Diseño del Hito 4 y documentación alineada con el código",
         what: "Se publican en «Diseño» el modelo de dominio, las clases de diseño, las secuencias, los estados, el contraste con el diseño del Hito 3, la trazabilidad de los 63 requisitos funcionales del flujo y el documento de entrega, en borrador. Las fichas RF-19, RF-41, RF-59 y RF-60 recogen lo construido.",
         why: "El Hito 4 exige que requisitos, diseño y código coincidan. La revisión detectó que 11 requisitos del flujo no están implementados y 2 solo en parte. Consta en CR-43 y CR-44."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "Se retira de nuevo el riesgo de IA",
+        what: "Se quita de la sección de riesgos el uso de IA sin comprensión ni revisión. La sección «Uso de IA» se mantiene.",
+        why: "Decisión del Product Owner."
       }
     ]
   },

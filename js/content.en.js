@@ -274,11 +274,6 @@ window.CONTENT_EN = {
       },
       {
         kind: "Risk",
-        title: "Use of AI without understanding or review",
-        text: "Development is supported by AI tools. There is a risk of incorporating code or documents that the team neither understands nor has tested. Mitigation: critical, cross-review among the three members, acceptance criteria and tests."
-      },
-      {
-        kind: "Risk",
         title: "Fragility of the aggregator model",
         text: "According to the trade press, Lyst was acquired in 2025 for far less than its 2021 valuation. Aggregators can be fragile businesses."
       }
@@ -1806,6 +1801,13 @@ window.CONTENT_EN = {
         title: "Milestone 4 design and documentation aligned with the code",
         what: "The Design section now holds the domain model, design classes, sequences, states, the check against the Milestone 3 design, the traceability of the 63 functional requirements of the flow and the delivery document, as a draft. Requirement sheets RF-19, RF-41, RF-59 and RF-60 reflect what is built.",
         why: "Milestone 4 requires requirements, design and code to match. The review found that 11 requirements of the flow are not implemented and 2 only partly. Recorded in CR-43 and CR-44."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "The AI risk is removed again",
+        what: "The use of AI without understanding or review is removed from the risks section. The “Use of AI” section stays.",
+        why: "Product Owner decision."
       }
     ]
   },
