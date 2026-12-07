@@ -3,7 +3,8 @@
 // no sustituye al servidor ni sirve para probarlo.
 import { nombreValido, correoValido, longitudContrasenaValida } from './validacion.js';
 import { pedidosDe } from './pedidos-demo.js';
-import { entrarInterno, cerrarInterna } from './gestion-demo.js';
+import { entrarInterno, cerrarInterna, rolActual } from './gestion-demo.js';
+import { catalogoPublico } from './gestion-estado.js';
 
 const CLAVE = 'indiconnect-demo';
 const MINUTO = 60_000;
@@ -172,7 +173,7 @@ const PEDIDOS = [
   }
 ];
 
-const vacio = () => ({ cuentas: [], sesion: null, enlaces: {}, intentos: {} });
+const vacio = () => ({ cuentas: [], sesion: null, enlaces: {}, intentos: {}, favoritos: {} });
 let memoria = vacio(); // si el navegador bloquea el almacenamiento, dura hasta recargar
 
 function cargar() {
@@ -307,6 +308,23 @@ async function editarPerfil(datos, cuenta, e) {
 const resumen = ({ id, numero, creadoEn, importeTotal, estadoGlobal }) => (
   { id, numero, creadoEn, importeTotal, estadoGlobal });
 
+// CR-37 · /api/favoritos: ids por cuenta, lo último guardado primero. Solo se muestran y se guardan productos visibles.
+function favoritos(datos, cuenta, metodo, ruta) {
+  const guardados = datos.favoritos[cuenta.id] ?? [];
+  const visibles = new Map(catalogoPublico().productos.map((p) => [p.id, p]));
+  if (ruta === '/api/favoritos') {
+    return respuesta(200, { productos: guardados.map((id) => visibles.get(id)).filter(Boolean) });
+  }
+  const id = decodeURIComponent(ruta.slice('/api/favoritos/'.length));
+  if (metodo === 'PUT') {
+    if (!visibles.has(id)) return respuesta(404, { codigo: 'A1-E-02' });
+    if (!guardados.includes(id)) datos.favoritos[cuenta.id] = [id, ...guardados];
+  } else {
+    datos.favoritos[cuenta.id] = guardados.filter((g) => g !== id);
+  }
+  return respuesta(204);
+}
+
 async function resolver(datos, metodo, ruta, e) {
   if (metodo === 'POST' && ruta === '/api/cuentas') return registrar(datos, e);
   if (metodo === 'POST' && ruta === '/api/sesion') return entrar(datos, e);
@@ -320,6 +338,10 @@ async function resolver(datos, metodo, ruta, e) {
     return restablecer(datos, ruta.slice('/api/recuperacion/'.length), e);
   }
 
+  // Marca u operador no tienen favoritos (A6-E-01).
+  const esFavoritos = ruta === '/api/favoritos' || ruta.startsWith('/api/favoritos/');
+  if (esFavoritos && ['marca', 'operador'].includes(rolActual())) return respuesta(403, { codigo: 'A6-E-01' });
+
   // A partir de aquí hace falta sesión.
   const vigente = datos.sesion && datos.sesion.caducaEn > Date.now();
   const cuenta = vigente && datos.cuentas.find((c) => c.id === datos.sesion.cuentaId);
@@ -329,6 +351,7 @@ async function resolver(datos, metodo, ruta, e) {
   }
   datos.sesion.caducaEn = Date.now() + SESION_MINUTOS * MINUTO;
 
+  if (esFavoritos) return favoritos(datos, cuenta, metodo, ruta);
   if (ruta === '/api/perfil') {
     if (metodo === 'PUT') return editarPerfil(datos, cuenta, e);
     return respuesta(200, { nombre: cuenta.nombre, correo: cuenta.correo });

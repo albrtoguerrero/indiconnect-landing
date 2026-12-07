@@ -144,3 +144,11 @@
 /* Productos relacionados bajo la ficha */
 .relacionados { margin-top: var(--e8); padding-top: var(--e4); border-top: 1px solid var(--texto); }
 .relacionados h2 { margin-bottom: var(--e5); }
+
+/* Favoritos (CR-37) */
+.boton-favorito { margin-top: var(--e3); }
+.aviso-favorito, .nota-favoritos { margin: var(--e2) 0 0; color: var(--texto-suave); font-size: var(--mini); }
+.aviso-favorito:empty { margin: 0; }
+.nota-favoritos { margin-bottom: var(--e5); }
+.rejilla .enlace-boton { align-self: flex-start; min-height: 2rem; padding: var(--e1) 0; font: inherit; font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); color: var(--texto); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.rejilla > li { display: flex; flex-direction: column; }

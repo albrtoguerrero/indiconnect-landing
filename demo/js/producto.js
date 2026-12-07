@@ -2,6 +2,7 @@
 import { el } from './ui.js';
 import { TEXTOS_A1, formatearPrecio, pedir, imagen, tarjetaProducto, prepararCabecera, tonoDe } from './catalogo-comun.js';
 import { anadirAlCarrito } from './carrito.js';
+import { botonFavorito } from './favorito.js';
 
 prepararCabecera();
 
@@ -140,6 +141,7 @@ function pintar(p) {
       ayuda,
       boton,
       el('p', { id: 'aviso-carrito', class: 'aviso-carrito', role: 'status' }),
+      botonFavorito(p.id),
       el('ul', { class: 'info-compra' },
         el('li', {}, 'Envío a domicilio: cada marca fija su coste y plazo, que ves antes de pagar.'),
         el('li', {}, 'Devolución en 30 días desde el envío.')),

@@ -227,7 +227,7 @@ export function montarMenu() {
   const salir = el('button', { type: 'button', class: 'boton-salir' }, 'Cerrar sesión');
   salir.addEventListener('click', () => cerrarSesion(salir));
   const carrito = el('li', {}, el('a', { id: 'enlace-carrito', href: 'carrito.html' }, 'Carrito (', el('span', { id: 'contador-carrito' }, '0'), ')'));
-  nav.replaceChildren(el('ul', {}, enlace('catalogo.html', 'Catálogo'), enlace('mis-pedidos.html', 'Mis pedidos'), enlace('perfil.html', 'Perfil'), carrito, el('li', {}, salir)));
+  nav.replaceChildren(el('ul', {}, enlace('catalogo.html', 'Catálogo'), enlace('mis-pedidos.html', 'Mis pedidos'), enlace('favoritos.html', 'Favoritos'), enlace('perfil.html', 'Perfil'), carrito, el('li', {}, salir)));
 
   if ('BroadcastChannel' in window) {
     canalSesion = new BroadcastChannel('indiconnect-sesion');

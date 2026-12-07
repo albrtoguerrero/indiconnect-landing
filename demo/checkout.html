@@ -137,6 +137,13 @@
               <div id="texto-condiciones"></div>
             </details>
             <p id="enlace-condiciones"></p>
+            <fieldset id="metodo-pago" class="metodo-pago">
+              <legend>Método de pago (simulado)</legend>
+              <label><input type="radio" name="metodo" value="tarjeta" checked> Tarjeta</label>
+              <label><input type="radio" name="metodo" value="bizum"> Bizum</label>
+              <label><input type="radio" name="metodo" value="paypal"> PayPal</label>
+            </fieldset>
+            <p id="nota-metodo" class="aviso" role="status" hidden></p>
             <form id="form-tarjeta" class="form-tarjeta" novalidate autocomplete="off">
               <fieldset>
                 <legend>Datos de la tarjeta (simulado)</legend>

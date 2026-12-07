@@ -1767,6 +1767,12 @@ window.CONTENT = {
         title: "Catálogo con fotografías propias y varias vistas por producto",
         what: "Se creó la semilla v2 con las fotografías propias del equipo: 22 productos nuevos de una o dos vistas (delante, detrás o detalle) más los tres que ya tenían foto real. Se retiraron de esta semilla los productos que solo tenían siluetas sintéticas. La ficha muestra todas las vistas con miniaturas. La demo pública usa esta semilla.",
         why: "Hacer la tienda más real, como pide CR-35. La semilla v1 se conserva para las pruebas; la v2 se carga con SEMILLA_VERSION=v2. Los pedidos de ejemplo de «Mis pedidos» siguen nombrando productos de la v1. Consta en CR-40 (PR 18)."
+      },
+      {
+        date: "2026-12-07", who: "Alberto Guerrero",
+        title: "Favoritos y pago con tarjeta, Bizum o PayPal (CR-37)",
+        what: "Los clientes con cuenta guardan productos en favoritos desde la ficha y los ven en la página «Favoritos» de su cuenta. En el pago se elige tarjeta, Bizum o PayPal, siempre simulado; Bizum y PayPal no piden datos y el método no se guarda. La demo pública incluye ambas cosas.",
+        why: "Acercar la tienda a las de referencia sin conectar pasarelas reales ni pedir datos reales. Incluye la migración 017, que solo crea la tabla de favoritos y falta aplicar a la base de la demostración. Los favoritos no reservan stock. Consta en CR-41 (PR 19)."
       }
     ]
   },

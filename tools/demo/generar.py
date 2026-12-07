@@ -24,7 +24,7 @@ PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js', 'js/carrito-demo.js', 
                       'js/gestion-demo.js', 'js/gestion-estado.js']
 
 PAGINAS = ['catalogo', 'producto', 'carrito', 'checkout', 'condiciones', 'login', 'registro', 'recuperar',
-           'perfil', 'mis-pedidos', 'pedido', 'confirmacion-pedido']
+           'perfil', 'mis-pedidos', 'pedido', 'confirmacion-pedido', 'favoritos']
 # A6: portales de marca y de operador. Las pantallas están en src/gestion/paginas (el servidor las sirve con el
 # control de acceso por rol); en la demo son páginas estáticas cuyo acceso comprueba gestion-demo.js.
 PAGINAS_GESTION = ['marca', 'marca-catalogo', 'operador', 'operador-pedidos', 'operador-comision', 'operador-fallos', 'acceso-denegado']
@@ -48,7 +48,11 @@ IMITADOS = {
     'src/checkout/dominio/revision.js': '896b16f7fee41441dac38e82d79b8a4095b5b622',
     # Fase 2 de A2/A3: avisos por línea, envío por marca, aceptación de condiciones y direcciones guardadas
     'src/carrito/api/resolvedor.js': 'ee5a8c958be797c4c1245b2718052793bcead4e9',
-    'src/checkout/api/rutasDirecciones.js': 'c31e416e959447ad27bc3114ef3cf1139a62691a',
+    'src/checkout/api/rutasDirecciones.js': '3acd2f160a2e38941092bf4a6b2ea06deec1cde9',
+    # CR-37: favoritos (servidor-demo.js) y el control de sesión que comparte con las direcciones
+    'src/cuentas/api/exigirCliente.js': '9b9ca6306e319d7786c4b69a769fe8b6b643441e',
+    'src/favoritos/api/rutas.js': 'ea2faa0a62ac06a4e7d134f35e6418af2f9f494c',
+    'src/favoritos/datos/repositorioFavoritos.js': 'c5fc2f23e0c2863b07e1d6db07cab08c82f9c983',
     'src/pedidos/dominio/servicioPedidos.js': '316170a7d1c2ff0689b6ca4705be45d9245f0302',
     'src/pedidos/dominio/divisor.js': '9a7728a617a17eb43f4e252a1714127242a446b8',
     'src/pedidos/dominio/numeracion.js': 'd6c799d9905d5fe4880f3642feb257e21b3efa35',
@@ -128,8 +132,8 @@ SCRIPTS = {
         ("    if (location.pathname === href) a.setAttribute('aria-current', 'page');\n",
          "    const sinExtension = (ruta) => ruta.replace(/\\.html$/, '');\n"
          "    if (sinExtension(location.pathname) === sinExtension(a.pathname)) a.setAttribute('aria-current', 'page');\n", 1),
-        ("enlace('/catalogo', 'Catálogo'), enlace('/mis-pedidos', 'Mis pedidos'), enlace('/perfil', 'Perfil')",
-         "enlace('catalogo.html', 'Catálogo'), enlace('mis-pedidos.html', 'Mis pedidos'), enlace('perfil.html', 'Perfil')", 1),
+        ("enlace('/catalogo', 'Catálogo'), enlace('/mis-pedidos', 'Mis pedidos'), enlace('/favoritos', 'Favoritos'), enlace('/perfil', 'Perfil')",
+         "enlace('catalogo.html', 'Catálogo'), enlace('mis-pedidos.html', 'Mis pedidos'), enlace('favoritos.html', 'Favoritos'), enlace('perfil.html', 'Perfil')", 1),
         ("  return '/mis-pedidos';\n", "  return 'mis-pedidos.html';\n", 1),
         ("href: '/carrito' }", "href: 'carrito.html' }", 1),
     ],
@@ -281,6 +285,14 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
         ("{ href: '/carrito', class: 'editar' }", "{ href: 'carrito.html', class: 'editar' }", 1),
     ],
     'condiciones.js': [],
+    'favorito.js': [
+        ('`/login?requerida=1&destino=', '`login.html?requerida=1&destino=', 1),
+    ],
+    'favoritos.js': [
+        ("href: '/catalogo'", "href: 'catalogo.html'", 1),
+        ("location.assign('/login?requerida=1&destino=%2Ffavoritos');",
+         "location.assign(`login.html?requerida=1&destino=${encodeURIComponent(location.pathname)}`);", 1),
+    ],
     'catalogo.js': [],
     'producto.js': [
         ("const id = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() ?? '');",

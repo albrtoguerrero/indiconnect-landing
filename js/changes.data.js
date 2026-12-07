@@ -457,6 +457,18 @@
     "why": "Acercar la tienda a una real con fotos de producto propias y sin marcas ni personas, como pide CR-35. Las fotografías las aporta Alberto Guerrero, que confirma que no llevan marcas.",
     "note": "La semilla v1 se conserva y sigue siendo la de por defecto, porque los tests dependen de ella. La v2 se carga con SEMILLA_VERSION=v2 y reiniciando la base. Los pedidos de ejemplo de «Mis pedidos» siguen nombrando productos de la v1. Las vistas de la camiseta oversize marrón están pendientes de completar.",
     "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado en la aplicación (PR 16, 17 y 18) y en la demo"
+   },
+   {
+    "id": "CR-41",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Favoritos y métodos de pago: alcance implementado",
+    "reqs": "Nuevo · favoritos y pago (A1, A3)",
+    "before": "CR-37 pedía favoritos para clientes con cuenta, visibles en el perfil, y pago simulado con tarjeta, Bizum y PayPal, y estaba pendiente de implementar.",
+    "after": "La ficha de producto tiene un botón para añadir o quitar de favoritos; sin sesión, lleva a iniciarla y vuelve al producto. Los favoritos se ven en una página propia, «Favoritos», del menú de la cuenta (no dentro de la pantalla de perfil), con lo último guardado primero y la opción de quitar. No reservan stock, y un producto retirado deja de mostrarse. Las cuentas de marca y de operador no tienen favoritos. En el pago se elige tarjeta, Bizum o PayPal: solo la tarjeta tiene formulario; Bizum y PayPal no piden ningún dato. El método elegido no se envía al servidor ni se guarda en el pedido.",
+    "why": "Cumplir CR-37 sin pedir datos que no hacen falta para una simulación. Una página propia deja la pantalla de perfil dedicada a los datos de la cuenta.",
+    "note": "La migración 017 crea solo la tabla de favoritos; se ha aplicado a las bases de prueba y falta aplicarla a la base de la demostración. En la demo pública los favoritos se guardan en el navegador. Al no guardarse el método de pago, no aparece en el detalle del pedido.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) en CR-37; implementado el 7 de diciembre de 2026 en la aplicación (PR 19) y en la demo"
    }
   ],
   "requirements": [
@@ -1935,6 +1947,18 @@
     "why": "To bring the shop closer to a real one with the team's own product photos, free of brands and people, as CR-35 asks. The photographs are provided by Alberto Guerrero, who confirms they carry no brands.",
     "note": "Seed v1 is kept and stays the default, because the tests depend on it. v2 is loaded with SEMILLA_VERSION=v2 and a database reset. The sample orders in My orders still name v1 products. The views of the brown oversize t-shirt are still to be completed.",
     "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado en la aplicación (PR 16, 17 y 18) y en la demo"
+   },
+   {
+    "id": "CR-41",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Favourites and payment methods: implemented scope",
+    "reqs": "New · favourites and payment (A1, A3)",
+    "before": "CR-37 asked for favourites for customers with an account, shown in the profile, and simulated payment by card, Bizum and PayPal, and was still to be implemented.",
+    "after": "The product page has a button to add to or remove from favourites; without a session it leads to sign-in and returns to the product. Favourites are shown on their own Favourites page in the account menu (not inside the profile screen), latest saved first, with the option to remove them. They do not reserve stock, and a withdrawn product is no longer shown. Brand and operator accounts have no favourites. At payment the customer picks card, Bizum or PayPal: only the card has a form; Bizum and PayPal ask for no data. The chosen method is neither sent to the server nor stored with the order.",
+    "why": "To fulfil CR-37 without asking for data a simulation does not need. A separate page keeps the profile screen for account details.",
+    "note": "Migration 017 only creates the favourites table; it has been applied to the test databases and still has to be applied to the demonstration database. In the public demo favourites are stored in the browser. Since the payment method is not stored, it does not appear in the order detail.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) en CR-37; implementado el 7 de diciembre de 2026 en la aplicación (PR 19) y en la demo"
    }
   ],
   "requirements": [
@@ -2958,7 +2982,7 @@
   ]
  }
 };
-  var ultimo = "2026-12-06";
+  var ultimo = "2026-12-07";
   [[window.CONTENT, datos.es], [window.CONTENT_EN, datos.en]].forEach(function (par) {
     if (!par[0]) { return; }
     par[0].changes.items = par[1].items;

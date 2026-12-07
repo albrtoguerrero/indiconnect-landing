@@ -1772,6 +1772,12 @@ window.CONTENT_EN = {
         title: "Catalogue with the team's own photographs and several views per product",
         what: "Seed v2 was created with the team's own photographs: 22 new products with one or two views (front, back or detail) plus the three that already had a real photo. Products that only had synthetic silhouettes were left out of this seed. The product page shows every view with thumbnails. The public demo uses this seed.",
         why: "To make the shop more real, as CR-35 asks. Seed v1 is kept for the tests; v2 is loaded with SEMILLA_VERSION=v2. The sample orders in My orders still name v1 products. Recorded in CR-40 (PR 18)."
+      },
+      {
+        date: "2026-12-07", who: "Alberto Guerrero",
+        title: "Favourites and payment by card, Bizum or PayPal (CR-37)",
+        what: "Customers with an account save products to favourites from the product page and see them on the Favourites page of their account. At payment they pick card, Bizum or PayPal, always simulated; Bizum and PayPal ask for no data and the method is not stored. The public demo includes both.",
+        why: "To bring the shop closer to the reference ones without connecting real gateways or asking for real data. It includes migration 017, which only creates the favourites table and still has to be applied to the demonstration database. Favourites do not reserve stock. Recorded in CR-41 (PR 19)."
       }
     ]
   },

@@ -460,8 +460,24 @@ for (const campo of CAMPOS_TARJETA) {
   });
 }
 
-// «Realizar pago»: primero se comprueba la tarjeta; si falta algo, el foco va al primer campo.
+// ---------- método de pago (CR-37) ----------
+// Bizum y PayPal son simulados: no piden ningún dato ni se conectan con nadie. Solo la tarjeta tiene formulario.
+const NOTAS_METODO = {
+  bizum: 'Bizum simulado: no se pide tu teléfono ni se conecta con tu banco. No se cobra nada.',
+  paypal: 'PayPal simulado: no se abre PayPal ni se pide ninguna cuenta. No se cobra nada.',
+};
+const metodoElegido = () => document.querySelector('input[name="metodo"]:checked').value;
+$('metodo-pago').addEventListener('change', () => {
+  const nota = NOTAS_METODO[metodoElegido()] ?? '';
+  formTarjeta.hidden = Boolean(nota);
+  $('nota-metodo').textContent = nota;
+  $('nota-metodo').hidden = !nota;
+  if (nota) formTarjeta.reset(); // la tarjeta simulada no se conserva
+});
+
+// «Realizar pago»: con tarjeta, primero se comprueba; si falta algo, el foco va al primer campo.
 botonPagar.addEventListener('click', () => {
+  if (metodoElegido() !== 'tarjeta') { anunciar(''); pagar(); return; }
   const errores = CAMPOS_TARJETA.map((c) => [c, REGLAS_TARJETA[c](formTarjeta.elements[c].value)]);
   for (const [c, m] of errores) errorCampo(c, m, formTarjeta);
   const primero = errores.find(([, m]) => m);
