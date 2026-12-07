@@ -96,8 +96,10 @@ CSP = ('  <meta name="robots" content="noindex">\n'
 # (la contraseña es de prueba y pública, A7·IN-04)
 NOTA_CUENTAS = ('    <details class="cuentas-demo">\n'
                 '      <summary>Cuentas de prueba</summary>\n'
-                '      <p>Contraseña <strong>{contrasena}</strong>: {cuentas}.</p>\n'
-                '      <p>Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>. Demostración sin seguridad real: no escribas contraseñas que uses en otro sitio.</p>\n'
+                '      <p>Contraseña de todas: <strong>{contrasena}</strong></p>\n'
+                '      <p>Cliente: <strong>cliente.demo@indiconnect.test</strong> (con pedidos de ejemplo).</p>\n'
+                '      <p>Operador y marcas: {cuentas}.</p>\n'
+                '      <p>Demostración sin seguridad real: no escribas contraseñas que uses en otro sitio.</p>\n'
                 '    </details>\n')
 
 PORTADA = f'''<!doctype html>

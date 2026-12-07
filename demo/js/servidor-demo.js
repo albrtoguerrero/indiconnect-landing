@@ -5,6 +5,7 @@ import { nombreValido, correoValido, longitudContrasenaValida } from './validaci
 import { pedidosDe } from './pedidos-demo.js';
 import { entrarInterno, cerrarInterna, rolActual } from './gestion-demo.js';
 import { catalogoPublico } from './gestion-estado.js';
+import { CONTRASENA_DEMO } from './gestion-datos.js';
 
 const CLAVE = 'indiconnect-demo';
 const MINUTO = 60_000;
@@ -207,6 +208,16 @@ const fallo = (status, codigo, campos) => respuesta(status, {
   error: { codigo, mensaje: MENSAJES[codigo], ...(campos && { campos }) },
 });
 
+// La cuenta de cliente de prueba viene creada: es la que tiene los pedidos de ejemplo.
+const CLIENTE_DEMO = 'cliente.demo@indiconnect.test';
+
+async function sembrarCliente(datos) {
+  if (datos.cuentas.some((c) => c.correo === CLIENTE_DEMO)) return;
+  const sal = aleatorio();
+  const hash = await resumir(sal, CONTRASENA_DEMO);
+  datos.cuentas.push({ id: aleatorio(), nombre: 'Cliente de prueba', correo: CLIENTE_DEMO, sal, hash });
+}
+
 async function registrar(datos, e) {
   const nombre = typeof e.nombre === 'string' ? e.nombre : '';
   const correo = normalizar(e.correo);
@@ -382,6 +393,7 @@ export function sesionVigente() {
 
 export async function atender(metodo, ruta, cuerpo = {}) {
   const datos = cargar();
+  await sembrarCliente(datos);
   const r = await resolver(datos, metodo, ruta, cuerpo);
   persistir(datos);
   return r;
