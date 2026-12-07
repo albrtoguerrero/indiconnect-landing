@@ -845,6 +845,23 @@
       c.appendChild(el("p", { "class": "note", text: d.openNote }));
       c.appendChild(subTitle(d.evidenceTitle));
       c.appendChild(textTable({ caption: d.evidenceCaption, headers: d.evidenceHeaders, badgeCol: 1, rows: d.evidence }));
+      var h = d.h4;
+      c.appendChild(subTitle(h.title));
+      c.appendChild(el("p", { text: h.intro }));
+      c.appendChild(el("p", { "class": "note", text: h.status }));
+      c.appendChild(tableWrap(h.caption, el("table", { "class": "table--text" }, [
+        el("caption", { text: h.caption }),
+        el("thead", {}, [el("tr", {}, h.headers.map(function (x) {
+          return el("th", { scope: "col", text: x });
+        }))]),
+        el("tbody", {}, h.files.map(function (f) {
+          return el("tr", {}, [
+            el("th", { scope: "row", text: f.name }),
+            el("td", { text: f.text }),
+            el("td", {}, [el("a", { href: "docs/hito4/" + f.file, download: "", text: h.fileLabel })])
+          ]);
+        }))
+      ])));
     });
   }
 

@@ -1,0 +1,14 @@
+# Hito 4 · Modelo de dominio, diseño detallado y construcción
+
+Entrega: 11 de diciembre de 2026. Estado: borrador para revisión del equipo.
+
+| Fichero | Contenido |
+|---|---|
+| `IndiConnect_Hito4_Diseno_y_construccion.pdf` | Documento de entrega: alcance, diseño, secuencias, estados, contraste con el código, trazabilidad y registro de construcción |
+| `01_Modelo-de-dominio.drawio` | Modelo de dominio conceptual |
+| `02_Clases-de-diseno.drawio` | Capas, clases de diseño y herencia (5 páginas) |
+| `03_Secuencias.drawio` | Carrito, pago, pedido con fallo parcial y cambios de estado (4 páginas) |
+| `04_Estados.drawio` | Subpedido, pedido, checkout, pago, carrito y reserva (3 páginas) |
+| `TRAZABILIDAD.md` | Requisito → diseño → módulo → comprobación |
+
+Los `.drawio` se editan en <https://app.diagrams.net>. Si el código cambia, hay que actualizar los diagramas y la trazabilidad.

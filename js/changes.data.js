@@ -384,7 +384,7 @@
     "after": "La ficha muestra una galería de varias fotos, muestras de color, referencia (por ejemplo 4087/450/800), selector de talla en un solo paso con las agotadas marcadas y la opción de avisar, guía de tallas, medidas del producto, composición, cuidados y origen, tres líneas informativas bajo el botón (envío, punto de entrega y devolución a 30 días) y «Completa tu look» con sugerencias de otras marcas.",
     "why": "La ficha de Zara y Bershka da esa información antes de comprar; es lo que más separa hoy nuestra ficha de una tienda real.",
     "note": "Requiere campos nuevos en el catálogo (migración que se confirmará al implementarla) y datos sintéticos de medidas, composición y origen. La referencia y las medidas son requisitos nuevos.",
-    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado en parte (PR 16 y 18, ver CR-38); pendientes la referencia, las medidas, la composición, los cuidados, el origen, la guía de tallas y el aviso de talla agotada"
    },
    {
     "id": "CR-35",
@@ -396,7 +396,7 @@
     "after": "Catálogo con rejilla fluida de 4 columnas, fotos verticales 2:3, texto de 11 a 12 px en mayúsculas y peso ligero, menú lateral numerado, selector de vista, muestras de color cuadradas, etiqueta «New», acceso rápido para añadir y cabecera mínima fija. La cesta se agrupa por marca con su envío y el pago sigue en cuatro pasos (cesta, datos, envío y pago) con resumen fijo. La franja de aviso de la demo pasa a una sola línea. Cada marca conserva su color en detalles.",
     "why": "Aproximar la estética a Zara, Bershka y Pull&Bear manteniendo el estilo minimalista del proyecto. Se aprobaron las maquetas de catálogo, ficha y cesta y pago.",
     "note": "Hacen falta fotos de producto con licencia libre o generadas (no se pueden usar las de las marcas reales) y optimizadas; su licencia debe quedar anotada. Se hará en la rama de la aplicación y se regenerará la demo desde ella.",
-    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado en parte (PR 16 y 18, ver CR-38); pendientes la etiqueta «New», el acceso rápido para añadir y el rediseño de la cesta y el pago"
    },
    {
     "id": "CR-36",
@@ -408,7 +408,7 @@
     "after": "Los estados del subpedido pasan a ser Pendiente, Confirmado, Preparado, Enviado, Entregado y Cancelado. «Entregado» solo se alcanza desde «Enviado» y es final. Cada cambio de estado se avisa en el detalle del pedido. El cliente puede cancelar mientras el estado lo permita (Pendiente o Confirmado).",
     "why": "Zara y Bershka muestran el seguimiento hasta la entrega y permiten cancelar mientras el pedido no haya salido.",
     "note": "No se envían correos reales: el aviso es el estado visible en la cuenta y en el enlace del pedido. Habrá que comprobar la migración de la máquina de estados y los pedidos ya creados.",
-    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado (PR 17, ver CR-39); pendiente que el cliente vea el historial de cambios de estado"
    },
    {
     "id": "CR-37",
@@ -420,7 +420,7 @@
     "after": "Los clientes con cuenta pueden guardar artículos en favoritos; no reservan stock ni garantizan disponibilidad y se ven en el perfil. El pago simulado admite tarjeta, Bizum y PayPal, siempre sin cobrar nada.",
     "why": "Zara y Bershka ofrecen favoritos solo a clientes registrados y varios métodos de pago, entre ellos Bizum y PayPal.",
     "note": "Los métodos son simulados: no se conecta ninguna pasarela real y no se piden datos reales. Los favoritos necesitan una tabla nueva (migración que se confirmará al implementarla).",
-    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado (PR 19, ver CR-41), con los favoritos en una página propia del menú de la cuenta"
    },
    {
     "id": "CR-38",
@@ -481,6 +481,30 @@
     "why": "La caja anterior se veía pobre y no confirmaba qué prenda ni qué talla se habían añadido.",
     "note": "Solo cambia el front: no hay cambios de API ni de base de datos.",
     "status": "decidido por el Product Owner (Alberto Guerrero) el 7 de diciembre de 2026; implementado en la aplicación (PR 20) y en la demo"
+   },
+   {
+    "id": "CR-43",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Fichas de requisitos al día con lo construido",
+    "reqs": "Modificado · RF-19, RF-41, RF-59 y RF-60",
+    "before": "Las fichas decían que «Enviado» era un estado final, que el pedido quedaba «Completado» al enviarse todo y que el pago solo pedía una tarjeta, y no recogían la confirmación al añadir al carrito.",
+    "after": "Las fichas recogen el estado «Entregado», el estado global del pedido tal como se calcula, el pago simulado con tarjeta, Bizum o PayPal y el panel de confirmación del carrito.",
+    "why": "El Hito 4 exige que requisitos, diseño y código coincidan.",
+    "note": "No cambia el código: incorpora a las fichas lo ya decidido en CR-36, CR-37 y CR-42.",
+    "status": "recoge decisiones del Product Owner (Alberto Guerrero) ya implementadas en la aplicación (PR 17, 19 y 20)"
+   },
+   {
+    "id": "CR-44",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Ficha de producto: lo que se muestra del envío y la devolución",
+    "reqs": "Corrección · ficha de producto (RF-12, RF-18)",
+    "before": "CR-38 describía una línea de «envío a domicilio con coste y plazo de cada marca», que se podía entender como las cifras de la marca del producto.",
+    "after": "La ficha muestra un texto general: cada marca fija su coste y plazo, que se ven antes de pagar, y hay 30 días desde el envío para devolver. No muestra el plazo ni las condiciones concretas de la marca, así que RF-12 sigue sin implementar y RF-18 solo en parte.",
+    "why": "La documentación debe describir lo que la aplicación hace.",
+    "note": "No cambia el código.",
+    "status": "registro documental del 7 de diciembre de 2026; sin cambios en la aplicación"
    }
   ],
   "requirements": [
@@ -552,6 +576,18 @@
         "section": "errors",
         "cr": "CR-19",
         "text": "A2·E-02 · sin stock suficiente: «Solo quedan {n} unidades de este artículo.», o «Solo queda 1 unidad de este artículo.»"
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-07",
+      "file": "docs/requisitos/RF-19_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-43",
+        "text": "Al añadir un artículo, un panel confirma qué se ha añadido (foto, nombre, talla, color y precio) y ofrece «Ver carrito» y «Seguir comprando». Se cierra con su botón o con Escape."
        }
       ]
      }
@@ -762,6 +798,19 @@
         "text": "El segundo paso, «Realizar pago», pide los datos de una tarjeta de prueba (titular, número, caducidad y código). Se comprueban solo en el navegador, no se envían ni se guardan, y el resultado del pago sigue siendo simulado."
        }
       ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-07",
+      "file": "docs/requisitos/RF-41_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-43",
+        "text": "El segundo paso, «Realizar pago», permite elegir tarjeta, Bizum o PayPal. La tarjeta de prueba (titular, número, caducidad y código) se comprueba solo en el navegador; Bizum y PayPal no piden ningún dato. Nada de ello se envía ni se guarda, y el resultado del pago sigue siendo simulado.",
+        "line": 3
+       }
+      ]
      }
     ]
    },
@@ -933,6 +982,19 @@
         "text": "El estado del pedido se deriva de los estados de sus subpedidos y no se edita a mano: «Pendiente» si todos están pendientes, «Cancelado» si todos están cancelados, «Completado» si todos están enviados y «En preparación» en cualquier otro caso."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-07",
+      "file": "docs/requisitos/RF-59_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-43",
+        "text": "El estado del pedido se deriva de los estados de sus subpedidos y no se edita a mano: «Pendiente» si todos están pendientes y «Cancelado» si todos están cancelados. En otro caso no cuentan los cancelados: «Entregado» si los demás están entregados, «Enviado» si están enviados o entregados y «En preparación» en cualquier otro caso.",
+        "line": 1
+       }
+      ]
      }
     ]
    },
@@ -959,6 +1021,19 @@
         "section": "rules",
         "cr": "CR-30",
         "text": "Cada subpedido tiene un estado (Pendiente, Confirmado, Preparado, Enviado o Cancelado) que solo avanza, sin saltarse estados: pendiente, confirmado, preparado, enviado. Enviado y Cancelado son finales. Se muestra siempre con texto, no solo con color."
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-07",
+      "file": "docs/requisitos/RF-60_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-43",
+        "text": "Cada subpedido tiene un estado (Pendiente, Confirmado, Preparado, Enviado, Entregado o Cancelado) que solo avanza, sin saltarse estados. Se puede cancelar desde Pendiente o Confirmado. Entregado y Cancelado son finales. Se muestra siempre con texto, no solo con color.",
+        "line": 1
        }
       ]
      }
@@ -1886,7 +1961,7 @@
     "after": "The page shows a gallery of several photos, colour swatches, a reference (for example 4087/450/800), a one-step size selector with sold-out sizes marked and a notify option, a size guide, product measurements, composition, care and origin, three info lines under the button (shipping, drop-off point and 30-day return) and “Complete the look” with suggestions from other brands.",
     "why": "The Zara and Bershka pages give that information before buying; it is what most separates our page from a real shop today.",
     "note": "Needs new catalogue fields (a migration to be confirmed at implementation) and synthetic data for measurements, composition and origin. The reference and measurements are new requirements.",
-    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado en parte (PR 16 y 18, ver CR-38); pendientes la referencia, las medidas, la composición, los cuidados, el origen, la guía de tallas y el aviso de talla agotada"
    },
    {
     "id": "CR-35",
@@ -1898,7 +1973,7 @@
     "after": "Catalogue with a fluid 4-column grid, vertical 2:3 photos, 11 to 12 px uppercase light text, numbered side menu, view selector, square colour swatches, “New” tag, quick add and a minimal fixed header. The cart is grouped by brand with its shipping and checkout stays in four steps (cart, details, shipping and payment) with a fixed summary. The demo notice strip becomes a single line. Each brand keeps its colour in details.",
     "why": "To bring the look closer to Zara, Bershka and Pull&Bear while keeping the project's minimalist style. The catalogue, product page and cart/checkout mock-ups were approved.",
     "note": "Product photos with a free licence, or generated ones, are needed (those of real brands cannot be used) and must be optimised; their licence must be recorded. It will be done on the application branch and the demo regenerated from it.",
-    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado en parte (PR 16 y 18, ver CR-38); pendientes la etiqueta «New», el acceso rápido para añadir y el rediseño de la cesta y el pago"
    },
    {
     "id": "CR-36",
@@ -1910,7 +1985,7 @@
     "after": "Sub-order statuses become Pending, Confirmed, Prepared, Shipped, Delivered and Cancelled. “Delivered” is reached only from “Shipped” and is final. Each status change is flagged in the order detail. The customer can cancel while the status allows it (Pending or Confirmed).",
     "why": "Zara and Bershka show tracking up to delivery and allow cancelling while the order has not left.",
     "note": "No real emails are sent: the notice is the status visible in the account and in the order link. The state-machine migration and existing orders will need checking.",
-    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado (PR 17, ver CR-39); pendiente que el cliente vea el historial de cambios de estado"
    },
    {
     "id": "CR-37",
@@ -1922,7 +1997,7 @@
     "after": "Customers with an account can save items to favourites; they do not reserve stock or guarantee availability and are shown in the profile. Simulated payment accepts card, Bizum and PayPal, always without charging anything.",
     "why": "Zara and Bershka offer favourites only to registered customers and several payment methods, including Bizum and PayPal.",
     "note": "Methods are simulated: no real gateway is connected and no real data is requested. Favourites need a new table (a migration to be confirmed at implementation).",
-    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; pendiente de implementar en la aplicación y en la demo"
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 6 de diciembre de 2026; implementado (PR 19, ver CR-41), con los favoritos en una página propia del menú de la cuenta"
    },
    {
     "id": "CR-38",
@@ -1983,6 +2058,30 @@
     "why": "The previous box looked poor and did not confirm which item or size had been added.",
     "note": "Front end only: no API or database changes.",
     "status": "decidido por el Product Owner (Alberto Guerrero) el 7 de diciembre de 2026; implementado en la aplicación (PR 20) y en la demo"
+   },
+   {
+    "id": "CR-43",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Requirement sheets aligned with what is built",
+    "reqs": "Changed · RF-19, RF-41, RF-59 and RF-60",
+    "before": "The sheets said “Shipped” was a final status, that an order became completed once everything was shipped and that payment only asked for a card, and they did not cover the add-to-cart confirmation.",
+    "after": "The sheets cover the “Delivered” status, the order status as it is computed, simulated payment by card, Bizum or PayPal and the cart confirmation panel.",
+    "why": "Milestone 4 requires requirements, design and code to match.",
+    "note": "No code change: it adds to the sheets what was already decided in CR-36, CR-37 and CR-42.",
+    "status": "recoge decisiones del Product Owner (Alberto Guerrero) ya implementadas en la aplicación (PR 17, 19 y 20)"
+   },
+   {
+    "id": "CR-44",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Product page: what is shown about shipping and returns",
+    "reqs": "Correction · product page (RF-12, RF-18)",
+    "before": "CR-38 described a line of “home delivery with each brand's cost and lead time”, which could be read as the figures of the product's brand.",
+    "after": "The page shows a general text: each brand sets its cost and lead time, seen before paying, and there are 30 days from dispatch to return. It does not show the brand's lead time or conditions, so RF-12 is still not implemented and RF-18 only partly.",
+    "why": "The documentation must describe what the application does.",
+    "note": "No code change.",
+    "status": "registro documental del 7 de diciembre de 2026; sin cambios en la aplicación"
    }
   ],
   "requirements": [
@@ -2054,6 +2153,18 @@
         "section": "errors",
         "cr": "CR-19",
         "text": "A2·E-02 · not enough stock: a message with the units left, with its own singular form for one unit."
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-07",
+      "file": "docs/requisitos/RF-19_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-43",
+        "text": "When an item is added, a panel confirms what was added (photo, name, size, colour and price) and offers View cart and Continue shopping. It closes with its button or Escape."
        }
       ]
      }
@@ -2264,6 +2375,19 @@
         "text": "The second step, «Realizar pago» (make the payment), asks for test card details (holder, number, expiry and code). They are checked only in the browser, are neither sent nor stored, and the payment result is still simulated."
        }
       ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-07",
+      "file": "docs/requisitos/RF-41_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-43",
+        "text": "The second step, «Realizar pago» (make the payment), offers card, Bizum or PayPal. The test card (holder, number, expiry and code) is checked only in the browser; Bizum and PayPal ask for no data. None of it is sent or stored, and the payment result is still simulated.",
+        "line": 3
+       }
+      ]
      }
     ]
    },
@@ -2435,6 +2559,19 @@
         "text": "The order status is derived from the statuses of its sub-orders and is never edited by hand: «Pendiente» if all are pending, «Cancelado» if all are cancelled, «Completado» if all are shipped and «En preparación» in any other case."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-07",
+      "file": "docs/requisitos/RF-59_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-43",
+        "text": "The order status is derived from the statuses of its sub-orders and is never edited by hand: «Pendiente» if all are pending and «Cancelado» if all are cancelled. Otherwise cancelled ones do not count: «Entregado» if the rest are delivered, «Enviado» if they are shipped or delivered, and «En preparación» in any other case.",
+        "line": 1
+       }
+      ]
      }
     ]
    },
@@ -2461,6 +2598,19 @@
         "section": "rules",
         "cr": "CR-30",
         "text": "Each sub-order has a status (Pendiente, Confirmado, Preparado, Enviado or Cancelado) that only moves forward, without skipping statuses: pending, confirmed, prepared, shipped. Enviado and Cancelado are final. It is always shown as text, not only as colour."
+       }
+      ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-07",
+      "file": "docs/requisitos/RF-60_v3.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-43",
+        "text": "Each sub-order has a status (Pendiente, Confirmado, Preparado, Enviado, Entregado or Cancelado) that only moves forward, without skipping statuses. It can be cancelled from Pending or Confirmed. Delivered and Cancelled are final. It is always shown as text, not only colour.",
+        "line": 1
        }
       ]
      }

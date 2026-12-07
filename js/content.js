@@ -310,7 +310,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 1 de diciembre, la rama principal de la aplicación reúne cuentas (A5), datos de prueba (A7, en parte), catálogo (A1, Fase 1), carrito (A2, Fase 1) y pago simulado (A3, Fase 1), con 192 pruebas automáticas superadas. El Product Owner ha aprobado los cambios de requisitos CR-01 a CR-09 y las correcciones de la prueba beta (CR-13 a CR-22). Quedan pendientes la revisión de las pantallas por otro miembro y las pruebas de aceptación."
+        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 343 pruebas automáticas superadas. El diseño del Hito 4 está en borrador (apartado «Diseño»). Quedan pendientes la revisión por otro miembro, las pruebas manuales y acordar el alcance con el docente."
       },
       {
         name: "Sprint 5",
@@ -474,7 +474,7 @@ window.CONTENT = {
         "text": "Confirmar lo fijado al programar las correcciones de la prueba beta (CR-13, CR-14, CR-15, CR-18, CR-20 y CR-22): textos nuevos, huella obligatoria al pagar, cierre de los carritos ya pagados y datos que se borran al cerrar sesión."
       }
     ],
-    "evidence": "Comprobación: 192 pruebas automáticas de la aplicación superadas el 1 de diciembre con el código que está en la rama principal. Falta la revisión del responsable de pruebas.",
+    "evidence": "Comprobación: 343 pruebas automáticas de la aplicación superadas el 7 de diciembre con el código que está en la rama principal. Falta la revisión del responsable de pruebas.",
     "demoLabel": "Probar las pantallas en la demo (simulada)"
   },
 
@@ -624,6 +624,21 @@ window.CONTENT = {
   },
 
   design: {
+    h4: {
+      title: "Hito 4 · Modelo de dominio y diseño detallado",
+      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit 1ca42a2).",
+      status: "Borrador para revisión del equipo: faltan la revisión de otro miembro, las pruebas manuales y acordar el alcance con el docente.",
+      caption: "Entregables del Hito 4",
+      headers: ["Entregable", "Contenido", "Fichero"],
+      fileLabel: "Descargar",
+      files: [
+        { name: "Documento de diseño y construcción", text: "Alcance, diseño, secuencias, estados, contraste con el código, trazabilidad y registro de construcción", file: "IndiConnect_Hito4_Diseno_y_construccion.pdf" },
+        { name: "Modelo de dominio", text: "Conceptos del negocio y sus relaciones", file: "01_Modelo-de-dominio.drawio" },
+        { name: "Clases de diseño", text: "Capas, servicios, repositorios, puertos y herencia", file: "02_Clases-de-diseno.drawio" },
+        { name: "Secuencias", text: "Carrito, pago, pedido con fallo parcial y cambios de estado", file: "03_Secuencias.drawio" },
+        { name: "Estados", text: "Subpedido, pedido, checkout, pago, carrito y reserva", file: "04_Estados.drawio" }
+      ]
+    },
     "title": "Diseño del sistema (Hito 3)",
     "intro": "Cada bloque funcional, de A1 a A7, se diseña con cuatro vistas: procesos (DFD), datos (DER), arquitectura e interfaces (wireframes de baja fidelidad). Las vistas se entregan en PDF y sus diagramas, además, como ficheros .drawio editables.",
     "status": "Estado a 12 de noviembre de 2026: las vistas por bloque, sus fuentes editables y el documento de diseño (versión 1.2, con la revisión cruzada de A2, A3, A4 y A6) están entregados. Solo queda en curso el enlace desde cada entregable a Asana.",
@@ -1779,6 +1794,13 @@ window.CONTENT = {
         title: "Nueva confirmación al añadir al carrito (CR-42)",
         what: "La caja verde de la ficha se sustituye por un panel flotante con la foto, el nombre, la talla, el color y el precio del artículo, el botón «Ver carrito» y «Seguir comprando». La demo pública lo incluye.",
         why: "La caja anterior se veía pobre y no decía qué se había añadido. Solo cambia el front. Consta en CR-42 (PR 20)."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "Diseño del Hito 4 y documentación alineada con el código",
+        what: "Se publican en «Diseño» el modelo de dominio, las clases de diseño, las secuencias, los estados, el contraste con el diseño del Hito 3, la trazabilidad de los 63 requisitos funcionales del flujo y el documento de entrega, en borrador. Las fichas RF-19, RF-41, RF-59 y RF-60 recogen lo construido.",
+        why: "El Hito 4 exige que requisitos, diseño y código coincidan. La revisión detectó que 11 requisitos del flujo no están implementados y 2 solo en parte. Consta en CR-43 y CR-44."
       }
     ]
   },

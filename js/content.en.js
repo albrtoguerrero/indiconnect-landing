@@ -319,7 +319,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
         status: "En curso",
-        note: "As of 1 December, the main branch of the application brings together accounts (A5), test data (A7, partly), the catalogue (A1, Phase 1), the cart (A2, Phase 1) and the simulated payment (A3, Phase 1), with 192 automated tests passing. The Product Owner has approved requirement changes CR-01 to CR-09 and the beta test fixes (CR-13 to CR-22). The review of the screens by another member and the acceptance tests are still pending."
+        note: "As of 7 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 343 automated tests passing. The Milestone 4 design is a draft (Design section). Still pending: review by another member, manual tests and agreeing the scope with the lecturer."
       },
       {
         name: "Sprint 5",
@@ -479,7 +479,7 @@ window.CONTENT_EN = {
         "text": "Confirm what was settled while coding the beta test fixes (CR-13, CR-14, CR-15, CR-18, CR-20 and CR-22): new messages, the fingerprint required to pay, closing already paid carts and the data erased on sign-out."
       }
     ],
-    "evidence": "Check: 192 automated tests of the application passed on 1 December on the code that is in the main branch. Review by the person in charge of testing is still missing.",
+    "evidence": "Check: 343 automated tests of the application passed on 7 December on the code that is in the main branch. Review by the person in charge of testing is still missing.",
     "demoLabel": "Try the screens in the demo (simulated, in Spanish)"
   },
 
@@ -629,6 +629,21 @@ window.CONTENT_EN = {
   },
 
   design: {
+    h4: {
+      title: "Milestone 4 · Domain model and detailed design",
+      intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit 1ca42a2). Documents are in Spanish.",
+      status: "Draft for team review: still pending are a review by another member, the manual tests and agreeing the scope with the lecturer.",
+      caption: "Milestone 4 deliverables",
+      headers: ["Deliverable", "Content", "File"],
+      fileLabel: "Download",
+      files: [
+        { name: "Design and construction document", text: "Scope, design, sequences, states, check against the code, traceability and construction log", file: "IndiConnect_Hito4_Diseno_y_construccion.pdf" },
+        { name: "Domain model", text: "Business concepts and their relationships", file: "01_Modelo-de-dominio.drawio" },
+        { name: "Design classes", text: "Layers, services, repositories, ports and inheritance", file: "02_Clases-de-diseno.drawio" },
+        { name: "Sequences", text: "Cart, payment, order with partial failure and status changes", file: "03_Secuencias.drawio" },
+        { name: "States", text: "Sub-order, order, checkout, payment, cart and reservation", file: "04_Estados.drawio" }
+      ]
+    },
     "title": "System design (Milestone 3)",
     "intro": "Every functional block, A1 to A7, is designed with four views: processes (DFD), data (ER), architecture and interfaces (low-fidelity wireframes). The views are delivered as PDF and their diagrams are also available as editable .drawio files.",
     "status": "Status on 12 November 2026: the per-block views, their editable sources and the design document (version 1.2, with the cross-review of A2, A3, A4 and A6) are delivered. Only the link from each deliverable to Asana is still in progress.",
@@ -1784,6 +1799,13 @@ window.CONTENT_EN = {
         title: "New add-to-cart confirmation (CR-42)",
         what: "The green box on the product page is replaced by a floating panel with the item photo, name, size, colour and price, a View cart button and Continue shopping. The public demo includes it.",
         why: "The previous box looked poor and did not say what had been added. Front end only. Recorded in CR-42 (PR 20)."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "Milestone 4 design and documentation aligned with the code",
+        what: "The Design section now holds the domain model, design classes, sequences, states, the check against the Milestone 3 design, the traceability of the 63 functional requirements of the flow and the delivery document, as a draft. Requirement sheets RF-19, RF-41, RF-59 and RF-60 reflect what is built.",
+        why: "Milestone 4 requires requirements, design and code to match. The review found that 11 requirements of the flow are not implemented and 2 only partly. Recorded in CR-43 and CR-44."
       }
     ]
   },
