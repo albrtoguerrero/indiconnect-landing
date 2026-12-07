@@ -219,5 +219,6 @@ td.num, th.num { text-align: right; padding-right: 0; }
   [aria-busy="true"] button[type="submit"]::after { animation-duration: 2s; }
 }
 
-/* Aviso propio de la demostración pública */
-.aviso-demo { margin: 0; padding: .6rem 1rem; text-align: center; font-size: .8125rem; background: #f5f5f5; color: #111111; overflow-wrap: anywhere; }
+/* Cuentas de prueba de la demostración pública */
+.cuentas-demo { margin-top: 2rem; font-size: .8125rem; color: #666666; overflow-wrap: anywhere; }
+.cuentas-demo summary { cursor: pointer; text-align: center; }

@@ -92,14 +92,13 @@ COPIADOS = {
 }
 CSP = ('  <meta name="robots" content="noindex">\n'
        '  <meta http-equiv="Content-Security-Policy" content="default-src \'self\'">\n')
-AVISO = ('  <p class="aviso-demo">Demostración: funciona solo en este navegador y no tiene seguridad real. '
-         'No escribas contraseñas que uses en otro sitio. Para ver pedidos de ejemplo, crea una cuenta con '
-         '<strong>cliente.demo@indiconnect.test</strong>. Las cuentas de prueba de marca y de operador están en la '
-         '<a href="login.html">pantalla de acceso</a>.</p>\n')
-# Solo en la pantalla de acceso: las cuentas internas de la semilla (la contraseña es de prueba y pública, A7·IN-04)
-AVISO_CUENTAS = ('  <p class="aviso-demo">Cuentas de prueba (contraseña <strong>{contrasena}</strong>): {cuentas}. '
-                 'Tras una compra, la marca confirma, prepara y envía sus subpedidos desde su portal, y el operador '
-                 'los ve en su panel.</p>\n')
+# Solo en la pantalla de acceso, plegadas bajo el formulario: las cuentas internas de la semilla
+# (la contraseña es de prueba y pública, A7·IN-04)
+NOTA_CUENTAS = ('    <details class="cuentas-demo">\n'
+                '      <summary>Cuentas de prueba</summary>\n'
+                '      <p>Contraseña <strong>{contrasena}</strong>: {cuentas}.</p>\n'
+                '      <p>Para ver pedidos de ejemplo, crea una cuenta con <strong>cliente.demo@indiconnect.test</strong>. Demostración sin seguridad real: no escribas contraseñas que uses en otro sitio.</p>\n'
+                '    </details>\n')
 
 PORTADA = f'''<!doctype html>
 <html lang="es">
@@ -120,9 +119,10 @@ PORTADA = f'''<!doctype html>
 </html>
 '''
 
-ESTILO_AVISO = '''
-/* Aviso propio de la demostración pública */
-.aviso-demo { margin: 0; padding: .6rem 1rem; text-align: center; font-size: .8125rem; background: #f5f5f5; color: #111111; overflow-wrap: anywhere; }
+ESTILO_CUENTAS = '''
+/* Cuentas de prueba de la demostración pública */
+.cuentas-demo { margin-top: 2rem; font-size: .8125rem; color: #666666; overflow-wrap: anywhere; }
+.cuentas-demo summary { cursor: pointer; text-align: center; }
 '''
 
 # Cambios de cada script de la aplicación: (texto original, texto en la demo, veces que debe aparecer)
@@ -534,13 +534,14 @@ def comprobar_ficheros(app):
     return [r for r in publicados if r.startswith('img/')]
 
 
-def pagina(app, nombre, aviso=AVISO):
+def pagina(app, nombre, nota=''):
     archivo = f'{nombre}.html'
     gestion = nombre in PAGINAS_GESTION
     t = fuente(app, f'src/gestion/paginas/{archivo}') if gestion else origen(app, archivo)
     viewport = '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
     t = sustituir(t, viewport, viewport + CSP, 1, archivo)
-    t = sustituir(t, '  </header>\n', '  </header>\n' + aviso, 1, archivo)
+    if nota:
+        t = sustituir(t, '  </main>\n', nota + '  </main>\n', 1, archivo)
     if nombre == 'checkout':
         # Fase 2 (RF-47): «Iniciar sesión» vuelve al checkout; el destino lo pone checkout.js (la CSP no admite scripts en línea)
         t = sustituir(t, 'href="/login?destino=%2Fcheckout"', 'id="entrar-checkout" href="login.html"', 1, archivo)
@@ -624,12 +625,12 @@ def main():
     comprobar_imitados(app)
     datos_gestion, usuarios, contrasena = datos_de_gestion(app)
     cuentas = ', '.join(f'<strong>{u["correo"]}</strong>' for u in usuarios)
-    aviso_login = AVISO + AVISO_CUENTAS.format(contrasena=contrasena, cuentas=cuentas)
-    salida = {f'{p}.html': pagina(app, p, aviso_login if p == 'login' else AVISO) for p in PAGINAS + PAGINAS_GESTION}
+    nota_login = NOTA_CUENTAS.format(contrasena=contrasena, cuentas=cuentas)
+    salida = {f'{p}.html': pagina(app, p, nota_login if p == 'login' else '') for p in PAGINAS + PAGINAS_GESTION}
     salida['js/acceso-denegado.js'] = ACCESO_DENEGADO_JS
     salida['js/gestion-datos.js'] = datos_gestion
     salida['index.html'] = PORTADA
-    salida['css/estilos.css'] = origen(app, 'css/estilos.css').rstrip('\n') + '\n' + ESTILO_AVISO
+    salida['css/estilos.css'] = origen(app, 'css/estilos.css').rstrip('\n') + '\n' + ESTILO_CUENTAS
     for estilo in ESTILOS[1:]:
         salida[estilo] = origen(app, estilo)
     for nombre, cambios in SCRIPTS.items():
