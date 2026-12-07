@@ -6,6 +6,8 @@ import { botonFavorito } from './favorito.js';
 
 prepararCabecera();
 
+const SIN_CONDICIONES = 'Las condiciones de esta marca no están disponibles ahora.';
+
 const cargando = document.getElementById('cargando');
 const aviso = document.getElementById('aviso');
 const ficha = document.getElementById('ficha');
@@ -130,6 +132,10 @@ function pintar(p) {
     zonaSelectores.replaceChildren(...selectores);
   }
 
+  // RF-12 · RF-18: coste, plazo y devolución de la marca del producto.
+  const c = p.condiciones;
+  const envio = c ? `Envío ${formatearPrecio(c.envio)} · Llega en ${c.plazo.min}–${c.plazo.max} días.` : SIN_CONDICIONES;
+
   ficha.replaceChildren(
     galeria(p.imagenes, p.nombre),
     el('div', { class: 'ficha-info' },
@@ -143,13 +149,15 @@ function pintar(p) {
       el('p', { id: 'aviso-carrito', class: 'aviso-carrito', role: 'status' }),
       botonFavorito(p.id),
       el('ul', { class: 'info-compra' },
-        el('li', {}, 'Envío a domicilio: cada marca fija su coste y plazo, que ves antes de pagar.'),
-        el('li', {}, 'Devolución en 30 días desde el envío.')),
+        el('li', {}, envio),
+        ...(c ? [el('li', {}, c.devolucion)] : [])),
       el('div', { class: 'ficha-descripcion' },
         plegable('Descripción', el('p', {}, p.descripcion)),
         plegable('Envíos, cambios y devoluciones',
-          el('p', {}, 'Cada marca prepara y envía sus propios productos, con su coste y plazo de envío, que se muestran al tramitar el pedido.'),
-          el('p', {}, 'Dispones de 30 días desde el envío para devolver tu compra.')))));
+          el('p', {}, `${p.marca.nombre} prepara y envía sus propios productos.`),
+          el('p', {}, envio),
+          ...(c ? [el('p', {}, c.devolucion)] : []),
+          el('p', {}, 'Al tramitar el pedido eliges el método de envío y ves su coste final.')))));
   actualizar();
   ficha.hidden = false;
 }

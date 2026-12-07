@@ -305,7 +305,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 343 pruebas automáticas superadas. El diseño del Hito 4 está en borrador (apartado «Diseño»). Quedan pendientes la revisión por otro miembro, las pruebas manuales y acordar el alcance con el docente."
+        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 345 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del último cambio de la ficha (CR-45). Quedan pendientes revisar ese cambio, las pruebas manuales y acordar el alcance con el docente."
       },
       {
         name: "Sprint 5",
@@ -467,9 +467,10 @@ window.CONTENT = {
       {
         "id": "PEN-05",
         "text": "Confirmar lo fijado al programar las correcciones de la prueba beta (CR-13, CR-14, CR-15, CR-18, CR-20 y CR-22): textos nuevos, huella obligatoria al pagar, cierre de los carritos ya pagados y datos que se borran al cerrar sesión."
-      }
+      },
+      { id: "PEN-06", text: "La devolución común a 30 días (CR-33) no coincide con las condiciones de dos marcas, que dan 14 y 15 días. Debe decidirlo el PO." }
     ],
-    "evidence": "Comprobación: 343 pruebas automáticas de la aplicación superadas el 7 de diciembre con el código que está en la rama principal. Falta la revisión del responsable de pruebas.",
+    "evidence": "Comprobación: 345 pruebas automáticas de la aplicación superadas el 7 de diciembre con el código que está en la rama principal. Faltan las pruebas manuales.",
     "demoLabel": "Probar las pantallas en la demo (simulada)"
   },
 
@@ -621,8 +622,8 @@ window.CONTENT = {
   design: {
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
-      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit 1ca42a2).",
-      status: "Borrador para revisión del equipo: faltan la revisión de otro miembro, las pruebas manuales y acordar el alcance con el docente.",
+      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit bbbec52).",
+      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes del cambio de la ficha (CR-45). Faltan revisar ese cambio, las pruebas manuales y acordar el alcance con el docente.",
       caption: "Entregables del Hito 4",
       headers: ["Entregable", "Contenido", "Fichero"],
       fileLabel: "Descargar",
@@ -1803,6 +1804,13 @@ window.CONTENT = {
         title: "Se retira de nuevo el riesgo de IA",
         what: "Se quita de la sección de riesgos el uso de IA sin comprensión ni revisión. La sección «Uso de IA» se mantiene.",
         why: "Decisión del Product Owner."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "La ficha muestra las condiciones de cada marca",
+        what: "La ficha enseña el coste de envío, el plazo y la política de devolución de la marca del producto. En main (PR 21) y en la demo.",
+        why: "RF-12 y RF-18. Consta en CR-45."
       }
     ]
   },

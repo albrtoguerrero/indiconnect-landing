@@ -87,7 +87,12 @@ export function catalogoPublico(estado = leer()) {
     id: p.id, nombre: p.nombre, marca: marcaPublica(p), categoria: categoriaDe(p.categoriaId),
     precio_desde: precioDesde(p), imagen: p.imagen,
   })).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+  // RF-12 · RF-18: las mismas condiciones que usa el carrito de la demo.
+  const condiciones = new Map(condicionesTodas(estado).map((c) => [c.marca_id, {
+    envio: c.coste_envio, plazo: { min: c.plazo_dias_min, max: c.plazo_dias_max }, devolucion: c.politica_devolucion,
+  }]));
   const fichas = Object.fromEntries(visibles.map((p) => [p.id, {
+    condiciones: condiciones.get(p.marcaId) ?? null,
     id: p.id, nombre: p.nombre, descripcion: p.descripcion, marca: marcaPublica(p),
     categoria: categoriaDe(p.categoriaId), precio_desde: precioDesde(p), imagenes: p.imagenes,
     variantes: p.variantes.map((v) => ({ id: v.id, talla: v.talla, color: v.color, precio: v.precio, disponible: v.stock > 0 })),

@@ -505,6 +505,18 @@
     "why": "La documentación debe describir lo que la aplicación hace.",
     "note": "No cambia el código.",
     "status": "registro documental del 7 de diciembre de 2026; sin cambios en la aplicación"
+   },
+   {
+    "id": "CR-45",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "La ficha muestra las condiciones de la marca",
+    "reqs": "Implementación · ficha de producto (RF-12, RF-18, CA-18)",
+    "before": "La ficha mostraba un texto general y «30 días desde el envío» para devolver en todos los productos, aunque dos marcas dan 14 y 15 días en sus condiciones.",
+    "after": "La ficha muestra el coste de envío, el plazo y la política de devolución de la marca del producto, los mismos que el carrito. Si la marca no tiene condiciones, lo dice.",
+    "why": "Cumplir RF-12 y RF-18 y no anunciar un plazo de devolución que no es el de la marca.",
+    "note": "La devolución común a 30 días de CR-33 sigue sin implementar y no coincide con las condiciones de dos marcas (PEN-06).",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 7 de diciembre de 2026; programado, probado, fusionado en main (PR 21) y en la demo"
    }
   ],
   "requirements": [
@@ -2082,6 +2094,18 @@
     "why": "The documentation must describe what the application does.",
     "note": "No code change.",
     "status": "registro documental del 7 de diciembre de 2026; sin cambios en la aplicación"
+   },
+   {
+    "id": "CR-45",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "The product page shows the brand's conditions",
+    "reqs": "Implementation · product page (RF-12, RF-18, CA-18)",
+    "before": "The page showed a general text and “30 days from dispatch” to return every product, although two brands give 14 and 15 days in their conditions.",
+    "after": "The page shows the shipping cost, lead time and return policy of the product's brand, the same as the cart. If the brand has no conditions, it says so.",
+    "why": "Meet RF-12 and RF-18 and stop announcing a return period that is not the brand's.",
+    "note": "The common 30-day return of CR-33 is still not implemented and does not match the conditions of two brands (PEN-06).",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 7 de diciembre de 2026; programado, probado, fusionado en main (PR 21) y en la demo"
    }
   ],
   "requirements": [

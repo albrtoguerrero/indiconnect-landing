@@ -1,6 +1,6 @@
 # Hito 4 · Trazabilidad
 
-Requisito → diseño → módulo → comprobación → evidencia. Código: `main` en `1ca42a2`. Evidencia: `npm test`, 7 de diciembre de 2026, 343/343 superadas.
+Requisito → diseño → módulo → comprobación → evidencia. Código: `main` en `bbbec52`. Evidencia: `npm test`, 7 de diciembre de 2026, 345/345 superadas.
 
 | Requisito | Enunciado | Estado | Diagramas | Módulos | Pruebas |
 |---|---|---|---|---|---|
@@ -15,13 +15,13 @@ Requisito → diseño → módulo → comprobación → evidencia. Código: `mai
 | RF-09 | Se puede ordenar por precio, novedad o nombre | No implementado | — | — | — |
 | RF-10 | Existe una ficha de producto con descripción, imágenes sintéticas, precio y tallas | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/api/rutas.js, src/catalogo/dominio/servicioFicha.js, public/js/producto.js | 5/5 superadas · tests/catalogo/api.test.js |
 | RF-11 | La ficha muestra la disponibilidad por talla | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/dominio/servicioFicha.js | 1/1 superadas · tests/catalogo/api.test.js |
-| RF-12 | La ficha muestra el plazo de entrega estimado de la marca | No implementado | — | — | — |
+| RF-12 | La ficha muestra el plazo de entrega estimado de la marca | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/servicioFicha.js, public/js/producto.js | 2/2 superadas · tests/catalogo/api.test.js |
 | RF-13 | El catálogo se pagina o carga por bloques | No implementado | — | — | — |
 | RF-14 | Se pueden marcar productos como favoritos | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/favoritos/, public/js/favorito.js, public/js/favoritos.js | 5/5 superadas · tests/favoritos/api.test.js |
 | RF-15 | Se muestran productos relacionados de otras marcas del grupo (demanda cruzada) | En parte: Relacionados por categoría o marca; no se garantiza que sean de otras marcas | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/servicioFicha.js, public/js/producto.js | 4/4 superadas · tests/catalogo/api.test.js. Manual sin resultado anotado: TR-10 (tienda-realista-manual.md) |
 | RF-16 | Existe una página de inicio con marcas y destacados | No implementado | — | — | — |
 | RF-17 | Existe una página por marca con su identidad sintética y su catálogo | No implementado | — | — | — |
-| RF-18 | Se muestran las condiciones de cada marca (envío, devolución) en la ficha | En parte: Texto general de envío y devolución, no las condiciones de cada marca (CR-44) | 01 · 02 (pág. 2) · 03 (pág. 1) | public/js/producto.js | Sin prueba automática. Manual sin resultado anotado: TR-09 (tienda-realista-manual.md) |
+| RF-18 | Se muestran las condiciones de cada marca (envío, devolución) en la ficha | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/servicioFicha.js, public/js/producto.js | 2/2 superadas · tests/catalogo/api.test.js |
 | RF-19 | El cliente puede añadir productos de varias marcas a un único carrito | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/dominio/servicioCarrito.js, public/js/carrito.js | 1/1 superadas · tests/carrito/api.test.js |
 | RF-20 | El carrito agrupa visualmente los artículos por marca | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/dominio/calculadora.js, public/js/pagina-carrito.js | 1/1 superadas · tests/carrito/calculadora.test.js |
 | RF-21 | El cliente puede modificar la cantidad de un artículo | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/dominio/servicioCarrito.js, public/js/pagina-carrito.js | 1/1 superadas · tests/carrito/api.test.js |
@@ -70,12 +70,11 @@ Requisito → diseño → módulo → comprobación → evidencia. Código: `mai
 
 ## Requisitos cuyas pruebas no citan su código
 
-18 requisitos implementados no nombran su código en ninguna prueba. Sus comprobaciones se han asignado leyendo lo que verifica cada caso; sin prueba automática: RF-18.
+17 requisitos implementados no nombran su código en ninguna prueba. Sus comprobaciones se han asignado leyendo lo que verifica cada caso; sin prueba automática: ninguno.
 
 | Requisito | Qué se comprueba | Casos de prueba | Manual |
 |---|---|---|---|
 | RF-15 | Hasta cuatro relacionados visibles, de la misma categoría o marca. No comprueba que sean de otras marcas | RF-10 · Productos relacionados bajo la ficha solo productos visibles, sin el propio, máximo 4, y de su misma categoría o marca · RF-10 · Productos relacionados bajo la ficha primero los de su misma categoría, y cada tarjeta tiene el mismo formato que el listado · RF-10 · Productos relacionados bajo la ficha A1·RN-02: producto oculto, inexistente o con id mal formado → 404 «No hemos encontrado este producto.» · RF-10 · Productos relacionados bajo la ficha un producto oculto no aparece como relacionado de otros | TR-10 (tienda-realista-manual.md) |
-| RF-18 | La ficha muestra el texto general de envío y devolución. Las condiciones por marca se prueban en el carrito, no en la ficha | Ninguno | TR-09 (tienda-realista-manual.md) |
 | RF-23 | Subtotal de cada marca y total general exactos | POST /api/carrito/lineas CA-01 · CA-A2-06 · A2·RN-04 · A2·RN-05: dos marcas → dos bloques, subtotales, un envío por marca y total exactos · DOM2 · calcularCarrito A2·RN-04 · A2·RN-06: subtotales e importes exactos con céntimos · DOM2 · calcularCarrito A2·RN-04: total = subtotales + envíos | — |
 | RF-51 | Un pago crea un solo pedido y repetirlo no lo duplica | RNF-58 · compra completa de dos marcas un pago → un pedido con dos subpedidos, totales cuadrados, stock descontado y estados de cierre · Idempotencia (E-05 · RN-01) repetir el pago con la misma clave devuelve el mismo pedido sin duplicar | — |
 | RF-52 | Un subpedido por cada marca de la compra | RNF-58 · compra completa de dos marcas un pago → un pedido con dos subpedidos, totales cuadrados, stock descontado y estados de cierre · DOM2 · división por marca un subpedido por marca, ordenados por nombre, con envío e importe exactos | — |
