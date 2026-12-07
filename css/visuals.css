@@ -150,8 +150,8 @@
 @media (min-width: 64rem) {
   .site-header { width: 17.5rem; }
   main, .site-footer { margin-left: 17.5rem; }
-  .header-inner { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto minmax(0, 1fr) auto auto; gap: .85rem .5rem; padding: 1.35rem 1rem 1rem; align-items: stretch; }
-  .brand, .side-card, #site-nav, #search-btn { grid-column: 1 / -1; }
+  .header-inner { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto minmax(0, 1fr) auto auto; gap: .85rem .5rem; padding: 1.35rem 1rem 1rem; align-items: stretch; }
+  .brand, .side-card, .demo-btn, #site-nav, #search-btn { grid-column: 1 / -1; }
 
   /* Marca */
   .brand { padding: 0 .25rem; gap: .7rem; align-items: center; }

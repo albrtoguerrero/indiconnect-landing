@@ -439,3 +439,9 @@ thead th { background: transparent; border-bottom-color: var(--text); font-size:
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --brand-a: #6cc4d4; --brand-b: #ff9e86; --brand-c: #e8b657; } }
 :root[data-theme="dark"] { --brand-a: #6cc4d4; --brand-b: #ff9e86; --brand-c: #e8b657; }
 .eyebrow { color: var(--brand-a); }
+
+/* Acceso a la demo, en la cabecera */
+.demo-btn { flex: none; display: block; padding: .5rem .9rem; border: 1px solid var(--text); background: var(--text); color: var(--bg); font-size: .75rem; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; text-align: center; white-space: nowrap; text-decoration: none; }
+.demo-btn:hover { background: var(--bg); color: var(--text); }
+@media (max-width: 30rem) { .demo-btn { padding: .35rem .45rem; letter-spacing: .04em; } }
+@media print { .demo-btn { display: none; } }

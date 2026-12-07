@@ -18,6 +18,7 @@ window.CONTENT_EN = {
 
   ui: {
     skipLink: "Skip to content",
+    demoButton: "View demo",
     navLabel: "Page sections",
     themeToDark: "Dark mode",
     themeToLight: "Light mode",
@@ -255,6 +256,11 @@ window.CONTENT_EN = {
         title: "Accepting terms in Phase 1 (RC-09)",
         status: "Aprobado",
         text: "In Phase 1 the purchase terms are shown without an acceptance checkbox; in Phase 2 the checkbox is added and the accepted version is recorded (RF-43, A3·AD-05). Decided on 12 November during the Milestone 3 cross-review."
+      },
+      {
+        title: "Return period",
+        status: "Aprobado",
+        text: "Each brand's policy applies: there is no common period. It replaces the 30 days of CR-33. Decided on 7 December (CR-46)."
       }
     ]
   },
@@ -472,8 +478,7 @@ window.CONTENT_EN = {
       {
         "id": "PEN-05",
         "text": "Confirm what was settled while coding the beta test fixes (CR-13, CR-14, CR-15, CR-18, CR-20 and CR-22): new messages, the fingerprint required to pay, closing already paid carts and the data erased on sign-out."
-      },
-      { id: "PEN-06", text: "The common 30-day return (CR-33) does not match the conditions of two brands, which give 14 and 15 days. The PO has to decide." }
+      }
     ],
     "evidence": "Check: 345 automated tests of the application passed on 7 December on the code that is in the main branch. The manual tests are still missing.",
     "demoLabel": "Try the screens in the demo (simulated, in Spanish)"
@@ -1816,6 +1821,13 @@ window.CONTENT_EN = {
         title: "The product page shows each brand's conditions",
         what: "The page shows the shipping cost, lead time and return policy of the product's brand. On main (PR 21) and in the demo.",
         why: "RF-12 and RF-18. Recorded in CR-45."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "Each brand sets its return period",
+        what: "The common 30-day return is discarded and each brand's policy applies. PEN-06 is closed.",
+        why: "Product Owner decision. Recorded in CR-46."
       }
     ]
   },

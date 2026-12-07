@@ -517,6 +517,18 @@
     "why": "Cumplir RF-12 y RF-18 y no anunciar un plazo de devolución que no es el de la marca.",
     "note": "La devolución común a 30 días de CR-33 sigue sin implementar y no coincide con las condiciones de dos marcas (PEN-06).",
     "status": "decidido por el Product Owner (Alberto Guerrero) el 7 de diciembre de 2026; programado, probado, fusionado en main (PR 21) y en la demo"
+   },
+   {
+    "id": "CR-46",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "El plazo de devolución lo fija cada marca",
+    "reqs": "Envíos y devoluciones (CR-33) · RF-18, RF-30",
+    "before": "CR-33 fijaba una devolución común a 30 días desde el envío, aunque dos marcas dan 14 y 15 días en sus condiciones.",
+    "after": "El plazo y las condiciones de devolución son los de la política de cada marca, los que muestran la ficha y el carrito. Ya no hay un plazo común.",
+    "why": "No anunciar un plazo distinto del de la marca que cumple el subpedido.",
+    "note": "Sustituye solo el plazo común de CR-33; su punto de entrega gratuito, la recogida a domicilio y el flujo de devolución siguen sin implementar. Las condiciones de las marcas son ficticias.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 7 de diciembre de 2026; la ficha y el carrito ya lo cumplen, sin cambios de código"
    }
   ],
   "requirements": [
@@ -2106,6 +2118,18 @@
     "why": "Meet RF-12 and RF-18 and stop announcing a return period that is not the brand's.",
     "note": "The common 30-day return of CR-33 is still not implemented and does not match the conditions of two brands (PEN-06).",
     "status": "decidido por el Product Owner (Alberto Guerrero) el 7 de diciembre de 2026; programado, probado, fusionado en main (PR 21) y en la demo"
+   },
+   {
+    "id": "CR-46",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Each brand sets its return period",
+    "reqs": "Shipping and returns (CR-33) · RF-18, RF-30",
+    "before": "CR-33 set a common return period of 30 days from dispatch, although two brands give 14 and 15 days in their conditions.",
+    "after": "The return period and conditions are those of each brand's policy, as shown on the product page and in the cart. There is no common period any more.",
+    "why": "Not to announce a period that differs from that of the brand fulfilling the sub-order.",
+    "note": "It replaces only the common period of CR-33; its free drop-off point, home pick-up and return flow are still not implemented. The brands' conditions are fictitious.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 7 de diciembre de 2026; la ficha y el carrito ya lo cumplen, sin cambios de código"
    }
   ],
   "requirements": [

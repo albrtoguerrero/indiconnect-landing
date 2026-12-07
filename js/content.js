@@ -23,6 +23,7 @@ window.CONTENT = {
 
   ui: {
     skipLink: "Saltar al contenido",
+    demoButton: "Ver demo",
     navLabel: "Secciones de la página",
     themeToDark: "Modo oscuro",
     themeToLight: "Modo claro",
@@ -246,6 +247,11 @@ window.CONTENT = {
         title: "Aceptación de condiciones en la Fase 1 (RC-09)",
         status: "Aprobado",
         text: "En la Fase 1 las condiciones de compra se muestran sin casilla de aceptación; en la Fase 2 se añade la casilla y se registra la versión aceptada (RF-43, A3·AD-05). Decidida el 12 de noviembre en la revisión cruzada del Hito 3."
+      },
+      {
+        title: "Plazo de devolución",
+        status: "Aprobado",
+        text: "Manda la política de cada marca: no hay un plazo común. Sustituye los 30 días de CR-33. Decidida el 7 de diciembre (CR-46)."
       }
     ]
   },
@@ -467,8 +473,7 @@ window.CONTENT = {
       {
         "id": "PEN-05",
         "text": "Confirmar lo fijado al programar las correcciones de la prueba beta (CR-13, CR-14, CR-15, CR-18, CR-20 y CR-22): textos nuevos, huella obligatoria al pagar, cierre de los carritos ya pagados y datos que se borran al cerrar sesión."
-      },
-      { id: "PEN-06", text: "La devolución común a 30 días (CR-33) no coincide con las condiciones de dos marcas, que dan 14 y 15 días. Debe decidirlo el PO." }
+      }
     ],
     "evidence": "Comprobación: 345 pruebas automáticas de la aplicación superadas el 7 de diciembre con el código que está en la rama principal. Faltan las pruebas manuales.",
     "demoLabel": "Probar las pantallas en la demo (simulada)"
@@ -1811,6 +1816,13 @@ window.CONTENT = {
         title: "La ficha muestra las condiciones de cada marca",
         what: "La ficha enseña el coste de envío, el plazo y la política de devolución de la marca del producto. En main (PR 21) y en la demo.",
         why: "RF-12 y RF-18. Consta en CR-45."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "El plazo de devolución lo fija cada marca",
+        what: "Se descarta la devolución común a 30 días y manda la política de cada marca. Se cierra PEN-06.",
+        why: "Decisión del Product Owner. Consta en CR-46."
       }
     ]
   },

@@ -80,6 +80,8 @@
 
   function renderChrome() {
     document.title = C.brand.name + " · " + C.brand.tagline;
+    var demo = document.getElementById("demo-link");
+    if (demo) { demo.textContent = C.ui.demoButton; }
     var lb = document.getElementById("lang-toggle");
     if (lb) {
       lb.textContent = C.ui.langToggle.label;
