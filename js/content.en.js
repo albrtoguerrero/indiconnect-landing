@@ -320,7 +320,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
         status: "En curso",
-        note: "As of 7 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 364 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45), the Phase 2 catalogue (CR-47), the brand logos (CR-48), the home header (CR-49) and the animations (CR-50). Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer."
+        note: "As of 7 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 364 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45), the Phase 2 catalogue (CR-47), the brand logos (CR-48), the home header (CR-49) and the animations (CR-50 and CR-51). Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer."
       },
       {
         name: "Sprint 5",
@@ -637,7 +637,7 @@ window.CONTENT_EN = {
     h4: {
       title: "Milestone 4 · Domain model and detailed design",
       intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit c9311c2). Documents are in Spanish.",
-      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45, CR-47, CR-48, CR-49 and CR-50. Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer.",
+      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47 to CR-51. Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer.",
       caption: "Milestone 4 deliverables",
       headers: ["Deliverable", "Content", "File"],
       fileLabel: "Download",
@@ -1867,6 +1867,13 @@ window.CONTENT_EN = {
         title: "The store gets subtle animations",
         what: "Brands and products fade in, photos zoom, the cart number bumps and sub-orders arrive one by one on confirmation. Merged into the main branch (PR 25) and shown in the demo.",
         why: "The Product Owner’s decision. Recorded in CR-50."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "The catalogue shows the second photo",
+        what: "Second photo on hover, shimmer while photos load and a header that fades in. Merged into the main branch (PR 26) and shown in the demo.",
+        why: "The Product Owner’s decision. Recorded in CR-51."
       }
     ]
   },

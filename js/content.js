@@ -311,7 +311,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 364 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del cambio de la ficha (CR-45), del catálogo de la Fase 2 (CR-47), de los logos (CR-48), de la portada (CR-49) y de las animaciones (CR-50). Quedan pendientes revisar esos cambios, las pruebas manuales y acordar el alcance con el docente."
+        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 364 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del cambio de la ficha (CR-45), del catálogo de la Fase 2 (CR-47), de los logos (CR-48), de la portada (CR-49) y de las animaciones (CR-50 y CR-51). Quedan pendientes revisar esos cambios, las pruebas manuales y acordar el alcance con el docente."
       },
       {
         name: "Sprint 5",
@@ -632,7 +632,7 @@ window.CONTENT = {
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
       intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit c9311c2).",
-      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45, CR-47, CR-48, CR-49 y CR-50. Faltan revisar esos cambios, las pruebas manuales y acordar el alcance con el docente.",
+      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45 y CR-47 a CR-51. Faltan revisar esos cambios, las pruebas manuales y acordar el alcance con el docente.",
       caption: "Entregables del Hito 4",
       headers: ["Entregable", "Contenido", "Fichero"],
       fileLabel: "Descargar",
@@ -1862,6 +1862,13 @@ window.CONTENT = {
         title: "La tienda gana animaciones discretas",
         what: "Aparición de marcas y productos, acercamiento de la foto, salto del número del carrito y subpedidos de uno en uno al confirmar. Integrado en la rama principal (PR 25) y visible en la demo.",
         why: "Decisión del Product Owner. Consta en CR-50."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "El catálogo enseña la segunda foto",
+        what: "Segunda foto al pasar el ratón, brillo mientras cargan las fotos y cabecera que aparece fundiéndose. Integrado en la rama principal (PR 26) y visible en la demo.",
+        why: "Decisión del Product Owner. Consta en CR-51."
       }
     ]
   },

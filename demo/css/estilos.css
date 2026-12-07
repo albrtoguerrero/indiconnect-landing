@@ -225,6 +225,14 @@ td.num, th.num { text-align: right; padding-right: 0; }
 }
 @keyframes salto { 40% { transform: translateY(-.35rem) scale(1.35); } }
 
+/* Brillo de carga donde va cada foto y cabecera que aparece al entrar. */
+@media (prefers-reduced-motion: no-preference) {
+  img.foto-cargando { background: linear-gradient(90deg, #eee 35%, #fafafa 50%, #eee 65%) 0 0 / 300% 100%; animation: brillo 1.3s linear infinite; }
+  .cabecera { animation: cabecera .6s ease-out; }
+}
+@keyframes brillo { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes cabecera { from { opacity: 0; } }
+
 /* Cuentas de prueba de la demostración pública */
 .cuentas-demo { margin-top: 2rem; font-size: .8125rem; color: #666666; overflow-wrap: anywhere; }
 .cuentas-demo summary { cursor: pointer; text-align: center; }

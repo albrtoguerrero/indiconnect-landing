@@ -52,7 +52,7 @@ IMITADOS = {
     # CR-37: favoritos (servidor-demo.js) y el control de sesión que comparte con las direcciones
     'src/cuentas/api/exigirCliente.js': '9b9ca6306e319d7786c4b69a769fe8b6b643441e',
     'src/favoritos/api/rutas.js': 'ea2faa0a62ac06a4e7d134f35e6418af2f9f494c',
-    'src/favoritos/datos/repositorioFavoritos.js': 'c5fc2f23e0c2863b07e1d6db07cab08c82f9c983',
+    'src/favoritos/datos/repositorioFavoritos.js': '2c60617d922b9a9189d51f970f0f0edd234853d0',
     'src/pedidos/dominio/servicioPedidos.js': '316170a7d1c2ff0689b6ca4705be45d9245f0302',
     'src/pedidos/dominio/divisor.js': '9a7728a617a17eb43f4e252a1714127242a446b8',
     'src/pedidos/dominio/numeracion.js': 'd6c799d9905d5fe4880f3642feb257e21b3efa35',
@@ -70,8 +70,8 @@ IMITADOS = {
     'src/operacion/dominio/registroHistorial.js': 'caede60d78d9d89d24ec29a462d1810a0ac66c4b',
     'src/operacion/api/rutas.js': '2e7b536e21daa3b7a0b357a763791d1426d465df',
     # Catálogo (A1): consultas, inicio, marca y relacionados que imita catalogo-demo.js
-    'src/catalogo/datos/repositorioCatalogo.js': '46e151ac55717aabbf7beb97cd211a0ce93b278f',
-    'src/catalogo/dominio/servicioCatalogo.js': 'b3ccc7d86adfeb4170ef53a8333bc8b5354fea09',
+    'src/catalogo/datos/repositorioCatalogo.js': '4eb766928d516236bc5cbc1c6dabc5a60345c466',
+    'src/catalogo/dominio/servicioCatalogo.js': '22597bc333b47cdc6f61eb0a5723a8ad215aea0e',
     'src/catalogo/dominio/servicioFicha.js': 'be0c65f7d6d717cc0e10bd8b3861f0f4ec2c172c',
 }
 # Cálculo de totales, validación del pago y reglas del catálogo: se copian tal cual. origen → (destino, sustituciones)
@@ -669,6 +669,8 @@ def datos_del_catalogo(app, api):
     fichas = {}
     for p in listado['productos']:
         hacer_relativa(p['imagen'])
+        if p.get('imagen_secundaria'):
+            p['imagen_secundaria'] = p['imagen_secundaria'].removeprefix('/')
         ficha = leer(f"{api}/{p['id']}")
         for imagen in ficha['imagenes']:
             hacer_relativa(imagen)

@@ -1606,6 +1606,30 @@
         "note": "No rule or API changes."
       },
       "edits": []
+    },
+    {
+      "id": "CR-51",
+      "date": "2026-12-07",
+      "who": "Alberto Guerrero",
+      "batch": "catalogo-movimiento-2026-12-07",
+      "es": {
+        "title": "Segunda foto del producto, brillo de carga y cabecera que aparece",
+        "reqs": "RF-01, RF-15",
+        "before": "La tarjeta de un producto mostraba solo su primera foto, las fotos aparecían sin aviso de carga y la cabecera se mostraba de golpe.",
+        "after": "Al pasar el ratón o llegar con el teclado, la tarjeta funde a la segunda foto si la hay (si no, conserva el acercamiento). Las fotos muestran un brillo mientras cargan y la cabecera aparece fundiéndose. El listado, los relacionados y los favoritos devuelven la ruta de la segunda foto (imagen_secundaria).",
+        "why": "Decisión del Product Owner tras revisar las animaciones de tiendas de moda conocidas; se toman las ideas, no su código ni sus imágenes.",
+        "note": "En pantallas táctiles no se descarga la segunda foto. Con el movimiento reducido no hay brillo ni fundidos.",
+        "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 26); pendiente de revisión y de pruebas manuales"
+      },
+      "en": {
+        "title": "Second product photo, loading shimmer and fading header",
+        "reqs": "RF-01, RF-15",
+        "before": "A product card showed only its first photo, photos appeared with no loading cue and the header showed at once.",
+        "after": "On hover or keyboard focus the card fades to the second photo when there is one (otherwise it keeps the zoom). Photos shimmer while loading and the header fades in. Listings, related products and favourites return the second photo path (imagen_secundaria).",
+        "why": "The Product Owner’s decision after looking at the animations of well-known fashion stores; only the ideas are taken, not their code or images.",
+        "note": "Touch screens do not download the second photo. With reduced motion there is no shimmer or fading."
+      },
+      "edits": []
     }
   ]
 }

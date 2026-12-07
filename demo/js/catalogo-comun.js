@@ -30,7 +30,8 @@ export function imagen({ ruta, texto_alternativo: alt }, clase = '', { diferida 
   const marcador = () => el('div', { class: `marcador-imagen ${clase}`, role: 'img', 'aria-label': `${TEXTOS_A1['E-06']}: ${alt}` },
     el('span', { class: 'marcador-titulo' }, TEXTOS_A1['E-06']), el('span', {}, alt));
   if (!ruta) return marcador();
-  const img = el('img', { src: ruta, alt, class: clase, loading: diferida ? 'lazy' : 'eager', width: '400', height: '600' });
+  const img = el('img', { src: ruta, alt, class: `${clase} foto-cargando`, loading: diferida ? 'lazy' : 'eager', width: '400', height: '600' });
+  img.addEventListener('load', () => img.classList.remove('foto-cargando'), { once: true });
   img.addEventListener('error', () => img.replaceWith(marcador()), { once: true });
   return img;
 }
@@ -45,10 +46,23 @@ const TONOS = {
 export const tonoDe = (color) => TONOS[String(color).toLowerCase()] ?? null;
 
 // U-07: tarjeta de producto idéntica para todas las marcas (RNF-47). Toda la tarjeta enlaza a la ficha.
+// La segunda foto solo se pide donde hay puntero: en pantallas táctiles no se vería.
+function fotoTarjeta(p) {
+  const foto = el('span', { class: 'foto-tarjeta' },
+    imagen(p.imagen ?? { ruta: null, texto_alternativo: p.nombre }, 'imagen-tarjeta'));
+  if (p.imagen && p.imagen_secundaria && window.matchMedia('(hover: hover)').matches) {
+    const otra = el('img', { src: p.imagen_secundaria, alt: '', class: 'imagen-tarjeta imagen-segunda', loading: 'lazy', width: '400', height: '600' });
+    otra.addEventListener('load', () => foto.classList.add('con-segunda'), { once: true });
+    otra.addEventListener('error', () => otra.remove(), { once: true });
+    foto.append(otra);
+  }
+  return foto;
+}
+
 export function tarjetaProducto(p) {
   return el('li', {},
     el('a', { class: 'tarjeta-producto', href: `producto.html?id=${p.id}` },
-      imagen(p.imagen ?? { ruta: null, texto_alternativo: p.nombre }, 'imagen-tarjeta'),
+      fotoTarjeta(p),
       el('span', { class: 'tarjeta-nombre' }, p.nombre),
       el('span', { class: 'tarjeta-marca' }, p.marca.nombre), // RF-02 · A1·RN-01
       el('span', { class: 'tarjeta-precio' }, `desde ${formatearPrecio(p.precio_desde)}`))); // A1·RN-06

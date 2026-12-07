@@ -86,7 +86,7 @@ export function catalogoPublico(estado = leer()) {
   const precioDesde = (p) => p.variantes.map((v) => Number(v.precio)).reduce((a, b) => Math.min(a, b)).toFixed(2);
   const productos = visibles.map((p) => ({
     id: p.id, nombre: p.nombre, marca: marcaPublica(p), categoria: categoriaDe(p.categoriaId),
-    precio_desde: precioDesde(p), imagen: p.imagen,
+    precio_desde: precioDesde(p), imagen: p.imagen, imagen_secundaria: p.imagenes[1]?.ruta ?? null,
   }));
   // RF-12 · RF-18: las mismas condiciones que usa el carrito de la demo.
   const condiciones = new Map(condicionesTodas(estado).map((c) => [c.marca_id, {

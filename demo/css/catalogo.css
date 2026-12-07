@@ -230,6 +230,16 @@
 }
 /* El recorte acompaña al aumento para que la foto no pise el texto. */
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .tarjeta-producto:hover img.imagen-tarjeta { transform: scale(1.04); clip-path: inset(1.9%); }
+  .tarjeta-producto:hover .foto-tarjeta:not(.con-segunda) img.imagen-tarjeta { transform: scale(1.04); clip-path: inset(1.9%); }
 }
 @keyframes aparecer { from { opacity: 0; transform: translateY(.75rem); } }
+
+/* Segunda foto al pasar el ratón o al enfocar la tarjeta. */
+.foto-tarjeta { display: block; position: relative; }
+.imagen-segunda { position: absolute; top: 0; left: 0; opacity: 0; }
+@media (hover: hover) {
+  .tarjeta-producto:hover .imagen-segunda, .tarjeta-producto:focus-visible .imagen-segunda { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .imagen-segunda { transition: opacity .35s ease; }
+}
