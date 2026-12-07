@@ -320,7 +320,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
         status: "En curso",
-        note: "As of 7 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 364 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45), the Phase 2 catalogue (CR-47), the brand logos (CR-48), the home header (CR-49) and the animations (CR-50 and CR-51). Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer."
+        note: "As of 7 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 364 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45), the Phase 2 catalogue (CR-47), the brand logos (CR-48), the home header (CR-49) and the animations (CR-50 and CR-51) and the carousel (CR-52). Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer."
       },
       {
         name: "Sprint 5",
@@ -637,7 +637,7 @@ window.CONTENT_EN = {
     h4: {
       title: "Milestone 4 · Domain model and detailed design",
       intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit c9311c2). Documents are in Spanish.",
-      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47 to CR-51. Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer.",
+      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47 to CR-52. Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer.",
       caption: "Milestone 4 deliverables",
       headers: ["Deliverable", "Content", "File"],
       fileLabel: "Download",
@@ -1874,6 +1874,13 @@ window.CONTENT_EN = {
         title: "The catalogue shows the second photo",
         what: "Second photo on hover, shimmer while photos load and a header that fades in. Merged into the main branch (PR 26) and shown in the demo.",
         why: "The Product Owner’s decision. Recorded in CR-51."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "The home page starts moving",
+        what: "A four-photo carousel in the header and a new arrivals strip below the brands. Merged into the main branch (PR 27) and shown in the demo.",
+        why: "The Product Owner’s decision. Recorded in CR-52."
       }
     ]
   },
@@ -1882,7 +1889,7 @@ window.CONTENT_EN = {
     title: "Use of AI",
     intro: "The project is developed with the support of AI tools. Their use is justified, reviewed by the team and never replaces the team's responsibility for engineering decisions.",
     principles: [
-      { title: "What for", text: "Support in structuring and drafting documents, in compiling requirement lists, in the diagrams and views of each block and in the code of the application, the demo and this landing page. The logos of the group’s four brands (CR-48) and the home page photo (CR-49) were also made with AI." },
+      { title: "What for", text: "Support in structuring and drafting documents, in compiling requirement lists, in the diagrams and views of each block and in the code of the application, the demo and this landing page. The logos of the group’s four brands (CR-48) and the home page photos (CR-49 and CR-52) were also made with AI." },
       { title: "Critical review", text: "No result is adopted without review: the team checks, corrects or discards what the AI proposes and is responsible for what it delivers." },
       { title: "Data", text: "Prompts contain no personal data, credentials or sensitive information." },
       { title: "Where it is documented", text: "The prompts used, with their context and review, are recorded in the prompt log, filterable by deliverable. Those of Milestone 2 are also in the Milestone 2 task in Asana." }

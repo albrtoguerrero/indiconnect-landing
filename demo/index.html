@@ -34,7 +34,13 @@
         <p>Explora una curaduría de moda global.</p>
         <a class="boton secundario" href="catalogo.html">Ver todo el catálogo</a>
       </div>
-      <img class="portada-imagen" src="img/portada.jpg" width="1070" height="483" alt="Perchero negro con jerséis, camisa y gabardina en tonos neutros, junto a unos botines.">
+      <div id="carrusel" class="portada-carrusel" role="group" aria-roledescription="carrusel" aria-label="Fotografías de portada">
+        <img class="portada-imagen foto-perchero activa" src="img/portada.jpg" width="1070" height="483" alt="Perchero negro con jerséis, camisa y gabardina en tonos neutros, junto a unos botines.">
+        <img class="portada-imagen foto-telas" src="img/portada-2.jpg" width="1200" height="896" alt="Telas de lino y algodón dobladas sobre un bloque de piedra clara." aria-hidden="true">
+        <img class="portada-imagen foto-accesorios" src="img/portada-3.jpg" width="1200" height="896" alt="Mocasines oscuros, bolso de piel marrón y gabardina doblada sobre un banco de madera." aria-hidden="true">
+        <img class="portada-imagen foto-sastreria" src="img/portada-4.jpg" width="1200" height="896" alt="Americana beige y camisa blanca colgadas de un perchero negro, junto a un jarrón con ramas." aria-hidden="true">
+        <div id="carrusel-puntos" class="carrusel-puntos"></div>
+      </div>
     </section>
     <div class="contenedor inicio">
     <div id="aviso" role="alert"></div>
@@ -42,6 +48,10 @@
     <section id="seccion-marcas" aria-labelledby="titulo-marcas" hidden>
       <h2 id="titulo-marcas">Marcas del grupo</h2>
       <ul id="marcas" class="marcas-inicio"></ul>
+    </section>
+    <section id="seccion-cinta" class="cinta" aria-labelledby="titulo-cinta" hidden>
+      <h2 id="titulo-cinta">Novedades</h2>
+      <div class="cinta-ventana"><ul id="cinta" class="cinta-pista"></ul></div>
     </section>
     <section id="seccion-destacados" aria-labelledby="titulo-destacados" hidden>
       <h2 id="titulo-destacados">Destacados</h2>

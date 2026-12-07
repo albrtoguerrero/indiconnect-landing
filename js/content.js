@@ -311,7 +311,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 364 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del cambio de la ficha (CR-45), del catálogo de la Fase 2 (CR-47), de los logos (CR-48), de la portada (CR-49) y de las animaciones (CR-50 y CR-51). Quedan pendientes revisar esos cambios, las pruebas manuales y acordar el alcance con el docente."
+        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 364 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del cambio de la ficha (CR-45), del catálogo de la Fase 2 (CR-47), de los logos (CR-48), de la portada (CR-49) y de las animaciones (CR-50 y CR-51) y del carrusel (CR-52). Quedan pendientes revisar esos cambios, las pruebas manuales y acordar el alcance con el docente."
       },
       {
         name: "Sprint 5",
@@ -632,7 +632,7 @@ window.CONTENT = {
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
       intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit c9311c2).",
-      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45 y CR-47 a CR-51. Faltan revisar esos cambios, las pruebas manuales y acordar el alcance con el docente.",
+      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45 y CR-47 a CR-52. Faltan revisar esos cambios, las pruebas manuales y acordar el alcance con el docente.",
       caption: "Entregables del Hito 4",
       headers: ["Entregable", "Contenido", "Fichero"],
       fileLabel: "Descargar",
@@ -1869,6 +1869,13 @@ window.CONTENT = {
         title: "El catálogo enseña la segunda foto",
         what: "Segunda foto al pasar el ratón, brillo mientras cargan las fotos y cabecera que aparece fundiéndose. Integrado en la rama principal (PR 26) y visible en la demo.",
         why: "Decisión del Product Owner. Consta en CR-51."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "La portada gana movimiento",
+        what: "Carrusel de cuatro fotografías en la cabecera y cinta de novedades bajo las marcas. Integrado en la rama principal (PR 27) y visible en la demo.",
+        why: "Decisión del Product Owner. Consta en CR-52."
       }
     ]
   },
@@ -1877,7 +1884,7 @@ window.CONTENT = {
     title: "Uso de IA",
     intro: "El proyecto se desarrolla con apoyo de herramientas de IA. Su uso está justificado, es revisado por el equipo y nunca sustituye la responsabilidad del equipo sobre las decisiones de ingeniería.",
     principles: [
-      { title: "Para qué", text: "Apoyo en la estructuración y redacción de borradores de documentos, en la elaboración de listas de requisitos, en los diagramas y vistas de cada bloque y en el código de la aplicación, la demo y esta landing. Los logos de las cuatro marcas del grupo (CR-48) y la fotografía de la portada (CR-49) también se han creado con IA." },
+      { title: "Para qué", text: "Apoyo en la estructuración y redacción de borradores de documentos, en la elaboración de listas de requisitos, en los diagramas y vistas de cada bloque y en el código de la aplicación, la demo y esta landing. Los logos de las cuatro marcas del grupo (CR-48) y las fotografías de la portada (CR-49 y CR-52) también se han creado con IA." },
       { title: "Revisión crítica", text: "Ningún resultado se adopta sin revisión: el equipo comprueba, corrige o descarta lo que propone la IA y es responsable de lo que entrega." },
       { title: "Datos", text: "Los prompts no contienen datos personales, credenciales ni información sensible." },
       { title: "Dónde se documenta", text: "Los prompts utilizados, con su contexto y su revisión, se registran en la bitácora de prompts, filtrable por entregable. Los del Hito 2 están además en la tarea del Hito 2 en Asana." }

@@ -304,7 +304,7 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
         ("href: '/catalogo'", "href: 'catalogo.html'", 1),
     ],
     'catalogo-comun.js': [
-        ('href: `/producto/${p.id}`', 'href: `producto.html?id=${p.id}`', 1),
+        ('href: `/producto/${p.id}`', 'href: `producto.html?id=${p.id}`', 2),
         ("import { el } from './ui.js';\n",
          "import { el } from './ui.js';\n"
          "import { sesionVigente } from './servidor-demo.js';\n"

@@ -68,6 +68,14 @@ export function tarjetaProducto(p) {
       el('span', { class: 'tarjeta-precio' }, `desde ${formatearPrecio(p.precio_desde)}`))); // A1·RN-06
 }
 
+// Foto de la cinta de la portada. La copia que cierra el bucle no se lee ni recibe el foco.
+export function fotoCinta(p, copia = false) {
+  const enlace = el('a', { href: `producto.html?id=${p.id}` },
+    imagen({ ruta: p.imagen.ruta, texto_alternativo: copia ? '' : `${p.nombre}, ${p.marca.nombre}` }, 'cinta-foto', { diferida: false }));
+  if (copia) enlace.tabIndex = -1;
+  return el('li', copia ? { class: 'cinta-copia', 'aria-hidden': 'true' } : {}, enlace);
+}
+
 // U-08 · RF-13 · A1·RN-05: la primera página sustituye la rejilla y «Cargar más» añade las siguientes.
 export function crearPaginacion({ rejilla, zona, texto, boton, rutaDe, alCargar, alFallar }) {
   let pagina = 1;

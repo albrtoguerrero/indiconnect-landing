@@ -1,6 +1,6 @@
 // W-A1-1 · Página de inicio con marcas y destacados (RF-16). Estado I-01, error E-07.
 import { el } from './ui.js';
-import { TEXTOS_A1, pedir, imagen, tarjetaProducto, prepararCabecera } from './catalogo-comun.js';
+import { TEXTOS_A1, pedir, imagen, tarjetaProducto, fotoCinta, prepararCabecera } from './catalogo-comun.js';
 
 prepararCabecera();
 
@@ -16,6 +16,47 @@ function tarjetaMarca(m) {
   if (m.color) enlace.style.borderTopColor = m.color; // por CSSOM: la política de contenido no admite estilos en línea
   return el('li', {}, enlace);
 }
+
+// Los productos más recientes, en una cinta que avanza sola. Si falla, la portada sigue sin ella.
+async function cargarCinta() {
+  const r = await pedir('/api/productos');
+  const fotos = (r.datos?.productos ?? []).filter((p) => p.imagen);
+  if (!r.ok || fotos.length < 6) return;
+  $('cinta').replaceChildren(...fotos.map((p) => fotoCinta(p)), ...fotos.map((p) => fotoCinta(p, true)));
+  $('seccion-cinta').hidden = false;
+}
+
+// Carrusel de la portada: cambia solo cada 5 s, espera mientras se mira y se queda en la foto que se elija.
+function prepararCarrusel() {
+  const carrusel = $('carrusel');
+  const fotos = [...carrusel.querySelectorAll('.portada-imagen')];
+  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let actual = 0;
+  let reloj;
+
+  const puntos = fotos.map((_, i) => {
+    const b = el('button', { type: 'button', 'aria-label': `Foto ${i + 1} de ${fotos.length}` });
+    b.addEventListener('click', () => { clearInterval(reloj); ver(i); });
+    return b;
+  });
+  $('carrusel-puntos').replaceChildren(...puntos);
+
+  function ver(n) {
+    actual = n;
+    fotos.forEach((f, i) => {
+      f.classList.toggle('activa', i === n);
+      f.setAttribute('aria-hidden', String(i !== n));
+    });
+    puntos.forEach((b, i) => b.setAttribute('aria-current', String(i === n)));
+  }
+  ver(0);
+
+  reloj = setInterval(() => {
+    if (quieto.matches || carrusel.matches(':hover') || carrusel.querySelector(':focus-visible')) return;
+    ver((actual + 1) % fotos.length);
+  }, 5000);
+}
+prepararCarrusel();
 
 async function cargar() {
   $('aviso').replaceChildren();
@@ -36,3 +77,4 @@ async function cargar() {
 }
 
 cargar();
+cargarCinta();

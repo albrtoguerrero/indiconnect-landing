@@ -192,12 +192,25 @@
 .portada-texto { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--e5); width: 55%; padding: 0 var(--e6); text-align: center; }
 .portada-texto h1 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
 .portada-texto p { margin: 0; }
-.portada-imagen { position: absolute; top: 0; right: 0; width: auto; height: 100%; max-width: 68%; object-fit: cover; object-position: right bottom;
+.portada-carrusel { position: absolute; top: 0; right: 0; width: min(68%, 62rem); height: 100%; }
+.portada-imagen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 14%); mask-image: linear-gradient(to right, transparent, #000 14%); }
+.portada-imagen.activa { opacity: 1; }
+.foto-perchero { object-position: right bottom; }
+.foto-telas { object-position: 50% 70%; }
+.foto-accesorios { object-position: 50% 68%; }
+.foto-sastreria { left: auto; width: 84%; object-position: 50% 45%; }
+.carrusel-puntos { position: absolute; right: var(--e4); bottom: var(--e3); display: flex; padding: 0 var(--e2); background: rgb(255 255 255 / .8); }
+.carrusel-puntos button { width: 1.75rem; height: 2rem; padding: 0; background: none; border: 0; cursor: pointer; }
+.carrusel-puntos button::before { content: ""; display: block; width: .5rem; height: .5rem; margin: 0 auto; border: 1px solid var(--texto); border-radius: 50%; }
+.carrusel-puntos button[aria-current="true"]::before { background: var(--texto); }
+@media (prefers-reduced-motion: no-preference) { .portada-imagen { transition: opacity .9s ease; } }
 @media (max-width: 1100px) {
   .portada { flex-direction: column; height: auto; }
   .portada-texto { width: 100%; padding: var(--e7) var(--e5) var(--e5); }
-  .portada-imagen { position: static; width: 100%; max-width: none; height: auto; -webkit-mask-image: none; mask-image: none; }
+  .portada-carrusel { position: relative; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+  .portada-imagen { -webkit-mask-image: none; mask-image: none; }
+  .foto-sastreria { left: 0; width: 100%; }
 }
 .inicio h2 { margin: var(--e7) 0 var(--e5); padding-top: var(--e4); border-top: 1px solid var(--texto); }
 .marcas-inicio { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--e5); list-style: none; margin: 0; padding: 0; }
@@ -243,3 +256,21 @@
 @media (prefers-reduced-motion: no-preference) {
   .imagen-segunda { transition: opacity .35s ease; }
 }
+
+/* Cinta de novedades: avanza sola y se detiene al pasar el ratón o al enfocar. */
+.cinta-ventana { overflow-x: auto; }
+.cinta-pista { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; }
+.cinta-pista > li { padding-right: var(--e3); }
+.cinta-pista a { display: block; }
+.cinta-foto { display: block; width: auto; height: clamp(14rem, 36vw, 24rem); aspect-ratio: 2 / 3; object-fit: cover; background: var(--fondo-activo); }
+.cinta-copia { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cinta-ventana { overflow: hidden; }
+  .cinta-copia { display: block; }
+  .cinta-pista { animation: cinta 70s linear infinite; }
+  .cinta-ventana:hover .cinta-pista { animation-play-state: paused; }
+  /* Con el teclado se detiene y se puede desplazar hasta la foto enfocada. */
+  .cinta-ventana:focus-within { overflow-x: auto; }
+  .cinta-ventana:focus-within .cinta-pista { animation: none; }
+}
+@keyframes cinta { to { transform: translateX(-50%); } }

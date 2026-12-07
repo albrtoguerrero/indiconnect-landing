@@ -1630,6 +1630,30 @@
         "note": "Touch screens do not download the second photo. With reduced motion there is no shimmer or fading."
       },
       "edits": []
+    },
+    {
+      "id": "CR-52",
+      "date": "2026-12-07",
+      "who": "Alberto Guerrero",
+      "batch": "portada-carrusel-2026-12-07",
+      "es": {
+        "title": "Carrusel en la cabecera y cinta de novedades",
+        "reqs": "RF-16",
+        "before": "La cabecera de la portada mostraba una sola fotografía y debajo de las marcas venían directamente los destacados.",
+        "after": "La cabecera pasa sola por cuatro fotografías cada 5 s, con puntos para elegir una (y entonces se queda en ella). Debajo de las marcas, una cinta «Novedades» desplaza las fotos de los 12 productos más recientes, cada una enlazada a su ficha. Las dos esperan con el ratón o el teclado encima y no se mueven si el sistema pide reducir el movimiento.",
+        "why": "Decisión del Product Owner para que la portada sea más dinámica y visual. A petición suya no hay botón de pausa.",
+        "note": "Las tres fotografías nuevas se han creado con IA. En pantallas táctiles la cinta no tiene forma de detenerse: queda por revisar frente a las pautas de accesibilidad sobre contenido en movimiento.",
+        "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 27); pendiente de revisión y de pruebas manuales"
+      },
+      "en": {
+        "title": "Header carousel and new arrivals strip",
+        "reqs": "RF-16",
+        "before": "The home header showed a single photo and the featured products came straight after the brands.",
+        "after": "The header cycles through four photos every 5 s, with dots to pick one (it then stays there). Below the brands, a «Novedades» strip scrolls the photos of the 12 newest products, each linked to its page. Both wait while the pointer or keyboard is on them and stay still if the system asks for reduced motion.",
+        "why": "The Product Owner’s decision to make the home page livelier. At their request there is no pause button.",
+        "note": "The three new photos were made with AI. On touch screens the strip cannot be stopped: still to be reviewed against accessibility guidance on moving content."
+      },
+      "edits": []
     }
   ]
 }
