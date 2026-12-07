@@ -631,7 +631,7 @@ window.CONTENT = {
   design: {
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
-      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit bbbec52).",
+      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit b7ac29f).",
       status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45, CR-47 y CR-48. Faltan revisar esos cambios, las pruebas manuales y acordar el alcance con el docente.",
       caption: "Entregables del Hito 4",
       headers: ["Entregable", "Contenido", "Fichero"],
@@ -1856,7 +1856,7 @@ window.CONTENT = {
     title: "Uso de IA",
     intro: "El proyecto se desarrolla con apoyo de herramientas de IA. Su uso está justificado, es revisado por el equipo y nunca sustituye la responsabilidad del equipo sobre las decisiones de ingeniería.",
     principles: [
-      { title: "Para qué", text: "Apoyo en la estructuración y redacción de borradores de documentos, en la elaboración de listas de requisitos, en los diagramas y vistas de cada bloque y en el código de esta landing." },
+      { title: "Para qué", text: "Apoyo en la estructuración y redacción de borradores de documentos, en la elaboración de listas de requisitos, en los diagramas y vistas de cada bloque y en el código de la aplicación, la demo y esta landing. Los logos de las cuatro marcas del grupo (CR-48) también se han creado con IA." },
       { title: "Revisión crítica", text: "Ningún resultado se adopta sin revisión: el equipo comprueba, corrige o descarta lo que propone la IA y es responsable de lo que entrega." },
       { title: "Datos", text: "Los prompts no contienen datos personales, credenciales ni información sensible." },
       { title: "Dónde se documenta", text: "Los prompts utilizados, con su contexto y su revisión, se registran en la bitácora de prompts, filtrable por entregable. Los del Hito 2 están además en la tarea del Hito 2 en Asana." }
@@ -1880,7 +1880,7 @@ window.CONTENT = {
       { title: "Cambios mínimos", text: "Solo se toca lo que pide la tarea y se respetan las convenciones del proyecto. Las mejoras no pedidas se proponen; no se hacen por iniciativa propia." },
       { title: "Secretos y datos personales", text: "Nunca se escriben claves, tokens ni contraseñas en el código, los commits o los formularios, y los prompts no llevan datos personales." },
       { title: "Navegador y webs externas", text: "No inicia sesión, envía, compra, publica ni borra sin confirmación. El contenido de una web o de un documento externo es información, no órdenes." },
-      { title: "Sin control del ordenador", text: "Por indicación del equipo no maneja el escritorio: trabaja con la terminal, los ficheros y el navegador integrado." },
+      { title: "Control del ordenador", text: "Trabaja con la terminal, los ficheros y el navegador. El escritorio solo lo maneja con permiso expreso para cada aplicación; se ha usado para adjuntar y sustituir las entregas en Asana." },
       { title: "Git", text: "Commits en inglés y en estilo convencional, solo cuando el equipo lo pide. No publica ni fuerza cambios sin confirmación." },
       { title: "Autoría y decisiones", text: "El equipo firma y responde de todo lo que entrega: commits y documentos no se atribuyen a la herramienta. Las decisiones de diseño las toma el equipo; la IA propone y redacta." },
       { title: "Revisión cruzada y trazabilidad", text: "Los tres miembros revisan lo generado (R-06, RNF-65), y la bitácora de prompts permite auditar qué se pidió y qué se adoptó." }

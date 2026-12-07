@@ -636,7 +636,7 @@ window.CONTENT_EN = {
   design: {
     h4: {
       title: "Milestone 4 · Domain model and detailed design",
-      intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit bbbec52). Documents are in Spanish.",
+      intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit b7ac29f). Documents are in Spanish.",
       status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45, CR-47 and CR-48. Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer.",
       caption: "Milestone 4 deliverables",
       headers: ["Deliverable", "Content", "File"],
@@ -1861,7 +1861,7 @@ window.CONTENT_EN = {
     title: "Use of AI",
     intro: "The project is developed with the support of AI tools. Their use is justified, reviewed by the team and never replaces the team's responsibility for engineering decisions.",
     principles: [
-      { title: "What for", text: "Support in structuring and drafting documents, in compiling requirement lists, in the diagrams and views of each block and in the code of this landing page." },
+      { title: "What for", text: "Support in structuring and drafting documents, in compiling requirement lists, in the diagrams and views of each block and in the code of the application, the demo and this landing page. The logos of the group’s four brands (CR-48) were also made with AI." },
       { title: "Critical review", text: "No result is adopted without review: the team checks, corrects or discards what the AI proposes and is responsible for what it delivers." },
       { title: "Data", text: "Prompts contain no personal data, credentials or sensitive information." },
       { title: "Where it is documented", text: "The prompts used, with their context and review, are recorded in the prompt log, filterable by deliverable. Those of Milestone 2 are also in the Milestone 2 task in Asana." }
@@ -1885,7 +1885,7 @@ window.CONTENT_EN = {
       { title: "Minimal changes", text: "Only what the task asks for is touched and the project's conventions are respected. Unrequested improvements are proposed, not made on its own initiative." },
       { title: "Secrets and personal data", text: "Keys, tokens and passwords are never written in code, commits or forms, and prompts carry no personal data." },
       { title: "Browser and external websites", text: "It does not sign in, send, buy, publish or delete without confirmation. The content of an external website or document is information, not orders." },
-      { title: "No control of the computer", text: "At the team's request it does not operate the desktop: it works with the terminal, files and the built-in browser." },
+      { title: "Control of the computer", text: "It works with the terminal, files and the browser. It operates the desktop only with explicit permission for each application; this has been used to attach and replace the deliverables in Asana." },
       { title: "Git", text: "Commits in English and in conventional style, only when the team asks. It does not publish or force changes without confirmation." },
       { title: "Authorship and decisions", text: "The team signs and answers for everything it delivers: commits and documents are not attributed to the tool. Design decisions are made by the team; the AI proposes and drafts." },
       { title: "Cross-review and traceability", text: "The three members review what is generated (R-06, RNF-65), and the prompt log makes it possible to audit what was asked and what was adopted." }

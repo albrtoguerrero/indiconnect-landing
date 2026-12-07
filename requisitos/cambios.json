@@ -1546,7 +1546,7 @@
         "before": "En la portada cada marca aparecía con la foto de uno de sus productos y su nombre escrito; la página de la marca mostraba solo el nombre.",
         "after": "PushAndBear, Reska, Sara y Tradivarus tienen logo propio, que sustituye a la foto y al nombre en la portada y encabeza la página de cada marca. Los nombres, lemas y colores no cambian. Una marca sin logo, como las que dé de alta el operador, sigue mostrando una foto y su nombre.",
         "why": "Decisión del Product Owner sobre la imagen de las marcas del grupo.",
-        "note": "El logo es un dato de la identidad de la marca. No hace falta migración, pero una base de datos ya cargada necesita recargar la semilla para mostrarlo. El panel del operador no permite todavía subir logos.",
+        "note": "El logo es un dato de la identidad de la marca. No hace falta migración, pero una base de datos ya cargada necesita recargar la semilla para mostrarlo. El panel del operador no permite todavía subir logos. Los logos se han creado con IA.",
         "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 23); pendiente de revisión y de pruebas manuales"
       },
       "en": {
@@ -1555,7 +1555,7 @@
         "before": "On the home page each brand appeared with a photo of one of its products and its written name; the brand page showed the name only.",
         "after": "PushAndBear, Reska, Sara and Tradivarus have their own logo, which replaces the photo and name on the home page and heads each brand page. Names, slogans and colours are unchanged. A brand without a logo, such as one added by the operator, still shows a photo and its name.",
         "why": "The Product Owner’s decision on how the group’s brands look.",
-        "note": "The logo is part of the brand identity data. No migration is needed, but a database already loaded needs the seed reloaded to show it. The operator panel cannot upload logos yet."
+        "note": "The logo is part of the brand identity data. No migration is needed, but a database already loaded needs the seed reloaded to show it. The operator panel cannot upload logos yet. The logos were made with AI."
       },
       "edits": []
     }
