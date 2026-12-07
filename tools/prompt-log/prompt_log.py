@@ -30,7 +30,9 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
+from contextlib import contextmanager
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,6 +42,7 @@ TOPICS_FILE = os.path.join(ROOT, "bitacora", "topics.json")
 HOME = os.path.expanduser("~")
 CONFIG_FILE = os.path.join(HOME, ".indiconnect-log.json")
 STATE_FILE = os.path.join(HOME, ".indiconnect-log-topic.json")
+LOCK_FILE = os.path.join(HOME, ".indiconnect-log.lock")
 PROJECTS = os.path.join(HOME, ".claude", "projects")
 
 PREVIEW = 700      # caracteres guardados de un prompt
@@ -179,18 +182,58 @@ def full_file(cfg):
     return os.path.join(HOME, ".indiconnect-log-%s.json" % cfg["author"])
 
 
+@contextmanager
+def locked():
+    """Un solo proceso a la vez: los hooks se lanzan en paralelo y reescriben el mismo almacén."""
+    limit = time.monotonic() + 8
+    while True:
+        try:
+            fd = os.open(LOCK_FILE, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except (FileExistsError, PermissionError):
+            try:
+                if time.time() - os.path.getmtime(LOCK_FILE) > 30:   # bloqueo abandonado
+                    os.remove(LOCK_FILE)
+                    continue
+            except OSError:
+                pass
+            if time.monotonic() > limit:
+                raise TimeoutError("el registro está ocupado; no se ha guardado esta entrada")
+            time.sleep(0.05)
+    try:
+        yield
+    finally:
+        os.close(fd)
+        os.remove(LOCK_FILE)
+
+
+def write_json(path, value, **kw):
+    """Escritura atómica: el fichero queda entero o como estaba."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(value, fh, ensure_ascii=False, **kw)
+        fh.write("\n")
+    os.replace(tmp, path)
+
+
+def read_stdin():
+    # El hook envía UTF-8; la consola de Windows lo leería como cp1252 y rompería los acentos.
+    return json.loads(sys.stdin.buffer.read().decode("utf-8-sig"))
+
+
 def load(cfg):
+    # Un almacén ilegible NO se sustituye por uno vacío: el error sube y no se escribe nada.
     try:
         with open(full_file(cfg), encoding="utf-8") as f:
             data = json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
+    except FileNotFoundError:
         data = {}
         try:  # primera vez: parte de lo ya publicado
             with open(author_file(cfg), encoding="utf-8") as f:
                 data = json.load(f)
             for e in data.get("entries", []):
                 e["public"] = True
-        except (FileNotFoundError, json.JSONDecodeError):
+        except FileNotFoundError:
             data = {}
     data.setdefault("entries", [])
     data.setdefault("actions", [])
@@ -219,9 +262,7 @@ def save(cfg, data):
     acts = sorted(({k: v for k, v in a.items() if k != "p"} for a in data["actions"]), key=lambda a: a["ts"])
     data["entries"], data["actions"] = items, acts
     data["generated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    with open(full_file(cfg), "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
-        fh.write("\n")
+    write_json(full_file(cfg), data, separators=(",", ":"))
 
     # Lo público: solo los prompts marcados. Las instrucciones de un prompt no publicado
     # (p. ej. un "sí, hazlo") se atribuyen a la última tarea publicada anterior.
@@ -242,10 +283,8 @@ def save(cfg, data):
         for k in ("f", "public"):
             e.pop(k, None)
     os.makedirs(DATA_DIR, exist_ok=True)
-    with open(author_file(cfg), "w", encoding="utf-8", newline="\n") as fh:
-        json.dump({"author": cfg["author"], "name": cfg["name"], "generated": data["generated"],
-                   "entries": pub, "actions": out_acts}, fh, ensure_ascii=False, separators=(",", ":"))
-        fh.write("\n")
+    write_json(author_file(cfg), {"author": cfg["author"], "name": cfg["name"], "generated": data["generated"],
+                                  "entries": pub, "actions": out_acts}, separators=(",", ":"))
     write_index()
 
 
@@ -261,9 +300,7 @@ def write_index():
                             "prompts": len(d["entries"]), "actions": len(d["actions"])})
         except (json.JSONDecodeError, KeyError):
             continue
-    with open(os.path.join(DATA_DIR, "index.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"authors": authors}, f, ensure_ascii=False, indent=1)
-        f.write("\n")
+    write_json(os.path.join(DATA_DIR, "index.json"), {"authors": authors}, indent=1)
 
 
 def now():
@@ -332,24 +369,26 @@ def add(data, item, key):
 
 # ---------- modos ----------
 def run_hook(cfg):
-    p = json.load(sys.stdin)
+    p = read_stdin()
     text, session = p.get("prompt", ""), p.get("session_id", "")
     if not text.strip() or text.startswith(SKIP_PREFIXES) or not is_project(cfg, p.get("cwd", ""), session):
         return
-    data = load(cfg)
-    if add(data, make_entry(cfg, text, now(), session, p.get("permission_mode"), "hook", active_topics()), "entries"):
-        save(cfg, data)
+    with locked():
+        data = load(cfg)
+        if add(data, make_entry(cfg, text, now(), session, p.get("permission_mode"), "hook", active_topics()), "entries"):
+            save(cfg, data)
 
 
 def run_action(cfg):
-    p = json.load(sys.stdin)
+    p = read_stdin()
     if p.get("agent_id") or not is_project(cfg, p.get("cwd", ""), p.get("session_id", "")):
         return
-    data = load(cfg)
     if cfg["auto"] and PRIVATE_ACTION.search(json.dumps(p.get("tool_input"), ensure_ascii=False)):
         return
-    if add(data, make_action(p.get("tool_use_id"), p.get("tool_name", ""), p.get("tool_input"), now(), p.get("session_id", "")), "actions"):
-        save(cfg, data)
+    with locked():
+        data = load(cfg)
+        if add(data, make_action(p.get("tool_use_id"), p.get("tool_name", ""), p.get("tool_input"), now(), p.get("session_id", "")), "actions"):
+            save(cfg, data)
 
 
 def run_import(cfg):
@@ -459,9 +498,14 @@ if __name__ == "__main__":
             run_topic(rest)
         else:
             cfg = config()
-            {"import": lambda: run_import(cfg), "action": lambda: run_action(cfg), "tag": lambda: run_tag(cfg, rest),
-             "publish": lambda: run_visibility(cfg, rest, True), "hide": lambda: run_visibility(cfg, rest, False),
-             "list": lambda: run_list(cfg, rest), "status": lambda: run_status(cfg)}.get(mode, lambda: run_hook(cfg))()
+            writers = {"import": lambda: run_import(cfg), "tag": lambda: run_tag(cfg, rest),
+                       "publish": lambda: run_visibility(cfg, rest, True), "hide": lambda: run_visibility(cfg, rest, False)}
+            if mode in writers:
+                with locked():
+                    writers[mode]()
+            else:
+                {"action": lambda: run_action(cfg), "list": lambda: run_list(cfg, rest),
+                 "status": lambda: run_status(cfg)}.get(mode, lambda: run_hook(cfg))()
     except SystemExit:
         raise
     except Exception as exc:  # un fallo del registro nunca debe bloquear el trabajo

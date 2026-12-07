@@ -4,22 +4,22 @@
    "id": "alberto",
    "name": "Alberto Guerrero",
    "file": "alberto.json",
-   "prompts": 83,
-   "actions": 3226
+   "prompts": 97,
+   "actions": 4113
   },
   {
    "id": "lucia",
    "name": "Lucía Guerra",
    "file": "lucia.json",
-   "prompts": 30,
-   "actions": 221
+   "prompts": 82,
+   "actions": 411
   },
   {
    "id": "mikel",
    "name": "Mikel Moriel",
    "file": "mikel.json",
-   "prompts": 73,
-   "actions": 202
+   "prompts": 187,
+   "actions": 1117
   }
  ]
 }
