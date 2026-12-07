@@ -116,14 +116,14 @@
 /* ===== Color: uno por marca, solo en detalles ===== */
 :root { --brand-a: #C2410C; --brand-b: #1E3A8A; --brand-c: #7C4A2D; }
 @media (prefers-color-scheme: dark) { :root { --brand-a: #fb923c; --brand-b: #93a8f4; --brand-c: #c9977a; } }
-.eyebrow, .kind, .rm-ms, .ticks li::before, .door-go, .door-tag, .stat strong { color: var(--brand-a); }
-#top-nav a:hover, #top-nav a[aria-current="true"] { border-bottom-color: var(--brand-a); }
-.part-num, .num, .ico, .avatar { border-color: var(--brand-a); color: var(--brand-a); }
-.svg-ico { stroke: var(--brand-a); }
-.card, .steps li, .need, .stat, .member, .door, .panel { border-top: 3px solid var(--brand-a); }
-.card:nth-child(3n+2), .steps li:nth-child(3n+2), .need:nth-child(3n+2), .stat:nth-child(3n+2), .member:nth-child(3n+2), .door:nth-child(3n+2) { border-top-color: var(--brand-b); }
-.card:nth-child(3n), .steps li:nth-child(3n), .need:nth-child(3n), .stat:nth-child(3n), .member:nth-child(3n) { border-top-color: var(--brand-c); }
-.mock { border-top: 3px solid var(--brand-a); }
+/* Acentos generales en arena y pizarra; los colores de marca quedan solo para las marcas. */
+.eyebrow, .kind, .rm-ms, .ticks li::before, .door-go, .door-tag, .stat strong { color: var(--tan-ink); }
+#top-nav a:hover, #top-nav a[aria-current="true"] { border-bottom-color: var(--tan); }
+.part-num, .num, .ico, .avatar { border-color: var(--tan); color: var(--tan-ink); }
+.svg-ico { stroke: var(--tan-ink); }
+.card, .steps li, .need, .stat, .member, .door, .panel { border-top: 2px solid var(--tan); }
+.card:nth-child(even), .steps li:nth-child(even), .need:nth-child(even), .stat:nth-child(even), .member:nth-child(even), .door:nth-child(even) { border-top-color: var(--slate); }
+.panel--yes, .rm--done { border-top-color: var(--tan); }
 .pipe-col .chip:nth-child(1) { border-top: 3px solid var(--brand-a); }
 .pipe-col .chip:nth-child(2) { border-top: 3px solid var(--brand-b); }
 .pipe-col .chip:nth-child(3) { border-top: 3px solid var(--brand-c); }
@@ -168,3 +168,11 @@
 .home .doors .door:hover { background: transparent; }
 .home .doors .door-tag { border: 1px solid var(--tan); border-radius: 999px; padding: .2rem .75rem; }
 .home .doors .door-go { color: var(--text); }
+
+/* El tono hueso de la portada, en las tres páginas. */
+:root { --bg: var(--bone); --surface: var(--bone); --surface-2: var(--sand); --border: var(--line); }
+.part-num, .num, .ico, .avatar { border-radius: 999px; }
+.btn, .lang-btn { border-radius: 4px; }
+.receipt-brand, .prod-img { border-radius: 6px; }
+.btn--ghost, .btn--outline { border-color: var(--tan); }
+.final { border-top: 1px solid var(--line); }
