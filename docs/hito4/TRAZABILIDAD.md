@@ -1,6 +1,6 @@
 # Hito 4 · Trazabilidad
 
-Requisito → diseño → módulo → comprobación → evidencia. Código: `main` en `b7ac29f`. Evidencia: `npm test`, 7 de diciembre de 2026, 364/364 superadas.
+Requisito → diseño → módulo → comprobación → evidencia. Código: `main` en `c9311c2`. Evidencia: `npm test`, 7 de diciembre de 2026, 364/364 superadas.
 
 | Requisito | Enunciado | Estado | Diagramas | Módulos | Pruebas |
 |---|---|---|---|---|---|

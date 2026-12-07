@@ -186,7 +186,19 @@
 
 /* ---------- Inicio (W-A1-1) y página de marca (W-A1-5) ---------- */
 .contenedor.inicio, .contenedor.pagina-marca { max-width: 1400px; }
-.portada { display: flex; flex-direction: column; align-items: center; gap: var(--e5); padding: var(--e8) 0; text-align: center; }
+/* Portada: banda a todo el ancho; la fotografía va a la derecha y se funde con el fondo. */
+.pagina-inicio { flex: 1; width: 100%; }
+.portada { position: relative; display: flex; align-items: center; height: clamp(22rem, 31vw, 30rem); overflow: hidden; background: #eeebe6; }
+.portada-texto { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--e5); width: 55%; padding: 0 var(--e6); text-align: center; }
+.portada-texto h1 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+.portada-texto p { margin: 0; }
+.portada-imagen { position: absolute; top: 0; right: 0; width: auto; height: 100%; max-width: 68%; object-fit: cover; object-position: right bottom;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%); mask-image: linear-gradient(to right, transparent, #000 14%); }
+@media (max-width: 1100px) {
+  .portada { flex-direction: column; height: auto; }
+  .portada-texto { width: 100%; padding: var(--e7) var(--e5) var(--e5); }
+  .portada-imagen { position: static; width: 100%; max-width: none; height: auto; -webkit-mask-image: none; mask-image: none; }
+}
 .inicio h2 { margin: var(--e7) 0 var(--e5); padding-top: var(--e4); border-top: 1px solid var(--texto); }
 .marcas-inicio { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--e5); list-style: none; margin: 0; padding: 0; }
 .tarjeta-marca-inicio { display: flex; flex-direction: column; gap: var(--e1); height: 100%; padding-top: var(--e3); border-top: 3px solid var(--texto); text-decoration: none; }

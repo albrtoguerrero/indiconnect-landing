@@ -27,11 +27,16 @@
       </nav>
     </div>
   </header>
-  <main id="principal" class="contenedor inicio">
+  <main id="principal" class="pagina-inicio">
     <section class="portada">
-      <h1>Una compra, varias marcas</h1>
-      <a class="boton" href="catalogo.html">Ver todo el catálogo</a>
+      <div class="portada-texto">
+        <h1>Una compra, varias marcas</h1>
+        <p>Explora una curaduría de moda global.</p>
+        <a class="boton secundario" href="catalogo.html">Ver todo el catálogo</a>
+      </div>
+      <img class="portada-imagen" src="img/portada.jpg" width="1070" height="483" alt="Perchero negro con jerséis, camisa y gabardina en tonos neutros, junto a unos botines.">
     </section>
+    <div class="contenedor inicio">
     <div id="aviso" role="alert"></div>
     <div id="cargando" class="cargando" role="status">Cargando…</div>
     <section id="seccion-marcas" aria-labelledby="titulo-marcas" hidden>
@@ -42,6 +47,7 @@
       <h2 id="titulo-destacados">Destacados</h2>
       <ul id="destacados" class="rejilla"></ul>
     </section>
+    </div>
   </main>
   <footer class="pie contenedor">
     <p>Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>

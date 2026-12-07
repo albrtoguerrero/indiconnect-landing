@@ -2,7 +2,7 @@
 
 7 de diciembre de 2026 · demo generada desde la rama principal de la aplicación (commit 702c3fc) · comprobación automatizada en navegador (Edge). No sustituye a las pruebas manuales del equipo.
 
-Después se añadieron los logos de las marcas (CR-48, commit b7ac29f). Con la demo regenerada se repitieron las 35 comprobaciones de catálogo, portada, marca y favoritos y se verificó la carga de los cuatro logos; no se repitió la comprobación completa.
+Después se añadieron los logos de las marcas (CR-48, commit b7ac29f). Con la demo regenerada se repitieron las 35 comprobaciones de catálogo, portada, marca y favoritos y se verificó la carga de los cuatro logos; no se repitió la comprobación completa. Lo mismo tras la nueva cabecera de la portada (CR-49, commit c9311c2).
 
 | Resultado | Requisitos |
 |---|---|

@@ -553,6 +553,18 @@
     "why": "Decisión del Product Owner sobre la imagen de las marcas del grupo.",
     "note": "El logo es un dato de la identidad de la marca. No hace falta migración, pero una base de datos ya cargada necesita recargar la semilla para mostrarlo. El panel del operador no permite todavía subir logos. Los logos se han creado con IA.",
     "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 23); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-49",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Nueva cabecera de la portada y color de PushAndBear",
+    "reqs": "RF-16",
+    "before": "La portada empezaba con el titular y el botón centrados sobre fondo blanco, sin imagen. PushAndBear usaba un azul en la línea de su tarjeta y de su página.",
+    "after": "Una banda a todo el ancho con el titular, «Explora una curaduría de moda global.» y «Ver todo el catálogo» a la izquierda y una fotografía de un perchero a la derecha; por debajo de 1100 px la foto pasa bajo el texto. PushAndBear usa ahora un marrón (#7C4A2D).",
+    "why": "Decisión del Product Owner sobre la imagen de la portada.",
+    "note": "La fotografía se ha creado con IA. Una base de datos ya cargada necesita recargar la semilla para mostrar el color nuevo.",
+    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 24); pendiente de revisión y de pruebas manuales"
    }
   ],
   "requirements": [
@@ -2178,6 +2190,18 @@
     "why": "The Product Owner’s decision on how the group’s brands look.",
     "note": "The logo is part of the brand identity data. No migration is needed, but a database already loaded needs the seed reloaded to show it. The operator panel cannot upload logos yet. The logos were made with AI.",
     "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 23); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-49",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "New home page header and PushAndBear colour",
+    "reqs": "RF-16",
+    "before": "The home page opened with the headline and button centred on white, with no image. PushAndBear used a blue line on its card and page.",
+    "after": "A full-width band with the headline, a short line and the catalogue button on the left and a photo of a clothes rack on the right; below 1100 px the photo moves under the text. PushAndBear now uses a brown (#7C4A2D).",
+    "why": "The Product Owner’s decision on how the home page looks.",
+    "note": "The photo was made with AI. A database already loaded needs the seed reloaded to show the new colour.",
+    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 24); pendiente de revisión y de pruebas manuales"
    }
   ],
   "requirements": [
