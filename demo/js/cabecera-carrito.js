@@ -45,7 +45,14 @@ const texto = (n) => `${n} ${n === 1 ? 'artículo' : 'artículos'} en el carrito
 // RF-32: actualiza el número sin recargar. «anunciar» = avisar al lector de pantalla.
 export function actualizarContador(n, { anunciar = true } = {}) {
   const a = enlace();
-  document.getElementById('contador-carrito').textContent = String(n);
+  const contador = document.getElementById('contador-carrito');
+  const sube = anunciar && n > Number(contador.textContent);
+  contador.textContent = String(n);
+  contador.classList.remove('salto');
+  if (sube) {
+    void contador.offsetWidth; // reinicia la animación si se añade varias veces seguidas
+    contador.classList.add('salto');
+  }
   a.setAttribute('aria-label', `Carrito, ${texto(n)}`);
   if (anunciar) region().textContent = texto(n);
 }

@@ -51,6 +51,7 @@ function pintar(p) {
   $('vigente').textContent = formatearPrecio(p.importeVigente);
   $('vendedor').textContent = p.vendedor;
   $('titulo-detalle').textContent = `Pedido ${p.numero}`;
+  $('subpedidos').classList.remove('recien'); // al repintar tras cancelar no se repite la entrada
   $('subpedidos').replaceChildren(...p.subpedidos.map(subpedido));
   $('cancelar-pedido').hidden = !p.subpedidos.some((s) => s.cancelable); // RF-67
 }
@@ -156,6 +157,7 @@ async function cargar() {
   // W-A4-1 justo después de crear el pedido; al volver más tarde, el detalle (W-A4-3)
   const recien = params.get('nuevo') === '1' || params.get('repetido') === '1';
   $('banner').hidden = !recien;
+  $('subpedidos').classList.toggle('recien', recien);
   $('titulo-detalle').hidden = recien;
   if (params.get('repetido') === '1') { // E-05
     $('aviso-e05').replaceChildren(el('p', {}, 'Este pedido ya se había creado: te mostramos el mismo.'),

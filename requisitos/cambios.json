@@ -1582,6 +1582,30 @@
         "note": "The photo was made with AI. A database already loaded needs the seed reloaded to show the new colour."
       },
       "edits": []
+    },
+    {
+      "id": "CR-50",
+      "date": "2026-12-07",
+      "who": "Alberto Guerrero",
+      "batch": "animaciones-2026-12-07",
+      "es": {
+        "title": "Animaciones discretas en la tienda",
+        "reqs": "RF-16, RF-32, RF-65",
+        "before": "Las marcas, los productos, el número del carrito y los subpedidos aparecían o cambiaban sin ninguna transición.",
+        "after": "Las marcas y los productos aparecen suavemente; la foto de un producto se acerca al pasar el ratón; el número del carrito salta al añadir un artículo, y al confirmar un pedido los subpedidos entran de uno en uno. Nada se mueve si el sistema pide reducir el movimiento.",
+        "why": "Decisión del Product Owner para dar vida a la tienda y hacer visible el reparto del pedido por marcas.",
+        "note": "No cambia ninguna regla ni la API.",
+        "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 25); pendiente de revisión y de pruebas manuales"
+      },
+      "en": {
+        "title": "Subtle animations in the store",
+        "reqs": "RF-16, RF-32, RF-65",
+        "before": "Brands, products, the cart number and sub-orders appeared or changed with no transition.",
+        "after": "Brands and products fade in; a product photo zooms slightly on hover; the cart number bumps when an item is added, and right after confirming an order the sub-orders come in one by one. Nothing moves if the system asks for reduced motion.",
+        "why": "The Product Owner’s decision, to liven up the store and make the split of the order by brand visible.",
+        "note": "No rule or API changes."
+      },
+      "edits": []
     }
   ]
 }
