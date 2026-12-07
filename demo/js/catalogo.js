@@ -1,108 +1,201 @@
-// W-A1-2 · UI1 · Listado y filtros (RF-01 · RF-02 · RF-03). Estados I-02 e I-03, errores E-01 y E-07.
+// W-A1-2 · W-A1-3 · UI1 · Listado y filtros (RF-01 … RF-09 · RF-13). Estados I-02 e I-03, errores E-01 y E-07.
 import { el } from './ui.js';
-import { TEXTOS_A1, pedir, tarjetaProducto, prepararCabecera } from './catalogo-comun.js';
+import { TEXTOS_A1, formatearPrecio, tarjetaProducto, prepararCabecera, crearPaginacion } from './catalogo-comun.js';
 
 prepararCabecera();
 
-const fieldsetMarca = document.getElementById('filtro-marca');
-const contador = document.getElementById('contador');
-const chips = document.getElementById('chips');
-const aviso = document.getElementById('aviso');
-const cargando = document.getElementById('cargando');
-const rejilla = document.getElementById('rejilla');
-const botonFiltros = document.getElementById('abrir-filtros');
-const panel = document.getElementById('panel-filtros');
+const $ = (id) => document.getElementById(id);
+const contador = $('contador');
+const chips = $('chips');
+const aviso = $('aviso');
+const cargando = $('cargando');
+const rejilla = $('rejilla');
+const botonFiltros = $('abrir-filtros');
+const panel = $('panel-filtros');
+const campoTexto = $('q');
+const campoMin = $('precio-min');
+const campoMax = $('precio-max');
+const errorPrecio = $('error-precio');
+const selectorOrden = $('orden');
 
-let marcasConocidas = new Map(); // id → nombre (para las etiquetas de los chips)
+// Filtros de varias opciones: parámetro de la URL, su grupo de casillas y las opciones que da la API.
+const GRUPOS = [
+  { parametro: 'marca', titulo: 'Marca', numerado: true, opciones: (d) => d.marcas.map((m) => ({ valor: m.id, nombre: m.nombre, productos: m.productos })) },
+  { parametro: 'categoria', titulo: 'Categoría', opciones: (d) => d.filtros.categorias.map((c) => ({ valor: c.id, nombre: c.nombre, productos: c.productos })) },
+  { parametro: 'talla', titulo: 'Talla', opciones: (d) => d.filtros.tallas.map((t) => ({ valor: t.valor, nombre: t.valor, productos: t.productos })) },
+  { parametro: 'color', titulo: 'Color', opciones: (d) => d.filtros.colores.map((c) => ({ valor: c.valor, nombre: c.valor, productos: c.productos })) },
+];
+const PARAMETROS = ['marca', 'categoria', 'talla', 'color', 'precio_min', 'precio_max', 'q'];
 
-// Los filtros viven en la URL (?marca=id1,id2) para compartir y recargar.
-const marcasDeUrl = () => (new URLSearchParams(location.search).get('marca') ?? '')
-  .split(',').map((m) => m.trim()).filter(Boolean);
+const nombres = new Map(); // «parametro:valor» → nombre, para las etiquetas de los chips
+let opcionesPintadas = false;
 
-function guardarEnUrl(marcas) {
+// Los filtros y el orden viven en la URL para compartir, recargar y usar «Atrás».
+const deUrl = () => new URLSearchParams(location.search);
+const listaDeUrl = (parametro) => (deUrl().get(parametro) ?? '').split(',').map((v) => v.trim()).filter(Boolean);
+
+function cambiar(cambios) {
   const url = new URL(location.href);
-  if (marcas.length) url.searchParams.set('marca', marcas.join(','));
-  else url.searchParams.delete('marca');
+  for (const [parametro, valor] of Object.entries(cambios)) {
+    const texto = Array.isArray(valor) ? valor.join(',') : valor;
+    if (texto) url.searchParams.set(parametro, texto);
+    else url.searchParams.delete(parametro);
+  }
   history.pushState(null, '', url);
-}
-
-function cambiarFiltros(marcas) {
-  guardarEnUrl(marcas);
   cargar();
 }
 
-// U-05: una casilla por marca con su número de productos.
-function pintarFiltroMarca(marcas, elegidas) {
-  const opciones = marcas.map((m, i) => {
-    const id = `marca-${m.id}`;
-    const casilla = el('input', { type: 'checkbox', id, value: m.id });
-    casilla.checked = elegidas.includes(m.id);
-    casilla.addEventListener('change', () => {
-      const actuales = marcasDeUrl();
-      cambiarFiltros(casilla.checked ? [...actuales, m.id] : actuales.filter((x) => x !== m.id));
+const quitarTodos = () => cambiar(Object.fromEntries(PARAMETROS.map((p) => [p, ''])));
+
+// U-05: una casilla por opción con su número de productos. Se pintan una vez para no perder el foco.
+function pintarOpciones(datos) {
+  for (const grupo of GRUPOS) {
+    const opciones = grupo.opciones(datos);
+    const filas = opciones.map((o, i) => {
+      nombres.set(`${grupo.parametro}:${o.valor}`, o.nombre);
+      const id = `${grupo.parametro}-${i}`;
+      const casilla = el('input', { type: 'checkbox', id, value: o.valor, name: grupo.parametro });
+      casilla.addEventListener('change', () => {
+        const actuales = listaDeUrl(grupo.parametro);
+        cambiar({ [grupo.parametro]: casilla.checked ? [...actuales, o.valor] : actuales.filter((x) => x !== o.valor) });
+      });
+      return el('div', { class: 'opcion-filtro' }, casilla,
+        el('label', { for: id },
+          ...(grupo.numerado ? [el('span', { class: 'orden', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0'))] : []),
+          o.nombre, ' ', el('span', { class: 'numero' }, `(${o.productos})`)));
     });
-    return el('div', { class: 'opcion-filtro' }, casilla,
-      el('label', { for: id }, el('span', { class: 'orden', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')), m.nombre, ' ',
-        el('span', { class: 'numero' }, `(${m.productos})`)));
-  });
-  fieldsetMarca.replaceChildren(el('legend', {}, 'Marca'), ...opciones);
+    $(`filtro-${grupo.parametro}`).replaceChildren(el('legend', {}, grupo.titulo), ...filas);
+  }
+  const { min, max } = datos.filtros.precio;
+  if (min !== null) {
+    campoMin.placeholder = min.replace('.', ',');
+    campoMax.placeholder = max.replace('.', ',');
+  }
+  opcionesPintadas = true;
 }
 
-// Chips de las marcas elegidas, que se pueden quitar.
-function pintarChips(elegidas) {
-  chips.replaceChildren(...elegidas.map((id) => {
-    const nombre = marcasConocidas.get(id) ?? 'Marca no disponible';
-    const quitar = el('button', { type: 'button', class: 'chip', 'aria-label': `Quitar filtro: ${nombre}` },
-      nombre, el('span', { 'aria-hidden': 'true' }, ' ×'));
-    quitar.addEventListener('click', () => cambiarFiltros(marcasDeUrl().filter((x) => x !== id)));
-    return el('li', {}, quitar);
-  }));
+// Los controles reflejan lo que dice la URL.
+function sincronizar() {
+  for (const grupo of GRUPOS) {
+    const elegidas = listaDeUrl(grupo.parametro);
+    for (const casilla of document.querySelectorAll(`input[name="${grupo.parametro}"]`)) casilla.checked = elegidas.includes(casilla.value);
+  }
+  const url = deUrl();
+  campoTexto.value = url.get('q') ?? '';
+  campoMin.value = url.get('precio_min') ?? '';
+  campoMax.value = url.get('precio_max') ?? '';
+  selectorOrden.value = url.get('orden') ?? 'novedad';
+  errorPrecio.textContent = '';
+}
+
+// Un chip por filtro aplicado, y «Quitar todos».
+function pintarChips() {
+  const url = deUrl();
+  const lista = [];
+  const chip = (etiqueta, alQuitar) => {
+    const boton = el('button', { type: 'button', class: 'chip', 'aria-label': `Quitar filtro: ${etiqueta}` },
+      etiqueta, el('span', { 'aria-hidden': 'true' }, ' ×'));
+    boton.addEventListener('click', alQuitar);
+    lista.push(el('li', {}, boton));
+  };
+  if (url.get('q')) chip(`«${url.get('q')}»`, () => cambiar({ q: '' }));
+  for (const grupo of GRUPOS) {
+    for (const valor of listaDeUrl(grupo.parametro)) {
+      const nombre = nombres.get(`${grupo.parametro}:${valor}`) ?? (grupo.parametro === 'marca' ? 'Marca no disponible' : valor);
+      chip(grupo.parametro === 'talla' ? `Talla ${nombre}` : nombre,
+        () => cambiar({ [grupo.parametro]: listaDeUrl(grupo.parametro).filter((x) => x !== valor) }));
+    }
+  }
+  const min = url.get('precio_min');
+  const max = url.get('precio_max');
+  if (min || max) {
+    const etiqueta = min && max ? `${formatearPrecio(min)} – ${formatearPrecio(max)}`
+      : min ? `Desde ${formatearPrecio(min)}` : `Hasta ${formatearPrecio(max)}`;
+    chip(etiqueta, () => cambiar({ precio_min: '', precio_max: '' }));
+  }
+  if (lista.length > 1) {
+    const todos = el('button', { type: 'button', class: 'chip chip-todos' }, 'Quitar todos');
+    todos.addEventListener('click', quitarTodos);
+    lista.push(el('li', {}, todos));
+  }
+  chips.replaceChildren(...lista);
 }
 
 function mostrarAviso(texto, boton) {
   aviso.replaceChildren(el('div', { class: 'vacio' }, el('p', {}, texto), boton));
 }
 
-async function cargar() {
-  const elegidas = marcasDeUrl();
+const paginacion = crearPaginacion({
+  rejilla,
+  zona: $('paginacion'),
+  texto: $('pagina-actual'),
+  boton: $('cargar-mas'),
+  rutaDe: (pagina) => {
+    const consulta = deUrl();
+    consulta.set('pagina', String(pagina));
+    return `/api/productos?${consulta}`;
+  },
+  alCargar: (datos) => {
+    cargando.hidden = true;
+    aviso.replaceChildren();
+    if (!opcionesPintadas) pintarOpciones(datos);
+    sincronizar();
+    pintarChips();
+    const { total } = datos;
+    contador.textContent = `${total} ${total === 1 ? 'resultado' : 'resultados'}`; // U-06
+    if (total === 0) {
+      // E-01 · I-03 · CA-17: los filtros siguen activos hasta que se quiten
+      const quitar = el('button', { type: 'button', class: 'boton' }, 'Quitar filtros');
+      quitar.addEventListener('click', quitarTodos);
+      mostrarAviso(TEXTOS_A1['E-01'], quitar);
+    }
+  },
+  alFallar: (r, pagina) => {
+    cargando.hidden = true;
+    if (r.status === 400) {
+      // Dirección con un filtro no válido: se descarta todo y se recarga.
+      history.replaceState(null, '', location.pathname);
+      cargar();
+      return;
+    }
+    // E-07: sin datos a medias.
+    if (pagina === 1) contador.textContent = '';
+    const reintentar = el('button', { type: 'button', class: 'boton' }, 'Reintentar');
+    reintentar.addEventListener('click', () => { aviso.replaceChildren(); paginacion.reintentar(pagina); });
+    mostrarAviso(TEXTOS_A1['E-07'], reintentar);
+  },
+});
+
+function cargar() {
   aviso.replaceChildren();
   cargando.hidden = false;
-  rejilla.setAttribute('aria-busy', 'true');
-
-  const query = elegidas.length ? `?marca=${encodeURIComponent(elegidas.join(','))}` : '';
-  const r = await pedir(`/api/productos${query}`);
-  cargando.hidden = true;
-  rejilla.setAttribute('aria-busy', 'false');
-
-  if (r.status === 400) {
-    // Filtro de la URL no válido: se descarta y se recarga sin él.
-    cambiarFiltros([]);
-    return;
-  }
-  if (!r.ok || !r.datos) {
-    // E-07: sin datos a medias.
-    rejilla.replaceChildren();
-    contador.textContent = '';
-    const reintentar = el('button', { type: 'button', class: 'boton' }, 'Reintentar');
-    reintentar.addEventListener('click', cargar);
-    mostrarAviso(TEXTOS_A1['E-07'], reintentar);
-    return;
-  }
-
-  const { productos, total, marcas } = r.datos;
-  marcasConocidas = new Map(marcas.map((m) => [m.id, m.nombre]));
-  pintarFiltroMarca(marcas, elegidas);
-  pintarChips(elegidas);
-  contador.textContent = `${total} ${total === 1 ? 'resultado' : 'resultados'}`; // U-06
-  rejilla.replaceChildren(...productos.map(tarjetaProducto));
-
-  if (total === 0) {
-    // E-01 · I-03
-    const quitar = el('button', { type: 'button', class: 'boton' }, 'Quitar filtros');
-    quitar.addEventListener('click', () => cambiarFiltros([]));
-    mostrarAviso(TEXTOS_A1['E-01'], quitar);
-  }
+  paginacion.desdeElPrincipio();
 }
+
+// RF-08
+$('buscar').addEventListener('submit', (e) => {
+  e.preventDefault();
+  cambiar({ q: campoTexto.value.trim() });
+});
+
+// RF-07: el error se muestra junto a los campos y se conserva lo escrito.
+$('filtro-precio').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const [min, max] = [campoMin, campoMax].map((c) => c.value.trim().replace(',', '.'));
+  if ([min, max].some((v) => v && !/^\d{1,6}(\.\d{1,2})?$/.test(v))) {
+    errorPrecio.textContent = 'Escribe un importe, por ejemplo 20 o 19,95.'; // PROVISIONAL · pendiente PO
+    return;
+  }
+  if (min && max && Number(min) > Number(max)) {
+    errorPrecio.textContent = '«Desde» no puede ser mayor que «Hasta».'; // PROVISIONAL · pendiente PO
+    return;
+  }
+  errorPrecio.textContent = '';
+  cambiar({ precio_min: min, precio_max: max });
+});
+
+// RF-09
+selectorOrden.addEventListener('change', () => cambiar({ orden: selectorOrden.value === 'novedad' ? '' : selectorOrden.value }));
 
 // Vista de 2, 3 o 4 productos por fila (se recuerda en este navegador; en móvil manda la hoja de estilos).
 const CLAVE_VISTA = 'indiconnect-vista-catalogo';

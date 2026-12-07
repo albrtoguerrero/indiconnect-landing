@@ -1,26 +1,26 @@
 # Hito 4 · Trazabilidad
 
-Requisito → diseño → módulo → comprobación → evidencia. Código: `main` en `bbbec52`. Evidencia: `npm test`, 7 de diciembre de 2026, 345/345 superadas.
+Requisito → diseño → módulo → comprobación → evidencia. Código: `main` en `702c3fc`. Evidencia: `npm test`, 7 de diciembre de 2026, 364/364 superadas.
 
 | Requisito | Enunciado | Estado | Diagramas | Módulos | Pruebas |
 |---|---|---|---|---|---|
 | RF-01 | El sistema muestra un catálogo unificado con productos de todas las marcas del grupo | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/api/rutas.js, src/catalogo/dominio/servicioCatalogo.js, public/js/catalogo.js | 2/2 superadas · tests/catalogo/api.test.js |
-| RF-02 | Cada producto indica a qué marca pertenece | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/api/rutas.js, src/catalogo/dominio/servicioCatalogo.js, public/js/catalogo-comun.js, public/js/catalogo.js, public/js/producto.js | 1/1 superadas · tests/catalogo/api.test.js |
-| RF-03 | Se puede filtrar el catálogo por marca | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/api/rutas.js, src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/filtros.js, src/catalogo/dominio/servicioCatalogo.js, public/js/catalogo.js | 1/1 superadas · tests/catalogo/api.test.js |
-| RF-04 | Se puede filtrar por categoría (prendas, calzado, accesorios…) | No implementado | — | — | — |
-| RF-05 | Se puede filtrar por talla | No implementado | — | — | — |
-| RF-06 | Se puede filtrar por color | No implementado | — | — | — |
-| RF-07 | Se puede filtrar por rango de precio | No implementado | — | — | — |
-| RF-08 | Se puede buscar por texto | No implementado | — | — | — |
-| RF-09 | Se puede ordenar por precio, novedad o nombre | No implementado | — | — | — |
-| RF-10 | Existe una ficha de producto con descripción, imágenes sintéticas, precio y tallas | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/api/rutas.js, src/catalogo/dominio/servicioFicha.js, public/js/producto.js | 5/5 superadas · tests/catalogo/api.test.js |
+| RF-02 | Cada producto indica a qué marca pertenece | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/dominio/servicioCatalogo.js, public/js/catalogo-comun.js, public/js/producto.js | 1/1 superadas · tests/catalogo/api.test.js |
+| RF-03 | Se puede filtrar el catálogo por marca | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/dominio/filtros.js | 1/1 superadas · tests/catalogo/api.test.js |
+| RF-04 | Se puede filtrar por categoría (prendas, calzado, accesorios…) | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/filtros.js | 2/2 superadas · tests/catalogo/fase2.test.js, tests/catalogo/reglas.test.js |
+| RF-05 | Se puede filtrar por talla | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/filtros.js | 2/2 superadas · tests/catalogo/fase2.test.js |
+| RF-06 | Se puede filtrar por color | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/filtros.js | 2/2 superadas · tests/catalogo/fase2.test.js |
+| RF-07 | Se puede filtrar por rango de precio | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/filtros.js, public/js/catalogo.js | 1/1 superadas · tests/catalogo/fase2.test.js |
+| RF-08 | Se puede buscar por texto | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/filtros.js, public/js/catalogo.js | 4/4 superadas · tests/catalogo/fase2.test.js, tests/catalogo/reglas.test.js |
+| RF-09 | Se puede ordenar por precio, novedad o nombre | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/dominio/filtros.js, src/catalogo/dominio/servicioCatalogo.js, public/js/catalogo.js | 2/2 superadas · tests/catalogo/fase2.test.js, tests/catalogo/reglas.test.js |
+| RF-10 | Existe una ficha de producto con descripción, imágenes sintéticas, precio y tallas | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/api/rutas.js, src/catalogo/dominio/servicioFicha.js, public/js/producto.js | 1/1 superadas · tests/catalogo/api.test.js |
 | RF-11 | La ficha muestra la disponibilidad por talla | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/dominio/servicioFicha.js | 1/1 superadas · tests/catalogo/api.test.js |
 | RF-12 | La ficha muestra el plazo de entrega estimado de la marca | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/servicioFicha.js, public/js/producto.js | 2/2 superadas · tests/catalogo/api.test.js |
-| RF-13 | El catálogo se pagina o carga por bloques | No implementado | — | — | — |
+| RF-13 | El catálogo se pagina o carga por bloques | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/api/rutas.js, src/catalogo/dominio/filtros.js, src/catalogo/dominio/servicioCatalogo.js, public/js/catalogo-comun.js, public/js/catalogo.js | 2/2 superadas · tests/catalogo/fase2.test.js, tests/catalogo/reglas.test.js |
 | RF-14 | Se pueden marcar productos como favoritos | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/favoritos/, public/js/favorito.js, public/js/favoritos.js | 5/5 superadas · tests/favoritos/api.test.js |
-| RF-15 | Se muestran productos relacionados de otras marcas del grupo (demanda cruzada) | En parte: Relacionados por categoría o marca; no se garantiza que sean de otras marcas | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/servicioFicha.js, public/js/producto.js | 4/4 superadas · tests/catalogo/api.test.js. Manual sin resultado anotado: TR-10 (tienda-realista-manual.md) |
-| RF-16 | Existe una página de inicio con marcas y destacados | No implementado | — | — | — |
-| RF-17 | Existe una página por marca con su identidad sintética y su catálogo | No implementado | — | — | — |
+| RF-15 | Se muestran productos relacionados de otras marcas del grupo (demanda cruzada) | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/servicioFicha.js, public/js/producto.js | 4/4 superadas · tests/catalogo/api.test.js |
+| RF-16 | Existe una página de inicio con marcas y destacados | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/servicioCatalogo.js, public/js/inicio.js | 4/4 superadas · tests/catalogo/fase2.test.js |
+| RF-17 | Existe una página por marca con su identidad sintética y su catálogo | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/app.js, src/catalogo/api/rutas.js, src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/servicioCatalogo.js, public/js/marca-publica.js, public/js/producto.js | 4/4 superadas · tests/catalogo/fase2.test.js |
 | RF-18 | Se muestran las condiciones de cada marca (envío, devolución) en la ficha | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) | src/catalogo/datos/repositorioCatalogo.js, src/catalogo/dominio/servicioFicha.js, public/js/producto.js | 2/2 superadas · tests/catalogo/api.test.js |
 | RF-19 | El cliente puede añadir productos de varias marcas a un único carrito | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/dominio/servicioCarrito.js, public/js/carrito.js | 1/1 superadas · tests/carrito/api.test.js |
 | RF-20 | El carrito agrupa visualmente los artículos por marca | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/dominio/calculadora.js, public/js/pagina-carrito.js | 1/1 superadas · tests/carrito/calculadora.test.js |
@@ -36,7 +36,7 @@ Requisito → diseño → módulo → comprobación → evidencia. Código: `mai
 | RF-30 | El carrito muestra de forma conjunta las condiciones de todas las marcas | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/dominio/calculadora.js, src/carrito/dominio/servicioCondiciones.js, public/js/pagina-carrito.js | 1/1 superadas · tests/carrito/api.test.js |
 | RF-31 | El cliente puede vaciar el carrito | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/dominio/servicioCarrito.js, public/js/pagina-carrito.js | 1/1 superadas · tests/carrito/api.test.js |
 | RF-32 | El carrito muestra el número de artículos en la cabecera | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/dominio/calculadora.js, public/js/cabecera-carrito.js, public/js/carrito.js, public/js/ui.js | 2/2 superadas · tests/carrito/api.test.js, tests/carrito/calculadora.test.js |
-| RF-33 | Se puede mover un artículo del carrito a favoritos | No implementado | — | — | — |
+| RF-33 | Se puede mover un artículo del carrito a favoritos | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, public/js/pagina-carrito.js | Sin prueba automática. Manual sin resultado anotado: F10 (catalogo-manual.md) |
 | RF-36 | El cliente inicia un único checkout para todo el carrito | Implementado | 01 · 02 (pág. 3) · 03 (pág. 2) · 04 (pág. 2) | src/carrito/datos/repositorioCarrito.js, src/checkout/api/rutas.js, src/checkout/dominio/puertoPago.js, src/checkout/dominio/servicioCheckout.js, public/js/checkout.js | 9/9 superadas · tests/checkout/api.test.js, tests/checkout/compra.test.js |
 | RF-37 | El cliente introduce datos de contacto sintéticos | Implementado | 01 · 02 (pág. 3) · 03 (pág. 2) · 04 (pág. 2) | src/app.js, src/checkout/api/rutas.js, src/checkout/datos/repositorioCheckout.js, src/checkout/dominio/servicioCheckout.js, src/checkout/dominio/validador.js, src/cuentas/api/rutas.js, public/js/checkout.js | 9/9 superadas · tests/checkout/api.test.js, tests/checkout/compra.test.js |
 | RF-38 | El cliente introduce una dirección de entrega sintética | Implementado | 01 · 02 (pág. 3) · 03 (pág. 2) · 04 (pág. 2) | src/checkout/api/rutas.js, src/checkout/dominio/servicioCheckout.js, src/checkout/dominio/validador.js, public/js/checkout.js | 3/3 superadas · tests/checkout/api.test.js |
@@ -70,12 +70,12 @@ Requisito → diseño → módulo → comprobación → evidencia. Código: `mai
 
 ## Requisitos cuyas pruebas no citan su código
 
-17 requisitos implementados no nombran su código en ninguna prueba. Sus comprobaciones se han asignado leyendo lo que verifica cada caso; sin prueba automática: ninguno.
+17 requisitos implementados no nombran su código en ninguna prueba. Sus comprobaciones se han asignado leyendo lo que verifica cada caso; sin prueba automática: RF-33.
 
 | Requisito | Qué se comprueba | Casos de prueba | Manual |
 |---|---|---|---|
-| RF-15 | Hasta cuatro relacionados visibles, de la misma categoría o marca. No comprueba que sean de otras marcas | RF-10 · Productos relacionados bajo la ficha solo productos visibles, sin el propio, máximo 4, y de su misma categoría o marca · RF-10 · Productos relacionados bajo la ficha primero los de su misma categoría, y cada tarjeta tiene el mismo formato que el listado · RF-10 · Productos relacionados bajo la ficha A1·RN-02: producto oculto, inexistente o con id mal formado → 404 «No hemos encontrado este producto.» · RF-10 · Productos relacionados bajo la ficha un producto oculto no aparece como relacionado de otros | TR-10 (tienda-realista-manual.md) |
 | RF-23 | Subtotal de cada marca y total general exactos | POST /api/carrito/lineas CA-01 · CA-A2-06 · A2·RN-04 · A2·RN-05: dos marcas → dos bloques, subtotales, un envío por marca y total exactos · DOM2 · calcularCarrito A2·RN-04 · A2·RN-06: subtotales e importes exactos con céntimos · DOM2 · calcularCarrito A2·RN-04: total = subtotales + envíos | — |
+| RF-33 | Mover una línea guarda el favorito y la retira del carrito; ocurre en la pantalla y solo se ha comprobado con un recorrido automatizado en navegador, que no está en el repositorio | Ninguno | F10 (catalogo-manual.md) |
 | RF-51 | Un pago crea un solo pedido y repetirlo no lo duplica | RNF-58 · compra completa de dos marcas un pago → un pedido con dos subpedidos, totales cuadrados, stock descontado y estados de cierre · Idempotencia (E-05 · RN-01) repetir el pago con la misma clave devuelve el mismo pedido sin duplicar | — |
 | RF-52 | Un subpedido por cada marca de la compra | RNF-58 · compra completa de dos marcas un pago → un pedido con dos subpedidos, totales cuadrados, stock descontado y estados de cierre · DOM2 · división por marca un subpedido por marca, ordenados por nombre, con envío e importe exactos | — |
 | RF-53 | Las líneas se reparten por marca: número de líneas e importe de cada subpedido | DOM2 · división por marca un subpedido por marca, ordenados por nombre, con envío e importe exactos | — |

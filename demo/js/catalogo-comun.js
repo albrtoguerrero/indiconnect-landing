@@ -54,6 +54,42 @@ export function tarjetaProducto(p) {
       el('span', { class: 'tarjeta-precio' }, `desde ${formatearPrecio(p.precio_desde)}`))); // A1·RN-06
 }
 
+// U-08 · RF-13 · A1·RN-05: la primera página sustituye la rejilla y «Cargar más» añade las siguientes.
+export function crearPaginacion({ rejilla, zona, texto, boton, rutaDe, alCargar, alFallar }) {
+  let pagina = 1;
+  let turno = 0; // una respuesta antigua no pisa a una más nueva
+
+  async function cargar(numero) {
+    const mio = ++turno;
+    boton.disabled = true;
+    rejilla.setAttribute('aria-busy', 'true');
+    const r = await pedir(rutaDe(numero));
+    if (mio !== turno) return;
+    boton.disabled = false;
+    rejilla.setAttribute('aria-busy', 'false');
+
+    if (!r.ok || !r.datos) {
+      if (numero === 1) { rejilla.replaceChildren(); zona.hidden = true; }
+      alFallar(r, numero);
+      return;
+    }
+    pagina = numero;
+    const tarjetas = r.datos.productos.map(tarjetaProducto);
+    if (numero === 1) rejilla.replaceChildren(...tarjetas);
+    else {
+      rejilla.append(...tarjetas);
+      tarjetas[0]?.querySelector('a').focus(); // RNF-39: el foco sigue en lo recién cargado
+    }
+    zona.hidden = r.datos.paginas <= 1;
+    texto.textContent = `Página ${pagina} de ${r.datos.paginas}`;
+    boton.hidden = pagina >= r.datos.paginas;
+    alCargar(r.datos, numero);
+  }
+
+  boton.addEventListener('click', () => cargar(pagina + 1));
+  return { desdeElPrincipio: () => cargar(1), reintentar: (numero) => cargar(numero) };
+}
+
 // Cabecera: «Mi cuenta» si hay sesión, «Iniciar sesión» si no (sin redirigir).
 export function prepararCabecera() {
   const enlace = document.getElementById('enlace-cuenta');

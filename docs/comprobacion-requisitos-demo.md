@@ -1,12 +1,10 @@
 # Comprobación de los requisitos funcionales en la demo
 
-7 de diciembre de 2026 · demo publicada (commit 5440888) · comprobación automatizada en navegador (Edge). No sustituye a las pruebas manuales del equipo.
+7 de diciembre de 2026 · demo generada desde la rama principal de la aplicación (commit 702c3fc) · comprobación automatizada en navegador (Edge). No sustituye a las pruebas manuales del equipo.
 
 | Resultado | Requisitos |
 |---|---|
-| Cumple | 71 |
-| No implementado | 10 |
-| En parte | 1 |
+| Cumple | 82 |
 | No aplica | 2 |
 | **Total** | **84** |
 
@@ -17,20 +15,20 @@
 | RF-01 | El sistema muestra un catálogo unificado con productos de todas las marcas del grupo | Cumple | 25 productos de 4 marcas |
 | RF-02 | Cada producto indica a qué marca pertenece | Cumple | cada tarjeta muestra su marca |
 | RF-03 | Se puede filtrar el catálogo por marca | Cumple | filtro Sara: 6 RESULTADOS |
-| RF-04 | Se puede filtrar por categoría (prendas, calzado, accesorios…) | No implementado | sin filtro de categoría |
-| RF-05 | Se puede filtrar por talla | No implementado | sin filtro de talla |
-| RF-06 | Se puede filtrar por color | No implementado | sin filtro de color |
-| RF-07 | Se puede filtrar por rango de precio | No implementado | sin filtro de precio |
-| RF-08 | Se puede buscar por texto | No implementado | sin buscador |
-| RF-09 | Se puede ordenar por precio, novedad o nombre | No implementado | sin ordenación |
+| RF-04 | Se puede filtrar por categoría (prendas, calzado, accesorios…) | Cumple | Filtro «Accesorios»: 1 resultado, el que anuncia la casilla |
+| RF-05 | Se puede filtrar por talla | Cumple | Filtro talla S: 20 resultados, los que anuncia la casilla |
+| RF-06 | Se puede filtrar por color | Cumple | Filtro «azul claro»: 1 resultado, el que anuncia la casilla |
+| RF-07 | Se puede filtrar por rango de precio | Cumple | Entre 20 y 40 €: 6 productos, de 29,95 a 39,95 € |
+| RF-08 | Se puede buscar por texto | Cumple | Buscar «CAMISETA»: 6 productos, todos camisetas |
+| RF-09 | Se puede ordenar por precio, novedad o nombre | Cumple | Precio ascendente, descendente y nombre en orden |
 | RF-10 | Existe una ficha de producto con descripción, imágenes sintéticas, precio y tallas | Cumple | descripción, precio, tallas, 5 imágenes |
 | RF-11 | La ficha muestra la disponibilidad por talla | Cumple | tallas: S M AGOTADA TALLA AGOTADA.(agotada) L |
 | RF-12 | La ficha muestra el plazo de entrega estimado de la marca | Cumple | Envío 2,95 € · Llega en 2–4 días. |
-| RF-13 | El catálogo se pagina o carga por bloques | No implementado | los 25 productos se cargan de una vez |
+| RF-13 | El catálogo se pagina o carga por bloques | Cumple | Primera página de 12 y «Cargar más» hasta 24 de 25 |
 | RF-14 | Se pueden marcar productos como favoritos | Cumple | FAVORITOS Guardar un artículo no reserva stock ni garantiza que siga disponible. CAMISETA BÁSICA DE ALGODÓN SA |
-| RF-15 | Se muestran productos relacionados de otras marcas del grupo (demanda cruzada) | En parte | Se ven relacionados de otras marcas, pero no está garantizado |
-| RF-16 | Existe una página de inicio con marcas y destacados | No implementado | la portada redirige al catálogo |
-| RF-17 | Existe una página por marca con su identidad sintética y su catálogo | No implementado | no hay página por marca |
+| RF-15 | Se muestran productos relacionados de otras marcas del grupo (demanda cruzada) | Cumple | Ficha de PushAndBear: relacionados de Sara, Reska y Tradivarus; ninguno de la propia |
+| RF-16 | Existe una página de inicio con marcas y destacados | Cumple | Portada con 4 marcas y 7 destacados |
+| RF-17 | Existe una página por marca con su identidad sintética y su catálogo | Cumple | Página de PushAndBear con su identidad y sus 7 productos |
 | RF-18 | Se muestran las condiciones de cada marca (envío, devolución) en la ficha | Cumple | Envío 2,95 € · Llega en 2–4 días. 30 días para devolver prendas sin usar con la etique |
 
 ## A2 · Carrito unificado
@@ -51,7 +49,7 @@
 | RF-30 | El carrito muestra de forma conjunta las condiciones de todas las marcas | Cumple | CONDICIONES DE LAS MARCAS PUSHANDBEAR Envío 3,45 € · Llega en 3–5 días. 15 días para devoluciones; el calzado  |
 | RF-31 | El cliente puede vaciar el carrito | Cumple | tras vaciar: 0 |
 | RF-32 | El carrito muestra el número de artículos en la cabecera | Cumple | cabecera: Carrito (3) |
-| RF-33 | Se puede mover un artículo del carrito a favoritos | No implementado | sin «mover a favoritos» en el carrito |
+| RF-33 | Se puede mover un artículo del carrito a favoritos | Cumple | Sin sesión pide cuenta; con ella quita la línea y aparece en favoritos |
 
 ## A3 · Checkout y pago simulado
 
@@ -119,7 +117,7 @@
 | RF-88 | El operador visualiza un resumen de ventas por marca | Cumple | resumen y gráfico de ventas: Sara 1 17,90 € 1,79 € |
 | RF-89 | El operador consulta pedidos con fallos de confirmación | Cumple | FALLOS DE CONFIRMACIÓN Los pedidos fallidos no se guardan como pedido; este registro permite diagnosticarlos.  |
 | RF-90 | Existen roles diferenciados (cliente, marca, operador) | Cumple | la marca no entra al panel del operador: acceso-denegado.html?rol=marca |
-| RF-91 | Se registra un historial de cambios de estado | Cumple | HISTORIAL DEL SUBPEDIDO IC-2026-000001-B INSTANTE DE A POR 2026-12-07 17:36 — Pendiente sistema 2026-12-07 17: |
+| RF-91 | Se registra un historial de cambios de estado | Cumple | HISTORIAL DEL SUBPEDIDO IC-2026-000001-B INSTANTE DE A POR 2026-12-07 18:09 — Pendiente sistema 2026-12-07 18: |
 
 ## A7 · Datos y soporte
 

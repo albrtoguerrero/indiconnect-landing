@@ -139,7 +139,7 @@ function pintar(p) {
   ficha.replaceChildren(
     galeria(p.imagenes, p.nombre),
     el('div', { class: 'ficha-info' },
-      el('p', { class: 'ficha-marca' }, p.marca.nombre), // RF-02 · A1·RN-01
+      el('p', { class: 'ficha-marca' }, el('a', { href: `marca-publica.html?id=${p.marca.id}` }, p.marca.nombre)), // RF-02 · A1·RN-01 · RF-17
       el('h1', {}, p.nombre),
       el('p', { class: 'ficha-categoria' }, p.categoria.nombre),
       precio,
@@ -162,12 +162,12 @@ function pintar(p) {
   ficha.hidden = false;
 }
 
-// Productos relacionados, debajo de la ficha. Es un añadido: si falla o no hay ninguno, no se muestra nada.
+// RF-15: productos de la misma categoría de otras marcas, debajo de la ficha. Es un añadido: si falla o no hay ninguno, no se muestra nada.
 async function cargarRelacionados() {
   const r = await pedir(`/api/productos/${encodeURIComponent(id)}/relacionados`);
   if (!r.ok || !r.datos?.productos?.length) return;
   relacionados.replaceChildren(
-    el('h2', { id: 'titulo-relacionados' }, 'Completa tu look'),
+    el('h2', { id: 'titulo-relacionados' }, 'En otras marcas del grupo'),
     el('ul', { class: 'rejilla' }, ...r.datos.productos.map(tarjetaProducto)));
   relacionados.hidden = false;
 }

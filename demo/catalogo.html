@@ -17,7 +17,7 @@
   <a class="saltar" href="#principal">Saltar al contenido</a>
   <header class="cabecera">
     <div class="contenedor cabecera-fila">
-      <a class="logo" href="catalogo.html"><img src="img/logo.svg" alt="" width="32" height="32"><span>IndiConnect</span></a>
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="32" height="32"><span>IndiConnect</span></a>
       <nav aria-label="Menú de la tienda">
         <ul class="menu-tienda">
           <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
@@ -32,15 +32,42 @@
     <button type="button" id="abrir-filtros" class="boton secundario boton-filtros" aria-expanded="false" aria-controls="panel-filtros">Filtros</button>
     <div class="catalogo-cuerpo">
       <aside id="panel-filtros" class="panel-filtros" aria-label="Filtros">
-        <fieldset id="filtro-marca">
+        <form id="buscar" class="buscar" role="search">
+          <label for="q">Buscar</label>
+          <input id="q" name="q" type="search" maxlength="80" autocomplete="off" placeholder="Escribe un nombre…">
+          <button type="submit" class="boton secundario">Buscar</button>
+        </form>
+        <fieldset id="filtro-marca" class="filtro">
           <legend>Marca</legend>
           <p class="cargando-filtros">Cargando…</p>
         </fieldset>
+        <fieldset id="filtro-categoria" class="filtro"><legend>Categoría</legend></fieldset>
+        <fieldset id="filtro-talla" class="filtro filtro-fila"><legend>Talla</legend></fieldset>
+        <fieldset id="filtro-color" class="filtro"><legend>Color</legend></fieldset>
+        <form id="filtro-precio" class="filtro-precio" novalidate>
+          <fieldset class="filtro">
+            <legend>Precio</legend>
+            <div class="precio-campos">
+              <label for="precio-min">Desde (€)<input id="precio-min" type="text" inputmode="decimal" autocomplete="off" aria-describedby="error-precio"></label>
+              <label for="precio-max">Hasta (€)<input id="precio-max" type="text" inputmode="decimal" autocomplete="off" aria-describedby="error-precio"></label>
+            </div>
+            <p id="error-precio" class="error-precio" role="alert"></p>
+            <button type="submit" class="boton secundario">Aplicar precio</button>
+          </fieldset>
+        </form>
       </aside>
       <section class="resultados" aria-labelledby="contador">
         <div class="barra-resultados">
           <p id="contador" class="contador" role="status" aria-live="polite"></p>
           <ul id="chips" class="chips" aria-label="Filtros aplicados"></ul>
+          <label class="ordenar" for="orden">Ordenar
+            <select id="orden">
+              <option value="novedad">Novedad</option>
+              <option value="precio_asc">Precio: de menor a mayor</option>
+              <option value="precio_desc">Precio: de mayor a menor</option>
+              <option value="nombre">Nombre (A–Z)</option>
+            </select>
+          </label>
           <div class="vista" role="group" aria-label="Productos por fila">
             <span class="vista-titulo">Vista</span>
             <button type="button" class="vista-boton" data-columnas="2" aria-pressed="false">2</button>
@@ -51,6 +78,10 @@
         <div id="aviso" role="alert"></div>
         <div id="cargando" class="cargando" role="status" hidden>Cargando catálogo…</div>
         <ul id="rejilla" class="rejilla"></ul>
+        <div id="paginacion" class="paginacion" hidden>
+          <p id="pagina-actual" role="status"></p>
+          <button type="button" id="cargar-mas" class="boton secundario">Cargar más</button>
+        </div>
       </section>
     </div>
   </main>

@@ -2,6 +2,7 @@
 import { el } from './ui.js';
 import { formatearPrecio, imagen, prepararCabecera } from './catalogo-comun.js';
 import { pedirCarrito, actualizarContador } from './cabecera-carrito.js';
+import { api } from './api.js';
 
 prepararCabecera();
 
@@ -18,6 +19,9 @@ const TEXTOS = {
   cantidad: 'Cantidad actualizada.',
   quitado: 'Artículo quitado del carrito.',
   vaciado: 'Carrito vaciado.',
+  movido: 'Movido a favoritos.',
+  noMovido: 'No hemos podido moverlo a favoritos. Sigue en tu carrito.',
+  sinFavoritos: 'Los favoritos son solo para cuentas de cliente.',
 };
 
 const plazoTexto = (p) => (p ? `Llega en ${p.min}–${p.max} días` : TEXTOS['E-08']);
@@ -111,7 +115,26 @@ function selectorCantidad(linea) {
     error);
 }
 
+// RF-33: crea el favorito del producto y, solo si queda guardado, retira la línea. Exige cuenta (A1·S-A1-02).
+async function moverAFavoritos(linea, boton) {
+  if (ocupado) return;
+  boton.disabled = true;
+  const r = await api('PUT', `/api/favoritos/${encodeURIComponent(linea.productoId)}`);
+  boton.disabled = false;
+  if (r.status === 401) {
+    location.assign(`login.html?requerida=1&destino=${encodeURIComponent(location.pathname)}`);
+    return;
+  }
+  if (!r.ok) {
+    anunciar(r.status === 403 ? TEXTOS.sinFavoritos : TEXTOS.noMovido, 'error');
+    return;
+  }
+  await operar('DELETE', `/api/carrito/lineas/${linea.id}`, undefined, { exito: TEXTOS.movido, foco: '#titulo-carrito' });
+}
+
 function filaLinea(linea) {
+  const mover = el('button', { type: 'button', class: 'enlace-boton', 'aria-label': `Mover ${linea.nombre} a favoritos` }, 'Mover a favoritos');
+  mover.addEventListener('click', () => moverAFavoritos(linea, mover));
   const quitar = el('button', { type: 'button', class: 'enlace-boton', 'aria-label': `Quitar ${linea.nombre} del carrito` }, 'Quitar');
   quitar.addEventListener('click', () => operar('DELETE', `/api/carrito/lineas/${linea.id}`, undefined, {
     exito: TEXTOS.quitado, foco: '#titulo-carrito',
@@ -138,6 +161,7 @@ function filaLinea(linea) {
     selectorCantidad(linea),
     el('div', { class: 'linea-importe' },
       el('span', { class: 'importe' }, formatearPrecio(linea.importe)),
+      mover,
       quitar));
 }
 

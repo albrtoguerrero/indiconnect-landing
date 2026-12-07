@@ -1510,6 +1510,30 @@
         "note": "It replaces only the common period of CR-33; its free drop-off point, home pick-up and return flow are still not implemented. The brands' conditions are fictitious."
       },
       "edits": []
+    },
+    {
+      "id": "CR-47",
+      "date": "2026-12-07",
+      "who": "Alberto Guerrero",
+      "batch": "catalogo-fase2-2026-12-07",
+      "es": {
+        "title": "Se programan los requisitos funcionales que faltaban del catálogo y del carrito",
+        "reqs": "RF-04 a RF-09, RF-13, RF-15, RF-16, RF-17, RF-33",
+        "before": "Diez requisitos sin implementar y RF-15 en parte: el catálogo solo se filtraba por marca y salía entero, la portada redirigía al catálogo, no había página por marca ni «Mover a favoritos», y los relacionados podían ser de la misma marca.",
+        "after": "Filtros por categoría, talla, color y precio, búsqueda, orden y «Cargar más» de 12 en 12; portada con marcas y destacados; página de cada marca en /marcas/{id}; relacionados de la misma categoría y de otra marca; «Mover a favoritos» en el carrito, solo con cuenta. Talla y color cuentan variantes con stock; el precio se aplica al «desde»; la búsqueda mira nombre, marca y categoría.",
+        "why": "Petición del Product Owner de implementar todos los requisitos funcionales.",
+        "note": "No hace falta migración. El tamaño de página (A1·RN-05, sin definir) y las reglas de talla, color, precio y búsqueda se han fijado al programar y están por confirmar (PEN-07).",
+        "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 22); pendiente de revisión y de pruebas manuales"
+      },
+      "en": {
+        "title": "The missing catalogue and cart functional requirements are built",
+        "reqs": "RF-04 to RF-09, RF-13, RF-15, RF-16, RF-17, RF-33",
+        "before": "Ten requirements were not implemented and RF-15 only partly: the catalogue could only be filtered by brand and loaded all at once, the home page redirected to the catalogue, there was no brand page or “move to favourites”, and related products could be of the same brand.",
+        "after": "Filters by category, size, colour and price, search, sorting and “load more” in blocks of 12; a home page with brands and featured products; a page per brand at /marcas/{id}; related products of the same category from another brand; “move to favourites” in the cart, with an account only. Size and colour count variants in stock; price applies to the “from” price; search looks at name, brand and category.",
+        "why": "The Product Owner asked for every functional requirement to be implemented.",
+        "note": "No migration is needed. The page size (A1·RN-05, undefined) and the size, colour, price and search rules were set while building and are to be confirmed (PEN-07)."
+      },
+      "edits": []
     }
   ]
 }

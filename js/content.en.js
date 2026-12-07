@@ -320,7 +320,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
         status: "En curso",
-        note: "As of 7 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 345 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the latest product page change (CR-45). Still pending: reviewing that change, the manual tests and agreeing the scope with the lecturer."
+        note: "As of 7 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 364 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45) and the Phase 2 catalogue (CR-47). Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer."
       },
       {
         name: "Sprint 5",
@@ -478,9 +478,13 @@ window.CONTENT_EN = {
       {
         "id": "PEN-05",
         "text": "Confirm what was settled while coding the beta test fixes (CR-13, CR-14, CR-15, CR-18, CR-20 and CR-22): new messages, the fingerprint required to pay, closing already paid carts and the data erased on sign-out."
+      },
+      {
+        "id": "PEN-07",
+        "text": "Confirm what was settled while building the catalogue (CR-47): pages of 12 products, size and colour only when in stock, price applied to the “from” price, search over name, brand and category, and new messages."
       }
     ],
-    "evidence": "Check: 345 automated tests of the application passed on 7 December on the code that is in the main branch. The manual tests are still missing.",
+    "evidence": "Check: 364 automated tests of the application passed on 7 December on the code that is in the main branch. The manual tests are still missing.",
     "demoLabel": "Try the screens in the demo (simulated, in Spanish)"
   },
 
@@ -633,7 +637,7 @@ window.CONTENT_EN = {
     h4: {
       title: "Milestone 4 · Domain model and detailed design",
       intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit bbbec52). Documents are in Spanish.",
-      status: "Reviewed by Mikel and Lucía on 7 December, before the product page change (CR-45). Still pending: reviewing that change, the manual tests and agreeing the scope with the lecturer.",
+      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47. Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer.",
       caption: "Milestone 4 deliverables",
       headers: ["Deliverable", "Content", "File"],
       fileLabel: "Download",
@@ -1835,6 +1839,13 @@ window.CONTENT_EN = {
         title: "The demo reserves and releases stock",
         what: "In the demo, buying reduces stock and cancelling returns it, as the application already did. The test customer account now comes ready.",
         why: "RF-61 and RF-62 were not met in the demo."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "The missing functional requirements are built",
+        what: "Catalogue filters, search, sorting and pages, a home page with brands and featured products, a page per brand, related products from other brands and “move to favourites” in the cart. Merged into the main branch (PR 22) and shown in the demo. Milestone 4 now has all 63 requirements of the flow implemented.",
+        why: "The Product Owner asked for it. Recorded in CR-47; what was settled while building is to be confirmed (PEN-07)."
       }
     ]
   },

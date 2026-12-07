@@ -53,7 +53,8 @@ function productosCompletos(estado) {
     };
   });
   const nuevos = estado.productos.map((p) => ({ ...p, imagen: null, imagenes: [] }));
-  return [...semilla, ...nuevos].map((p) => {
+  // Orden por novedad, como la aplicación: primero lo dado de alta después y luego la semilla tal como llega.
+  return [...nuevos.reverse(), ...semilla].map((p) => {
     const e = estado.edicionesProducto[p.id] ?? {};
     return {
       ...p, ...e,
@@ -86,7 +87,7 @@ export function catalogoPublico(estado = leer()) {
   const productos = visibles.map((p) => ({
     id: p.id, nombre: p.nombre, marca: marcaPublica(p), categoria: categoriaDe(p.categoriaId),
     precio_desde: precioDesde(p), imagen: p.imagen,
-  })).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+  }));
   // RF-12 · RF-18: las mismas condiciones que usa el carrito de la demo.
   const condiciones = new Map(condicionesTodas(estado).map((c) => [c.marca_id, {
     envio: c.coste_envio, plazo: { min: c.plazo_dias_min, max: c.plazo_dias_max }, devolucion: c.politica_devolucion,

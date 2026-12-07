@@ -311,7 +311,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 345 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del último cambio de la ficha (CR-45). Quedan pendientes revisar ese cambio, las pruebas manuales y acordar el alcance con el docente."
+        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 364 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del cambio de la ficha (CR-45) y del catálogo de la Fase 2 (CR-47). Quedan pendientes revisar esos cambios, las pruebas manuales y acordar el alcance con el docente."
       },
       {
         name: "Sprint 5",
@@ -473,9 +473,13 @@ window.CONTENT = {
       {
         "id": "PEN-05",
         "text": "Confirmar lo fijado al programar las correcciones de la prueba beta (CR-13, CR-14, CR-15, CR-18, CR-20 y CR-22): textos nuevos, huella obligatoria al pagar, cierre de los carritos ya pagados y datos que se borran al cerrar sesión."
+      },
+      {
+        "id": "PEN-07",
+        "text": "Confirmar lo fijado al programar el catálogo (CR-47): páginas de 12 productos, talla y color solo con stock, precio sobre el «desde», búsqueda en nombre, marca y categoría, y textos nuevos."
       }
     ],
-    "evidence": "Comprobación: 345 pruebas automáticas de la aplicación superadas el 7 de diciembre con el código que está en la rama principal. Faltan las pruebas manuales.",
+    "evidence": "Comprobación: 364 pruebas automáticas de la aplicación superadas el 7 de diciembre con el código que está en la rama principal. Faltan las pruebas manuales.",
     "demoLabel": "Probar las pantallas en la demo (simulada)"
   },
 
@@ -628,7 +632,7 @@ window.CONTENT = {
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
       intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit bbbec52).",
-      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes del cambio de la ficha (CR-45). Faltan revisar ese cambio, las pruebas manuales y acordar el alcance con el docente.",
+      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45 y CR-47. Faltan revisar esos cambios, las pruebas manuales y acordar el alcance con el docente.",
       caption: "Entregables del Hito 4",
       headers: ["Entregable", "Contenido", "Fichero"],
       fileLabel: "Descargar",
@@ -1830,6 +1834,13 @@ window.CONTENT = {
         title: "La demo reserva y libera stock",
         what: "En la demo, comprar descuenta stock y cancelar lo devuelve, como ya hacía la aplicación. La cuenta de cliente de prueba viene creada.",
         why: "RF-61 y RF-62 no se cumplían en la demo."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "Se programan los requisitos funcionales que faltaban",
+        what: "Filtros, búsqueda, orden y páginas del catálogo, portada con marcas y destacados, página de cada marca, relacionados de otras marcas y «Mover a favoritos» en el carrito. Integrado en la rama principal (PR 22) y visible en la demo. El Hito 4 queda con los 63 requisitos del flujo implementados.",
+        why: "Petición del Product Owner. Consta en CR-47; lo fijado al programar está por confirmar (PEN-07)."
       }
     ]
   },

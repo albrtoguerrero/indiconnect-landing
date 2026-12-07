@@ -24,7 +24,7 @@ PROPIOS_DE_LA_DEMO = ['js/api.js', 'js/servidor-demo.js', 'js/carrito-demo.js', 
                       'js/gestion-demo.js', 'js/gestion-estado.js']
 
 PAGINAS = ['catalogo', 'producto', 'carrito', 'checkout', 'condiciones', 'login', 'registro', 'recuperar',
-           'perfil', 'mis-pedidos', 'pedido', 'confirmacion-pedido', 'favoritos']
+           'perfil', 'mis-pedidos', 'pedido', 'confirmacion-pedido', 'favoritos', 'marca-publica']
 # A6: portales de marca y de operador. Las pantallas están en src/gestion/paginas (el servidor las sirve con el
 # control de acceso por rol); en la demo son páginas estáticas cuyo acceso comprueba gestion-demo.js.
 PAGINAS_GESTION = ['marca', 'marca-catalogo', 'operador', 'operador-pedidos', 'operador-comision', 'operador-fallos', 'acceso-denegado']
@@ -69,9 +69,19 @@ IMITADOS = {
     'src/operacion/dominio/servicioOperacion.js': 'c45596c84ef8df7c28fe6b6df1430c182d268983',
     'src/operacion/dominio/registroHistorial.js': 'caede60d78d9d89d24ec29a462d1810a0ac66c4b',
     'src/operacion/api/rutas.js': '2e7b536e21daa3b7a0b357a763791d1426d465df',
+    # Catálogo (A1): consultas, inicio, marca y relacionados que imita catalogo-demo.js
+    'src/catalogo/datos/repositorioCatalogo.js': '46e151ac55717aabbf7beb97cd211a0ce93b278f',
+    'src/catalogo/dominio/servicioCatalogo.js': '793cd5c498ad1f513a016ec9d7e5e639cc4a194d',
+    'src/catalogo/dominio/servicioFicha.js': 'be0c65f7d6d717cc0e10bd8b3861f0f4ec2c172c',
 }
-# Cálculo de totales y validación del pago: se copian tal cual. origen → (destino, sustituciones)
+# Cálculo de totales, validación del pago y reglas del catálogo: se copian tal cual. origen → (destino, sustituciones)
 COPIADOS = {
+    'src/catalogo/dominio/reglas.js': ('js/reglas-catalogo.js', []),
+    'src/catalogo/dominio/filtros.js': ('js/filtros-catalogo.js',
+                                        [("import { ErrorApi } from '../../compartido/erroresApi.js';",
+                                          "class ErrorApi extends Error {\n"
+                                          "  constructor(codigo, extra = {}) { super(codigo); Object.assign(this, { codigo }, extra); }\n"
+                                          "}", 1)]),
     'src/carrito/dominio/calculadora.js': ('js/calculadora-carrito.js',
                                            [("from './importes.js';", "from './importes-carrito.js';", 1)]),
     'src/carrito/dominio/importes.js': ('js/importes-carrito.js', []),
@@ -101,25 +111,6 @@ NOTA_CUENTAS = ('    <details class="cuentas-demo">\n'
                 '      <p>Operador y marcas: {cuentas}.</p>\n'
                 '      <p>Demostración sin seguridad real: no escribas contraseñas que uses en otro sitio.</p>\n'
                 '    </details>\n')
-
-PORTADA = f'''<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-{CSP}  <meta http-equiv="refresh" content="0; url=catalogo.html">
-  <title>Catálogo · IndiConnect</title>
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/estilos.css">
-</head>
-<body>
-  <!-- La portada es el catálogo -->
-  <main class="contenedor">
-    <p><a href="catalogo.html">Ir al catálogo</a></p>
-  </main>
-</body>
-</html>
-'''
 
 ESTILO_CUENTAS = '''
 /* Cuentas de prueba de la demostración pública */
@@ -241,6 +232,8 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
         ('href: `/producto/${linea.productoId}`', 'href: `producto.html?id=${linea.productoId}`', 1),
         ("href: '/catalogo'", "href: 'catalogo.html'", 1),
         ("href: '/checkout'", "href: 'checkout.html'", 1),
+        ("location.assign('/login?requerida=1&destino=%2Fcarrito');",
+         "location.assign(`login.html?requerida=1&destino=${encodeURIComponent(location.pathname)}`);", 1),
     ],
     'confirmacion-pedido.js': [
         ("import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';\n",
@@ -296,7 +289,16 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
          "location.assign(`login.html?requerida=1&destino=${encodeURIComponent(location.pathname)}`);", 1),
     ],
     'catalogo.js': [],
+    'inicio.js': [
+        ('href: `/marcas/${m.id}`', 'href: `marca-publica.html?id=${m.id}`', 1),
+    ],
+    'marca-publica.js': [
+        ("const id = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() ?? '');",
+         "const id = new URLSearchParams(location.search).get('id') ?? '';", 1),
+        ("href: '/catalogo'", "href: 'catalogo.html'", 1),
+    ],
     'producto.js': [
+        ('href: `/marcas/${p.marca.id}`', 'href: `marca-publica.html?id=${p.marca.id}`', 1),
         ("const id = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() ?? '');",
          "const id = new URLSearchParams(location.search).get('id') ?? '';", 1),
         ("href: '/catalogo'", "href: 'catalogo.html'", 1),
@@ -338,37 +340,118 @@ export async function pedir(ruta) {
     ],
 }
 
-SIMULADOR = '''// Catálogo simulado para la demostración pública. Imita GET /api/productos y /api/productos/{id}
-// (docs/api/catalogo.md de la aplicación); no sustituye al servidor ni sirve para probarlo. Parte de los datos de la
-// semilla y aplica lo que hayan cambiado los portales de marca y de operador (gestion-estado.js).
-import { catalogoPublico } from './gestion-estado.js';
+SIMULADOR = '''// Catálogo simulado para la demostración pública. Imita /api/productos (docs/api/catalogo.md de la
+// aplicación); no sustituye al servidor ni sirve para probarlo. Parte de los datos de la semilla y aplica lo que hayan
+// cambiado los portales de marca y de operador (gestion-estado.js). La validación de los filtros es la de la aplicación.
+import { catalogoPublico, marcasTodas } from './gestion-estado.js';
+import { IDENTIDADES, DESTACADOS } from './catalogo-datos.js';
+import { leerFiltros, normalizar, POR_PAGINA } from './filtros-catalogo.js';
+import { aCentimos, compararTallas } from './reglas-catalogo.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function listar(parametros) {
-  const marcas = parametros.getAll('marca').flatMap((v) => v.split(',')).map((v) => v.trim()).filter(Boolean);
-  if (marcas.some((m) => !UUID.test(m))) return { status: 400, datos: { codigo: 'E-05', campo: 'marca' } };
-  const elegidas = new Set(marcas.map((m) => m.toLowerCase()));
-  const { marcas: todasLasMarcas, productos: todos } = catalogoPublico();
-  const productos = elegidas.size ? todos.filter((p) => elegidas.has(p.marca.id)) : todos;
-  return { status: 200, datos: { productos, total: productos.length, marcas: todasLasMarcas } };
+const porNombre = (a, b) => (a.nombre < b.nombre ? -1 : a.nombre > b.nombre ? 1 : 0);
+const precio = (p) => aCentimos(p.precio_desde);
+// «novedad» es el orden en que ya llegan los productos.
+const COMPARAR = {
+  precio_asc: (a, b) => precio(a) - precio(b) || porNombre(a, b),
+  precio_desc: (a, b) => precio(b) - precio(a) || porNombre(a, b),
+  nombre: porNombre,
+};
+
+// Número de productos por cada valor de un filtro.
+function contar(productos, valoresDe) {
+  const cuenta = new Map();
+  for (const p of productos) for (const v of new Set(valoresDe(p))) cuenta.set(v, (cuenta.get(v) ?? 0) + 1);
+  return [...cuenta].map(([valor, n]) => ({ valor, productos: n }));
 }
 
-// GET /api/productos/{id}/relacionados: hasta cuatro productos visibles de la misma categoría o marca,
-// primero los de la misma categoría, sin repetir el actual (RF-10).
+function opciones(productos, fichas) {
+  const disponibles = (p, campo) => fichas[p.id].variantes.filter((v) => v.disponible).map((v) => v[campo]);
+  const categorias = new Map(productos.map((p) => [p.categoria.id, p.categoria.nombre]));
+  const precios = productos.map(precio);
+  const euros = (c) => (c / 100).toFixed(2);
+  return {
+    categorias: contar(productos, (p) => [p.categoria.id])
+      .map((c) => ({ id: c.valor, nombre: categorias.get(c.valor), productos: c.productos })).sort(porNombre),
+    tallas: contar(productos, (p) => disponibles(p, 'talla')).sort((a, b) => compararTallas(a.valor, b.valor)),
+    colores: contar(productos, (p) => disponibles(p, 'color')).sort((a, b) => a.valor.localeCompare(b.valor, 'es')),
+    precio: precios.length ? { min: euros(Math.min(...precios)), max: euros(Math.max(...precios)) } : { min: null, max: null },
+  };
+}
+
+function listar(parametros) {
+  let f;
+  try {
+    const consulta = {};
+    for (const clave of parametros.keys()) {
+      const valores = parametros.getAll(clave);
+      consulta[clave] = valores.length > 1 ? valores : valores[0];
+    }
+    f = leerFiltros(consulta);
+  } catch (e) {
+    return { status: 400, datos: { codigo: e.codigo, campo: e.campo } };
+  }
+  const { marcas, productos: todos, fichas } = catalogoPublico();
+  const incluye = (lista, valor) => !lista.length || lista.includes(valor);
+  const filtrados = todos.filter((p) => incluye(f.marcas, p.marca.id) && incluye(f.categorias, p.categoria.id)
+    && (!(f.tallas.length || f.colores.length)
+      || fichas[p.id].variantes.some((v) => v.disponible && incluye(f.tallas, v.talla) && incluye(f.colores, v.color)))
+    && (f.precioMin === null || precio(p) >= aCentimos(f.precioMin))
+    && (f.precioMax === null || precio(p) <= aCentimos(f.precioMax))
+    && f.palabras.every((w) => normalizar(`${p.nombre} ${p.marca.nombre} ${p.categoria.nombre}`).includes(w)));
+  if (COMPARAR[f.orden]) filtrados.sort(COMPARAR[f.orden]);
+  const salto = (f.pagina - 1) * POR_PAGINA;
+  return {
+    status: 200,
+    datos: {
+      productos: filtrados.slice(salto, salto + POR_PAGINA), total: filtrados.length, pagina: f.pagina,
+      paginas: Math.ceil(filtrados.length / POR_PAGINA), por_pagina: POR_PAGINA, marcas, filtros: opciones(todos, fichas),
+    },
+  };
+}
+
+// RF-16: marcas con su identidad y una imagen, y los productos destacados.
+function inicio() {
+  const { marcas, productos } = catalogoPublico();
+  const destacados = productos.filter((p) => DESTACADOS.includes(p.id));
+  return {
+    status: 200,
+    datos: {
+      marcas: marcas.map((m) => {
+        const suyos = [...destacados, ...productos].filter((p) => p.marca.id === m.id && p.imagen);
+        const { lema = null, color = null } = IDENTIDADES[m.id] ?? {};
+        return { ...m, lema, color, imagen: suyos[0]?.imagen.ruta ?? null };
+      }),
+      destacados: destacados.slice(0, 8),
+    },
+  };
+}
+
+// RF-17
+function marca(id) {
+  const m = marcasTodas().find((x) => x.id === id.toLowerCase() && x.activa);
+  if (!m) return { status: 404, datos: { codigo: 'A1-E-08', mensaje: 'No hemos encontrado esta marca.' } };
+  const { descripcion = '', lema = null, color = null } = IDENTIDADES[m.id] ?? {};
+  const categorias = [...new Set(catalogoPublico().productos.filter((p) => p.marca.id === m.id).map((p) => p.categoria.nombre))].sort();
+  return { status: 200, datos: { id: m.id, nombre: m.nombre, descripcion, lema, color, categorias } };
+}
+
+// RF-15: hasta cuatro productos de la misma categoría y de otra marca.
 function relacionados(id) {
   const { productos: todos } = catalogoPublico();
   const actual = todos.find((p) => p.id === id.toLowerCase());
   if (!UUID.test(id) || !actual) return { status: 404, datos: { codigo: 'A1-E-02' } };
-  const puntos = (p) => (p.categoria.id === actual.categoria.id ? 2 : 0) + (p.marca.id === actual.marca.id ? 1 : 0);
-  const productos = todos.filter((p) => p.id !== actual.id && puntos(p) > 0)
-    .sort((a, b) => puntos(b) - puntos(a) || (a.nombre < b.nombre ? -1 : a.nombre > b.nombre ? 1 : 0))
-    .slice(0, 4);
+  const productos = todos.filter((p) => p.categoria.id === actual.categoria.id && p.marca.id !== actual.marca.id).slice(0, 4);
   return { status: 200, datos: { productos } };
 }
+
 export function consultarCatalogo(ruta) {
   const { pathname, searchParams } = new URL(ruta, 'https://demo.invalid');
   if (pathname === '/api/productos') return listar(searchParams);
+  if (pathname === '/api/productos/inicio') return inicio();
+  const deMarca = pathname.match(/^\\/api\\/productos\\/marcas\\/([^/]+)$/);
+  if (deMarca) return marca(decodeURIComponent(deMarca[1]));
   const relacionado = pathname.match(/^\\/api\\/productos\\/([^/]+)\\/relacionados$/);
   if (relacionado) return relacionados(decodeURIComponent(relacionado[1]));
   const id = decodeURIComponent(pathname.slice('/api/productos/'.length)).toLowerCase();
@@ -554,6 +637,7 @@ def pagina(app, nombre, nota=''):
         t = sustituir(t, '</head>', '  <script type="module" src="/js/acceso-denegado.js"></script>\n</head>', 1, archivo)
     if gestion or 'rel="icon"' not in t:  # las pantallas de gestión y la confirmación no declaran icono: sin él el navegador pide /favicon.ico y falla
         t = sustituir(t, '</head>', '  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">' + chr(10) + '</head>', 1, archivo)
+    t = t.replace('href="/"', 'href="index.html"')
     for ruta, destino in RUTAS_GESTION.items():
         t = t.replace(f'href="{ruta}"', f'href="{destino}"')
     t = re.sub(r'(href|src)="/(css|js|img)/', r'\1="\2/', t)
@@ -564,7 +648,7 @@ def pagina(app, nombre, nota=''):
     return t
 
 
-def datos_del_catalogo(api):
+def datos_del_catalogo(app, api):
     """Respuestas reales de la API con los datos de prueba: solo productos, ni usuarios ni claves."""
     def leer(url):
         try:
@@ -578,6 +662,8 @@ def datos_del_catalogo(api):
             imagen['ruta'] = imagen['ruta'].removeprefix('/')
 
     listado = leer(api)
+    for n in range(2, listado['paginas'] + 1):
+        listado['productos'] += leer(f'{api}?pagina={n}')['productos']
     if not listado['productos']:
         fallar('La API no devuelve productos. Carga los datos de prueba (npm run semilla).')
     fichas = {}
@@ -591,7 +677,14 @@ def datos_del_catalogo(api):
     def compacto(valor):
         return json.dumps(valor, ensure_ascii=False, separators=(',', ':'))
 
+    def semilla(nombre):
+        return json.loads(fuente(app, f'datos/semilla/{SEMILLA}/{nombre}.json'))
+
+    identidades = {m['id']: {'descripcion': m['descripcion'], **m['identidad']} for m in semilla('marcas') if m['activa']}
+    destacados = [p['id'] for p in semilla('productos') if p['destacado'] and p['id'] in fichas]
     texto = ('// Datos sintéticos: copia de las respuestas de la API con la semilla de la aplicación.\n'
+             f"export const IDENTIDADES = {compacto(identidades)};\n"
+             f'export const DESTACADOS = {compacto(destacados)};\n'
              f"export const MARCAS = {compacto(listado['marcas'])};\n"
              'export const PRODUCTOS = [\n' + ''.join(f'  {compacto(p)},\n' for p in listado['productos']) + '];\n'
              'export const FICHAS = {\n'
@@ -631,7 +724,7 @@ def main():
     salida = {f'{p}.html': pagina(app, p, nota_login if p == 'login' else '') for p in PAGINAS + PAGINAS_GESTION}
     salida['js/acceso-denegado.js'] = ACCESO_DENEGADO_JS
     salida['js/gestion-datos.js'] = datos_gestion
-    salida['index.html'] = PORTADA
+    salida['index.html'] = pagina(app, 'index')
     salida['css/estilos.css'] = origen(app, 'css/estilos.css').rstrip('\n') + '\n' + ESTILO_CUENTAS
     for estilo in ESTILOS[1:]:
         salida[estilo] = origen(app, estilo)
@@ -645,7 +738,7 @@ def main():
             binarios[ruta] = git_binario(app, f'{RAMA}:public/{ruta}')
         elif ruta.endswith(('.svg', '.ico')):
             salida[ruta] = origen(app, ruta)
-    salida['js/catalogo-datos.js'], fichas, marcas = datos_del_catalogo(opciones.api)
+    salida['js/catalogo-datos.js'], fichas, marcas = datos_del_catalogo(app, opciones.api)
     salida['js/catalogo-demo.js'] = SIMULADOR
     salida['js/carrito-datos.js'] = datos_del_carrito(app, fichas)
     salida['js/checkout-datos.js'] = datos_del_checkout(app, fichas)

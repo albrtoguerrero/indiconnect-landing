@@ -5,15 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
-  <meta http-equiv="refresh" content="0; url=catalogo.html">
-  <title>Catálogo · IndiConnect</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>Inicio · IndiConnect</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+  <script type="module" src="js/inicio.js"></script>
+  <script type="module" src="js/cabecera-carrito.js"></script>
 </head>
 <body>
-  <!-- La portada es el catálogo -->
-  <main class="contenedor">
-    <p><a href="catalogo.html">Ir al catálogo</a></p>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="logo" href="index.html" aria-current="page"><img src="img/logo.svg" alt="" width="32" height="32"><span>IndiConnect</span></a>
+      <nav aria-label="Menú de la tienda">
+        <ul class="menu-tienda">
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a id="enlace-cuenta" href="login.html">Iniciar sesión</a></li>
+          <li><a id="enlace-carrito" href="carrito.html">Carrito (<span id="contador-carrito">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="principal" class="contenedor inicio">
+    <section class="portada">
+      <h1>Una compra, varias marcas</h1>
+      <a class="boton" href="catalogo.html">Ver todo el catálogo</a>
+    </section>
+    <div id="aviso" role="alert"></div>
+    <div id="cargando" class="cargando" role="status">Cargando…</div>
+    <section id="seccion-marcas" aria-labelledby="titulo-marcas" hidden>
+      <h2 id="titulo-marcas">Marcas del grupo</h2>
+      <ul id="marcas" class="marcas-inicio"></ul>
+    </section>
+    <section id="seccion-destacados" aria-labelledby="titulo-destacados" hidden>
+      <h2 id="titulo-destacados">Destacados</h2>
+      <ul id="destacados" class="rejilla"></ul>
+    </section>
   </main>
+  <footer class="pie contenedor">
+    <p>Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.</p>
+  </footer>
 </body>
 </html>
