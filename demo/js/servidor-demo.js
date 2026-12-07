@@ -211,11 +211,18 @@ const fallo = (status, codigo, campos) => respuesta(status, {
 // La cuenta de cliente de prueba viene creada: es la que tiene los pedidos de ejemplo.
 const CLIENTE_DEMO = 'cliente.demo@indiconnect.test';
 
+// Si este navegador ya la tenía registrada a mano (antes de venir creada), recibe la contraseña de prueba
+// una sola vez; los cambios posteriores desde el perfil se respetan.
 async function sembrarCliente(datos) {
-  if (datos.cuentas.some((c) => c.correo === CLIENTE_DEMO)) return;
+  let cuenta = datos.cuentas.find((c) => c.correo === CLIENTE_DEMO);
+  if (cuenta?.sembrada) return;
+  if (!cuenta) {
+    cuenta = { id: aleatorio(), nombre: 'Cliente de prueba', correo: CLIENTE_DEMO };
+    datos.cuentas.push(cuenta);
+  }
   const sal = aleatorio();
-  const hash = await resumir(sal, CONTRASENA_DEMO);
-  datos.cuentas.push({ id: aleatorio(), nombre: 'Cliente de prueba', correo: CLIENTE_DEMO, sal, hash });
+  Object.assign(cuenta, { sal, hash: await resumir(sal, CONTRASENA_DEMO), sembrada: true });
+  delete datos.intentos[CLIENTE_DEMO]; // sin bloqueo heredado de los intentos fallidos
 }
 
 async function registrar(datos, e) {

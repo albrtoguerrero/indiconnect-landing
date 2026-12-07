@@ -382,6 +382,9 @@ function pagar(c, carrito, { clave, forzarFallo, forzarRechazoMarca, revision } 
     c.estado = intento.resultado === 'autorizado' ? 'pagado' : 'fallido';
     if (c.estado === 'pagado') {
       // El pedido queda en la cuenta con sesión; sin sesión se crea igualmente, pero sin cuenta.
+      // El resumen no lleva la variante de cada línea y el pedido la necesita para reservar stock (RF-61).
+      const variantes = new Map(carrito.lineas.map((l) => [l.id, l.variante_id]));
+      for (const l of calculo.marcas.flatMap((b) => b.lineas)) l.varianteId = variantes.get(l.id);
       intento.pedido = crearPedidoDemo({ checkoutId: c.id, correo: cuentaVigente()?.correo ?? null, calculo });
       cerrarCarritoDemo();
     }

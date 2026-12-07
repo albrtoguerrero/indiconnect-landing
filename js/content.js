@@ -1823,6 +1823,13 @@ window.CONTENT = {
         title: "El plazo de devolución lo fija cada marca",
         what: "Se descarta la devolución común a 30 días y manda la política de cada marca. Se cierra PEN-06.",
         why: "Decisión del Product Owner. Consta en CR-46."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "La demo reserva y libera stock",
+        what: "En la demo, comprar descuenta stock y cancelar lo devuelve, como ya hacía la aplicación. La cuenta de cliente de prueba viene creada.",
+        why: "RF-61 y RF-62 no se cumplían en la demo."
       }
     ]
   },

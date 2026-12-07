@@ -102,10 +102,20 @@ export function catalogoPublico(estado = leer()) {
   return { marcas, productos, fichas };
 }
 
-// Stock de una variante con lo que haya fijado la marca (la demo no lo descuenta al comprar).
+// Stock disponible de una variante: el de la semilla o el fijado por la marca, menos lo reservado por los pedidos.
 export function stockDe(varianteId, estado = leer()) {
   const v = productosCompletos(estado).flatMap((p) => p.variantes).find((x) => x.id === varianteId);
   return v?.stock ?? 0;
+}
+
+// RF-61 · RF-62, como en la aplicación: reservar descuenta (signo -1) y liberar devuelve (signo 1).
+export function moverStock(lineas, signo) {
+  const estado = leer();
+  for (const { varianteId, cantidad } of lineas) {
+    const stock = Math.max(0, stockDe(varianteId, estado) + signo * cantidad);
+    estado.edicionesVariante[varianteId] = { ...(estado.edicionesVariante[varianteId] ?? {}), stock };
+  }
+  guardar(estado);
 }
 
 // Variantes de todo el catálogo con su ficha, para el carrito (también las de productos nuevos o retirados).

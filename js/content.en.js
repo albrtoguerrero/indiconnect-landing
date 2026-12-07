@@ -1828,6 +1828,13 @@ window.CONTENT_EN = {
         title: "Each brand sets its return period",
         what: "The common 30-day return is discarded and each brand's policy applies. PEN-06 is closed.",
         why: "Product Owner decision. Recorded in CR-46."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "The demo reserves and releases stock",
+        what: "In the demo, buying reduces stock and cancelling returns it, as the application already did. The test customer account now comes ready.",
+        why: "RF-61 and RF-62 were not met in the demo."
       }
     ]
   },

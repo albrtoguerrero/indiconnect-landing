@@ -1,12 +1,12 @@
 // Pedidos de la demostración pública. Imitan src/pedidos de la aplicación (docs/api/pedidos.md): al autorizarse
 // el pago se crea un pedido con un subpedido por marca, ordenados por nombre, y, si hubo sesión, queda en esa
 // cuenta. Fase 2: estados del subpedido, comisión al confirmar y cancelaciones. Se guardan en este navegador;
-// no sustituyen al servidor ni sirven para probarlo. El stock de la demo no se descuenta ni se repone.
+// no sustituyen al servidor ni sirven para probarlo. El stock se reserva al crear el pedido y se libera al cancelar.
 import { aCentimos } from './importes-carrito.js';
 import { ETIQUETAS, esCancelable, puedeCambiar, siguientes, mensajeTransicion } from './maquina-estados-pedidos.js';
 import { derivarEstadoGlobal, ETIQUETAS_GLOBAL } from './estado-global-pedidos.js';
 import { calcularComision } from './comision-pedidos.js';
-import { porcentajeVigente } from './gestion-estado.js';
+import { porcentajeVigente, moverStock } from './gestion-estado.js';
 
 const CLAVE = 'indiconnect-demo-pedidos-a4'; // la forma de los pedidos cambió con A4: no se reutilizan los anteriores
 let memoria = []; // si el navegador bloquea el almacenamiento, dura hasta recargar
@@ -93,6 +93,7 @@ export function crearPedidoDemo({ checkoutId, correo, calculo }) {
     estado: 'pendiente',
     historial: [{ instante: new Date().toISOString(), de: null, a: 'pendiente', por: 'sistema' }], // A6·RF-91
     comision: null,
+    reservado: true, // los pedidos anteriores a este cambio no reservaron: no devuelven stock
     porcentaje: porcentajeVigente(b.marca.id), // se congela al crear el subpedido (A4·AD-04)
     lineas: b.lineas.map((l) => ({
       id: crypto.randomUUID(), varianteId: l.varianteId, producto: l.nombre, talla: l.talla, color: l.color,
@@ -109,6 +110,7 @@ export function crearPedidoDemo({ checkoutId, correo, calculo }) {
     estadoGlobal: derivarEstadoGlobal(subpedidos.map(() => 'pendiente')),
     subpedidos,
   };
+  moverStock(subpedidos.flatMap((s) => s.lineas), -1); // RF-61
   persistir([...pedidos, pedido]);
   return aRespuesta(pedido);
 }
@@ -130,6 +132,9 @@ function aplicar(p, s, hacia, por) {
   s.historial = [...(s.historial ?? []), { instante: new Date().toISOString(), de: s.estado, a: hacia, por }];
   s.estado = hacia;
   if (hacia === 'confirmado') s.comision = calcularComision(dinero(s.importe), s.porcentaje);
+  // RF-62: al cancelar se devuelve lo reservado, una sola vez; al enviar la reserva se consume.
+  if (hacia === 'cancelado' && s.reservado) moverStock(s.lineas, 1);
+  if (hacia === 'cancelado' || hacia === 'enviado') s.reservado = false;
   recalcular(p);
 }
 const guardar = (pedidos, p) => persistir(pedidos.map((x) => (x.id === p.id ? p : x)));
