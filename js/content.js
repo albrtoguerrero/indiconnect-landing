@@ -17,7 +17,7 @@ window.CONTENT = {
     tagline: "Proyecto universitario · Ingeniería del Software"
   },
 
-  lastUpdated: "2026-12-01", // formato AAAA-MM-DD
+  lastUpdated: "2026-12-07", // formato AAAA-MM-DD
 
   legal: "Proyecto académico ficticio, sin vinculación con Inditex ni con ninguna otra empresa o marca real.",
 
@@ -116,16 +116,16 @@ window.CONTENT = {
     title: "Cómo funciona",
     intro: "El cliente llena un único carrito con productos de varias marcas. Al pagar, el sistema crea un pedido y lo divide en subpedidos por marca.",
     diagramTitle: "Flujo de compra",
-    diagramDesc: "Un carrito unificado da lugar a un pedido, que se divide en tres subpedidos: uno para la Marca A, otro para la Marca B y otro para la Marca C.",
+    diagramDesc: "Un carrito unificado da lugar a un pedido, que se divide en tres subpedidos: uno para Sara, otro para Tradivarus y otro para PushAndBear.",
     diagram: {
       cart: { title: "Carrito unificado", sub: "Productos de varias marcas" },
       order: { title: "Pedido", sub: "Un único pago simulado" },
       subTitle: "Subpedido",
-      brands: ["Marca A", "Marca B", "Marca C"],
+      brands: ["Sara", "Tradivarus", "PushAndBear"],
       caption: "Un subpedido por marca"
     },
     steps: [
-      { title: "Carrito unificado", text: "Se añaden productos de las marcas A, B y C en un mismo carrito." },
+      { title: "Carrito unificado", text: "Se añaden productos de Sara, Tradivarus y PushAndBear en un mismo carrito." },
       { title: "Pedido", text: "Un único pago simulado confirma el pedido." },
       { title: "Subpedidos por marca", text: "El pedido se reparte en un subpedido por cada marca implicada." }
     ],
@@ -143,9 +143,9 @@ window.CONTENT = {
       caption: "Reparto de comisión en el ejemplo ilustrativo",
       headers: ["Marca", "Importe del subpedido", "Comisión (12 %)"],
       rows: [
-        ["Marca A", "80 €", "9,60 €"],
-        ["Marca B", "50 €", "6,00 €"],
-        ["Marca C", "30 €", "3,60 €"]
+        ["Sara", "80 €", "9,60 €"],
+        ["Tradivarus", "50 €", "6,00 €"],
+        ["PushAndBear", "30 €", "3,60 €"]
       ],
       totalLabel: "Total de comisión",
       totalValue: "19,20 €"

@@ -125,16 +125,16 @@ window.CONTENT_EN = {
     title: "How it works",
     intro: "The customer fills a single cart with products from several brands. At checkout, the system creates one order and splits it into per-brand sub-orders.",
     diagramTitle: "Purchase flow",
-    diagramDesc: "A unified cart leads to one order, which is split into three sub-orders: one for Brand A, one for Brand B and one for Brand C.",
+    diagramDesc: "A unified cart leads to one order, which is split into three sub-orders: one for Sara, one for Tradivarus and one for PushAndBear.",
     diagram: {
       cart: { title: "Unified cart", sub: "Products from several brands" },
       order: { title: "Order", sub: "One simulated payment" },
       subTitle: "Sub-order",
-      brands: ["Brand A", "Brand B", "Brand C"],
+      brands: ["Sara", "Tradivarus", "PushAndBear"],
       caption: "One sub-order per brand"
     },
     steps: [
-      { title: "Unified cart", text: "Products from brands A, B and C are added to the same cart." },
+      { title: "Unified cart", text: "Products from Sara, Tradivarus and PushAndBear are added to the same cart." },
       { title: "Order", text: "A single simulated payment confirms the order." },
       { title: "Per-brand sub-orders", text: "The order is split into one sub-order for each brand involved." }
     ],
@@ -152,9 +152,9 @@ window.CONTENT_EN = {
       caption: "Commission split in the illustrative example",
       headers: ["Brand", "Sub-order amount", "Commission (12 %)"],
       rows: [
-        ["Brand A", "€80", "€9.60"],
-        ["Brand B", "€50", "€6.00"],
-        ["Brand C", "€30", "€3.60"]
+        ["Sara", "€80", "€9.60"],
+        ["Tradivarus", "€50", "€6.00"],
+        ["PushAndBear", "€30", "€3.60"]
       ],
       totalLabel: "Total commission",
       totalValue: "€19.20"
@@ -304,7 +304,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 2",
         text: "Needs, requirements and acceptance criteria.",
         status: "Entregado",
-        note: "Needs, requirements, user stories, acceptance criteria and traceability matrix in Asana, delivered on 23 Oct. Open decisions and unvalidated sources remain (see Decisions and Needs)."
+        note: "Needs, requirements, user stories, acceptance criteria and traceability matrix in Asana, delivered on 23 Oct. Open decisions were closed on 9 November (see Decisions); needs were checked against simulated interviews and remain unvalidated with real users."
       },
       {
         name: "Sprint 3",

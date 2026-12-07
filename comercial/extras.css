@@ -114,8 +114,8 @@
 .result-box--ok h4, .result-box--ok .tick-badge { color: var(--ok); }
 
 /* ===== Color: uno por marca, solo en detalles ===== */
-:root { --brand-a: #0b6e80; --brand-b: #b5482f; --brand-c: #8f6400; }
-@media (prefers-color-scheme: dark) { :root { --brand-a: #6cc4d4; --brand-b: #ff9e86; --brand-c: #e8b657; } }
+:root { --brand-a: #C2410C; --brand-b: #1E3A8A; --brand-c: #7C4A2D; }
+@media (prefers-color-scheme: dark) { :root { --brand-a: #fb923c; --brand-b: #93a8f4; --brand-c: #c9977a; } }
 .eyebrow, .kind, .rm-ms, .ticks li::before, .door-go, .door-tag, .stat strong { color: var(--brand-a); }
 #top-nav a:hover, #top-nav a[aria-current="true"] { border-bottom-color: var(--brand-a); }
 .part-num, .num, .ico, .avatar { border-color: var(--brand-a); color: var(--brand-a); }
@@ -130,3 +130,41 @@
 .bd-a { background: color-mix(in srgb, var(--brand-a) 12%, var(--surface)); }
 .bd-b { background: color-mix(in srgb, var(--brand-b) 12%, var(--surface)); }
 .bd-c { background: color-mix(in srgb, var(--brand-c) 12%, var(--surface)); }
+
+/* Marcas del grupo: el color de cada una, solo en la línea superior. */
+.brand-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.brand-logos li { border-top: 3px solid; }
+.brand-logos img { display: block; width: clamp(7rem, 38vw, 10rem); height: auto; }
+.brand-logos .b-sara { border-color: #C2410C; }
+.brand-logos .b-pushandbear { border-color: #7C4A2D; }
+.brand-logos .b-tradivarus { border-color: #1E3A8A; }
+.brand-logos .b-reska { border-color: #A16207; }
+
+/* Aviso académico: franja discreta con etiqueta. */
+:root { --bone: #f9f7f2; --sand: #f3efe5; --line: #e6e0d3; --tan: #c8a47a; --tan-ink: #82633d; --slate: #474a57; }
+@media (prefers-color-scheme: dark) { :root { --bone: #151411; --sand: #1d1b17; --line: #34302a; --tan: #a8895f; --tan-ink: #d3b48a; --slate: #7f849a; } }
+.demo-banner { background: var(--sand); border-bottom: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+.demo-banner .badge { display: inline-block; margin-right: .4rem; padding: .05rem .6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bone); font-size: .7rem; letter-spacing: .04em; }
+
+/* Portada: fondo hueso, acentos arena y jerarquía de botones. */
+.home .top, .home .hero { background: var(--bone); }
+.home .hero .eyebrow, .home .hero .ticks li::before, .home .hero .door-tag { color: var(--tan-ink); }
+.home .hero .btn { border-radius: 4px; }
+.home .hero .btn--ghost { border-color: var(--tan); }
+.home .hero .btn--ghost:hover { border-color: var(--text); }
+.home .hero .btn--text { background: transparent; border-color: transparent; color: var(--muted); padding-inline: .5rem; text-decoration: underline; text-underline-offset: 4px; }
+.home .hero .btn--text:hover { background: transparent; color: var(--text); }
+
+.home .mock { background: var(--sand); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; box-shadow: 0 6px 18px rgb(0 0 0 / .07); }
+.home .mock-head { margin-bottom: 1rem; }
+.home .mock-row { gap: .75rem; padding: .85rem 0; border-top-color: var(--line); }
+.home .mock .thumb { width: 3rem; height: 3rem; border-radius: 6px; }
+.home .mock-total { margin-top: 0; padding: 1.1rem 0 1rem; border-top: 1px solid var(--line); }
+.home .mock-pay { padding: .95rem; border-radius: 4px; }
+
+.home .doors { column-gap: 1.5rem; margin-top: 2.5rem; }
+.home .doors .door { border-top: 2px solid var(--tan); padding-top: 1.25rem; }
+.home .doors .door:nth-child(2) { border-top-color: var(--slate); }
+.home .doors .door:hover { background: transparent; }
+.home .doors .door-tag { border: 1px solid var(--tan); border-radius: 999px; padding: .2rem .75rem; }
+.home .doors .door-go { color: var(--text); }

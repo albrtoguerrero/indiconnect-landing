@@ -45,7 +45,7 @@
   <script src="art.js"></script>
   <script src="app.js" defer></script>
   </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
 
   <header class="top" id="top">
@@ -66,7 +66,7 @@
   </header>
 
   <div class="demo-banner" role="note">
-    <div class="wrap" data-i18n="banner">Proyecto académico ficticio: catálogo sintético, pago simulado y ninguna marca real.</div>
+    <div class="wrap"><span class="badge" data-i18n="badge">Académico</span> <span data-i18n="banner">Proyecto académico ficticio: catálogo sintético, pago simulado y ninguna marca real.</span></div>
   </div>
 
   <main id="main" tabindex="-1">
@@ -81,6 +81,7 @@
           <div class="cta-row">
             <a class="btn" href="comprador/" data-i18n="ctaBuy">Soy comprador</a>
             <a class="btn btn--ghost" href="empresario/" data-i18n="ctaBiz">Soy empresario</a>
+            <a class="btn btn--text" href="../demo/" data-i18n="ctaStore">Ver la tienda</a>
           </div>
           <ul class="ticks">
             <li data-i18n="tick1">Un único pago</li>
@@ -92,9 +93,9 @@
         <div class="hero-visual" aria-hidden="true">
           <div class="mock" id="mock">
             <div class="mock-head"><span data-i18n="mockCart">Tu carrito</span><span class="chip" data-i18n="mockBrands">3 marcas</span></div>
-            <div class="mock-row"><span class="thumb bd-a" data-art="tee:#0b6e80"></span><b data-i18n="brandA">Marca A</b><span data-i18n="mockP1">Camiseta básica</span><em data-i18n="mockPr1">19,95 €</em></div>
-            <div class="mock-row"><span class="thumb bd-b" data-art="jacket:#b5482f"></span><b data-i18n="brandB">Marca B</b><span data-i18n="mockP2">Chaqueta ligera</span><em data-i18n="mockPr2">59,95 €</em></div>
-            <div class="mock-row"><span class="thumb bd-c" data-art="shoe:#8f6400"></span><b data-i18n="brandC">Marca C</b><span data-i18n="mockP3">Zapatillas</span><em data-i18n="mockPr3">49,95 €</em></div>
+            <div class="mock-row"><span class="thumb bd-a" data-art="tee:#C2410C"></span><b data-i18n="brandA">Sara</b><span data-i18n="mockP1">Camiseta básica</span><em data-i18n="mockPr1">19,95 €</em></div>
+            <div class="mock-row"><span class="thumb bd-b" data-art="jacket:#1E3A8A"></span><b data-i18n="brandB">Tradivarus</b><span data-i18n="mockP2">Chaqueta ligera</span><em data-i18n="mockPr2">59,95 €</em></div>
+            <div class="mock-row"><span class="thumb bd-c" data-art="shoe:#7C4A2D"></span><b data-i18n="brandC">PushAndBear</b><span data-i18n="mockP3">Zapatillas</span><em data-i18n="mockPr3">49,95 €</em></div>
             <div class="mock-total"><span data-i18n="total">Total</span><strong data-i18n="mockTotal">129,85 €</strong></div>
             <div class="mock-pay" data-i18n="mockPay">Pagar una vez</div>
           </div>
@@ -117,12 +118,10 @@
       </div>
     </section>
 
-    <section class="brands" aria-label="Marcas de ejemplo" data-i18n-aria="brandsAria">
+    <section class="brands" aria-label="Marcas del grupo" data-i18n-aria="brandsAria">
       <div class="wrap">
-        <p class="brands-label" data-i18n="brandsLabel">Un grupo, muchas marcas · marcas de ejemplo, ficticias</p>
-        <ul class="brands-list">
-          <li data-i18n="bl1">MARCA A</li><li data-i18n="bl2">Marca B</li><li data-i18n="bl3">MARCA C</li><li data-i18n="bl4">Marca D</li><li data-i18n="bl5">MARCA E</li>
-        </ul>
+        <p class="brands-label" data-i18n="brandsLabel">Las marcas del grupo · ficticias</p>
+        <ul class="brand-logos"><li class="b-sara"><a href="../demo/marca-publica.html?id=a7100000-0000-4000-8000-000000000001"><img src="../demo/img/marcas/sara.jpg" alt="Sara" width="160" height="160" loading="lazy"></a></li><li class="b-pushandbear"><a href="../demo/marca-publica.html?id=a7100000-0000-4000-8000-000000000002"><img src="../demo/img/marcas/pushandbear.jpg" alt="PushAndBear" width="160" height="160" loading="lazy"></a></li><li class="b-tradivarus"><a href="../demo/marca-publica.html?id=a7100000-0000-4000-8000-000000000003"><img src="../demo/img/marcas/tradivarus.jpg" alt="Tradivarus" width="160" height="160" loading="lazy"></a></li><li class="b-reska"><a href="../demo/marca-publica.html?id=a7100000-0000-4000-8000-000000000004"><img src="../demo/img/marcas/reska.jpg" alt="Reska" width="160" height="160" loading="lazy"></a></li></ul>
       </div>
     </section>
 
@@ -135,9 +134,9 @@
           <li class="pipe-col">
             <p class="pipe-label" data-i18n="pipeStep1">1 · Eliges en varias marcas</p>
             <ul class="pipe-list">
-              <li class="chip"><i class="sw sw--a"></i><span data-i18n="brandA">Marca A</span></li>
-              <li class="chip"><i class="sw sw--b"></i><span data-i18n="brandB">Marca B</span></li>
-              <li class="chip"><i class="sw sw--c"></i><span data-i18n="brandC">Marca C</span></li>
+              <li class="chip"><i class="sw sw--a"></i><span data-i18n="brandA">Sara</span></li>
+              <li class="chip"><i class="sw sw--b"></i><span data-i18n="brandB">Tradivarus</span></li>
+              <li class="chip"><i class="sw sw--c"></i><span data-i18n="brandC">PushAndBear</span></li>
             </ul>
           </li>
           <li class="pipe-link" aria-hidden="true"><span></span></li>
@@ -153,9 +152,9 @@
           <li class="pipe-col">
             <p class="pipe-label" data-i18n="pipeStep3">3 · Cada marca recibe lo suyo</p>
             <ul class="pipe-list">
-              <li class="chip chip--sub"><i class="sw sw--a"></i><span><span data-i18n="flowSub">Subpedido</span> · <span data-i18n="brandA">Marca A</span></span></li>
-              <li class="chip chip--sub"><i class="sw sw--b"></i><span><span data-i18n="flowSub">Subpedido</span> · <span data-i18n="brandB">Marca B</span></span></li>
-              <li class="chip chip--sub"><i class="sw sw--c"></i><span><span data-i18n="flowSub">Subpedido</span> · <span data-i18n="brandC">Marca C</span></span></li>
+              <li class="chip chip--sub"><i class="sw sw--a"></i><span><span data-i18n="flowSub">Subpedido</span> · <span data-i18n="brandA">Sara</span></span></li>
+              <li class="chip chip--sub"><i class="sw sw--b"></i><span><span data-i18n="flowSub">Subpedido</span> · <span data-i18n="brandB">Tradivarus</span></span></li>
+              <li class="chip chip--sub"><i class="sw sw--c"></i><span><span data-i18n="flowSub">Subpedido</span> · <span data-i18n="brandC">PushAndBear</span></span></li>
             </ul>
           </li>
         </ol>
@@ -198,7 +197,8 @@
         <h2 data-i18n="finalTitle">Una sola compra, todas las marcas</h2>
         <p data-i18n="finalSub">Pruébalo en menos de un minuto o revisa cómo está especificado.</p>
         <div class="cta-row cta-row--center">
-          <a class="btn btn--light" href="comprador/#demo" data-i18n="finalCta1">Probar la demo</a>
+          <a class="btn btn--light" href="../demo/" data-i18n="ctaStore">Ver la tienda</a>
+          <a class="btn btn--outline" href="comprador/#demo" data-i18n="finalCta1">Probar el carrito</a>
           <a class="btn btn--outline" href="../" data-i18n="finalCta2">Ver la documentación</a>
         </div>
       </div>
