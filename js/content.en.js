@@ -320,7 +320,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
         status: "En curso",
-        note: "As of 7 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 364 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45) and the Phase 2 catalogue (CR-47). Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer."
+        note: "As of 7 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 364 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45), the Phase 2 catalogue (CR-47) and the brand logos (CR-48). Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer."
       },
       {
         name: "Sprint 5",
@@ -637,7 +637,7 @@ window.CONTENT_EN = {
     h4: {
       title: "Milestone 4 · Domain model and detailed design",
       intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit bbbec52). Documents are in Spanish.",
-      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47. Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer.",
+      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45, CR-47 and CR-48. Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer.",
       caption: "Milestone 4 deliverables",
       headers: ["Deliverable", "Content", "File"],
       fileLabel: "Download",
@@ -1846,6 +1846,13 @@ window.CONTENT_EN = {
         title: "The missing functional requirements are built",
         what: "Catalogue filters, search, sorting and pages, a home page with brands and featured products, a page per brand, related products from other brands and “move to favourites” in the cart. Merged into the main branch (PR 22) and shown in the demo. Milestone 4 now has all 63 requirements of the flow implemented.",
         why: "The Product Owner asked for it. Recorded in CR-47; what was settled while building is to be confirmed (PEN-07)."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "The brands get their logos",
+        what: "The home page and each brand page show the brand’s logo. Merged into the main branch (PR 23) and shown in the demo.",
+        why: "The Product Owner’s decision. Recorded in CR-48."
       }
     ]
   },

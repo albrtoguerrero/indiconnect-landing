@@ -193,6 +193,10 @@
 .tarjeta-marca-inicio:hover .marca-nombre { text-decoration: underline; }
 .marca-nombre { font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); }
 .marca-lema { color: var(--texto-suave); font-size: var(--mini); }
+.logo-marca { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: var(--e3); }
+.tarjeta-marca-inicio:hover .logo-marca { opacity: 0.85; }
+.identidad .logo-marca { max-width: 16rem; margin: 0 auto var(--e3); }
+.identidad .logo-marca[hidden] { display: none; }
 .identidad { margin-bottom: var(--e7); padding-top: var(--e5); border-top: 3px solid var(--texto); text-align: center; }
 .identidad[hidden] { display: none; }
 .identidad p { max-width: 40rem; margin: var(--e2) auto 0; }

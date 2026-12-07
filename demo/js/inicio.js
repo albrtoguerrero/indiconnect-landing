@@ -6,11 +6,12 @@ prepararCabecera();
 
 const $ = (id) => document.getElementById(id);
 
-// U-02: cada marca con una de sus imágenes sintéticas; la línea superior lleva su color.
+// U-02: cada marca con su logo o, si no lo tiene, con una de sus imágenes; la línea superior lleva su color.
 function tarjetaMarca(m) {
   const enlace = el('a', { class: 'tarjeta-marca-inicio', href: `marca-publica.html?id=${m.id}` },
-    imagen({ ruta: m.imagen, texto_alternativo: m.nombre }, 'imagen-tarjeta'),
-    el('span', { class: 'marca-nombre' }, m.nombre),
+    ...(m.logo
+      ? [imagen({ ruta: m.logo, texto_alternativo: m.nombre }, 'logo-marca')] // el logo ya lleva el nombre
+      : [imagen({ ruta: m.imagen, texto_alternativo: m.nombre }, 'imagen-tarjeta'), el('span', { class: 'marca-nombre' }, m.nombre)]),
     ...(m.lema ? [el('span', { class: 'marca-lema' }, m.lema)] : []));
   if (m.color) enlace.style.borderTopColor = m.color; // por CSSOM: la política de contenido no admite estilos en línea
   return el('li', {}, enlace);

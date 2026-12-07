@@ -71,7 +71,7 @@ IMITADOS = {
     'src/operacion/api/rutas.js': '2e7b536e21daa3b7a0b357a763791d1426d465df',
     # Catálogo (A1): consultas, inicio, marca y relacionados que imita catalogo-demo.js
     'src/catalogo/datos/repositorioCatalogo.js': '46e151ac55717aabbf7beb97cd211a0ce93b278f',
-    'src/catalogo/dominio/servicioCatalogo.js': '793cd5c498ad1f513a016ec9d7e5e639cc4a194d',
+    'src/catalogo/dominio/servicioCatalogo.js': 'b3ccc7d86adfeb4170ef53a8333bc8b5354fea09',
     'src/catalogo/dominio/servicioFicha.js': 'be0c65f7d6d717cc0e10bd8b3861f0f4ec2c172c',
 }
 # Cálculo de totales, validación del pago y reglas del catálogo: se copian tal cual. origen → (destino, sustituciones)
@@ -420,8 +420,8 @@ function inicio() {
     datos: {
       marcas: marcas.map((m) => {
         const suyos = [...destacados, ...productos].filter((p) => p.marca.id === m.id && p.imagen);
-        const { lema = null, color = null } = IDENTIDADES[m.id] ?? {};
-        return { ...m, lema, color, imagen: suyos[0]?.imagen.ruta ?? null };
+        const { lema = null, color = null, logo = null } = IDENTIDADES[m.id] ?? {};
+        return { ...m, lema, color, logo, imagen: suyos[0]?.imagen.ruta ?? null };
       }),
       destacados: destacados.slice(0, 8),
     },
@@ -432,9 +432,9 @@ function inicio() {
 function marca(id) {
   const m = marcasTodas().find((x) => x.id === id.toLowerCase() && x.activa);
   if (!m) return { status: 404, datos: { codigo: 'A1-E-08', mensaje: 'No hemos encontrado esta marca.' } };
-  const { descripcion = '', lema = null, color = null } = IDENTIDADES[m.id] ?? {};
+  const { descripcion = '', lema = null, color = null, logo = null } = IDENTIDADES[m.id] ?? {};
   const categorias = [...new Set(catalogoPublico().productos.filter((p) => p.marca.id === m.id).map((p) => p.categoria.nombre))].sort();
-  return { status: 200, datos: { id: m.id, nombre: m.nombre, descripcion, lema, color, categorias } };
+  return { status: 200, datos: { id: m.id, nombre: m.nombre, descripcion, lema, color, logo, categorias } };
 }
 
 // RF-15: hasta cuatro productos de la misma categoría y de otra marca.
@@ -681,6 +681,9 @@ def datos_del_catalogo(app, api):
         return json.loads(fuente(app, f'datos/semilla/{SEMILLA}/{nombre}.json'))
 
     identidades = {m['id']: {'descripcion': m['descripcion'], **m['identidad']} for m in semilla('marcas') if m['activa']}
+    for identidad in identidades.values():
+        if identidad.get('logo'):
+            identidad['logo'] = identidad['logo'].removeprefix('/')
     destacados = [p['id'] for p in semilla('productos') if p['destacado'] and p['id'] in fichas]
     texto = ('// Datos sintéticos: copia de las respuestas de la API con la semilla de la aplicación.\n'
              f"export const IDENTIDADES = {compacto(identidades)};\n"

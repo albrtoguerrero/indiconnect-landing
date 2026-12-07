@@ -311,7 +311,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 364 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del cambio de la ficha (CR-45) y del catálogo de la Fase 2 (CR-47). Quedan pendientes revisar esos cambios, las pruebas manuales y acordar el alcance con el docente."
+        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 364 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del cambio de la ficha (CR-45), del catálogo de la Fase 2 (CR-47) y de los logos (CR-48). Quedan pendientes revisar esos cambios, las pruebas manuales y acordar el alcance con el docente."
       },
       {
         name: "Sprint 5",
@@ -632,7 +632,7 @@ window.CONTENT = {
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
       intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit bbbec52).",
-      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45 y CR-47. Faltan revisar esos cambios, las pruebas manuales y acordar el alcance con el docente.",
+      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45, CR-47 y CR-48. Faltan revisar esos cambios, las pruebas manuales y acordar el alcance con el docente.",
       caption: "Entregables del Hito 4",
       headers: ["Entregable", "Contenido", "Fichero"],
       fileLabel: "Descargar",
@@ -1841,6 +1841,13 @@ window.CONTENT = {
         title: "Se programan los requisitos funcionales que faltaban",
         what: "Filtros, búsqueda, orden y páginas del catálogo, portada con marcas y destacados, página de cada marca, relacionados de otras marcas y «Mover a favoritos» en el carrito. Integrado en la rama principal (PR 22) y visible en la demo. El Hito 4 queda con los 63 requisitos del flujo implementados.",
         why: "Petición del Product Owner. Consta en CR-47; lo fijado al programar está por confirmar (PEN-07)."
+      },
+      {
+        date: "2026-12-07",
+        who: "Alberto Guerrero",
+        title: "Las marcas estrenan logo",
+        what: "La portada y la página de cada marca muestran su logo. Integrado en la rama principal (PR 23) y visible en la demo.",
+        why: "Decisión del Product Owner. Consta en CR-48."
       }
     ]
   },

@@ -46,6 +46,11 @@ async function cargar() {
   const m = r.datos;
   document.title = `${m.nombre} · IndiConnect`;
   $('nombre-marca').textContent = m.nombre;
+  if (m.logo) { // el logo sustituye al nombre a la vista; el título sigue ahí para lectores de pantalla
+    $('logo').src = m.logo;
+    $('logo').hidden = false;
+    $('nombre-marca').classList.add('solo-lector');
+  }
   $('lema').textContent = m.lema ?? '';
   $('categorias').textContent = m.categorias.join(' · ');
   $('descripcion').textContent = m.descripcion ?? '';

@@ -541,6 +541,18 @@
     "why": "Petición del Product Owner de implementar todos los requisitos funcionales.",
     "note": "No hace falta migración. El tamaño de página (A1·RN-05, sin definir) y las reglas de talla, color, precio y búsqueda se han fijado al programar y están por confirmar (PEN-07).",
     "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 22); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-48",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Cada marca del grupo se presenta con su logo",
+    "reqs": "RF-16, RF-17",
+    "before": "En la portada cada marca aparecía con la foto de uno de sus productos y su nombre escrito; la página de la marca mostraba solo el nombre.",
+    "after": "PushAndBear, Reska, Sara y Tradivarus tienen logo propio, que sustituye a la foto y al nombre en la portada y encabeza la página de cada marca. Los nombres, lemas y colores no cambian. Una marca sin logo, como las que dé de alta el operador, sigue mostrando una foto y su nombre.",
+    "why": "Decisión del Product Owner sobre la imagen de las marcas del grupo.",
+    "note": "El logo es un dato de la identidad de la marca. No hace falta migración, pero una base de datos ya cargada necesita recargar la semilla para mostrarlo. El panel del operador no permite todavía subir logos.",
+    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 23); pendiente de revisión y de pruebas manuales"
    }
   ],
   "requirements": [
@@ -2154,6 +2166,18 @@
     "why": "The Product Owner asked for every functional requirement to be implemented.",
     "note": "No migration is needed. The page size (A1·RN-05, undefined) and the size, colour, price and search rules were set while building and are to be confirmed (PEN-07).",
     "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 22); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-48",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Each brand of the group is shown with its logo",
+    "reqs": "RF-16, RF-17",
+    "before": "On the home page each brand appeared with a photo of one of its products and its written name; the brand page showed the name only.",
+    "after": "PushAndBear, Reska, Sara and Tradivarus have their own logo, which replaces the photo and name on the home page and heads each brand page. Names, slogans and colours are unchanged. A brand without a logo, such as one added by the operator, still shows a photo and its name.",
+    "why": "The Product Owner’s decision on how the group’s brands look.",
+    "note": "The logo is part of the brand identity data. No migration is needed, but a database already loaded needs the seed reloaded to show it. The operator panel cannot upload logos yet.",
+    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 23); pendiente de revisión y de pruebas manuales"
    }
   ],
   "requirements": [

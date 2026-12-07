@@ -78,8 +78,8 @@ function inicio() {
     datos: {
       marcas: marcas.map((m) => {
         const suyos = [...destacados, ...productos].filter((p) => p.marca.id === m.id && p.imagen);
-        const { lema = null, color = null } = IDENTIDADES[m.id] ?? {};
-        return { ...m, lema, color, imagen: suyos[0]?.imagen.ruta ?? null };
+        const { lema = null, color = null, logo = null } = IDENTIDADES[m.id] ?? {};
+        return { ...m, lema, color, logo, imagen: suyos[0]?.imagen.ruta ?? null };
       }),
       destacados: destacados.slice(0, 8),
     },
@@ -90,9 +90,9 @@ function inicio() {
 function marca(id) {
   const m = marcasTodas().find((x) => x.id === id.toLowerCase() && x.activa);
   if (!m) return { status: 404, datos: { codigo: 'A1-E-08', mensaje: 'No hemos encontrado esta marca.' } };
-  const { descripcion = '', lema = null, color = null } = IDENTIDADES[m.id] ?? {};
+  const { descripcion = '', lema = null, color = null, logo = null } = IDENTIDADES[m.id] ?? {};
   const categorias = [...new Set(catalogoPublico().productos.filter((p) => p.marca.id === m.id).map((p) => p.categoria.nombre))].sort();
-  return { status: 200, datos: { id: m.id, nombre: m.nombre, descripcion, lema, color, categorias } };
+  return { status: 200, datos: { id: m.id, nombre: m.nombre, descripcion, lema, color, logo, categorias } };
 }
 
 // RF-15: hasta cuatro productos de la misma categoría y de otra marca.
