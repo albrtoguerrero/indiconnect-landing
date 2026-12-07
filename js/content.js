@@ -631,7 +631,7 @@ window.CONTENT = {
   design: {
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
-      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit c9311c2).",
+      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit 5c6d5ab).",
       status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45 y CR-47 a CR-52. Faltan revisar esos cambios, las pruebas manuales y acordar el alcance con el docente.",
       caption: "Entregables del Hito 4",
       headers: ["Entregable", "Contenido", "Fichero"],

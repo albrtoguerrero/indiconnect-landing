@@ -636,7 +636,7 @@ window.CONTENT_EN = {
   design: {
     h4: {
       title: "Milestone 4 · Domain model and detailed design",
-      intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit c9311c2). Documents are in Spanish.",
+      intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit 5c6d5ab). Documents are in Spanish.",
       status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47 to CR-52. Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer.",
       caption: "Milestone 4 deliverables",
       headers: ["Deliverable", "Content", "File"],
