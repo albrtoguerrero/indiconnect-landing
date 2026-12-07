@@ -1778,6 +1778,12 @@ window.CONTENT_EN = {
         title: "Favourites and payment by card, Bizum or PayPal (CR-37)",
         what: "Customers with an account save products to favourites from the product page and see them on the Favourites page of their account. At payment they pick card, Bizum or PayPal, always simulated; Bizum and PayPal ask for no data and the method is not stored. The public demo includes both.",
         why: "To bring the shop closer to the reference ones without connecting real gateways or asking for real data. It includes migration 017, which only creates the favourites table and still has to be applied to the demonstration database. Favourites do not reserve stock. Recorded in CR-41 (PR 19)."
+      },
+      {
+        date: "2026-12-07", who: "Alberto Guerrero",
+        title: "New add-to-cart confirmation (CR-42)",
+        what: "The green box on the product page is replaced by a floating panel with the item photo, name, size, colour and price, a View cart button and Continue shopping. The public demo includes it.",
+        why: "The previous box looked poor and did not say what had been added. Front end only. Recorded in CR-42 (PR 20)."
       }
     ]
   },

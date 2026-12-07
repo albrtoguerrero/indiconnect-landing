@@ -1773,6 +1773,12 @@ window.CONTENT = {
         title: "Favoritos y pago con tarjeta, Bizum o PayPal (CR-37)",
         what: "Los clientes con cuenta guardan productos en favoritos desde la ficha y los ven en la página «Favoritos» de su cuenta. En el pago se elige tarjeta, Bizum o PayPal, siempre simulado; Bizum y PayPal no piden datos y el método no se guarda. La demo pública incluye ambas cosas.",
         why: "Acercar la tienda a las de referencia sin conectar pasarelas reales ni pedir datos reales. Incluye la migración 017, que solo crea la tabla de favoritos y falta aplicar a la base de la demostración. Los favoritos no reservan stock. Consta en CR-41 (PR 19)."
+      },
+      {
+        date: "2026-12-07", who: "Alberto Guerrero",
+        title: "Nueva confirmación al añadir al carrito (CR-42)",
+        what: "La caja verde de la ficha se sustituye por un panel flotante con la foto, el nombre, la talla, el color y el precio del artículo, el botón «Ver carrito» y «Seguir comprando». La demo pública lo incluye.",
+        why: "La caja anterior se veía pobre y no decía qué se había añadido. Solo cambia el front. Consta en CR-42 (PR 20)."
       }
     ]
   },

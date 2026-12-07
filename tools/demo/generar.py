@@ -207,8 +207,8 @@ export async function api(metodo, ruta, cuerpo) {
     'gestion-operador-fallos.js': [],
     'validacion.js': [],
     'carrito.js': [
-        ("enlace('/carrito', 'Ver carrito'), ' · ', enlace('/catalogo', 'Seguir comprando')",
-         "enlace('carrito.html', 'Ver carrito'), ' · ', enlace('catalogo.html', 'Seguir comprando')", 1),
+        ("enlace('/carrito', 'Ver carrito', 'boton ancho'), enlace('/catalogo', 'Seguir comprando', 'panel-seguir')",
+         "enlace('carrito.html', 'Ver carrito', 'boton ancho'), enlace('catalogo.html', 'Seguir comprando', 'panel-seguir')", 1),
     ],
     'cabecera-carrito.js': [
         ('''export async function pedirCarrito(metodo, ruta, cuerpo) {

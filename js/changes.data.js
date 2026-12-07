@@ -469,6 +469,18 @@
     "why": "Cumplir CR-37 sin pedir datos que no hacen falta para una simulación. Una página propia deja la pantalla de perfil dedicada a los datos de la cuenta.",
     "note": "La migración 017 crea solo la tabla de favoritos; se ha aplicado a las bases de prueba y falta aplicarla a la base de la demostración. En la demo pública los favoritos se guardan en el navegador. Al no guardarse el método de pago, no aparece en el detalle del pedido.",
     "status": "decidido por el Product Owner (Alberto Guerrero) en CR-37; implementado el 7 de diciembre de 2026 en la aplicación (PR 19) y en la demo"
+   },
+   {
+    "id": "CR-42",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Confirmación al añadir al carrito en un panel flotante",
+    "reqs": "Modificado · ficha de producto y carrito (A2, W-A2-1)",
+    "before": "Al añadir un artículo, bajo el botón aparecía una caja con borde verde, el texto «Añadido al carrito.» y dos enlaces, sin indicar qué se había añadido.",
+    "after": "La confirmación es un panel flotante (arriba a la derecha en escritorio, desde abajo en móvil) con la foto, el nombre, la talla, el color y el precio del artículo, el botón «Ver carrito» y el enlace «Seguir comprando». Se cierra con el botón × o con la tecla Escape y el foco vuelve al botón de añadir. El mensaje y los avisos de error no cambian.",
+    "why": "La caja anterior se veía pobre y no confirmaba qué prenda ni qué talla se habían añadido.",
+    "note": "Solo cambia el front: no hay cambios de API ni de base de datos.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 7 de diciembre de 2026; implementado en la aplicación (PR 20) y en la demo"
    }
   ],
   "requirements": [
@@ -1959,6 +1971,18 @@
     "why": "To fulfil CR-37 without asking for data a simulation does not need. A separate page keeps the profile screen for account details.",
     "note": "Migration 017 only creates the favourites table; it has been applied to the test databases and still has to be applied to the demonstration database. In the public demo favourites are stored in the browser. Since the payment method is not stored, it does not appear in the order detail.",
     "status": "decidido por el Product Owner (Alberto Guerrero) en CR-37; implementado el 7 de diciembre de 2026 en la aplicación (PR 19) y en la demo"
+   },
+   {
+    "id": "CR-42",
+    "date": "2026-12-07",
+    "who": "Alberto Guerrero",
+    "title": "Add-to-cart confirmation in a floating panel",
+    "reqs": "Changed · product page and cart (A2, W-A2-1)",
+    "before": "After adding an item, a green-bordered box appeared below the button with the text for added to cart and two links, without saying what had been added.",
+    "after": "The confirmation is a floating panel (top right on desktop, from the bottom on mobile) with the item's photo, name, size, colour and price, a View cart button and a Continue shopping link. It closes with the × button or the Escape key and focus returns to the add button. The message and the error notices do not change.",
+    "why": "The previous box looked poor and did not confirm which item or size had been added.",
+    "note": "Front end only: no API or database changes.",
+    "status": "decidido por el Product Owner (Alberto Guerrero) el 7 de diciembre de 2026; implementado en la aplicación (PR 20) y en la demo"
    }
   ],
   "requirements": [
