@@ -70,9 +70,9 @@ IMITADOS = {
     'src/operacion/dominio/registroHistorial.js': 'caede60d78d9d89d24ec29a462d1810a0ac66c4b',
     'src/operacion/api/rutas.js': '2e7b536e21daa3b7a0b357a763791d1426d465df',
     # Catálogo (A1): consultas, inicio, marca y relacionados que imita catalogo-demo.js
-    'src/catalogo/datos/repositorioCatalogo.js': '4eb766928d516236bc5cbc1c6dabc5a60345c466',
+    'src/catalogo/datos/repositorioCatalogo.js': 'e4e35240c4446e86e4a8023407f1119709e13be3',
     'src/catalogo/dominio/servicioCatalogo.js': '22597bc333b47cdc6f61eb0a5723a8ad215aea0e',
-    'src/catalogo/dominio/servicioFicha.js': 'be0c65f7d6d717cc0e10bd8b3861f0f4ec2c172c',
+    'src/catalogo/dominio/servicioFicha.js': '13be5c1b87c16ef7d3bcfe6024237fbfdec83141',
 }
 # Cálculo de totales, validación del pago y reglas del catálogo: se copian tal cual. origen → (destino, sustituciones)
 COPIADOS = {
@@ -148,6 +148,7 @@ SCRIPTS = {
          "location.assign(pedido.startsWith(new URL(rama, location.href).href.replace(/\\.html$/, '')) ? pedido : rama);", 1),
     ],
     'perfil.js': [],
+    'progreso.js': [],
     'pedido.js': [
         ("href: `/pedido/${encodeURIComponent(p.id)}`", "href: `confirmacion-pedido.html?id=${encodeURIComponent(p.id)}`", 1),
     ],
@@ -288,7 +289,9 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
         ("location.assign('/login?requerida=1&destino=%2Ffavoritos');",
          "location.assign(`login.html?requerida=1&destino=${encodeURIComponent(location.pathname)}`);", 1),
     ],
-    'catalogo.js': [],
+    'catalogo.js': [
+        ('a[href^="/producto/"]', 'a[href^="producto.html"]', 1),
+    ],
     'inicio.js': [
         ('href: `/marcas/${m.id}`', 'href: `marca-publica.html?id=${m.id}`', 1),
     ],
@@ -299,6 +302,8 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
     ],
     'producto.js': [
         ('href: `/marcas/${p.marca.id}`', 'href: `marca-publica.html?id=${p.marca.id}`', 1),
+        ('href: `/producto/${o.id}`', 'href: `producto.html?id=${o.id}`', 1),
+        ('a[href^="/producto/"]', 'a[href^="producto.html"]', 1),
         ("const id = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() ?? '');",
          "const id = new URLSearchParams(location.search).get('id') ?? '';", 1),
         ("href: '/catalogo'", "href: 'catalogo.html'", 1),

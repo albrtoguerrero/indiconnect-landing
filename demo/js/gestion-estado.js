@@ -5,6 +5,7 @@ import { MARCAS, PRODUCTOS, FICHAS } from './catalogo-datos.js';
 import { STOCK, CONDICIONES } from './carrito-datos.js';
 import { COMISIONES } from './pedidos-datos.js';
 import { CATEGORIAS } from './gestion-datos.js';
+import { modeloSinColor } from './reglas-catalogo.js';
 
 const CLAVE = 'indiconnect-demo-gestion';
 const vacio = () => ({ sesion: null, usuarios: [], marcas: {}, productos: [], edicionesProducto: {}, edicionesVariante: {}, fallos: [] });
@@ -92,7 +93,17 @@ export function catalogoPublico(estado = leer()) {
   const condiciones = new Map(condicionesTodas(estado).map((c) => [c.marca_id, {
     envio: c.coste_envio, plazo: { min: c.plazo_dias_min, max: c.plazo_dias_max }, devolucion: c.politica_devolucion,
   }]));
+  // CR-54: el mismo modelo en otro color, como en la ficha de la aplicación.
+  const modelo = (p) => {
+    const colores = [...new Set(p.variantes.map((v) => v.color))];
+    return colores.length === 1 ? modeloSinColor(p.nombre, colores[0]) : null;
+  };
+  const otrosColores = (p) => (modelo(p) === null ? [] : visibles
+    .filter((o) => o.id !== p.id && o.marcaId === p.marcaId && o.categoriaId === p.categoriaId && modelo(o) === modelo(p))
+    .map((o) => ({ id: o.id, nombre: o.nombre, color: o.variantes[0].color, imagen: o.imagenes[0]?.ruta ?? null }))
+    .sort((a, b) => a.color.localeCompare(b.color, 'es')));
   const fichas = Object.fromEntries(visibles.map((p) => [p.id, {
+    otros_colores: otrosColores(p),
     condiciones: condiciones.get(p.marcaId) ?? null,
     id: p.id, nombre: p.nombre, descripcion: p.descripcion, marca: marcaPublica(p),
     categoria: categoriaDe(p.categoriaId), precio_desde: precioDesde(p), imagenes: p.imagenes,

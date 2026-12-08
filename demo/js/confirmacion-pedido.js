@@ -4,6 +4,7 @@ import { el } from './ui.js';
 import { formatearPrecio, prepararCabecera } from './catalogo-comun.js';
 import { atenderPedidos } from './pedidos-demo.js';
 import { cuentaVigente } from './servidor-demo.js';
+import { progreso } from './progreso.js';
 
 const $ = (id) => document.getElementById(id);
 const E06 = 'Este subpedido ya está en preparación y no se puede cancelar.';
@@ -28,6 +29,7 @@ function subpedido(s) {
     el('p', {}, `Subpedido ${s.referencia}`),
     el('p', {}, `Importe: ${formatearPrecio(s.importe)}`),
     el('p', {}, 'Estado: ', el('span', { class: `etiqueta-estado estado-${s.estado}` }, s.estadoEtiqueta)),
+    ...[progreso(s.estadoEtiqueta, s.marca.nombre)].filter(Boolean),
     el('details', {}, el('summary', {}, `Ver productos (${s.lineas.length})`),
       el('ul', {}, ...s.lineas.map((l) => el('li', {},
         `${l.nombre} (${l.talla}, ${l.color}) × ${l.cantidad} · ${formatearPrecio(l.precioCompra)}`)))),

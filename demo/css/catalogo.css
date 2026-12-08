@@ -274,3 +274,15 @@
   .cinta-ventana:focus-within .cinta-pista { animation: none; }
 }
 @keyframes cinta { to { transform: translateX(-50%); } }
+
+/* Mismo modelo en otros colores */
+.otros-colores ul { display: flex; flex-wrap: wrap; gap: var(--e3); margin: var(--e2) 0 var(--e4); padding: 0; list-style: none; }
+.otros-colores a { display: block; width: 4.5rem; color: inherit; font-size: var(--mini); text-align: center; text-decoration: none; }
+.otros-colores .miniatura-color { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--borde); }
+.otros-colores a:hover .miniatura-color { border-color: var(--texto); }
+
+/* Guía de tallas */
+.guia-tallas { width: 100%; margin-bottom: var(--e4); border-collapse: collapse; font-size: var(--mini); text-align: center; }
+.guia-tallas caption { padding-bottom: var(--e2); text-align: left; text-transform: uppercase; letter-spacing: var(--espaciado); }
+.guia-tallas th, .guia-tallas td { padding: var(--e2) var(--e1); border: 1px solid var(--borde); }
+.guia-tallas th[scope="row"] { text-align: left; font-weight: 400; }

@@ -311,7 +311,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 7 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 364 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del cambio de la ficha (CR-45), del catálogo de la Fase 2 (CR-47), de los logos (CR-48), de la portada (CR-49) y de las animaciones (CR-50 y CR-51) y del carrusel (CR-52). Quedan pendientes revisar esos cambios, las pruebas manuales y acordar el alcance con el docente."
+        note: "A 8 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 366 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del cambio de la ficha (CR-45), del catálogo de la Fase 2 (CR-47), de los logos (CR-48), de la portada (CR-49) y de las animaciones (CR-50 y CR-51) y del carrusel (CR-52). Quedan pendientes revisar esos cambios, las pruebas manuales y acordar el alcance con el docente."
       },
       {
         name: "Sprint 5",
@@ -477,9 +477,17 @@ window.CONTENT = {
       {
         "id": "PEN-07",
         "text": "Confirmar lo fijado al programar el catálogo (CR-47): páginas de 12 productos, talla y color solo con stock, precio sobre el «desde», búsqueda en nombre, marca y categoría, y textos nuevos."
+      },
+      {
+        "id": "PEN-08",
+        "text": "Foto propia por color en la gorra de algodón y la camiseta básica (propuesta del 8 de diciembre): faltan las fotos y un cambio en la base de datos."
+      },
+      {
+        "id": "PEN-09",
+        "text": "Envío gratis a partir de un importe por marca (propuesta del 8 de diciembre): contradice CR-33, que mantiene que no hay envío gratis."
       }
     ],
-    "evidence": "Comprobación: 364 pruebas automáticas de la aplicación superadas el 7 de diciembre con el código que está en la rama principal. Faltan las pruebas manuales.",
+    "evidence": "Comprobación: 366 pruebas automáticas de la aplicación superadas el 8 de diciembre con el código que está en la rama principal. Lucía comunicó el 7 de diciembre 36 de 36 pruebas manuales correctas.",
     "demoLabel": "Probar las pantallas en la demo (simulada)"
   },
 
@@ -631,8 +639,8 @@ window.CONTENT = {
   design: {
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
-      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit 5c6d5ab).",
-      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45 y CR-47 a CR-52. Faltan revisar esos cambios, las pruebas manuales y acordar el alcance con el docente.",
+      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit 31e0d64).",
+      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45 y CR-47 a CR-56. Lucía comunicó 36 de 36 pruebas manuales correctas. Faltan revisar esos cambios y acordar el alcance con el docente.",
       caption: "Entregables del Hito 4",
       headers: ["Entregable", "Contenido", "Fichero"],
       fileLabel: "Descargar",
@@ -1876,6 +1884,13 @@ window.CONTENT = {
         title: "La portada gana movimiento",
         what: "Carrusel de cuatro fotografías en la cabecera y cinta de novedades bajo las marcas. Integrado en la rama principal (PR 27) y visible en la demo.",
         why: "Decisión del Product Owner. Consta en CR-52."
+      },
+      {
+        date: "2026-12-08",
+        who: "Alberto Guerrero",
+        title: "Cuatro propuestas de las pruebas",
+        what: "Volver al mismo punto del catálogo, otros colores de un modelo, guía de tallas y gráfico del pedido. Integrado en la rama principal (PR 28) y visible en la demo.",
+        why: "Propuestas de Lucía aprobadas por el Product Owner. Consta en CR-53 a CR-56."
       }
     ]
   },

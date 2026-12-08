@@ -26,6 +26,15 @@ export function precioDesde(precios) {
 // RN-07: una talla está disponible si su variante tiene stock > 0.
 export const estaDisponible = (stock) => Number.isInteger(stock) && stock > 0;
 
+// Nombre del modelo sin su color («Camiseta oversize negra» → «camiseta oversize»), o null si el nombre no acaba en él.
+export function modeloSinColor(nombre, color) {
+  const entero = nombre.toLowerCase();
+  const tono = color.toLowerCase();
+  const formas = /[oa]$/.test(tono) ? [`${tono.slice(0, -1)}o`, `${tono.slice(0, -1)}a`] : [tono]; // negro / negra
+  const forma = formas.find((f) => entero.endsWith(` ${f}`));
+  return forma ? entero.slice(0, -forma.length - 1) : null;
+}
+
 // Orden lógico de tallas para la ficha: letras de menor a mayor, luego números, luego el resto.
 const LETRAS = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
 export function compararTallas(a, b) {

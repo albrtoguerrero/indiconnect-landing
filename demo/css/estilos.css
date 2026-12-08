@@ -233,6 +233,20 @@ td.num, th.num { text-align: right; padding-right: 0; }
 @keyframes brillo { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @keyframes cabecera { from { opacity: 0; } }
 
+/* Recorrido de un subpedido: los pasos hechos van en negro, los que faltan en gris */
+.progreso { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 32rem; margin: var(--e4) 0; padding: 0; list-style: none; }
+.subpedido ol.progreso { padding-left: 0; }
+.progreso li { position: relative; display: grid; justify-items: center; gap: var(--e1); color: var(--texto-suave); font-size: .625rem; text-transform: uppercase; letter-spacing: .02em; text-align: center; }
+.progreso li + li::before { content: ""; position: absolute; top: 1.125rem; right: calc(50% + 1.125rem); width: calc(100% - 2.25rem); height: 2px; background: var(--borde); }
+.progreso li.hecho + li.hecho::before { background: var(--texto); }
+.progreso-icono { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 2px solid var(--borde); border-radius: 50%; background: var(--fondo); }
+.progreso svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.progreso li.hecho { color: var(--texto); }
+.progreso li.hecho .progreso-icono { border-color: var(--texto); background: var(--texto); color: var(--fondo); }
+.progreso li[aria-current="step"] .progreso-nombre { font-weight: 700; }
+.progreso .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 480px) { .progreso li { text-transform: none; letter-spacing: 0; } }
+
 /* Cuentas de prueba de la demostración pública */
 .cuentas-demo { margin-top: 2rem; font-size: .8125rem; color: #666666; overflow-wrap: anywhere; }
 .cuentas-demo summary { cursor: pointer; text-align: center; }

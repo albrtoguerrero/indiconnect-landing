@@ -14,6 +14,51 @@ const ficha = document.getElementById('ficha');
 const relacionados = document.getElementById('relacionados');
 const id = new URLSearchParams(location.search).get('id') ?? '';
 
+// «Volver al catálogo» regresa por el historial, así se conservan filtros y posición aunque se hayan abierto otras fichas.
+const CAMINO = 'indiconnect-camino-catalogo';
+let pasos = history.state?.pasos;
+try {
+  if (pasos === undefined && sessionStorage.getItem(CAMINO) !== null) {
+    pasos = Number(sessionStorage.getItem(CAMINO)) + 1;
+    history.replaceState({ pasos }, '');
+  }
+  sessionStorage.removeItem(CAMINO);
+} catch { /* sin almacenamiento: el enlace carga el catálogo */ }
+if (pasos > 0) {
+  document.querySelector('.migas a').addEventListener('click', (e) => {
+    e.preventDefault();
+    history.go(-pasos);
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a[href^="producto.html"]')) try { sessionStorage.setItem(CAMINO, String(pasos)); } catch { /* sin almacenamiento */ }
+  });
+}
+
+// El mismo modelo en otro color: cada uno es un producto con su ficha.
+const otrosColores = (otros) => el('div', { class: 'otros-colores' },
+  el('p', { class: 'color-actual' }, el('strong', {}, 'También en otros colores')),
+  el('ul', {}, ...otros.map((o) => el('li', {},
+    el('a', { href: `producto.html?id=${o.id}`, title: o.nombre },
+      imagen({ ruta: o.imagen, texto_alternativo: o.nombre }, 'miniatura-color'),
+      el('span', {}, o.color))))));
+
+// Guía de tallas común a todas las fichas, con las tallas que vende la tienda. Medidas orientativas.
+function tabla(titulo, cabecera, filas) {
+  return el('table', { class: 'guia-tallas' },
+    el('caption', {}, titulo),
+    el('thead', {}, el('tr', {}, ...cabecera.map((c) => el('th', { scope: 'col' }, c)))),
+    el('tbody', {}, ...filas.map(([nombre, ...valores]) => el('tr', {},
+      el('th', { scope: 'row' }, nombre), ...valores.map((v) => el('td', {}, v))))));
+}
+const guiaTallas = () => [
+  tabla('Partes de arriba', ['Talla', 'S', 'M', 'L', 'XL'], [
+    ['Pecho (cm)', '86–94', '94–102', '102–110', '110–118'], ['Cuello (cm)', '36–38', '38–40', '40–42', '42–44']]),
+  tabla('Partes de abajo', ['Talla', 'S', 'M', 'L', 'XL'], [
+    ['Cintura (cm)', '66–72', '72–78', '78–86', '86–94'], ['Cadera (cm)', '90–96', '96–102', '102–108', '108–114']]),
+  el('p', {}, 'Calzado (talla EU): 39, 40, 41 y 42.'),
+  el('p', {}, 'Medidas orientativas y ficticias.'),
+];
+
 // Galería: imagen grande y miniaturas a su lado (debajo en móvil). Con varias imágenes mantiene «‹ 1 de N ›».
 function galeria(imagenes, nombre) {
   if (!imagenes.length) return el('div', { class: 'galeria' }, el('div', { class: 'galeria-marco' }, imagen({ ruta: null, texto_alternativo: nombre })));
@@ -144,6 +189,7 @@ function pintar(p) {
       el('p', { class: 'ficha-categoria' }, p.categoria.nombre),
       precio,
       zonaSelectores,
+      ...(p.otros_colores.length ? [otrosColores(p.otros_colores)] : []),
       ayuda,
       boton,
       el('p', { id: 'aviso-carrito', class: 'aviso-carrito', role: 'status' }),
@@ -153,6 +199,7 @@ function pintar(p) {
         ...(c ? [el('li', {}, c.devolucion)] : [])),
       el('div', { class: 'ficha-descripcion' },
         plegable('Descripción', el('p', {}, p.descripcion)),
+        plegable('Guía de tallas', ...guiaTallas()),
         plegable('Envíos, cambios y devoluciones',
           el('p', {}, `${p.marca.nombre} prepara y envía sus propios productos.`),
           el('p', {}, envio),

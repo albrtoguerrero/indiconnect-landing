@@ -601,6 +601,53 @@
     "why": "Decisión del Product Owner para que la portada sea más dinámica y visual. A petición suya no hay botón de pausa.",
     "note": "Las tres fotografías nuevas se han creado con IA. En pantallas táctiles la cinta no tiene forma de detenerse: queda por revisar frente a las pautas de accesibilidad sobre contenido en movimiento.",
     "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 27); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-53",
+    "date": "2026-12-08",
+    "who": "Alberto Guerrero",
+    "title": "Volver al catálogo regresa al mismo punto",
+    "reqs": "RF-01 · RF-10",
+    "before": "El enlace «Volver al catálogo» de la ficha cargaba el catálogo desde el principio.",
+    "after": "El enlace regresa al punto del catálogo del que se salió, con sus filtros, las páginas cargadas y la posición, también después de pasar por otras fichas. Si se entra directamente a una ficha, lleva al catálogo como antes.",
+    "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-54",
+    "date": "2026-12-08",
+    "who": "Alberto Guerrero",
+    "title": "La ficha enlaza el mismo modelo en otros colores",
+    "reqs": "RF-10",
+    "before": "Cada color de un mismo modelo (por ejemplo, las camisetas oversize) era un producto sin relación visible con los demás.",
+    "after": "La ficha muestra «También en otros colores» con una miniatura enlazada a cada uno. Los productos siguen saliendo por separado en el catálogo.",
+    "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
+    "note": "Se reconocen como el mismo modelo los productos de la misma marca y categoría cuyo nombre solo cambia en el color final.",
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-55",
+    "date": "2026-12-08",
+    "who": "Alberto Guerrero",
+    "title": "Guía de tallas en la ficha",
+    "reqs": "RF-10",
+    "before": "La ficha no daba medidas de las tallas.",
+    "after": "Todas las fichas tienen un apartado «Guía de tallas» con medidas de partes de arriba y de abajo (S a XL) y las tallas de calzado (EU 39 a 42).",
+    "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
+    "note": "Las medidas son orientativas y ficticias, tomadas de la referencia que aportó Lucía y limitadas a las tallas que vende la tienda.",
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-56",
+    "date": "2026-12-08",
+    "who": "Alberto Guerrero",
+    "title": "Gráfico del recorrido del pedido",
+    "reqs": "RF-60 · RF-65",
+    "before": "El estado de cada subpedido se leía solo como una etiqueta de texto.",
+    "after": "En la confirmación, en el detalle del pedido y en «Mis pedidos», cada subpedido muestra un gráfico con sus cinco estados (Pendiente, Confirmado, Preparado, Enviado y Entregado) y el actual marcado.",
+    "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
+    "note": "Los subpedidos cancelados no muestran gráfico. La etiqueta de texto se mantiene.",
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
    }
   ],
   "requirements": [
@@ -2274,6 +2321,53 @@
     "why": "The Product Owner’s decision to make the home page livelier. At their request there is no pause button.",
     "note": "The three new photos were made with AI. On touch screens the strip cannot be stopped: still to be reviewed against accessibility guidance on moving content.",
     "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 27); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-53",
+    "date": "2026-12-08",
+    "who": "Alberto Guerrero",
+    "title": "Back to catalogue returns to the same spot",
+    "reqs": "RF-01 · RF-10",
+    "before": "The «Back to catalogue» link on the product page loaded the catalogue from the top.",
+    "after": "The link returns to where you left the catalogue, with its filters, loaded pages and position, even after visiting other products. When a product page is opened directly it goes to the catalogue as before.",
+    "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-54",
+    "date": "2026-12-08",
+    "who": "Alberto Guerrero",
+    "title": "The product page links the same model in other colours",
+    "reqs": "RF-10",
+    "before": "Each colour of one model (for example the oversize tees) was a product with no visible link to the others.",
+    "after": "The product page shows «También en otros colores» with a thumbnail linking to each. They still appear separately in the catalogue.",
+    "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
+    "note": "Products of the same brand and category whose name differs only in the trailing colour count as the same model.",
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-55",
+    "date": "2026-12-08",
+    "who": "Alberto Guerrero",
+    "title": "Size guide on the product page",
+    "reqs": "RF-10",
+    "before": "The product page gave no measurements for sizes.",
+    "after": "Every product page has a «Guía de tallas» section with measurements for tops and bottoms (S to XL) and the shoe sizes (EU 39 to 42).",
+    "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
+    "note": "The measurements are indicative and fictitious, taken from the reference Lucía provided and limited to the sizes the store sells.",
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-56",
+    "date": "2026-12-08",
+    "who": "Alberto Guerrero",
+    "title": "Order progress chart",
+    "reqs": "RF-60 · RF-65",
+    "before": "The state of each sub-order was only readable as a text label.",
+    "after": "On the confirmation page, the order detail and «Mis pedidos», each sub-order shows a chart with its five states (Pending, Confirmed, Prepared, Shipped and Delivered) with the current one marked.",
+    "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
+    "note": "Cancelled sub-orders show no chart. The text label stays.",
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
    }
   ],
   "requirements": [
@@ -3348,7 +3442,7 @@
   ]
  }
 };
-  var ultimo = "2026-12-07";
+  var ultimo = "2026-12-08";
   [[window.CONTENT, datos.es], [window.CONTENT_EN, datos.en]].forEach(function (par) {
     if (!par[0]) { return; }
     par[0].changes.items = par[1].items;

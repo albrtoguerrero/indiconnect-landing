@@ -10,6 +10,7 @@ Entrega: 11 de diciembre de 2026. Estado: borrador para revisión del equipo.
 | `03_Secuencias.drawio` | Carrito, pago, pedido con fallo parcial y cambios de estado (4 páginas) |
 | `04_Estados.drawio` | Subpedido, pedido, checkout, pago, carrito y reserva (3 páginas) |
 | `TRAZABILIDAD.md` | Requisito → diseño → módulo → comprobación |
+| `PRUEBAS_MANUALES.md` | Resultados de las pruebas manuales de Lucía (36 de 36) |
 | `REGISTRO_IA.md` | Objetivo, herramienta, prompts, respuesta, cambios, revisión humana y versión de cada incremento |
 
 Los `.drawio` se editan en <https://app.diagrams.net>. Si el código cambia, hay que actualizar los diagramas y la trazabilidad.

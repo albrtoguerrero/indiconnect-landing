@@ -3,6 +3,7 @@ import { apiConSesion } from './api.js';
 import {
   el, montarMenu, mostrarError, mostrarErrorConReintento, formatearImporte, formatearFecha, etiquetaEstado,
 } from './ui.js';
+import { progreso } from './progreso.js';
 
 montarMenu();
 const contenido = document.getElementById('contenido');
@@ -50,6 +51,7 @@ if (!r.ok) {
     el('header', { class: 'tarjeta-cabecera' },
       el('h2', {}, s.marca),
       etiquetaEstado(s.estado)),
+    ...[progreso(s.estado, s.marca)].filter(Boolean),
     el('ul', { class: 'lineas', 'aria-label': `Líneas de ${s.marca}` }, ...s.lineas.map(linea)),
     el('p', { class: 'tarjeta-total' },
       el('span', { class: 'referencia', title: s.id }, `Subpedido …${s.id.slice(-6)}`),

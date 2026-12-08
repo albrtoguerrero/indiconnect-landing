@@ -320,7 +320,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
         status: "En curso",
-        note: "As of 7 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 364 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45), the Phase 2 catalogue (CR-47), the brand logos (CR-48), the home header (CR-49) and the animations (CR-50 and CR-51) and the carousel (CR-52). Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer."
+        note: "As of 8 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 366 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45), the Phase 2 catalogue (CR-47), the brand logos (CR-48), the home header (CR-49) and the animations (CR-50 and CR-51) and the carousel (CR-52). Lucía reported 36 of 36 manual tests passing. Still pending: reviewing those changes and agreeing the scope with the lecturer."
       },
       {
         name: "Sprint 5",
@@ -482,9 +482,17 @@ window.CONTENT_EN = {
       {
         "id": "PEN-07",
         "text": "Confirm what was settled while building the catalogue (CR-47): pages of 12 products, size and colour only when in stock, price applied to the “from” price, search over name, brand and category, and new messages."
+      },
+      {
+        "id": "PEN-08",
+        "text": "A photo per colour for the cotton cap and the basic tee (proposed on 8 December): the photos and a database change are missing."
+      },
+      {
+        "id": "PEN-09",
+        "text": "Free shipping above an amount per brand (proposed on 8 December): it contradicts CR-33, which keeps no free shipping."
       }
     ],
-    "evidence": "Check: 364 automated tests of the application passed on 7 December on the code that is in the main branch. The manual tests are still missing.",
+    "evidence": "Check: 366 automated tests of the application passed on 8 December on the code that is in the main branch. On 7 December Lucía reported 36 of 36 manual tests passing.",
     "demoLabel": "Try the screens in the demo (simulated, in Spanish)"
   },
 
@@ -636,8 +644,8 @@ window.CONTENT_EN = {
   design: {
     h4: {
       title: "Milestone 4 · Domain model and detailed design",
-      intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit 5c6d5ab). Documents are in Spanish.",
-      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47 to CR-52. Still pending: reviewing those changes, the manual tests and agreeing the scope with the lecturer.",
+      intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit 31e0d64). Documents are in Spanish.",
+      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47 to CR-56. Lucía reported 36 of 36 manual tests passing. Still pending: reviewing those changes and agreeing the scope with the lecturer.",
       caption: "Milestone 4 deliverables",
       headers: ["Deliverable", "Content", "File"],
       fileLabel: "Download",
@@ -1881,6 +1889,13 @@ window.CONTENT_EN = {
         title: "The home page starts moving",
         what: "A four-photo carousel in the header and a new arrivals strip below the brands. Merged into the main branch (PR 27) and shown in the demo.",
         why: "The Product Owner’s decision. Recorded in CR-52."
+      },
+      {
+        date: "2026-12-08",
+        who: "Alberto Guerrero",
+        title: "Four proposals from the tests",
+        what: "Back to the same spot in the catalogue, other colours of a model, a size guide and an order progress chart. Merged into the main branch (PR 28) and shown in the demo.",
+        why: "Lucía’s proposals approved by the Product Owner. Recorded in CR-53 to CR-56."
       }
     ]
   },

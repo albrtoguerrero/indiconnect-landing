@@ -1,6 +1,6 @@
 # Hito 4 · Registro del uso de IA
 
-Versión del código: `main` en `5c6d5ab`.
+Versión del código: `main` en `31e0d64`.
 
 - Los prompts completos están en la bitácora del sitio de documentación (bitacora/ y bitacora/maestros/); aquí se citan por su identificador o fichero. Una búsqueda de claves y correos no encontró secretos reales: las contraseñas de conexión están ocultas o son de prueba y los correos son ficticios o direcciones sin buzón de GitHub; aparecen los nombres del equipo.
 - «Respuesta relevante» resume lo que la herramienta entregó y quedó en la pull request; no es una transcripción.
@@ -19,6 +19,7 @@ Versión del código: `main` en `5c6d5ab`.
 | IA-09 · 7 dic | Condiciones por marca y catálogo completo, Fase 2 | Claude Code | a1-f2.md · bitácora ebd9adfbbb, d9f14ac2fc | Condiciones de cada marca en la ficha y filtros, búsqueda, orden, páginas, inicio, página de marca y «Mover a favoritos». | PR 21, 22 · versión 702c3fc | Alberto pidió programar todos los requisitos que faltaban y que mandara la política de devolución de cada marca (CR-46). Revisión de CR-45 y CR-47: pendiente. |
 | IA-10 · 7 dic | Identidad de las marcas y cabecera de la portada | Claude Code; logos y fotografía generados con IA | bitácora 5476aad454, a86a59b4a3 | Logos en la portada y en cada página de marca, y nueva cabecera (CR-48, CR-49). La comprobación en tableta detectó que el texto pisaba la foto y se corrigió antes de integrar. | PR 23, 24 · versión c9311c2 | Alberto descartó el azul propuesto para PushAndBear y pidió un marrón. Revisión de Mikel o Lucía: pendiente. |
 | IA-11 · 7 dic | Animaciones, segunda foto, carrusel y cinta de novedades | Claude Code; tres fotografías generadas con IA | bitácora 7214361e61, 3b1b5f8dbb | Animaciones que respetan el movimiento reducido (CR-50 a CR-52). Antes: una prueba falló (363 de 364) por el campo nuevo de la segunda foto y se actualizó; la demo no mostraba esa foto y se corrigió. Después: 364 de 364. | PR 25, 26, 27 · versión 5c6d5ab | Alberto eligió las animaciones, rechazó el botón de pausa y mantuvo la cinta. Revisión de Mikel o Lucía: pendiente. |
+| IA-12 · 8 dic | Propuestas tras las pruebas: volver al catálogo, otros colores, guía de tallas y gráfico del pedido | Claude Code | bitácora de Alberto del 8 de diciembre, con las propuestas de Lucía | CR-53 a CR-56. La comprobación en navegador detectó un enlace mal escrito, miniaturas estiradas y nombres pisados en móvil, corregidos antes de integrar. Después: 366 de 366 pruebas. | PR 28 · versión 31e0d64 | Alberto aprobó cuatro de las seis propuestas. Revisión de Mikel o Lucía: pendiente. |
 
 ## Revisión humana pendiente
 
@@ -33,3 +34,7 @@ La rellena quien revise.
 | CR-50 | Animaciones | | | |
 | CR-51 | Segunda foto, brillo de carga y cabecera | | | |
 | CR-52 | Carrusel y cinta de novedades (la cinta no se puede detener en pantallas táctiles) | | | |
+| CR-53 | Volver al mismo punto del catálogo | | | |
+| CR-54 | Otros colores del mismo modelo | | | |
+| CR-55 | Guía de tallas | | | |
+| CR-56 | Gráfico del pedido | | | |

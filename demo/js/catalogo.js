@@ -29,6 +29,8 @@ const PARAMETROS = ['marca', 'categoria', 'talla', 'color', 'precio_min', 'preci
 
 const nombres = new Map(); // «parametro:valor» → nombre, para las etiquetas de los chips
 let opcionesPintadas = false;
+let paginasCargadas = 1;
+let vuelta = null; // punto al que regresar tras ver una ficha: { y, paginas }
 
 // Los filtros y el orden viven en la URL para compartir, recargar y usar «Atrás».
 const deUrl = () => new URLSearchParams(location.search);
@@ -135,7 +137,8 @@ const paginacion = crearPaginacion({
     consulta.set('pagina', String(pagina));
     return `/api/productos?${consulta}`;
   },
-  alCargar: (datos) => {
+  alCargar: (datos, numero) => {
+    paginasCargadas = numero;
     cargando.hidden = true;
     aviso.replaceChildren();
     if (!opcionesPintadas) pintarOpciones(datos);
@@ -148,6 +151,11 @@ const paginacion = crearPaginacion({
       const quitar = el('button', { type: 'button', class: 'boton' }, 'Quitar filtros');
       quitar.addEventListener('click', quitarTodos);
       mostrarAviso(TEXTOS_A1['E-01'], quitar);
+    }
+    if (vuelta && numero < vuelta.paginas && numero < datos.paginas) paginacion.reintentar(numero + 1);
+    else if (vuelta) {
+      window.scrollTo(0, vuelta.y);
+      vuelta = null;
     }
   },
   alFallar: (r, pagina) => {
@@ -169,6 +177,7 @@ const paginacion = crearPaginacion({
 function cargar() {
   aviso.replaceChildren();
   cargando.hidden = false;
+  vuelta = history.state?.vuelta ?? null;
   paginacion.desdeElPrincipio();
 }
 
@@ -213,6 +222,13 @@ for (const b of botonesVista) {
     try { localStorage.setItem(CLAVE_VISTA, b.dataset.columnas); } catch { /* sin almacenamiento: dura hasta recargar */ }
   });
 }
+
+// Al abrir una ficha se guarda la posición y se anota que se sale del catálogo, para volver a este punto.
+rejilla.addEventListener('click', (e) => {
+  if (!e.target.closest('a[href^="producto.html"]')) return;
+  history.replaceState({ vuelta: { y: window.scrollY, paginas: paginasCargadas } }, '');
+  try { sessionStorage.setItem('indiconnect-camino-catalogo', '0'); } catch { /* sin almacenamiento */ }
+});
 
 // Móvil: panel de filtros plegable.
 botonFiltros.addEventListener('click', () => {
