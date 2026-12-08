@@ -641,7 +641,8 @@ window.CONTENT = {
         { name: "Modelo de dominio", text: "Conceptos del negocio y sus relaciones", file: "01_Modelo-de-dominio.drawio" },
         { name: "Clases de diseño", text: "Capas, servicios, repositorios, puertos y herencia", file: "02_Clases-de-diseno.drawio" },
         { name: "Secuencias", text: "Carrito, pago, pedido con fallo parcial y cambios de estado", file: "03_Secuencias.drawio" },
-        { name: "Estados", text: "Subpedido, pedido, checkout, pago, carrito y reserva", file: "04_Estados.drawio" }
+        { name: "Estados", text: "Subpedido, pedido, checkout, pago, carrito y reserva", file: "04_Estados.drawio" },
+        { name: "Reparto para la defensa (H4-07)", text: "Qué explica, modifica y comprueba cada persona (propuesta por confirmar)", file: "REPARTO_H4-07.md" }
       ]
     },
     "title": "Diseño del sistema (Hito 3)",

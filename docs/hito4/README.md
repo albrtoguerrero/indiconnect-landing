@@ -12,5 +12,6 @@ Entrega: 11 de diciembre de 2026. Estado: borrador para revisión del equipo.
 | `TRAZABILIDAD.md` | Requisito → diseño → módulo → comprobación |
 | `PRUEBAS_MANUALES.md` | Resultados de las pruebas manuales de Lucía (36 de 36) |
 | `REGISTRO_IA.md` | Objetivo, herramienta, prompts, respuesta, cambios, revisión humana y versión de cada incremento |
+| `REPARTO_H4-07.md` | Propuesta de qué explica, modifica y comprueba cada persona |
 
 Los `.drawio` se editan en <https://app.diagrams.net>. Si el código cambia, hay que actualizar los diagramas y la trazabilidad.

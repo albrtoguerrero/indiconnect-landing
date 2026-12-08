@@ -646,7 +646,8 @@ window.CONTENT_EN = {
         { name: "Domain model", text: "Business concepts and their relationships", file: "01_Modelo-de-dominio.drawio" },
         { name: "Design classes", text: "Layers, services, repositories, ports and inheritance", file: "02_Clases-de-diseno.drawio" },
         { name: "Sequences", text: "Cart, payment, order with partial failure and status changes", file: "03_Secuencias.drawio" },
-        { name: "States", text: "Sub-order, order, checkout, payment, cart and reservation", file: "04_Estados.drawio" }
+        { name: "States", text: "Sub-order, order, checkout, payment, cart and reservation", file: "04_Estados.drawio" },
+        { name: "Split for the defence (H4-07)", text: "What each person explains, changes and checks (proposal to be confirmed; in Spanish)", file: "REPARTO_H4-07.md" }
       ]
     },
     "title": "System design (Milestone 3)",
