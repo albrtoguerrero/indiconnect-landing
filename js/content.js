@@ -631,7 +631,7 @@ window.CONTENT = {
   design: {
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
-      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit 840476d).",
+      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit e527080).",
       status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45 y CR-47 a CR-57. Lucía comunicó 36 de 36 pruebas manuales correctas. Faltan revisar esos cambios y acordar el alcance con el docente.",
       caption: "Entregables del Hito 4",
       headers: ["Entregable", "Contenido", "Fichero"],
@@ -642,7 +642,10 @@ window.CONTENT = {
         { name: "Clases de diseño", text: "Capas, servicios, repositorios, puertos y herencia", file: "02_Clases-de-diseno.drawio" },
         { name: "Secuencias", text: "Carrito, pago, pedido con fallo parcial y cambios de estado", file: "03_Secuencias.drawio" },
         { name: "Estados", text: "Subpedido, pedido, checkout, pago, carrito y reserva", file: "04_Estados.drawio" },
-        { name: "Reparto para la defensa (H4-07)", text: "Qué explica, modifica y comprueba cada persona (propuesta por confirmar)", file: "REPARTO_H4-07.md" }
+        { name: "Reparto para la defensa (H4-07)", text: "Qué explica, modifica y comprueba cada persona (propuesta por confirmar)", file: "REPARTO_H4-07.md" },
+        { name: "Trazabilidad", text: "Requisito → diseño → módulo → comprobación", file: "TRAZABILIDAD.md" },
+        { name: "Pruebas manuales", text: "Resultados comunicados por Lucía (36 de 36)", file: "PRUEBAS_MANUALES.md" },
+        { name: "Registro del uso de IA", text: "Objetivo, herramienta, prompts, respuesta y revisión humana", file: "REGISTRO_IA.md" }
       ]
     },
     "title": "Diseño del sistema (Hito 3)",
