@@ -477,14 +477,6 @@ window.CONTENT = {
       {
         "id": "PEN-07",
         "text": "Confirmar lo fijado al programar el catálogo (CR-47): páginas de 12 productos, talla y color solo con stock, precio sobre el «desde», búsqueda en nombre, marca y categoría, y textos nuevos."
-      },
-      {
-        "id": "PEN-08",
-        "text": "Foto propia por color en la gorra de algodón y la camiseta básica (propuesta del 8 de diciembre): faltan las fotos y un cambio en la base de datos."
-      },
-      {
-        "id": "PEN-09",
-        "text": "Envío gratis a partir de un importe por marca (propuesta del 8 de diciembre): contradice CR-33, que mantiene que no hay envío gratis."
       }
     ],
     "evidence": "Comprobación: 366 pruebas automáticas de la aplicación superadas el 8 de diciembre con el código que está en la rama principal. Lucía comunicó el 7 de diciembre 36 de 36 pruebas manuales correctas.",
@@ -639,8 +631,8 @@ window.CONTENT = {
   design: {
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
-      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit 31e0d64).",
-      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45 y CR-47 a CR-56. Lucía comunicó 36 de 36 pruebas manuales correctas. Faltan revisar esos cambios y acordar el alcance con el docente.",
+      intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit 840476d).",
+      status: "Revisado por Mikel y Lucía el 7 de diciembre, antes de los cambios CR-45 y CR-47 a CR-57. Lucía comunicó 36 de 36 pruebas manuales correctas. Faltan revisar esos cambios y acordar el alcance con el docente.",
       caption: "Entregables del Hito 4",
       headers: ["Entregable", "Contenido", "Fichero"],
       fileLabel: "Descargar",
@@ -1891,6 +1883,13 @@ window.CONTENT = {
         title: "Cuatro propuestas de las pruebas",
         what: "Volver al mismo punto del catálogo, otros colores de un modelo, guía de tallas y gráfico del pedido. Integrado en la rama principal (PR 28) y visible en la demo.",
         why: "Propuestas de Lucía aprobadas por el Product Owner. Consta en CR-53 a CR-56."
+      },
+      {
+        date: "2026-12-08",
+        who: "Alberto Guerrero",
+        title: "La gorra queda en un solo color",
+        what: "Se retiran los colores sin foto: la gorra de algodón se vende solo en blanco. El envío no cambia. Integrado en la rama principal (PR 29) y visible en la demo.",
+        why: "Decisión del Product Owner. Consta en CR-57."
       }
     ]
   },

@@ -482,14 +482,6 @@ window.CONTENT_EN = {
       {
         "id": "PEN-07",
         "text": "Confirm what was settled while building the catalogue (CR-47): pages of 12 products, size and colour only when in stock, price applied to the “from” price, search over name, brand and category, and new messages."
-      },
-      {
-        "id": "PEN-08",
-        "text": "A photo per colour for the cotton cap and the basic tee (proposed on 8 December): the photos and a database change are missing."
-      },
-      {
-        "id": "PEN-09",
-        "text": "Free shipping above an amount per brand (proposed on 8 December): it contradicts CR-33, which keeps no free shipping."
       }
     ],
     "evidence": "Check: 366 automated tests of the application passed on 8 December on the code that is in the main branch. On 7 December Lucía reported 36 of 36 manual tests passing.",
@@ -644,8 +636,8 @@ window.CONTENT_EN = {
   design: {
     h4: {
       title: "Milestone 4 · Domain model and detailed design",
-      intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit 31e0d64). Documents are in Spanish.",
-      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47 to CR-56. Lucía reported 36 of 36 manual tests passing. Still pending: reviewing those changes and agreeing the scope with the lecturer.",
+      intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit 840476d). Documents are in Spanish.",
+      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47 to CR-57. Lucía reported 36 of 36 manual tests passing. Still pending: reviewing those changes and agreeing the scope with the lecturer.",
       caption: "Milestone 4 deliverables",
       headers: ["Deliverable", "Content", "File"],
       fileLabel: "Download",
@@ -1896,6 +1888,13 @@ window.CONTENT_EN = {
         title: "Four proposals from the tests",
         what: "Back to the same spot in the catalogue, other colours of a model, a size guide and an order progress chart. Merged into the main branch (PR 28) and shown in the demo.",
         why: "Lucía’s proposals approved by the Product Owner. Recorded in CR-53 to CR-56."
+      },
+      {
+        date: "2026-12-08",
+        who: "Alberto Guerrero",
+        title: "The cap is sold in a single colour",
+        what: "The colours without a photo are removed: the cotton cap is sold only in white. Shipping does not change. Merged into the main branch (PR 29) and shown in the demo.",
+        why: "Product Owner’s decision. Recorded in CR-57."
       }
     ]
   },

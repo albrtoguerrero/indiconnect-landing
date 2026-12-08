@@ -648,6 +648,18 @@
     "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
     "note": "Los subpedidos cancelados no muestran gráfico. La etiqueta de texto se mantiene.",
     "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-57",
+    "date": "2026-12-08",
+    "who": "Alberto Guerrero",
+    "title": "La gorra de algodón queda en un solo color",
+    "reqs": "Datos de demostración (A7)",
+    "before": "La gorra se vendía en blanco, azul claro, negro y caqui, pero solo había foto de la blanca.",
+    "after": "La gorra se vende solo en blanco, el color de su foto.",
+    "why": "Decisión del Product Owner ante la propuesta de Lucía de poner una foto por color.",
+    "note": "La camiseta básica sigue en blanco y azul marino con una sola foto. El envío no cambia: no se programa el envío gratis propuesto (sigue CR-33).",
+    "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); pendiente de revisión y de pruebas manuales"
    }
   ],
   "requirements": [
@@ -2368,6 +2380,18 @@
     "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
     "note": "Cancelled sub-orders show no chart. The text label stays.",
     "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-57",
+    "date": "2026-12-08",
+    "who": "Alberto Guerrero",
+    "title": "The cotton cap is sold in a single colour",
+    "reqs": "Demo data (A7)",
+    "before": "The cap was sold in white, light blue, black and khaki, but there was only a photo of the white one.",
+    "after": "The cap is sold only in white, the colour in its photo.",
+    "why": "Product Owner’s decision on Lucía’s proposal to add one photo per colour.",
+    "note": "The basic T-shirt stays in white and navy with a single photo. Shipping does not change: the proposed free shipping is not built (CR-33 stands).",
+    "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); pendiente de revisión y de pruebas manuales"
    }
   ],
   "requirements": [
