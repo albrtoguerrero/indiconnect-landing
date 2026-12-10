@@ -611,7 +611,7 @@
     "before": "El enlace «Volver al catálogo» de la ficha cargaba el catálogo desde el principio.",
     "after": "El enlace regresa al punto del catálogo del que se salió, con sus filtros, las páginas cargadas y la posición, también después de pasar por otras fichas. Si se entra directamente a una ficha, lleva al catálogo como antes.",
     "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); probado a mano por Lucía (comunicado el 10 de diciembre)"
    },
    {
     "id": "CR-54",
@@ -623,7 +623,7 @@
     "after": "La ficha muestra «También en otros colores» con una miniatura enlazada a cada uno. Los productos siguen saliendo por separado en el catálogo.",
     "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
     "note": "Se reconocen como el mismo modelo los productos de la misma marca y categoría cuyo nombre solo cambia en el color final.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); probado a mano por Lucía (comunicado el 10 de diciembre)"
    },
    {
     "id": "CR-55",
@@ -635,7 +635,7 @@
     "after": "Todas las fichas tienen un apartado «Guía de tallas» con medidas de partes de arriba y de abajo (S a XL) y las tallas de calzado (EU 39 a 42).",
     "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
     "note": "Las medidas son orientativas y ficticias, tomadas de la referencia que aportó Lucía y limitadas a las tallas que vende la tienda.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); probado a mano por Lucía (comunicado el 10 de diciembre)"
    },
    {
     "id": "CR-56",
@@ -647,7 +647,7 @@
     "after": "En la confirmación, en el detalle del pedido y en «Mis pedidos», cada subpedido muestra un gráfico con sus cinco estados (Pendiente, Confirmado, Preparado, Enviado y Entregado) y el actual marcado.",
     "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
     "note": "Los subpedidos cancelados no muestran gráfico. La etiqueta de texto se mantiene.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); probado a mano por Lucía (comunicado el 10 de diciembre)"
    },
    {
     "id": "CR-57",
@@ -659,7 +659,7 @@
     "after": "La gorra se vende solo en blanco, el color de su foto.",
     "why": "Decisión del Product Owner ante la propuesta de Lucía de poner una foto por color.",
     "note": "La camiseta básica sigue en blanco y azul marino con una sola foto. El envío no cambia: no se programa el envío gratis propuesto (sigue CR-33).",
-    "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); revisado por Mikel y Lucía (comunicado el 10 de diciembre); probado a mano por Lucía (comunicado el 10 de diciembre)"
    },
    {
     "id": "CR-58",
@@ -2428,7 +2428,7 @@
     "before": "The «Back to catalogue» link on the product page loaded the catalogue from the top.",
     "after": "The link returns to where you left the catalogue, with its filters, loaded pages and position, even after visiting other products. When a product page is opened directly it goes to the catalogue as before.",
     "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); probado a mano por Lucía (comunicado el 10 de diciembre)"
    },
    {
     "id": "CR-54",
@@ -2440,7 +2440,7 @@
     "after": "The product page shows «También en otros colores» with a thumbnail linking to each. They still appear separately in the catalogue.",
     "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
     "note": "Products of the same brand and category whose name differs only in the trailing colour count as the same model.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); probado a mano por Lucía (comunicado el 10 de diciembre)"
    },
    {
     "id": "CR-55",
@@ -2452,7 +2452,7 @@
     "after": "Every product page has a «Guía de tallas» section with measurements for tops and bottoms (S to XL) and the shoe sizes (EU 39 to 42).",
     "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
     "note": "The measurements are indicative and fictitious, taken from the reference Lucía provided and limited to the sizes the store sells.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); probado a mano por Lucía (comunicado el 10 de diciembre)"
    },
    {
     "id": "CR-56",
@@ -2464,7 +2464,7 @@
     "after": "On the confirmation page, the order detail and «Mis pedidos», each sub-order shows a chart with its five states (Pending, Confirmed, Prepared, Shipped and Delivered) with the current one marked.",
     "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
     "note": "Cancelled sub-orders show no chart. The text label stays.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); probado a mano por Lucía (comunicado el 10 de diciembre)"
    },
    {
     "id": "CR-57",
@@ -2476,7 +2476,7 @@
     "after": "The cap is sold only in white, the colour in its photo.",
     "why": "Product Owner’s decision on Lucía’s proposal to add one photo per colour.",
     "note": "The basic T-shirt stays in white and navy with a single photo. Shipping does not change: the proposed free shipping is not built (CR-33 stands).",
-    "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); revisado por Mikel y Lucía (comunicado el 10 de diciembre); probado a mano por Lucía (comunicado el 10 de diciembre)"
    },
    {
     "id": "CR-58",

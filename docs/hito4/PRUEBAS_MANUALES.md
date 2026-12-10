@@ -30,3 +30,16 @@ Lucía Guerra · 7 de diciembre de 2026. Resultado comunicado por Lucía a trav�
 
 - Para arrancar tuvo que parar el contenedor `bd-postgres` (de otra asignatura), que ocupaba el puerto 5432, y recrear el de la base de datos con `docker compose up -d --force-recreate db`.
 - «Recordar mis datos» solo guarda la dirección si se marca la casilla; lo considera correcto.
+
+## Cambios posteriores (CR-53 a CR-58)
+
+Lucía Guerra · resultado comunicado por el Product Owner el 10 de diciembre de 2026: todo funciona. No consta el guion seguido ni el commit.
+
+| Cambio | Contenido | Resultado |
+|---|---|---|
+| CR-53 | Volver al mismo punto del catálogo | OK |
+| CR-54 | Otros colores del mismo modelo | OK |
+| CR-55 | Guía de tallas | OK |
+| CR-56 | Gráfico del pedido | OK |
+| CR-57 | Gorra de algodón en un solo color | OK |
+| CR-58 | Envío estándar gratis por marca a partir de 40 € | OK |

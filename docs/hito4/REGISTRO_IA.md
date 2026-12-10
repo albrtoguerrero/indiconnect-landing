@@ -1,6 +1,6 @@
 # Hito 4 · Registro del uso de IA
 
-Versión del código: `main` en `44e7457`.
+Versión del código: `main` en `bc9de43`.
 
 - Los prompts completos están en la bitácora del sitio de documentación (bitacora/ y bitacora/maestros/); aquí se citan por su identificador o fichero. Una búsqueda de claves y correos no encontró secretos reales: las contraseñas de conexión están ocultas o son de prueba y los correos son ficticios o direcciones sin buzón de GitHub; aparecen los nombres del equipo.
 - «Respuesta relevante» resume lo que la herramienta entregó y quedó en la pull request; no es una transcripción.

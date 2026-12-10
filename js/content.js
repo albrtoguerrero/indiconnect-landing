@@ -311,7 +311,7 @@ window.CONTENT = {
         milestone: "Hito 4",
         text: "Modelo de dominio, diseño detallado y construcción asistida por IA.",
         status: "En curso",
-        note: "A 10 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 371 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del cambio de la ficha (CR-45), del catálogo de la Fase 2 (CR-47), de los logos (CR-48), de la portada (CR-49) y de las animaciones (CR-50 y CR-51) y del carrusel (CR-52), y antes del envío gratis por marca (CR-58). Según comunicó el Product Owner el 10 de diciembre, revisaron después esos cambios y los siguientes, y cada persona ensayó su parte de la defensa. Quedan pendientes las pruebas manuales de CR-53 a CR-58 y acordar el alcance con el docente."
+        note: "A 10 de diciembre, la rama principal reúne los bloques A1 a A7: catálogo, carrito, pago simulado, pedidos por marca, cuentas, portal de marca y panel del operador, además de favoritos, con 371 pruebas automáticas superadas. El diseño del Hito 4 está en el apartado «Diseño». Mikel y Lucía revisaron el documento y el código el 7 de diciembre, antes del cambio de la ficha (CR-45), del catálogo de la Fase 2 (CR-47), de los logos (CR-48), de la portada (CR-49) y de las animaciones (CR-50 y CR-51) y del carrusel (CR-52), y antes del envío gratis por marca (CR-58). Según comunicó el Product Owner el 10 de diciembre, revisaron después esos cambios y los siguientes, y cada persona ensayó su parte de la defensa. Lucía probó a mano los cambios CR-53 a CR-58 y todo funcionó. Queda pendiente acordar el alcance con el docente."
       },
       {
         name: "Sprint 5",
@@ -479,7 +479,7 @@ window.CONTENT = {
         "text": "Confirmar lo fijado al programar el catálogo (CR-47): páginas de 12 productos, talla y color solo con stock, precio sobre el «desde», búsqueda en nombre, marca y categoría, y textos nuevos."
       }
     ],
-    "evidence": "Comprobación: 371 pruebas automáticas de la aplicación superadas el 10 de diciembre con el código que está en la rama principal. Lucía comunicó el 7 de diciembre 36 de 36 pruebas manuales correctas.",
+    "evidence": "Comprobación: 371 pruebas automáticas de la aplicación superadas el 10 de diciembre con el código que está en la rama principal. Lucía comunicó el 7 de diciembre 36 de 36 pruebas manuales correctas y, el día 10, que CR-53 a CR-58 funcionan.",
     "demoLabel": "Probar las pantallas en la demo (simulada)"
   },
 
@@ -632,7 +632,7 @@ window.CONTENT = {
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
       intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit 0666920).",
-      status: "Revisado por Mikel y Lucía el 7 de diciembre y, después, los cambios CR-45 y CR-47 a CR-58, según comunicó el Product Owner el 10 de diciembre. Lucía comunicó 36 de 36 pruebas manuales correctas. Faltan probar a mano CR-53 a CR-58 y acordar el alcance con el docente.",
+      status: "Revisado por Mikel y Lucía el 7 de diciembre y, después, los cambios CR-45 y CR-47 a CR-58, según comunicó el Product Owner el 10 de diciembre. Lucía comunicó 36 de 36 pruebas manuales correctas y probó después CR-53 a CR-58 sin fallos. Falta acordar el alcance con el docente.",
       caption: "Entregables del Hito 4",
       headers: ["Entregable", "Contenido", "Fichero"],
       fileLabel: "Descargar",
@@ -644,7 +644,7 @@ window.CONTENT = {
         { name: "Estados", text: "Subpedido, pedido, checkout, pago, carrito, reserva y sesión de usuario", file: "04_Estados.drawio" },
         { name: "Reparto para la defensa (H4-07)", text: "Qué explica, modifica y comprueba cada persona (ensayado por el equipo)", file: "REPARTO_H4-07.md" },
         { name: "Trazabilidad", text: "Requisito → diseño → módulo → comprobación", file: "TRAZABILIDAD.md" },
-        { name: "Pruebas manuales", text: "Resultados comunicados por Lucía (36 de 36)", file: "PRUEBAS_MANUALES.md" },
+        { name: "Pruebas manuales", text: "Resultados de Lucía: 36 de 36 y, después, CR-53 a CR-58", file: "PRUEBAS_MANUALES.md" },
         { name: "Registro del uso de IA", text: "Objetivo, herramienta, prompts, respuesta y revisión humana", file: "REGISTRO_IA.md" }
       ]
     },
