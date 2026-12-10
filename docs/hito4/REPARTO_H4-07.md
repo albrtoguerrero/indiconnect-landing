@@ -1,7 +1,7 @@
 # H4-07 · Qué explica, modifica y comprueba cada persona
 
-Propuesta del 8 de diciembre de 2026, pendiente de que el equipo la confirme. Código: `main` en `0666920`.
-Los tres cambios de ejemplo se probaron ese día (se aplicaron, se ejecutaron las pruebas y se deshicieron); los de Mikel y Lucía se repitieron el 10 de diciembre. Eso no sustituye a que cada persona los haga y los explique.
+Preparado el 8 de diciembre de 2026. El equipo lo ensayó, según comunicó el Product Owner el 10 de diciembre. Código: `main` en `0666920`.
+Los tres cambios de ejemplo se probaron ese día (se aplicaron, se ejecutaron las pruebas y se deshicieron); los de Mikel y Lucía se repitieron el 10 de diciembre.
 
 | Persona | Parte | Requisitos |
 |---|---|---|

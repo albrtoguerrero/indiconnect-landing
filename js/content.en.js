@@ -320,7 +320,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
         status: "En curso",
-        note: "As of 10 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 371 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45), the Phase 2 catalogue (CR-47), the brand logos (CR-48), the home header (CR-49) and the animations (CR-50 and CR-51) and the carousel (CR-52), and before free shipping per brand (CR-58). Lucía reported 36 of 36 manual tests passing. Still pending: reviewing those changes and agreeing the scope with the lecturer."
+        note: "As of 10 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 371 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45), the Phase 2 catalogue (CR-47), the brand logos (CR-48), the home header (CR-49) and the animations (CR-50 and CR-51) and the carousel (CR-52), and before free shipping per brand (CR-58). Lucía reported 36 of 36 manual tests passing. As reported by the Product Owner on 10 December, they later reviewed those and the following changes, and each person rehearsed their part of the defence. Still pending: manual tests of CR-53 to CR-58 and agreeing the scope with the lecturer."
       },
       {
         name: "Sprint 5",
@@ -637,7 +637,7 @@ window.CONTENT_EN = {
     h4: {
       title: "Milestone 4 · Domain model and detailed design",
       intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit 0666920). Documents are in Spanish.",
-      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47 to CR-58. Lucía reported 36 of 36 manual tests passing. Still pending: reviewing those changes and agreeing the scope with the lecturer.",
+      status: "Reviewed by Mikel and Lucía on 7 December and, later, changes CR-45 and CR-47 to CR-58, as reported by the Product Owner on 10 December. Lucía reported 36 of 36 manual tests passing. As reported by the Product Owner on 10 December, they later reviewed those and the following changes, and each person rehearsed their part of the defence. Still pending: manual tests of CR-53 to CR-58 and agreeing the scope with the lecturer.",
       caption: "Milestone 4 deliverables",
       headers: ["Deliverable", "Content", "File"],
       fileLabel: "Download",
@@ -647,7 +647,7 @@ window.CONTENT_EN = {
         { name: "Design classes", text: "Layers, services, repositories, ports and inheritance", file: "02_Clases-de-diseno.drawio" },
         { name: "Sequences", text: "Cart, payment, order with partial failure and status changes, plus sign-in and search", file: "03_Secuencias.drawio" },
         { name: "States", text: "Sub-order, order, checkout, payment, cart and reservation, plus the user session", file: "04_Estados.drawio" },
-        { name: "Split for the defence (H4-07)", text: "What each person explains, changes and checks (proposal to be confirmed; in Spanish)", file: "REPARTO_H4-07.md" },
+        { name: "Split for the defence (H4-07)", text: "What each person explains, changes and checks (rehearsed by the team; in Spanish)", file: "REPARTO_H4-07.md" },
         { name: "Traceability", text: "Requirement → design → module → check (in Spanish)", file: "TRAZABILIDAD.md" },
         { name: "Manual tests", text: "Results reported by Lucía (36 of 36; in Spanish)", file: "PRUEBAS_MANUALES.md" },
         { name: "Record of AI use", text: "Goal, tool, prompts, answer and human review (in Spanish)", file: "REGISTRO_IA.md" }

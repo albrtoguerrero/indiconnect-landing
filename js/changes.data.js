@@ -540,7 +540,7 @@
     "after": "Filtros por categoría, talla, color y precio, búsqueda, orden y «Cargar más» de 12 en 12; portada con marcas y destacados; página de cada marca en /marcas/{id}; relacionados de la misma categoría y de otra marca; «Mover a favoritos» en el carrito, solo con cuenta. Talla y color cuentan variantes con stock; el precio se aplica al «desde»; la búsqueda mira nombre, marca y categoría.",
     "why": "Petición del Product Owner de implementar todos los requisitos funcionales.",
     "note": "No hace falta migración. El tamaño de página (A1·RN-05, sin definir) y las reglas de talla, color, precio y búsqueda se han fijado al programar y están por confirmar (PEN-07).",
-    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 22); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 22); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-48",
@@ -552,7 +552,7 @@
     "after": "PushAndBear, Reska, Sara y Tradivarus tienen logo propio, que sustituye a la foto y al nombre en la portada y encabeza la página de cada marca. Los nombres, lemas y colores no cambian. Una marca sin logo, como las que dé de alta el operador, sigue mostrando una foto y su nombre.",
     "why": "Decisión del Product Owner sobre la imagen de las marcas del grupo.",
     "note": "El logo es un dato de la identidad de la marca. No hace falta migración, pero una base de datos ya cargada necesita recargar la semilla para mostrarlo. El panel del operador no permite todavía subir logos. Los logos se han creado con IA.",
-    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 23); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 23); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-49",
@@ -564,7 +564,7 @@
     "after": "Una banda a todo el ancho con el titular, «Explora una curaduría de moda global.» y «Ver todo el catálogo» a la izquierda y una fotografía de un perchero a la derecha; por debajo de 1100 px la foto pasa bajo el texto. PushAndBear usa ahora un marrón (#7C4A2D).",
     "why": "Decisión del Product Owner sobre la imagen de la portada.",
     "note": "La fotografía se ha creado con IA. Una base de datos ya cargada necesita recargar la semilla para mostrar el color nuevo.",
-    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 24); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 24); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-50",
@@ -576,7 +576,7 @@
     "after": "Las marcas y los productos aparecen suavemente; la foto de un producto se acerca al pasar el ratón; el número del carrito salta al añadir un artículo, y al confirmar un pedido los subpedidos entran de uno en uno. Nada se mueve si el sistema pide reducir el movimiento.",
     "why": "Decisión del Product Owner para dar vida a la tienda y hacer visible el reparto del pedido por marcas.",
     "note": "No cambia ninguna regla ni la API.",
-    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 25); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 25); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-51",
@@ -588,7 +588,7 @@
     "after": "Al pasar el ratón o llegar con el teclado, la tarjeta funde a la segunda foto si la hay (si no, conserva el acercamiento). Las fotos muestran un brillo mientras cargan y la cabecera aparece fundiéndose. El listado, los relacionados y los favoritos devuelven la ruta de la segunda foto (imagen_secundaria).",
     "why": "Decisión del Product Owner tras revisar las animaciones de tiendas de moda conocidas; se toman las ideas, no su código ni sus imágenes.",
     "note": "En pantallas táctiles no se descarga la segunda foto. Con el movimiento reducido no hay brillo ni fundidos.",
-    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 26); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 26); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-52",
@@ -600,7 +600,7 @@
     "after": "La cabecera pasa sola por cuatro fotografías cada 5 s, con puntos para elegir una (y entonces se queda en ella). Debajo de las marcas, una cinta «Novedades» desplaza las fotos de los 12 productos más recientes, cada una enlazada a su ficha. Las dos esperan con el ratón o el teclado encima y no se mueven si el sistema pide reducir el movimiento.",
     "why": "Decisión del Product Owner para que la portada sea más dinámica y visual. A petición suya no hay botón de pausa.",
     "note": "Las tres fotografías nuevas se han creado con IA. En pantallas táctiles la cinta no tiene forma de detenerse: queda por revisar frente a las pautas de accesibilidad sobre contenido en movimiento.",
-    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 27); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 27); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-53",
@@ -611,7 +611,7 @@
     "before": "El enlace «Volver al catálogo» de la ficha cargaba el catálogo desde el principio.",
     "after": "El enlace regresa al punto del catálogo del que se salió, con sus filtros, las páginas cargadas y la posición, también después de pasar por otras fichas. Si se entra directamente a una ficha, lleva al catálogo como antes.",
     "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-54",
@@ -623,7 +623,7 @@
     "after": "La ficha muestra «También en otros colores» con una miniatura enlazada a cada uno. Los productos siguen saliendo por separado en el catálogo.",
     "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
     "note": "Se reconocen como el mismo modelo los productos de la misma marca y categoría cuyo nombre solo cambia en el color final.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-55",
@@ -635,7 +635,7 @@
     "after": "Todas las fichas tienen un apartado «Guía de tallas» con medidas de partes de arriba y de abajo (S a XL) y las tallas de calzado (EU 39 a 42).",
     "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
     "note": "Las medidas son orientativas y ficticias, tomadas de la referencia que aportó Lucía y limitadas a las tallas que vende la tienda.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-56",
@@ -647,7 +647,7 @@
     "after": "En la confirmación, en el detalle del pedido y en «Mis pedidos», cada subpedido muestra un gráfico con sus cinco estados (Pendiente, Confirmado, Preparado, Enviado y Entregado) y el actual marcado.",
     "why": "Propuesta de Lucía tras sus pruebas, aprobada por el Product Owner el 8 de diciembre.",
     "note": "Los subpedidos cancelados no muestran gráfico. La etiqueta de texto se mantiene.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-57",
@@ -659,7 +659,7 @@
     "after": "La gorra se vende solo en blanco, el color de su foto.",
     "why": "Decisión del Product Owner ante la propuesta de Lucía de poner una foto por color.",
     "note": "La camiseta básica sigue en blanco y azul marino con una sola foto. El envío no cambia: no se programa el envío gratis propuesto (sigue CR-33).",
-    "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-58",
@@ -2357,7 +2357,7 @@
     "after": "Filters by category, size, colour and price, search, sorting and “load more” in blocks of 12; a home page with brands and featured products; a page per brand at /marcas/{id}; related products of the same category from another brand; “move to favourites” in the cart, with an account only. Size and colour count variants in stock; price applies to the “from” price; search looks at name, brand and category.",
     "why": "The Product Owner asked for every functional requirement to be implemented.",
     "note": "No migration is needed. The page size (A1·RN-05, undefined) and the size, colour, price and search rules were set while building and are to be confirmed (PEN-07).",
-    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 22); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 22); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-48",
@@ -2369,7 +2369,7 @@
     "after": "PushAndBear, Reska, Sara and Tradivarus have their own logo, which replaces the photo and name on the home page and heads each brand page. Names, slogans and colours are unchanged. A brand without a logo, such as one added by the operator, still shows a photo and its name.",
     "why": "The Product Owner’s decision on how the group’s brands look.",
     "note": "The logo is part of the brand identity data. No migration is needed, but a database already loaded needs the seed reloaded to show it. The operator panel cannot upload logos yet. The logos were made with AI.",
-    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 23); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 23); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-49",
@@ -2381,7 +2381,7 @@
     "after": "A full-width band with the headline, a short line and the catalogue button on the left and a photo of a clothes rack on the right; below 1100 px the photo moves under the text. PushAndBear now uses a brown (#7C4A2D).",
     "why": "The Product Owner’s decision on how the home page looks.",
     "note": "The photo was made with AI. A database already loaded needs the seed reloaded to show the new colour.",
-    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 24); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas) e integrado en la rama principal el 7 de diciembre de 2026 (PR 24); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-50",
@@ -2393,7 +2393,7 @@
     "after": "Brands and products fade in; a product photo zooms slightly on hover; the cart number bumps when an item is added, and right after confirming an order the sub-orders come in one by one. Nothing moves if the system asks for reduced motion.",
     "why": "The Product Owner’s decision, to liven up the store and make the split of the order by brand visible.",
     "note": "No rule or API changes.",
-    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 25); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 25); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-51",
@@ -2405,7 +2405,7 @@
     "after": "On hover or keyboard focus the card fades to the second photo when there is one (otherwise it keeps the zoom). Photos shimmer while loading and the header fades in. Listings, related products and favourites return the second photo path (imagen_secundaria).",
     "why": "The Product Owner’s decision after looking at the animations of well-known fashion stores; only the ideas are taken, not their code or images.",
     "note": "Touch screens do not download the second photo. With reduced motion there is no shimmer or fading.",
-    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 26); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 26); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-52",
@@ -2417,7 +2417,7 @@
     "after": "The header cycles through four photos every 5 s, with dots to pick one (it then stays there). Below the brands, a «Novedades» strip scrolls the photos of the 12 newest products, each linked to its page. Both wait while the pointer or keyboard is on them and stay still if the system asks for reduced motion.",
     "why": "The Product Owner’s decision to make the home page livelier. At their request there is no pause button.",
     "note": "The three new photos were made with AI. On touch screens the strip cannot be stopped: still to be reviewed against accessibility guidance on moving content.",
-    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 27); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (364 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 7 de diciembre de 2026 (PR 27); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-53",
@@ -2428,7 +2428,7 @@
     "before": "The «Back to catalogue» link on the product page loaded the catalogue from the top.",
     "after": "The link returns to where you left the catalogue, with its filters, loaded pages and position, even after visiting other products. When a product page is opened directly it goes to the catalogue as before.",
     "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-54",
@@ -2440,7 +2440,7 @@
     "after": "The product page shows «También en otros colores» with a thumbnail linking to each. They still appear separately in the catalogue.",
     "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
     "note": "Products of the same brand and category whose name differs only in the trailing colour count as the same model.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-55",
@@ -2452,7 +2452,7 @@
     "after": "Every product page has a «Guía de tallas» section with measurements for tops and bottoms (S to XL) and the shoe sizes (EU 39 to 42).",
     "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
     "note": "The measurements are indicative and fictitious, taken from the reference Lucía provided and limited to the sizes the store sells.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-56",
@@ -2464,7 +2464,7 @@
     "after": "On the confirmation page, the order detail and «Mis pedidos», each sub-order shows a chart with its five states (Pending, Confirmed, Prepared, Shipped and Delivered) with the current one marked.",
     "why": "Lucía’s proposal after testing, approved by the Product Owner on 8 December.",
     "note": "Cancelled sub-orders show no chart. The text label stays.",
-    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas y comprobación en navegador) e integrado en la rama principal el 8 de diciembre de 2026 (PR 28); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-57",
@@ -2476,7 +2476,7 @@
     "after": "The cap is sold only in white, the colour in its photo.",
     "why": "Product Owner’s decision on Lucía’s proposal to add one photo per colour.",
     "note": "The basic T-shirt stays in white and navy with a single photo. Shipping does not change: the proposed free shipping is not built (CR-33 stands).",
-    "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); pendiente de revisión y de pruebas manuales"
+    "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); revisado por Mikel y Lucía (comunicado el 10 de diciembre); pendiente de pruebas manuales"
    },
    {
     "id": "CR-58",
