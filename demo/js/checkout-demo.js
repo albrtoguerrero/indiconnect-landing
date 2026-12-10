@@ -7,6 +7,8 @@ import { crearPedidoDemo, pedidoDeCheckout } from './pedidos-demo.js';
 import { validarContacto, PAIS } from './validador-checkout.js';
 import { calcularResumen, metodoPredefinido, VENDEDOR, TEXTO_VENDEDOR } from './resumen-checkout.js';
 import { METODOS_ENVIO, CONDICIONES_COMPRA } from './checkout-datos.js';
+import { aCentimos } from './importes-carrito.js';
+import { costeEnvioCentimos, envioGratisAplica } from './envio-gratis.js';
 import { enviosDeMarcasNuevas, registrarFallo, leer as leerGestion } from './gestion-estado.js';
 
 const CLAVE = 'indiconnect-demo-checkout';
@@ -114,14 +116,21 @@ function envios(c, lineas) {
 function vistaEnvio(c, lineas, envioNoDisponible) {
   const marcas = new Map(lineas.map((l) => [l.marca_id, l.marca_nombre]));
   let total = 0;
+  // CR-58: subtotal de cada marca (precio vigente, como el resumen) para decidir el envío gratis
+  const subtotales = new Map();
+  for (const l of lineas) subtotales.set(l.marca_id, (subtotales.get(l.marca_id) ?? 0) + aCentimos(l.precio_vigente) * l.cantidad);
   const grupos = [...marcas].sort((a, b) => (a[1] < b[1] ? -1 : 1)).map(([marcaId, nombre]) => {
     const lista = metodosDe(marcaId).sort((a, b) => Number(a.coste) - Number(b.coste));
     const elegido = c.selecciones?.[marcaId] ?? null;
     const e = lista.find((m) => m.id === elegido);
-    if (e) total += Math.round(Number(e.coste) * 100);
+    const sub = subtotales.get(marcaId) ?? 0;
+    if (e) total += costeEnvioCentimos(Math.round(Number(e.coste) * 100), sub, e.nombre);
     return {
       marca: { id: marcaId, nombre },
-      metodos: lista.map((m) => ({ id: m.id, nombre: m.nombre, coste: m.coste, plazo: { min: m.plazo_dias_min, max: m.plazo_dias_max } })),
+      metodos: lista.map((m) => {
+        const gratis = envioGratisAplica(sub, m.nombre);
+        return { id: m.id, nombre: m.nombre, coste: gratis ? '0.00' : m.coste, ...(gratis ? { gratis, costeHabitual: m.coste } : {}), plazo: { min: m.plazo_dias_min, max: m.plazo_dias_max } };
+      }),
       elegido,
       unico: lista.length === 1,
     };

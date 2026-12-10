@@ -25,6 +25,7 @@ export function calcularResumen(lineas, selecciones) {
   const porMarca = new Map(selecciones.map((s) => [s.marca_id, s]));
   const condiciones = new Map(selecciones.map((s) => [s.marca_id, {
     coste_envio: s.coste, plazo_dias_min: s.plazo_dias_min, plazo_dias_max: s.plazo_dias_max, politica_devolucion: null,
+    metodo: s.metodo, // CR-58: solo el estándar puede salir gratis
   }]));
   const c = calcularCarrito(filas, condiciones);
   return {
@@ -36,6 +37,7 @@ export function calcularResumen(lineas, selecciones) {
       })),
       subtotal: b.subtotal,
       envio: b.envio,
+      envioGratis: b.envioGratis, // CR-58
       metodoEnvio: porMarca.get(b.marca.id)?.metodo ?? null,
       plazo: b.plazo,
     })),

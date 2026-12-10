@@ -1,6 +1,6 @@
 # Hito 4 · Trazabilidad
 
-Requisito → diseño → módulo → comprobación → evidencia. Código: `main` en `e527080`. Evidencia: `npm test`, 8 de diciembre de 2026, 366/366 superadas.
+Requisito → diseño → módulo → comprobación → evidencia. Código: `main` en `0666920`. Evidencia: `npm test`, 10 de diciembre de 2026, 371/371 superadas.
 
 | Requisito | Enunciado | Estado | Diagramas | Módulos | Pruebas |
 |---|---|---|---|---|---|
@@ -28,7 +28,7 @@ Requisito → diseño → módulo → comprobación → evidencia. Código: `mai
 | RF-22 | El cliente puede eliminar un artículo | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/dominio/servicioCarrito.js | 1/1 superadas · tests/carrito/api.test.js |
 | RF-23 | El carrito muestra subtotal por marca y total general | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/dominio/calculadora.js, public/js/pagina-carrito.js | 3/3 superadas · tests/carrito/api.test.js, tests/carrito/calculadora.test.js |
 | RF-24 | El carrito conserva su contenido entre visitas | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/resolvedor.js, src/carrito/api/rutas.js, src/carrito/datos/repositorioCarrito.js, src/carrito/dominio/servicioCarrito.js, src/config/index.js | 1/1 superadas · tests/carrito/fase2.test.js |
-| RF-25 | El carrito conserva su contenido tras iniciar sesión | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/app.js, src/carrito/api/resolvedor.js, src/carrito/api/rutas.js, src/carrito/datos/repositorioCarrito.js, src/carrito/dominio/servicioCarrito.js, src/cuentas/api/rutas.js, public/js/cabecera-carrito.js | 7/7 superadas · tests/carrito/fase2.test.js, tests/checkout/compra.test.js |
+| RF-25 | El carrito conserva su contenido tras iniciar sesión | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/app.js, src/carrito/api/resolvedor.js, src/carrito/api/rutas.js, src/carrito/datos/repositorioCarrito.js, src/carrito/dominio/servicioCarrito.js, src/cuentas/api/rutas.js, public/js/cabecera-carrito.js | 7/7 superadas · tests/checkout/compra.test.js, tests/carrito/fase2.test.js |
 | RF-26 | El carrito avisa si un artículo deja de estar disponible | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/datos/repositorioCarrito.js, src/carrito/dominio/calculadora.js, src/carrito/dominio/verificador.js, public/js/pagina-carrito.js | 3/3 superadas · tests/carrito/fase2.test.js |
 | RF-27 | El carrito avisa de cambios de precio | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/datos/repositorioCarrito.js, src/carrito/dominio/calculadora.js, src/carrito/dominio/verificador.js, public/js/pagina-carrito.js | 3/3 superadas · tests/carrito/fase2.test.js |
 | RF-28 | El carrito muestra los plazos de entrega de cada marca | Implementado | 01 · 02 (pág. 2) · 03 (pág. 1) · 04 (pág. 3) | src/carrito/api/rutas.js, src/carrito/dominio/calculadora.js, src/carrito/dominio/servicioCondiciones.js, public/js/pagina-carrito.js | 1/1 superadas · tests/carrito/api.test.js |

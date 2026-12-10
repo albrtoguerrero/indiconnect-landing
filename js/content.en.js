@@ -320,7 +320,7 @@ window.CONTENT_EN = {
         milestone: "Milestone 4",
         text: "Domain model, detailed design and AI-assisted construction.",
         status: "En curso",
-        note: "As of 8 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 366 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45), the Phase 2 catalogue (CR-47), the brand logos (CR-48), the home header (CR-49) and the animations (CR-50 and CR-51) and the carousel (CR-52). Lucía reported 36 of 36 manual tests passing. Still pending: reviewing those changes and agreeing the scope with the lecturer."
+        note: "As of 10 December, the main branch holds blocks A1 to A7: catalogue, cart, simulated payment, per-brand orders, accounts, brand portal and operator panel, plus favourites, with 371 automated tests passing. The Milestone 4 design is in the Design section. Mikel and Lucía reviewed the document and the code on 7 December, before the product page change (CR-45), the Phase 2 catalogue (CR-47), the brand logos (CR-48), the home header (CR-49) and the animations (CR-50 and CR-51) and the carousel (CR-52), and before free shipping per brand (CR-58). Lucía reported 36 of 36 manual tests passing. Still pending: reviewing those changes and agreeing the scope with the lecturer."
       },
       {
         name: "Sprint 5",
@@ -484,7 +484,7 @@ window.CONTENT_EN = {
         "text": "Confirm what was settled while building the catalogue (CR-47): pages of 12 products, size and colour only when in stock, price applied to the “from” price, search over name, brand and category, and new messages."
       }
     ],
-    "evidence": "Check: 366 automated tests of the application passed on 8 December on the code that is in the main branch. On 7 December Lucía reported 36 of 36 manual tests passing.",
+    "evidence": "Check: 371 automated tests of the application passed on 10 December on the code that is in the main branch. On 7 December Lucía reported 36 of 36 manual tests passing.",
     "demoLabel": "Try the screens in the demo (simulated, in Spanish)"
   },
 
@@ -636,8 +636,8 @@ window.CONTENT_EN = {
   design: {
     h4: {
       title: "Milestone 4 · Domain model and detailed design",
-      intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit e527080). Documents are in Spanish.",
-      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47 to CR-57. Lucía reported 36 of 36 manual tests passing. Still pending: reviewing those changes and agreeing the scope with the lecturer.",
+      intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit 0666920). Documents are in Spanish.",
+      status: "Reviewed by Mikel and Lucía on 7 December, before changes CR-45 and CR-47 to CR-58. Lucía reported 36 of 36 manual tests passing. Still pending: reviewing those changes and agreeing the scope with the lecturer.",
       caption: "Milestone 4 deliverables",
       headers: ["Deliverable", "Content", "File"],
       fileLabel: "Download",
@@ -1899,6 +1899,13 @@ window.CONTENT_EN = {
         title: "The cap is sold in a single colour",
         what: "The colours without a photo are removed: the cotton cap is sold only in white. Shipping does not change. Merged into the main branch (PR 29) and shown in the demo.",
         why: "Product Owner’s decision. Recorded in CR-57."
+      },
+      {
+        date: "2026-12-10",
+        who: "Lucía Guerra",
+        title: "Free shipping per brand over 40 €",
+        what: "A brand's standard shipping is free when its products add up to more than 40 €; express is always charged. Merged into the main branch (PR 31) and visible in the demo.",
+        why: "Lucía’s proposal, approved by the Product Owner. Recorded in CR-58."
       }
     ]
   },

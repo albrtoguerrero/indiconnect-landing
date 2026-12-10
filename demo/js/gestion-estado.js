@@ -160,7 +160,7 @@ export function registrarFallo({ marca, causa }) {
 // Método de envío de las marcas nuevas (el operador solo da coste y plazos al darlas de alta).
 export function enviosDeMarcasNuevas(estado = leer()) {
   return Object.entries(estado.marcas).filter(([, m]) => m.condiciones).map(([id, m]) => ({
-    id: `envio-${id}`, marca_id: id, nombre: 'Envío estándar', coste: m.condiciones.coste_envio,
+    id: `envio-${id}`, marca_id: id, nombre: 'Estándar', coste: m.condiciones.coste_envio,
     plazo_dias_min: m.condiciones.plazo_dias_min, plazo_dias_max: m.condiciones.plazo_dias_max,
   }));
 }

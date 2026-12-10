@@ -41,7 +41,7 @@ IMITADOS = {
     'src/carrito/dominio/servicioCarrito.js': '54ef98eb0e28ad9fe0f352305db0cb002adb45dc',
     'src/carrito/dominio/errores.js': '06e3d9556cec87eb667513eca1a16fa2ad055161',
     'src/checkout/api/rutas.js': '9b8e6abc1891c1719893a59ec86056780dea251a',
-    'src/checkout/dominio/servicioCheckout.js': '162f437ae9f8238db5154a77efc9c230de285d98',
+    'src/checkout/dominio/servicioCheckout.js': 'a613ece5d2e5a9de7c47c2be3ac03ce0493c36ac',
     'src/checkout/dominio/puertoPago.js': '738c7a38759a6e9df4e36b2f05bf7f39cbe3034e',
     'src/checkout/dominio/errores.js': '7b6918d8fd3573bf433422c14c3be6667590519c',
     'src/checkout/externo/pasarelaSimulada.js': '5770e78daaee78f6a7b12ba0fa292a945d386ad1',
@@ -54,7 +54,7 @@ IMITADOS = {
     'src/favoritos/api/rutas.js': 'ea2faa0a62ac06a4e7d134f35e6418af2f9f494c',
     'src/favoritos/datos/repositorioFavoritos.js': '2c60617d922b9a9189d51f970f0f0edd234853d0',
     'src/pedidos/dominio/servicioPedidos.js': '316170a7d1c2ff0689b6ca4705be45d9245f0302',
-    'src/pedidos/dominio/divisor.js': '9a7728a617a17eb43f4e252a1714127242a446b8',
+    'src/pedidos/dominio/divisor.js': 'a12fd7486c2a29d7b15b4945347c3ae13dcc0889',
     'src/pedidos/dominio/numeracion.js': 'd6c799d9905d5fe4880f3642feb257e21b3efa35',
     'src/pedidos/dominio/servicioEstados.js': '378f4d9b37a822420d76c04a56a763ab408ac8fc',
     'src/pedidos/api/rutas.js': '0c824fc54e059b44d4a209a3e6f3685bd95fc3ec',
@@ -83,7 +83,10 @@ COPIADOS = {
                                           "  constructor(codigo, extra = {}) { super(codigo); Object.assign(this, { codigo }, extra); }\n"
                                           "}", 1)]),
     'src/carrito/dominio/calculadora.js': ('js/calculadora-carrito.js',
-                                           [("from './importes.js';", "from './importes-carrito.js';", 1)]),
+                                           [("from './importes.js';", "from './importes-carrito.js';", 1),
+                                            ("from './envioGratis.js';", "from './envio-gratis.js';", 1)]),  # CR-58
+    'src/carrito/dominio/envioGratis.js': ('js/envio-gratis.js',
+                                           [("from './importes.js';", "from './importes-carrito.js';", 1)]),  # CR-58
     'src/carrito/dominio/importes.js': ('js/importes-carrito.js', []),
     'src/carrito/dominio/verificador.js': ('js/verificador-carrito.js',
                                            [("from './importes.js';", "from './importes-carrito.js';", 1)]),

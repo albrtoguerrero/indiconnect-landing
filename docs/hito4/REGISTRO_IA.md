@@ -1,6 +1,6 @@
 # Hito 4 · Registro del uso de IA
 
-Versión del código: `main` en `e527080`.
+Versión del código: `main` en `0666920`.
 
 - Los prompts completos están en la bitácora del sitio de documentación (bitacora/ y bitacora/maestros/); aquí se citan por su identificador o fichero. Una búsqueda de claves y correos no encontró secretos reales: las contraseñas de conexión están ocultas o son de prueba y los correos son ficticios o direcciones sin buzón de GitHub; aparecen los nombres del equipo.
 - «Respuesta relevante» resume lo que la herramienta entregó y quedó en la pull request; no es una transcripción.
@@ -22,6 +22,7 @@ Versión del código: `main` en `e527080`.
 | IA-12 · 8 dic | Propuestas tras las pruebas: volver al catálogo, otros colores, guía de tallas y gráfico del pedido | Claude Code | bitácora de Alberto del 8 de diciembre, con las propuestas de Lucía | CR-53 a CR-56. La comprobación en navegador detectó un enlace mal escrito, miniaturas estiradas y nombres pisados en móvil, corregidos antes de integrar. Después: 366 de 366 pruebas. | PR 28 · versión 31e0d64 | Alberto aprobó cuatro de las seis propuestas. Revisión de Mikel o Lucía: pendiente. |
 | IA-13 · 8 dic | Gorra de algodón en un solo color | Claude Code | bitácora de Alberto del 8 de diciembre | CR-57: se retiran tres colores sin foto de los datos de demostración. Dos pruebas fallaron por el número esperado de variantes y se actualizaron. Después: 366 de 366. | PR 29 · versión 840476d | Decidido por Alberto. Revisión de Mikel o Lucía: pendiente. |
 | IA-14 · 8 dic | Completar el diseño que pide el enunciado: inicio de sesión, búsqueda, sesión de usuario y patrones | Claude Code | bitácora de Alberto del 8 de diciembre | Dos secuencias, un diagrama de estados y la justificación de cuatro patrones GoF reconocidos en el código, con los que no se aplican. Sin cambios de código. | Documentación: 03_Secuencias, 04_Estados y documento del Hito 4 · versión e527080 | Pedido por Alberto. Revisión de Mikel o Lucía: pendiente. |
+| IA-15 · 9 y 10 dic | Envío estándar gratis por marca a partir de 40 € | Claude (conversación de Lucía) para programarlo; Claude Code para revisarlo e integrarlo | bitácora de Lucía del 9 de diciembre y de Alberto del 10 | CR-58: regla de envío gratis en carrito, pago y subpedidos, con 5 pruebas nuevas. Al integrarlo se repitieron las pruebas (371 de 371) y se corrigió en la demo el nombre del método de envío de las marcas nuevas, que impedía aplicarles la regla. | PR 31 · versión 0666920 | Propuesto por Lucía y aprobado por Alberto el 10 de diciembre. Revisión del código por Mikel: pendiente. |
 
 ## Revisión humana pendiente
 
@@ -41,3 +42,4 @@ La rellena quien revise.
 | CR-55 | Guía de tallas | | | |
 | CR-56 | Gráfico del pedido | | | |
 | CR-57 | Gorra de algodón en un solo color | | | |
+| CR-58 | Envío estándar gratis por marca a partir de 40 € | | | |

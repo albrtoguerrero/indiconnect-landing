@@ -1,7 +1,7 @@
 # H4-07 · Qué explica, modifica y comprueba cada persona
 
-Propuesta del 8 de diciembre de 2026, pendiente de que el equipo la confirme. Código: `main` en `840476d`.
-Los tres cambios de ejemplo se probaron ese día (se aplicaron, se ejecutaron las pruebas y se deshicieron). Eso no sustituye a que cada persona los haga y los explique.
+Propuesta del 8 de diciembre de 2026, pendiente de que el equipo la confirme. Código: `main` en `0666920`.
+Los tres cambios de ejemplo se probaron ese día (se aplicaron, se ejecutaron las pruebas y se deshicieron); los de Mikel y Lucía se repitieron el 10 de diciembre. Eso no sustituye a que cada persona los haga y los explique.
 
 | Persona | Parte | Requisitos |
 |---|---|---|
@@ -67,7 +67,7 @@ preparado: ['enviado', 'cancelado'],
 
 **Comprobar:**
 
-- Automático, en PowerShell: `$env:CARRITO_MAX_POR_LINEA=5; npm test -- tests/carrito/` → 50 de 50.
+- Automático, en PowerShell: `$env:CARRITO_MAX_POR_LINEA=5; npm test -- tests/carrito/` → 55 de 55.
 - A mano: con la aplicación arrancada con esa variable, intentar añadir 6 unidades y leer «Puedes añadir como máximo 5 unidades de cada artículo.»
 - Después: `Remove-Item Env:CARRITO_MAX_POR_LINEA`.
 

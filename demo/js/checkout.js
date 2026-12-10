@@ -151,12 +151,14 @@ async function prepararCuenta() {
 
 // ---------- RF-39 · W-A3-2: envío por marca ----------
 let envioActual = null;
+// CR-58: el estándar sale gratis si la marca supera 40 €
+const costeMetodo = (m) => (m.gratis ? `gratis (antes ${formatearPrecio(m.costeHabitual)}, más de 40 € en la marca)` : formatearPrecio(m.coste));
 function grupoEnvio(g) {
   const idLeyenda = `envio-${g.marca.id}`;
   if (g.unico) {
     const m = g.metodos[0];
     return el('fieldset', { class: 'grupo-envio' }, el('legend', { id: idLeyenda }, g.marca.nombre),
-      el('p', {}, `${m.nombre} ${formatearPrecio(m.coste)} · Entrega ${m.plazo.min} a ${m.plazo.max} días · único método disponible`));
+      el('p', {}, `${m.nombre} ${costeMetodo(m)} · Entrega ${m.plazo.min} a ${m.plazo.max} días · único método disponible`));
   }
   return el('fieldset', { class: 'grupo-envio' }, el('legend', { id: idLeyenda }, g.marca.nombre),
     ...g.metodos.map((m) => {
@@ -165,7 +167,7 @@ function grupoEnvio(g) {
       radio.checked = m.id === g.elegido;
       radio.addEventListener('change', () => elegirEnvio());
       return el('div', { class: 'opcion-envio' }, radio,
-        el('label', { for: id }, `Envío ${m.nombre.toLowerCase()} ${formatearPrecio(m.coste)} · Entrega ${m.plazo.min} a ${m.plazo.max} días`));
+        el('label', { for: id }, `Envío ${m.nombre.toLowerCase()} ${costeMetodo(m)} · Entrega ${m.plazo.min} a ${m.plazo.max} días`));
     }));
 }
 
@@ -269,7 +271,7 @@ function bloque(b) {
       el('span', {}, `${l.nombre} (${l.talla}, ${l.color}) × ${l.cantidad}`),
       el('span', { class: 'importe' }, formatearPrecio(l.importe))))),
     el('p', { class: 'envio-marca' }, b.envio === null ? 'Envío no disponible'
-      : `Envío ${formatearPrecio(b.envio)} · Entrega ${b.plazo.min} a ${b.plazo.max} días`),
+      : `Envío ${b.envioGratis ? 'gratis' : formatearPrecio(b.envio)} · Entrega ${b.plazo.min} a ${b.plazo.max} días`),
     el('p', { class: 'subtotal-marca' }, `Subtotal ${formatearPrecio(b.subtotal)}`),
     el('a', { href: 'carrito.html', class: 'editar' }, `Editar el carrito (${b.marca.nombre})`));
 }

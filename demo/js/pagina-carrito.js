@@ -173,8 +173,11 @@ function bloqueMarca(b) {
     el('ul', { class: 'lineas' }, ...b.lineas.map(filaLinea)),
     el('dl', { class: 'bloque-totales' },
       el('div', {}, el('dt', {}, 'Subtotal'), el('dd', {}, formatearPrecio(b.subtotal))),
-      el('div', {}, el('dt', {}, 'Envío'), el('dd', {}, precio(b.envio))),
-      el('div', {}, el('dt', {}, 'Entrega'), el('dd', {}, plazoTexto(b.plazo)))));
+      el('div', {}, el('dt', {}, 'Envío'), el('dd', {}, b.envioGratis ? 'Gratis' : precio(b.envio))),
+      el('div', {}, el('dt', {}, 'Entrega'), el('dd', {}, plazoTexto(b.plazo)))),
+    // CR-58: envío estándar gratis por marca a partir de 40 € (más de 40,00 €)
+    ...(b.faltaEnvioGratis ? [el('p', { class: 'nota-envio-gratis' }, `Te faltan ${formatearPrecio(b.faltaEnvioGratis)} en ${b.marca.nombre} para el envío gratis (más de 40 €).`)] : []),
+    ...(b.envioGratis ? [el('p', { class: 'nota-envio-gratis' }, `Envío estándar gratis en ${b.marca.nombre}: superas los 40 €.`)] : []));
 }
 
 // U-08 · RF-30: condiciones de todas las marcas presentes, junto al total.
@@ -184,7 +187,7 @@ function panelCondiciones(marcas) {
     el('ul', {}, ...marcas.map((b) => el('li', {},
       el('strong', {}, b.marca.nombre),
       b.condiciones
-        ? el('span', {}, `Envío ${formatearPrecio(b.envio)} · ${plazoTexto(b.plazo)}. ${b.condiciones.devolucion}`)
+        ? el('span', {}, `Envío ${b.envioGratis ? 'gratis' : formatearPrecio(b.envio)} · ${plazoTexto(b.plazo)}. ${b.condiciones.devolucion}`)
         : el('span', { class: 'sin-condiciones' }, TEXTOS['E-08'])))));
 }
 

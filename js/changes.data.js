@@ -660,6 +660,18 @@
     "why": "Decisión del Product Owner ante la propuesta de Lucía de poner una foto por color.",
     "note": "La camiseta básica sigue en blanco y azul marino con una sola foto. El envío no cambia: no se programa el envío gratis propuesto (sigue CR-33).",
     "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-58",
+    "date": "2026-12-09",
+    "who": "Lucía Guerra",
+    "title": "Envío estándar gratis por marca a partir de 40 €",
+    "reqs": "RF-29 · RF-39 · RF-52 · A2·RN-05",
+    "before": "Cada marca cobraba siempre su envío (estándar o exprés); no había envío gratis (CR-33).",
+    "after": "El envío estándar de una marca es gratis cuando sus productos suman más de 40,00 € (con 40,00 € exactos se paga). Se decide por marca, es decir, por subpedido, no por el total del carrito. El envío exprés se paga siempre. El carrito indica «Gratis» o cuánto falta para llegar, y el cálculo es el mismo en el carrito, en el pago y en los subpedidos.",
+    "why": "Propuesta de Lucía tras sus pruebas: comprar más a una misma marca para no pagar su envío, como en las tiendas de referencia (sustituye a la regla de CR-33 de no tener envío gratis).",
+    "note": "Sustituye a lo decidido en CR-33 y en la nota de CR-57 sobre el envío gratis. Aprobado por el Product Owner el 10 de diciembre de 2026. El umbral de 40 € es una hipótesis de diseño y está en un solo sitio del código (src/carrito/dominio/envioGratis.js). Las condiciones de compra (versión 1) se actualizan con la nueva regla.",
+    "status": "programado y probado (371 pruebas automáticas) el 9 de diciembre de 2026; aprobado por el Product Owner e integrado en la rama principal el 10 de diciembre (PR 31); pendiente de revisión y de pruebas manuales"
    }
   ],
   "requirements": [
@@ -777,6 +789,39 @@
     ]
    },
    {
+    "id": "RF-29",
+    "source": "catalogue",
+    "title": "El carrito muestra los costes de envío por marca y el total",
+    "statement": "El carrito muestra los costes de envío por marca y el total",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-29_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-09",
+      "file": "docs/requisitos/RF-29_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-58",
+        "text": "A2·RN-05: cada marca presente suma un envío, el de su método estándar. Si el subtotal de la marca supera 40,00 €, su envío estándar es 0 y el bloque muestra «Gratis»; si no, el bloque indica cuánto falta para superarlo."
+       },
+       {
+        "section": "rules",
+        "cr": "CR-58",
+        "text": "Criterio de aceptación (CR-58): con 40,00 € de una marca se cobra su envío y faltan 0,01 €; con 40,01 € su envío es 0,00 €; dos marcas se evalúan cada una por su subtotal."
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "RF-36",
     "source": "catalogue",
     "title": "El cliente inicia un único checkout para todo el carrito",
@@ -863,6 +908,34 @@
         "section": "rules",
         "cr": "CR-25",
         "text": "Los datos de contacto y entrega se piden en el primer paso, «Tramitar pedido», que termina en «Continuar al pago»."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-39",
+    "source": "catalogue",
+    "title": "El cliente elige el método de envío por marca",
+    "statement": "El cliente elige el método de envío por marca",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-39_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-09",
+      "file": "docs/requisitos/RF-39_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-58",
+        "text": "Si el subtotal de la marca supera 40,00 €, su método «Estándar» aparece como gratis (con su precio habitual) y cuenta 0 en «Envío total». El método «Exprés» se paga siempre."
        }
       ]
      }
@@ -1079,6 +1152,18 @@
         "cr": "CR-29",
         "text": "El pedido se divide en un subpedido por marca, ordenados por nombre, con la referencia del pedido y una letra (-A, -B…). Cada subpedido guarda el importe de los productos de su marca más su envío, y las líneas con el nombre, la talla, el color, la cantidad y el precio pagado.",
         "line": 1
+       }
+      ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-09",
+      "file": "docs/requisitos/RF-52_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-58",
+        "text": "El envío de cada subpedido aplica la misma regla que el resumen del pago (estándar gratis si sus productos superan 40,00 €; exprés siempre se paga), de modo que la suma de los subpedidos es igual al importe cobrado."
        }
       ]
      }
@@ -2392,6 +2477,18 @@
     "why": "Product Owner’s decision on Lucía’s proposal to add one photo per colour.",
     "note": "The basic T-shirt stays in white and navy with a single photo. Shipping does not change: the proposed free shipping is not built (CR-33 stands).",
     "status": "programado, probado (366 pruebas automáticas) e integrado en la rama principal el 8 de diciembre de 2026 (PR 29); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-58",
+    "date": "2026-12-09",
+    "who": "Lucía Guerra",
+    "title": "Free standard shipping per brand over 40 €",
+    "reqs": "RF-29 · RF-39 · RF-52 · A2·RN-05",
+    "before": "Each brand always charged its shipping (standard or express); there was no free shipping (CR-33).",
+    "after": "A brand's standard shipping is free when its products add up to more than 40.00 € (at exactly 40.00 € it is charged). It is decided per brand, that is per sub-order, not on the cart total. Express shipping is always charged. The cart shows «Free» or how much is missing, and the calculation is the same in the cart, at checkout and in the sub-orders.",
+    "why": "Lucía’s proposal after testing: buying more from one brand to avoid paying its shipping, as the reference shops do (replaces the CR-33 no-free-shipping rule).",
+    "note": "It overrides what CR-33 and the CR-57 note decided about free shipping. Approved by the Product Owner on 10 December 2026. The 40 € threshold is a design hypothesis and lives in a single place in the code (src/carrito/dominio/envioGratis.js). The terms of purchase (version 1) are updated with the new rule.",
+    "status": "programado y probado (371 pruebas automáticas) el 9 de diciembre de 2026; aprobado por el Product Owner e integrado en la rama principal el 10 de diciembre (PR 31); pendiente de revisión y de pruebas manuales"
    }
   ],
   "requirements": [
@@ -2509,6 +2606,39 @@
     ]
    },
    {
+    "id": "RF-29",
+    "source": "catalogue",
+    "title": "El carrito muestra los costes de envío por marca y el total",
+    "statement": "El carrito muestra los costes de envío por marca y el total",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-29_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-09",
+      "file": "docs/requisitos/RF-29_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-58",
+        "text": "A2·RN-05: each brand present adds one shipping charge, that of its standard method. If the brand subtotal exceeds 40.00 €, its standard shipping is 0 and the block shows «Free»; otherwise the block says how much is missing to exceed it."
+       },
+       {
+        "section": "rules",
+        "cr": "CR-58",
+        "text": "Acceptance criterion (CR-58): with 40.00 € from one brand its shipping is charged and 0.01 € is missing; with 40.01 € its shipping is 0.00 €; two brands are each evaluated on their own subtotal."
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "RF-36",
     "source": "catalogue",
     "title": "El cliente inicia un único checkout para todo el carrito",
@@ -2595,6 +2725,34 @@
         "section": "rules",
         "cr": "CR-25",
         "text": "The contact and delivery details are asked for in the first step, «Tramitar pedido», which ends in «Continuar al pago» (continue to payment)."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-39",
+    "source": "catalogue",
+    "title": "El cliente elige el método de envío por marca",
+    "statement": "El cliente elige el método de envío por marca",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-39_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-09",
+      "file": "docs/requisitos/RF-39_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-58",
+        "text": "If the brand subtotal exceeds 40.00 €, its «Estándar» method appears as free (with its usual price) and counts as 0 in «Envío total». The «Exprés» method is always charged."
        }
       ]
      }
@@ -2811,6 +2969,18 @@
         "cr": "CR-29",
         "text": "The order is split into one sub-order per brand, sorted by name, with the order reference and a letter (-A, -B…). Each sub-order keeps the amount of the products of its brand plus its shipping, and the lines with name, size, colour, quantity and the price paid.",
         "line": 1
+       }
+      ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-09",
+      "file": "docs/requisitos/RF-52_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-58",
+        "text": "Each sub-order's shipping applies the same rule as the checkout summary (standard free if its products exceed 40.00 €; express always charged), so the sum of the sub-orders equals the amount charged."
        }
       ]
      }
@@ -3466,7 +3636,7 @@
   ]
  }
 };
-  var ultimo = "2026-12-08";
+  var ultimo = "2026-12-09";
   [[window.CONTENT, datos.es], [window.CONTENT_EN, datos.en]].forEach(function (par) {
     if (!par[0]) { return; }
     par[0].changes.items = par[1].items;

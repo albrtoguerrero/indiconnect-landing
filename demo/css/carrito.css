@@ -42,6 +42,7 @@
 .bloque-totales div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e4); padding: var(--e1) 0; }
 .bloque-totales dt { color: var(--texto-suave); font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); }
 .bloque-totales dd { margin: 0; font-size: .875rem; text-align: right; font-variant-numeric: tabular-nums; }
+.nota-envio-gratis { margin: var(--e2) 0 0; color: var(--texto-suave); font-size: .8125rem; } /* CR-58 */
 
 /* U-07 · resumen y U-08 · condiciones */
 .columna-resumen { display: grid; gap: var(--e7); }

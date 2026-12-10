@@ -2,12 +2,13 @@
 // DOM2 · Calculadora de totales (función pura). RF-20 · RF-23 · RF-29 · RF-32 · A2·AD-02 · A2·AD-03
 // Agrupa por marca y calcula subtotales, envíos, total y contador. No guarda nada (A2·IN-05).
 import { aCentimos, deCentimos } from './importes-carrito.js';
+import { costeEnvioCentimos, envioGratisAplica, faltaParaGratisCentimos } from './envio-gratis.js';
 
 const porNombre = (a, b) => (a.marca.nombre < b.marca.nombre ? -1 : a.marca.nombre > b.marca.nombre ? 1 : 0);
 
 /**
  * @param {Array} lineas  filas con marca_id, marca_nombre, cantidad, precio_mostrado, stock, …
- * @param {Map} condiciones  marca_id → { coste_envio, plazo_dias_min, plazo_dias_max, politica_devolucion }
+ * @param {Map} condiciones  marca_id → { coste_envio, plazo_dias_min, plazo_dias_max, politica_devolucion, metodo? }
  */
 export function calcularCarrito(lineas, condiciones = new Map()) {
   const grupos = new Map();
@@ -44,9 +45,11 @@ export function calcularCarrito(lineas, condiciones = new Map()) {
     subtotalProductos += subtotal;
     const c = condiciones.get(g.marca.id);
     let envio = null;
+    let gratis = false;
     if (c) {
-      // A2·RN-05 (PROVISIONAL): un coste de envío por marca presente, sin gratis ni descuentos
-      envio = aCentimos(c.coste_envio);
+      // A2·RN-05 (CR-58): un coste de envío por marca; el estándar es gratis si el subtotal de la marca supera 40 €
+      gratis = envioGratisAplica(subtotal, c.metodo);
+      envio = costeEnvioCentimos(aCentimos(c.coste_envio), subtotal, c.metodo);
       envioTotal += envio;
     } else {
       condicionesCompletas = false; // A2·E-08
@@ -56,6 +59,8 @@ export function calcularCarrito(lineas, condiciones = new Map()) {
       lineas: g.lineas.map(({ _importe, ...l }) => l),
       subtotal: deCentimos(subtotal),
       envio: envio === null ? null : deCentimos(envio),
+      envioGratis: gratis, // CR-58
+      faltaEnvioGratis: c && !gratis && (c.metodo ?? 'Estándar') === 'Estándar' ? deCentimos(faltaParaGratisCentimos(subtotal)) : null,
       plazo: c ? { min: c.plazo_dias_min, max: c.plazo_dias_max } : null, // RF-28
       condiciones: c ? { devolucion: c.politica_devolucion } : null, // RF-30
     };
