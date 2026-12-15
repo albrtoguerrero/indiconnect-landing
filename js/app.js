@@ -914,26 +914,37 @@
       var isEn = C === window.CONTENT_EN;
       c.appendChild(heading(hid, t.title));
       c.appendChild(el("p", { "class": "lead", text: t.intro }));
-      c.appendChild(subTitle(t.toolTitle));
-      c.appendChild(el("dl", { "class": "ai-model" }, t.tool.map(function (r) {
-        return el("div", {}, [el("dt", { text: r[0] }), el("dd", { text: r[1] })]);
-      })));
-      c.appendChild(subTitle(t.methodTitle));
-      c.appendChild(el("p", { "class": "lead", text: t.methodIntro }));
-      c.appendChild(el("ul", { "class": "cards cards--rules" }, t.method.map(function (m) {
-        return el("li", { "class": "card" }, [el("h4", { text: m.title }), el("p", { text: m.text })]);
-      })));
-
-      var box = el("div", {}, []);
-      c.appendChild(box);
+      var statsBox = el("div", {}, []);
+      c.appendChild(statsBox);
+      // Cada parte es un desplegable cerrado, para que la sección no ocupe tanto
+      var folds = el("div", { "class": "test-folds" }, []);
+      c.appendChild(folds);
+      folds.appendChild(fold(t.toolTitle, [
+        el("dl", { "class": "ai-model" }, t.tool.map(function (r) {
+          return el("div", {}, [el("dt", { text: r[0] }), el("dd", { text: r[1] })]);
+        }))
+      ]));
+      folds.appendChild(fold(t.methodTitle, [
+        el("p", { "class": "lead", text: t.methodIntro }),
+        el("ul", { "class": "cards cards--rules" }, t.method.map(function (m) {
+          return el("li", { "class": "card" }, [el("h4", { text: m.title }), el("p", { text: m.text })]);
+        }))
+      ]));
       fetch("data/pruebas.json", { cache: "no-cache" })
         .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
-        .then(function (d) { paintTesting(box, t, d, isEn); })
-        .catch(function () { box.appendChild(el("p", { "class": "note", text: t.error })); });
+        .then(function (d) { paintTesting(statsBox, folds, t, d, isEn); })
+        .catch(function () { folds.appendChild(el("p", { "class": "note", text: t.error })); });
     });
   }
 
-  function paintTesting(box, t, d, isEn) {
+  function fold(title, children) {
+    return el("details", { "class": "subnote test-fold" }, [
+      el("summary", { text: title }),
+      el("div", { "class": "subnote-body" }, children)
+    ]);
+  }
+
+  function paintTesting(statsBox, folds, t, d, isEn) {
     var pick = function (o) { return (isEn && o.en) ? o.en : o.es; };
     var cases = [];
     d.areas.forEach(function (a) { cases = cases.concat(a.cases); });
@@ -943,14 +954,12 @@
       [t.summary.cases, cases.length], [t.summary.pass, passing], [t.summary.fail, failing],
       [t.summary.runs, d.runs.length], [t.summary.defects, d.defects.length]
     ];
-    box.appendChild(el("dl", { "class": "test-stats" }, stats.map(function (s) {
+    statsBox.appendChild(el("dl", { "class": "test-stats" }, stats.map(function (s) {
       return el("div", {}, [el("dt", { text: s[0] }), el("dd", { text: String(s[1]) })]);
     })));
-    box.appendChild(el("p", { "class": "note", text: t.updated + " " + formatDate(d.actualizado) + "." }));
+    statsBox.appendChild(el("p", { "class": "note", text: t.updated + " " + formatDate(d.actualizado) + "." }));
 
-    box.appendChild(subTitle(t.catalogTitle));
-    box.appendChild(el("p", { "class": "lead", text: t.catalogIntro }));
-    d.areas.forEach(function (a) {
+    var areaFolds = d.areas.map(function (a) {
       var name = a.nombre[isEn ? "en" : "es"];
       var table = el("table", { "class": "table--text" }, [
         el("caption", { text: t.caseCaption.replace("{area}", name) }),
@@ -976,34 +985,35 @@
       add(t.docCodigo, a.spec);
       var docLine = el("p", { "class": "note" }, [el("strong", { text: t.areaDocs + ": " })].concat(docs));
       if (!a.fichas) { docLine.appendChild(document.createTextNode(" " + t.docNone)); }
-      box.appendChild(el("details", { "class": "subnote", open: "" }, [
+      return el("details", { "class": "subnote" }, [
         el("summary", { text: name + " · " + a.requisitos + " · " + t.casesCount.replace("{n}", a.cases.length) }),
-        tableWrap(t.caseCaption.replace("{area}", name), table),
-        docLine
-      ]));
+        el("div", { "class": "subnote-body" }, [tableWrap(t.caseCaption.replace("{area}", name), table), docLine])
+      ]);
     });
+    folds.appendChild(fold(t.catalogTitle + " (" + cases.length + ")", [
+      el("p", { "class": "lead", text: t.catalogIntro })
+    ].concat(areaFolds)));
 
-    box.appendChild(subTitle(t.runsTitle));
-    box.appendChild(el("p", { "class": "lead", text: t.runsIntro }));
-    box.appendChild(textTable({
-      caption: t.runCaption, headers: t.runHeaders,
-      rows: d.runs.slice().reverse().map(function (r) {
-        return [formatDate(r.fecha), String(r.casos), String(r.pasan), String(r.fallan), pick(r.nota)];
+    folds.appendChild(fold(t.runsTitle + " (" + d.runs.length + ")", [
+      el("p", { "class": "lead", text: t.runsIntro }),
+      textTable({
+        caption: t.runCaption, headers: t.runHeaders,
+        rows: d.runs.slice().reverse().map(function (r) {
+          return [formatDate(r.fecha), String(r.casos), String(r.pasan), String(r.fallan), pick(r.nota)];
+        })
       })
-    }));
+    ]));
 
-    box.appendChild(subTitle(t.defectsTitle));
-    if (!d.defects.length) {
-      box.appendChild(el("p", { "class": "note", text: t.defectsNone }));
-    } else {
-      box.appendChild(textTable({
-        caption: t.defectCaption, headers: t.defectHeaders,
-        rows: d.defects.map(function (x) { return [pick(x), x.caso || "", x.estado || ""]; })
-      }));
-    }
+    folds.appendChild(fold(t.defectsTitle + " (" + d.defects.length + ")", [
+      d.defects.length
+        ? textTable({
+          caption: t.defectCaption, headers: t.defectHeaders,
+          rows: d.defects.map(function (x) { return [pick(x), x.caso || "", x.estado || ""]; })
+        })
+        : el("p", { "class": "note", text: t.defectsNone })
+    ]));
 
-    box.appendChild(subTitle(t.limitsTitle));
-    box.appendChild(list(d.limits.map(function (x) { return pick(x); })));
+    folds.appendChild(fold(t.limitsTitle, [list(d.limits.map(function (x) { return pick(x); }))]));
   }
 
   function renderAiUse() {

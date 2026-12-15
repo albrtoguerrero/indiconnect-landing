@@ -293,3 +293,7 @@
 .badge--pasa { background: var(--b-ok-bg); color: var(--b-ok-fg); }
 .badge--falla { background: var(--b-bad-bg); color: var(--b-bad-fg); }
 .badge--sin-ejecutar { background: var(--b-neu-bg); color: var(--b-neu-fg); }
+.test-folds { margin-top: .5rem; }
+.test-fold > summary { font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; }
+.test-fold .sub-title { margin-top: 0; }
+.test-fold > .subnote-body > .lead:first-child { margin-top: .25rem; }
