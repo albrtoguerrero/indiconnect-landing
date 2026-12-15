@@ -1906,6 +1906,13 @@ window.CONTENT_EN = {
         title: "Free shipping per brand over 40 €",
         what: "A brand's standard shipping is free when its products add up to more than 40 €; express is always charged. Merged into the main branch (PR 31) and visible in the demo.",
         why: "Lucía’s proposal, approved by the Product Owner. Recorded in CR-58."
+      },
+      {
+        date: "2026-12-15",
+        who: "Alberto Guerrero",
+        title: "One model in several colours, one card; conditions at the end of payment",
+        what: "The catalogue shows one card per model, with one circle per colour that opens the page of that colour, and accepting the conditions becomes the last thing before «Realizar pago», worded «He leído y acepto las condiciones de compra». Built and tested on the feat/hito4-feedback branch; pending review and merge.",
+        why: "Feedback from the lecturer after the Milestone 4 presentation, applied as the Product Owner decided. Recorded in CR-59 and CR-60."
       }
     ]
   },

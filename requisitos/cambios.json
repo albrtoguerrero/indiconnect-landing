@@ -1820,6 +1820,74 @@
           "en": "Each sub-order's shipping applies the same rule as the checkout summary (standard free if its products exceed 40.00 €; express always charged), so the sum of the sub-orders equals the amount charged."
         }
       ]
+    },
+    {
+      "id": "CR-59",
+      "date": "2026-12-15",
+      "who": "Alberto Guerrero",
+      "batch": "feedback-hito4-2026-12-15",
+      "es": {
+        "title": "Un modelo en varios colores sale una sola vez en el catálogo",
+        "reqs": "RF-01 · RF-06 · RF-10",
+        "before": "Cada color de un mismo modelo (por ejemplo, las tres camisetas oversize) salía como una tarjeta distinta en el catálogo (CR-54 solo los enlazaba en la ficha).",
+        "after": "El listado muestra una sola tarjeta por modelo, con el nombre sin el color y, debajo, un círculo por cada color; cada círculo lleva a la ficha de ese color. La tarjeta enseña el primer color por orden alfabético (con un filtro de color, el filtrado) y su precio «desde» es el menor de los colores que cumplen los filtros. El total de resultados, las páginas y el número de cada marca en el filtro cuentan modelos, no colores. Un color sin tono conocido se muestra con su nombre.",
+        "why": "Comentario del profesor tras la presentación del Hito 4: no hace falta repetir el mismo modelo en el catálogo; basta una tarjeta que permita elegir el color. El Product Owner decidió cómo aplicarlo el 15 de diciembre de 2026.",
+        "note": "Se reconocen como el mismo modelo los productos de la misma marca y categoría cuyo nombre solo cambia en el color final (regla de CR-54). Los productos destacados de la portada y los favoritos siguen mostrándose por producto. Pendiente de aprobación formal del cambio.",
+        "status": "programado y probado en la rama feat/hito4-feedback (382 pruebas automáticas y comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
+      },
+      "en": {
+        "title": "A model in several colours appears once in the catalogue",
+        "reqs": "RF-01 · RF-06 · RF-10",
+        "before": "Each colour of one model (for example the three oversize tees) appeared as a separate card in the catalogue (CR-54 only linked them on the product page).",
+        "after": "The listing shows one card per model, with the name without the colour and, below it, one circle per colour; each circle opens the page of that colour. The card shows the first colour in alphabetical order (with a colour filter, the filtered one) and its «from» price is the lowest of the colours that meet the filters. The result total, the pages and the number next to each brand in the filter count models, not colours. A colour with no known shade is shown by name.",
+        "why": "Feedback from the lecturer after the Milestone 4 presentation: the same model need not be repeated in the catalogue; one card that lets you choose the colour is enough. The Product Owner decided how to apply it on 15 December 2026.",
+        "note": "Products of the same brand and category whose name differs only in the trailing colour count as the same model (rule from CR-54). The featured products on the home page and the favourites are still shown per product. Formal approval of the change is pending."
+      },
+      "edits": [
+        {
+          "req": "RF-01",
+          "section": "rules",
+          "es": "Un mismo modelo en varios colores (misma marca y categoría, nombre que solo cambia en el color) sale como una sola tarjeta, con un círculo por color que lleva a la ficha de ese color (CR-59). El total y las páginas cuentan modelos.",
+          "en": "One model in several colours (same brand and category, name differing only in the colour) appears as a single card, with one circle per colour that opens the page of that colour (CR-59). The total and the pages count models."
+        },
+        {
+          "req": "RF-06",
+          "section": "rules",
+          "es": "Con un filtro de color, la tarjeta del modelo enseña el color filtrado y sus círculos siguen mostrando todos los colores del modelo (CR-59).",
+          "en": "With a colour filter, the model card shows the filtered colour and its circles still show all the colours of the model (CR-59)."
+        }
+      ]
+    },
+    {
+      "id": "CR-60",
+      "date": "2026-12-15",
+      "who": "Alberto Guerrero",
+      "batch": "feedback-hito4-2026-12-15",
+      "es": {
+        "title": "La aceptación de las condiciones va lo último antes de pagar",
+        "reqs": "RF-43 · U-10",
+        "before": "La casilla «Acepto las condiciones de compra» estaba en el resumen del pago, antes del método de pago, y era un interruptor.",
+        "after": "La aceptación pasa a ser lo último antes de «Realizar pago»: una casilla con el texto «He leído y acepto las condiciones de compra», seguida del texto de las condiciones y del enlace a ellas. Sin marcarla, «Realizar pago» sigue desactivado con su motivo (E-07).",
+        "why": "Comentario del profesor tras la presentación del Hito 4: la aceptación debe ir al final y con una redacción más habitual. El Product Owner decidió cómo aplicarlo el 15 de diciembre de 2026.",
+        "note": "No cambia la regla de negocio (la aceptación de la versión vigente es obligatoria), solo su lugar y su texto. Pendiente de aprobación formal del cambio.",
+        "status": "programado y probado en la rama feat/hito4-feedback (382 pruebas automáticas y comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
+      },
+      "en": {
+        "title": "Accepting the conditions comes last before paying",
+        "reqs": "RF-43 · U-10",
+        "before": "The «Acepto las condiciones de compra» box sat in the payment summary, before the payment method, and was a switch.",
+        "after": "Acceptance is now the last thing before «Realizar pago»: a checkbox reading «He leído y acepto las condiciones de compra», followed by the text of the conditions and the link to them. Without ticking it, «Realizar pago» stays disabled with its reason (E-07).",
+        "why": "Feedback from the lecturer after the Milestone 4 presentation: acceptance should come last and with a more usual wording. The Product Owner decided how to apply it on 15 December 2026.",
+        "note": "The business rule does not change (accepting the current version is mandatory), only its place and wording. Formal approval of the change is pending."
+      },
+      "edits": [
+        {
+          "req": "RF-43",
+          "section": "rules",
+          "es": "La casilla «He leído y acepto las condiciones de compra» es lo último antes de «Realizar pago», con el texto de las condiciones y su enlace justo debajo (CR-60).",
+          "en": "The «He leído y acepto las condiciones de compra» checkbox is the last thing before «Realizar pago», with the text of the conditions and its link right below (CR-60)."
+        }
+      ]
     }
   ]
 }

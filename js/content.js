@@ -1901,6 +1901,13 @@ window.CONTENT = {
         title: "Envío gratis por marca a partir de 40 €",
         what: "El envío estándar de una marca es gratis cuando sus productos suman más de 40 €; el exprés se paga siempre. Integrado en la rama principal (PR 31) y visible en la demo.",
         why: "Propuesta de Lucía aprobada por el Product Owner. Consta en CR-58."
+      },
+      {
+        date: "2026-12-15",
+        who: "Alberto Guerrero",
+        title: "Un modelo en varios colores, una sola tarjeta; condiciones al final del pago",
+        what: "El catálogo muestra una tarjeta por modelo, con un círculo por color que lleva a la ficha de ese color, y la aceptación de las condiciones pasa a ser lo último antes de «Realizar pago», con el texto «He leído y acepto las condiciones de compra». Programado y probado en la rama feat/hito4-feedback; pendiente de revisión y de integración.",
+        why: "Comentarios del profesor tras la presentación del Hito 4, aplicados según decidió el Product Owner. Constan en CR-59 y CR-60."
       }
     ]
   },
