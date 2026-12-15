@@ -12,6 +12,11 @@
       "spec": "tests/e2e/login.spec.ts",
       "fichas": "docs/pruebas/h5-login-fichas.md",
       "informe": "docs/pruebas/h5-login-informe.md",
+      "comun": {
+        "estado": "fichas aprobadas una a una por el Product Owner (14 y 15 de diciembre de 2026) y ejecutadas el 15 de diciembre de 2026.",
+        "precondicion": "aplicación arrancada sobre indiconnect_e2e recién cargada (semilla v2) y navegador limpio, sin sesión. La contraseña de las cuentas de demostración se lee de datos/semilla/v2/credenciales-demo.json.",
+        "preguntas": []
+      },
       "cases": [
         {
           "id": "CP-L01",
@@ -20,7 +25,58 @@
           "es": "cada rol entra, llega a su zona y la sesión sigue abierta al recargar",
           "en": "each role signs in, reaches its zone and the session stays open on reload",
           "resultado": "Pasa",
-          "segundos": 1.1
+          "segundos": 1.1,
+          "ficha": {
+            "titulo": "Cada rol entra y llega a su zona",
+            "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, la sesión sigue abierta al recargar).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-74 · Iniciar y cerrar sesión (roles: RF-90)"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "CA-A5-03 (propuesto): con correo y contraseña válidos se inicia la sesión y se ve el menú de la cuenta. Destino por rol: docs/api/gestion.md"
+              ],
+              [
+                "Datos",
+                "cliente1@indiconnect.test, marca.sara@indiconnect.test, operador@indiconnect.test"
+              ],
+              [
+                "Precondición",
+                "La común. Cada rol usa su propio navegador aislado"
+              ],
+              [
+                "Organización",
+                "Un solo test con un paso por rol"
+              ]
+            ],
+            "pasos": [
+              [
+                "1 · Cliente",
+                "Abrir «Iniciar sesión», escribir correo y contraseña y enviar",
+                "Llega a «Mis pedidos» y ve «Cerrar sesión»"
+              ],
+              [
+                "2 · Marca",
+                "Lo mismo con la cuenta de Sara",
+                "Llega a /marca, título «Subpedidos de la marca», y ve «Cerrar sesión»"
+              ],
+              [
+                "3 · Operador",
+                "Lo mismo con la cuenta del operador",
+                "Llega a /operador, título «Marcas y comisión», y ve «Cerrar sesión»"
+              ]
+            ],
+            "texto": [
+              "En los tres pasos, después se recarga la página: se mantiene en la misma zona y sigue viendo «Cerrar sesión»."
+            ],
+            "post": "ninguna cuenta queda modificada; quedan abiertas tres sesiones en la base de prueba, que se borra en la siguiente ejecución."
+          }
         },
         {
           "id": "CP-L02",
@@ -29,7 +85,54 @@
           "es": "el error de inicio de sesión no revela qué cuentas existen",
           "en": "the sign-in error does not reveal which accounts exist",
           "resultado": "Pasa",
-          "segundos": 0.5
+          "segundos": 0.5,
+          "ficha": {
+            "titulo": "El error no revela qué cuentas existen",
+            "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, se compara la respuesta del servidor).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-74 · Iniciar y cerrar sesión"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "CA-20 (documental) y CA-A5-04: el mensaje es exactamente el mismo. Texto E-03 de docs/api/login.md"
+              ],
+              [
+                "Datos",
+                "cliente2@indiconnect.test con una contraseña errónea, y nadie@indiconnect.test, que no existe"
+              ],
+              [
+                "Precondición",
+                "La común"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Entrar con la cuenta que existe y una contraseña errónea",
+                "«Correo o contraseña incorrectos.» y sigue en «Iniciar sesión»"
+              ],
+              [
+                "2",
+                "Entrar con el correo que no existe",
+                "El mismo texto, carácter por carácter, y sigue en «Iniciar sesión»"
+              ],
+              [
+                "3",
+                "Abrir «Mis pedidos»",
+                "Pide iniciar sesión: no se abrió ninguna sesión"
+              ]
+            ],
+            "texto": [
+              "En los pasos 1 y 2 se compara además la respuesta del servidor: en los dos casos código 401 y contenido idéntico."
+            ],
+            "post": "cliente2 acumula un intento fallido, por debajo del límite de 5. No se usa cliente1, para no afectar a otros casos."
+          }
         },
         {
           "id": "CP-L03",
@@ -38,7 +141,60 @@
           "es": "bloqueo tras cinco intentos fallidos",
           "en": "lockout after five failed attempts",
           "resultado": "Pasa",
-          "segundos": 0.8
+          "segundos": 0.8,
+          "ficha": {
+            "titulo": "Bloqueo tras cinco intentos fallidos",
+            "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción A: «unos minutos» es válido; se comprueba que el servidor informa de unos 15 minutos).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-74 · Iniciar y cerrar sesión (RNF-26)"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "CA-20 (documental), con los valores definitivos del PO: 5 fallos, 15 minutos. Texto E-04 de docs/api/login.md"
+              ],
+              [
+                "Datos",
+                "marca.reska@indiconnect.test, cuenta que no usa ningún otro caso"
+              ],
+              [
+                "Precondición",
+                "La común"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Cuatro intentos con contraseña errónea",
+                "Las cuatro veces «Correo o contraseña incorrectos.» (401)"
+              ],
+              [
+                "2",
+                "Quinto intento erróneo",
+                "«Demasiados intentos. Espera unos minutos para volver a probar.» (429)"
+              ],
+              [
+                "3",
+                "Sexto intento, con la contraseña correcta",
+                "El mismo mensaje de bloqueo: tampoco entra"
+              ],
+              [
+                "4",
+                "Abrir /marca",
+                "Pide iniciar sesión"
+              ]
+            ],
+            "texto": [
+              "En el paso 2 se comprueba además que la respuesta del servidor indica una espera de unos 15 minutos (cabecera Retry-After, en segundos).",
+              "Fuera de este caso: el desbloqueo a los 15 minutos, que se cubre con las pruebas unitarias."
+            ],
+            "post": "la cuenta queda bloqueada hasta que se reinicia la aplicación de pruebas, en la siguiente ejecución."
+          }
         },
         {
           "id": "CP-L04",
@@ -47,7 +203,61 @@
           "es": "al cerrar sesión, lo privado vuelve a pedir acceso",
           "en": "after signing out, private pages ask for access again",
           "resultado": "Pasa",
-          "segundos": 1.9
+          "segundos": 1.9,
+          "ficha": {
+            "titulo": "Al cerrar sesión, lo privado vuelve a pedir acceso",
+            "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, «Atrás» no muestra la página privada y la sesión anterior no sirve en el servidor).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-74 · Iniciar y cerrar sesión"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "CA-A5-05 (propuesto): tras «Cerrar sesión», abrir una página privada pide iniciar sesión de nuevo"
+              ],
+              [
+                "Datos",
+                "cliente1@indiconnect.test, marca.sara@indiconnect.test, operador@indiconnect.test"
+              ],
+              [
+                "Precondición",
+                "La común. Cada rol usa su propio navegador aislado"
+              ],
+              [
+                "Organización",
+                "Un solo test con un paso por rol"
+              ]
+            ],
+            "pasos": [
+              [
+                "1 · Cliente",
+                "«Mis pedidos»",
+                "Entrar, pulsar «Cerrar sesión» y abrir la página privada",
+                "Vuelve a «Iniciar sesión» y la página privada pide acceso"
+              ],
+              [
+                "2 · Marca",
+                "/marca",
+                "Lo mismo",
+                "Lo mismo"
+              ],
+              [
+                "3 · Operador",
+                "/operador",
+                "Lo mismo",
+                "Lo mismo"
+              ]
+            ],
+            "texto": [
+              "En los tres pasos, después de salir se comprueba además que el botón «Atrás» no vuelve a mostrar la página privada y que una copia de la sesión anterior es rechazada por el servidor."
+            ],
+            "post": "las tres sesiones quedan invalidadas."
+          }
         },
         {
           "id": "CP-L05",
@@ -56,7 +266,65 @@
           "es": "la sesión caducada obliga a entrar de nuevo y la actividad la renueva",
           "en": "an expired session forces a new sign-in and activity renews it",
           "resultado": "Pasa",
-          "segundos": 1.3
+          "segundos": 1.3,
+          "ficha": {
+            "titulo": "La sesión caducada obliga a entrar de nuevo y la actividad la renueva",
+            "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la actividad renueva los 30 minutos).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-74 · Iniciar y cerrar sesión (RNF-25)"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "E-05 de docs/api/login.md, con el valor definitivo del PO: 30 minutos sin actividad; cada actividad renueva el plazo (sesion.caduca_en)"
+              ],
+              [
+                "Datos",
+                "Cliente, marca (Sara) y operador"
+              ],
+              [
+                "Precondición",
+                "La común. Cada rol usa su propio navegador aislado"
+              ],
+              [
+                "Simulación",
+                "No se esperan 30 minutos: la prueba mueve caduca_en de la sesión en la base de pruebas. La aplicación no se modifica"
+              ],
+              [
+                "Organización",
+                "Un solo test con los pasos de cada rol"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Entrar con cada rol",
+                "Llega a su zona"
+              ],
+              [
+                "2",
+                "Dejar la sesión a un minuto de caducar y abrir su página privada",
+                "La página se muestra y caduca_en vuelve a quedar a unos 30 minutos"
+              ],
+              [
+                "3",
+                "Dar la sesión por caducada (caduca_en en el pasado)",
+                "Sin efecto visible todavía"
+              ],
+              [
+                "4",
+                "Abrir su página privada",
+                "Pide iniciar sesión"
+              ]
+            ],
+            "texto": [],
+            "post": "las sesiones quedan caducadas en la base de pruebas."
+          }
         },
         {
           "id": "CP-L06",
@@ -65,7 +333,63 @@
           "es": "cada rol solo entra en su zona",
           "en": "each role only enters its own zone",
           "resultado": "Pasa",
-          "segundos": 1.3
+          "segundos": 1.3,
+          "ficha": {
+            "titulo": "Cada rol solo entra en su zona",
+            "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API de la zona ajena responde 403 sin datos).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-90 · Control de acceso por rol (RNF-24)"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "A6·E-01 de docs/api/gestion.md: un rol sin permiso recibe 403 y la pantalla «Acceso denegado» (W-A6-7), sin datos de otras zonas"
+              ],
+              [
+                "Datos",
+                "cliente1@indiconnect.test, marca.sara@indiconnect.test, operador@indiconnect.test"
+              ],
+              [
+                "Precondición",
+                "La común. Cada rol usa su propio navegador aislado"
+              ],
+              [
+                "Organización",
+                "Un solo test con un paso por rol"
+              ]
+            ],
+            "pasos": [
+              [
+                "1 · Cliente",
+                "Entrar y abrir /marca",
+                "Pantalla «Acceso denegado» con «No tienes acceso a esta sección.» y «Tu rol (cliente) no permite abrir esta sección.»"
+              ],
+              [
+                "2 · Marca",
+                "Entrar con la cuenta de Sara y abrir /operador",
+                "«Acceso denegado» con «Tu rol (marca) no permite abrir el panel del operador. No se muestra información de otras marcas.»"
+              ],
+              [
+                "3 · Operador",
+                "Entrar y abrir /marca",
+                "«Acceso denegado» con «Tu rol (operador) no permite abrir el portal de marca.»"
+              ],
+              [
+                "4",
+                "En cada caso, pulsar «Volver a mi portal»",
+                "Lleva a la zona propia del rol (cliente: catálogo; marca: /marca; operador: /operador)"
+              ]
+            ],
+            "texto": [
+              "Paso 5 (opción B): en cada rol, pedir también la API de la zona ajena (/api/marca/subpedidos o /api/operador/pedidos) y comprobar que responde 403 con A6-E-01, «No tienes acceso a esta sección.», sin ningún dato de otras marcas."
+            ],
+            "post": "sin cambios en los datos."
+          }
         },
         {
           "id": "CP-L07",
@@ -74,7 +398,55 @@
           "es": "una persona nueva crea su cuenta y entra",
           "en": "a new person creates an account and signs in",
           "resultado": "Pasa",
-          "segundos": 0.6
+          "segundos": 0.6,
+          "ficha": {
+            "titulo": "Una persona nueva crea su cuenta y entra",
+            "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, inicia sesión con la cuenta nueva y comprueba el hash).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-73 · Registro de cliente"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "CA-A5-01 de docs/api/login.md: con datos válidos se crea un cliente con la contraseña guardada como hash y se pasa a «Iniciar sesión» (decisión provisional 1)"
+              ],
+              [
+                "Datos",
+                "Nombre «Ana Prueba», correo nuevo ana.prueba@indiconnect.test (no está en la semilla) y una contraseña de 12 caracteres creada para la prueba"
+              ],
+              [
+                "Precondición",
+                "La común"
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Abrir «Crear cuenta de prueba», rellenar nombre, correo y contraseña y enviar",
+                "Llega a «Iniciar sesión» con el aviso «Cuenta creada. Ya puedes iniciar sesión.»"
+              ],
+              [
+                "2",
+                "Comprobar que la cuenta existe",
+                "Hay un cliente con ese correo en la base de pruebas"
+              ]
+            ],
+            "texto": [
+              "Opción B (pasos 3 y 4):",
+              "Paso 3: iniciar sesión con la cuenta recién creada → llega a «Mis pedidos», que aparece vacío con «Aún no tienes pedidos.», y ve «Cerrar sesión».",
+              "Comprobación del hash: cliente.hash_contrasena de esa cuenta no es la contraseña escrita."
+            ],
+            "post": "queda una cuenta nueva en la base de pruebas; se borra al recargar la semilla."
+          }
         },
         {
           "id": "CP-L08",
@@ -83,7 +455,60 @@
           "es": "no se puede registrar dos veces el mismo correo",
           "en": "the same email cannot be registered twice",
           "resultado": "Pasa",
-          "segundos": 0.4
+          "segundos": 0.4,
+          "ficha": {
+            "titulo": "No se puede registrar dos veces el mismo correo",
+            "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API responde 409 y no se crea ni cambia nada).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-73 · Registro de cliente"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "CA-A5-02 y E-01 de docs/api/login.md: un correo ya registrado, sin distinguir mayúsculas, se rechaza con 409 y no se crea otra cuenta"
+              ],
+              [
+                "Datos",
+                "Cuenta existente cliente2@indiconnect.test, escrita en mayúsculas como CLIENTE2@INDICONNECT.TEST; nombre «Otra Persona» y una contraseña válida"
+              ],
+              [
+                "Precondición",
+                "La común"
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Abrir «Crear cuenta de prueba», rellenar con el correo en mayúsculas y enviar",
+                "Sigue en la pantalla de registro con «Este correo ya tiene una cuenta. Inicia sesión o recupera tu contraseña.»"
+              ],
+              [
+                "2",
+                "Mirar el aviso",
+                "Incluye los enlaces «Iniciar sesión» y «Recuperar contraseña»"
+              ],
+              [
+                "3",
+                "Mirar el formulario",
+                "Lo escrito se conserva (I-02)"
+              ]
+            ],
+            "texto": [
+              "Opción B (pasos 4 y 5):",
+              "Paso 4: la misma petición a la API responde 409 con E-01.",
+              "Paso 5: en la base de pruebas sigue habiendo una sola cuenta con ese correo y su nombre no ha cambiado."
+            ],
+            "post": "sin cambios en los datos."
+          }
         },
         {
           "id": "CP-L09",
@@ -92,7 +517,69 @@
           "es": "los límites de la contraseña, 7, 8, 64 y 65 caracteres",
           "en": "password limits: 7, 8, 64 and 65 characters",
           "resultado": "Pasa",
-          "segundos": 1.2
+          "segundos": 1.2,
+          "ficha": {
+            "titulo": "Los límites de la contraseña: 7, 8, 64 y 65 caracteres",
+            "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API rechaza 7 y 65 y se inicia sesión con las contraseñas de 8 y 64).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-73 · Registro de cliente (reglas de contraseña de docs/api/login.md)"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "Longitud válida de 8 a 64 caracteres (valores definitivos del PO: PASSWORD_MIN_LENGTH 8 y PASSWORD_MAX_LENGTH 64). Fuera de ese rango, E-02 con el campo contrasena"
+              ],
+              [
+                "Datos",
+                "Una contraseña de 7, de 8, de 64 y de 65 caracteres, creadas para la prueba; el nombre y un correo distinto en cada intento"
+              ],
+              [
+                "Precondición",
+                "La común"
+              ],
+              [
+                "Organización",
+                "Un solo test con un intento por longitud"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "7",
+                "Rellenar el registro y enviar",
+                "No se crea la cuenta; bajo la contraseña: «La contraseña debe tener entre 8 y 64 caracteres.»"
+              ],
+              [
+                "2",
+                "8",
+                "Lo mismo con otro correo",
+                "Se crea la cuenta y llega a «Iniciar sesión»"
+              ],
+              [
+                "3",
+                "64",
+                "Lo mismo con otro correo",
+                "Se crea la cuenta y llega a «Iniciar sesión»"
+              ],
+              [
+                "4",
+                "65",
+                "Lo mismo con otro correo",
+                "No se crea la cuenta; mismo mensaje bajo la contraseña"
+              ]
+            ],
+            "texto": [
+              "Opción B (pasos 5 y 6):",
+              "Paso 5: la API rechaza 7 y 65 con 400 E-02 y campos.contrasena = \"longitud\", y no cuenta nada en la base de pruebas.",
+              "Paso 6: con las cuentas de 8 y de 64 caracteres se puede iniciar sesión usando exactamente esa contraseña."
+            ],
+            "post": "quedan dos cuentas nuevas (8 y 64); se borran al recargar la semilla."
+          }
         },
         {
           "id": "CP-L10",
@@ -101,7 +588,60 @@
           "es": "recuperar la contraseña con el enlace",
           "en": "recover the password with the link",
           "resultado": "Pasa",
-          "segundos": 1.6
+          "segundos": 1.6,
+          "ficha": {
+            "titulo": "Recuperar la contraseña con el enlace",
+            "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la sesión abierta deja de servir y la contraseña antigua ya no entra).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-76 · Recuperación de contraseña"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "CA-A5-06 y apartados 2.4 y 2.5 de docs/api/login.md: se pide el enlace, se guarda una contraseña nueva y se puede entrar con ella"
+              ],
+              [
+                "Datos",
+                "Cuenta cliente2@indiconnect.test y una contraseña nueva de 12 caracteres creada para la prueba"
+              ],
+              [
+                "Precondición",
+                "La común, con DEMO_MODE=true para que la pantalla muestre el enlace de demostración (sin él no hay correo real que abrir)"
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Abrir «Recuperar contraseña», escribir el correo y pulsar «Enviar enlace de recuperación»",
+                "Mensaje «Si la cuenta existe, hemos enviado un enlace. (Simulación)» y aparece el enlace de demostración"
+              ],
+              [
+                "2",
+                "Abrir ese enlace, escribir la contraseña nueva y pulsar «Guardar contraseña»",
+                "Mensaje «Contraseña guardada. Inicia sesión.» con el enlace «Iniciar sesión»; la dirección ya no lleva el token"
+              ],
+              [
+                "3",
+                "Iniciar sesión con la contraseña nueva",
+                "Llega a «Mis pedidos»"
+              ]
+            ],
+            "texto": [
+              "Opción B (pasos 4 y 5):",
+              "Paso 4: antes del paso 1, la cuenta tenía una sesión abierta en otro navegador; después del paso 2 esa sesión ya no sirve (la página privada pide iniciar sesión).",
+              "Paso 5: con la contraseña antigua ya no se puede entrar y se muestra «Correo o contraseña incorrectos.»."
+            ],
+            "post": "cliente2 queda con la contraseña nueva hasta recargar la semilla."
+          }
         },
         {
           "id": "CP-L11",
@@ -110,7 +650,60 @@
           "es": "la recuperación no revela si un correo tiene cuenta",
           "en": "recovery does not reveal whether an email has an account",
           "resultado": "Pasa",
-          "segundos": 0.4
+          "segundos": 0.4,
+          "ficha": {
+            "titulo": "La recuperación no revela si un correo tiene cuenta",
+            "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API responde igual y el enlace del correo sin cuenta no sirve).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-76 · Recuperación de contraseña"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "CA-A5-06 y RN-07 de docs/api/login.md: se responde lo mismo exista o no la cuenta, para que nadie pueda averiguar qué correos están registrados"
+              ],
+              [
+                "Datos",
+                "Correo con cuenta cliente1@indiconnect.test y correo sin cuenta nadie@indiconnect.test"
+              ],
+              [
+                "Precondición",
+                "La común, con DEMO_MODE=true"
+              ],
+              [
+                "Organización",
+                "Un solo test con las dos solicitudes seguidas"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Pedir el enlace con cliente1@indiconnect.test",
+                "Mensaje «Si la cuenta existe, hemos enviado un enlace. (Simulación)»"
+              ],
+              [
+                "2",
+                "Pedir el enlace con nadie@indiconnect.test",
+                "Exactamente el mismo mensaje, sin ningún error"
+              ],
+              [
+                "3",
+                "Comparar lo que ve la persona en ambos casos",
+                "Idéntico, salvo el propio enlace de demostración"
+              ]
+            ],
+            "texto": [
+              "Opción B (pasos 4 y 5):",
+              "Paso 4: la API responde 202 y el mismo cuerpo mensaje en los dos casos.",
+              "Paso 5: el enlace de demostración tiene la misma forma en los dos casos (/recuperar#token= seguido de un token). El del correo sin cuenta no sirve: al usarlo aparece E-06 «El enlace ya no es válido. Pide uno nuevo.» y no se cambia ninguna contraseña."
+            ],
+            "post": "queda un token de recuperación para cliente1 y ninguno para el correo sin cuenta."
+          }
         },
         {
           "id": "CP-L12",
@@ -119,7 +712,69 @@
           "es": "el enlace de recuperación sirve una sola vez y caduca",
           "en": "the recovery link works once and expires",
           "resultado": "Pasa",
-          "segundos": 1.1
+          "segundos": 1.1,
+          "ficha": {
+            "titulo": "El enlace de recuperación sirve una sola vez y caduca",
+            "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API responde E-06 y E-02 y los demás enlaces pendientes se anulan).",
+            "campos": [
+              [
+                "Requisito",
+                "RF-76 · Recuperación de contraseña"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "CA-A5-07, E-06 y apartado 2.5 de docs/api/login.md: un enlace usado o caducado no cambia la contraseña. Caducidad definitiva del PO: 30 minutos (RESET_TOKEN_MINUTES)"
+              ],
+              [
+                "Datos",
+                "Cuenta cliente2@indiconnect.test y contraseñas nuevas de 12 caracteres creadas para la prueba"
+              ],
+              [
+                "Precondición",
+                "La común, con DEMO_MODE=true"
+              ],
+              [
+                "Simulación",
+                "No se esperan 30 minutos: la prueba mueve caduca_en del token en la base de pruebas. La aplicación no se modifica"
+              ],
+              [
+                "Organización",
+                "Un solo test con dos enlaces"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Pedir un enlace, usarlo y guardar una contraseña nueva",
+                "«Contraseña guardada. Inicia sesión.»"
+              ],
+              [
+                "2",
+                "Abrir de nuevo el mismo enlace y guardar otra contraseña",
+                "«El enlace ya no es válido. Pide uno nuevo.» con el enlace «Pedir un enlace nuevo»; la contraseña sigue siendo la del paso 1"
+              ],
+              [
+                "3",
+                "Pedir otro enlace y dar su token por caducado (caduca_en en el pasado)",
+                "Sin efecto visible todavía"
+              ],
+              [
+                "4",
+                "Abrir ese enlace y guardar una contraseña",
+                "«El enlace ya no es válido. Pide uno nuevo.»; la contraseña no cambia"
+              ]
+            ],
+            "texto": [
+              "Opción B (pasos 5 y 6):",
+              "Paso 5: la API responde 400 E-06 en los pasos 2 y 4, y con una contraseña demasiado corta sobre un token vigente responde E-02 sin consumir el token (después se puede usar).",
+              "Paso 6: dos enlaces pedidos seguidos están vigentes a la vez; al guardar con el primero, el segundo también queda anulado (todos los tokens de la cuenta pasan a usados)."
+            ],
+            "post": "cliente2 queda con la última contraseña guardada (la de la opción B) hasta recargar la semilla."
+          }
         }
       ]
     },
@@ -131,8 +786,15 @@
       },
       "requisitos": "RF-19 · RF-24",
       "spec": "tests/e2e/carrito.spec.ts",
-      "fichas": null,
+      "fichas": "docs/pruebas/h5-carrito-fichas.md",
       "informe": null,
+      "comun": {
+        "estado": "borrador pendiente de aprobación del Product Owner. Fecha: 14 de diciembre de 2026.",
+        "precondicion": "aplicación arrancada sobre indiconnect_e2e recién cargada (semilla v2), navegador limpio (sin sesión y con el carrito vacío). Las fichas que cambian precio, stock o condiciones lo hacen solo en esa base y lo restauran al terminar.",
+        "preguntas": [
+          "RF-31: la aplicación pide confirmación antes de vaciar y el requisito no lo menciona. CP-27 confirma, pero no exige que se pida."
+        ]
+      },
       "cases": [
         {
           "id": "CP-01",
@@ -141,7 +803,40 @@
           "es": "productos de dos marcas en un único carrito que persiste",
           "en": "products from two brands in a single cart that persists",
           "resultado": "Pasa",
-          "segundos": 0.9
+          "segundos": 0.9,
+          "ficha": {
+            "titulo": "Añadir productos de varias marcas a un único carrito",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-19 · Añadir productos de varias marcas a un único carrito"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(CA-01, documental): dado un carrito vacío, cuando el cliente añade un producto de la marca A y otro de la marca B, entonces el carrito los muestra agrupados por marca, con subtotal por marca y total general."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB y CAZADORA-S."
+              ],
+              [
+                "Pasos",
+                "añadir las dos desde su ficha, abrir el carrito y recargar."
+              ],
+              [
+                "Esperado",
+                "un panel confirma nombre, talla, color y precio y ofrece «Ver carrito» y «Seguir comprando»; las dos prendas siguen en el carrito tras recargar; la cabecera dice «Carrito (2)»."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "un carrito de sesión con dos líneas."
+          }
         },
         {
           "id": "CP-02",
@@ -150,7 +845,40 @@
           "es": "el panel de confirmación se cierra con Escape",
           "en": "the confirmation panel closes with Escape",
           "resultado": "Pasa",
-          "segundos": 0.3
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Añadir productos de varias marcas a un único carrito",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-19 · Añadir productos de varias marcas a un único carrito"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(CA-01, documental): dado un carrito vacío, cuando el cliente añade un producto de la marca A y otro de la marca B, entonces el carrito los muestra agrupados por marca, con subtotal por marca y total general."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB."
+              ],
+              [
+                "Pasos",
+                "añadirla y pulsar Escape."
+              ],
+              [
+                "Esperado",
+                "el panel de confirmación se cierra."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "la prenda sigue en el carrito."
+          }
         },
         {
           "id": "CP-03",
@@ -159,7 +887,1216 @@
           "es": "no se puede pasar del stock disponible",
           "en": "the available stock cannot be exceeded",
           "resultado": "Pasa",
-          "segundos": 0.4
+          "segundos": 0.4,
+          "ficha": {
+            "titulo": "Añadir productos de varias marcas a un único carrito",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-19 · Añadir productos de varias marcas a un único carrito"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "(CA-01, documental): dado un carrito vacío, cuando el cliente añade un producto de la marca A y otro de la marca B, entonces el carrito los muestra agrupados por marca, con subtotal por marca y total general."
+              ],
+              [
+                "Datos",
+                "BASICA-AZUL (stock 3)."
+              ],
+              [
+                "Pasos",
+                "añadirla cuatro veces."
+              ],
+              [
+                "Esperado",
+                "las tres primeras entran; a la cuarta aparece «Solo quedan 3 unidades de este artículo.» y la cabecera sigue en «(3)»."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "una línea con 3 unidades."
+          }
+        },
+        {
+          "id": "CP-04",
+          "requisitos": "RF-19",
+          "tipo": "Negativo",
+          "es": "Añadir productos de varias marcas a un único carrito",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Añadir productos de varias marcas a un único carrito",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-19 · Añadir productos de varias marcas a un único carrito"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "(CA-01, documental): dado un carrito vacío, cuando el cliente añade un producto de la marca A y otro de la marca B, entonces el carrito los muestra agrupados por marca, con subtotal por marca y total general."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB-XL (agotada)."
+              ],
+              [
+                "Pasos",
+                "abrir la ficha e intentar elegir la talla XL."
+              ],
+              [
+                "Esperado",
+                "la talla aparece como agotada, no se puede elegir y el carrito sigue vacío."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "no se crea carrito."
+          }
+        },
+        {
+          "id": "CP-05",
+          "requisitos": "RF-20",
+          "tipo": "Positivo",
+          "es": "El carrito agrupa los artículos por marca",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "El carrito agrupa los artículos por marca",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-20 · El carrito agrupa los artículos por marca"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "cada marca tiene su bloque y cada artículo está solo en el bloque de su marca."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB y CAZADORA-S."
+              ],
+              [
+                "Pasos",
+                "añadir las dos y abrir el carrito."
+              ],
+              [
+                "Esperado",
+                "dos bloques, «PushAndBear» y «Sara»; cada prenda aparece en el suyo y no en el otro."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-06",
+          "requisitos": "RF-20",
+          "tipo": "Límite",
+          "es": "El carrito agrupa los artículos por marca",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "El carrito agrupa los artículos por marca",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-20 · El carrito agrupa los artículos por marca"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "cada marca tiene su bloque y cada artículo está solo en el bloque de su marca."
+              ],
+              [
+                "Datos",
+                "CAZADORA-S y BASICA-AZUL (misma marca)."
+              ],
+              [
+                "Pasos",
+                "añadir las dos y abrir el carrito."
+              ],
+              [
+                "Esperado",
+                "un único bloque «Sara» con las dos prendas."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-07",
+          "requisitos": "RF-21",
+          "tipo": "Positivo",
+          "es": "Modificar la cantidad de un artículo",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Modificar la cantidad de un artículo",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-21 · Modificar la cantidad de un artículo"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "al cambiar la cantidad se recalculan importe, totales y contador; una cantidad no válida no cambia nada."
+              ],
+              [
+                "Datos",
+                "BASICA-AZUL, 1 unidad."
+              ],
+              [
+                "Pasos",
+                "en el carrito, subir a 2."
+              ],
+              [
+                "Esperado",
+                "importe 29,90 € y «Carrito (2)»."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "la línea guarda 2 unidades."
+          }
+        },
+        {
+          "id": "CP-08",
+          "requisitos": "RF-21",
+          "tipo": "Negativo",
+          "es": "Modificar la cantidad de un artículo",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Modificar la cantidad de un artículo",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-21 · Modificar la cantidad de un artículo"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "al cambiar la cantidad se recalculan importe, totales y contador; una cantidad no válida no cambia nada."
+              ],
+              [
+                "Datos",
+                "BASICA-AZUL, 1 unidad."
+              ],
+              [
+                "Pasos",
+                "escribir 0 como cantidad."
+              ],
+              [
+                "Esperado",
+                "«Escribe una cantidad entera mayor que 0.» y la cantidad sigue siendo 1."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-09",
+          "requisitos": "RF-21",
+          "tipo": "Límite",
+          "es": "Modificar la cantidad de un artículo",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Modificar la cantidad de un artículo",
+            "estado": "borrador · valor provisional",
+            "campos": [
+              [
+                "Requisito",
+                "RF-21 · Modificar la cantidad de un artículo"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "al cambiar la cantidad se recalculan importe, totales y contador; una cantidad no válida no cambia nada."
+              ],
+              [
+                "Datos",
+                "BASICA-BLANCA (stock 23, máximo 10 por línea)."
+              ],
+              [
+                "Pasos",
+                "poner 10 y después 11."
+              ],
+              [
+                "Esperado",
+                "10 se acepta; con 11 aparece «Puedes añadir como máximo 10 unidades de cada artículo.» y sigue en 10."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "la línea guarda 10 unidades."
+          }
+        },
+        {
+          "id": "CP-10",
+          "requisitos": "RF-22",
+          "tipo": "Positivo",
+          "es": "Eliminar un artículo",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Eliminar un artículo",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-22 · Eliminar un artículo"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "el artículo quitado desaparece y los demás se mantienen."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB y CAZADORA-S."
+              ],
+              [
+                "Pasos",
+                "quitar la cazadora."
+              ],
+              [
+                "Esperado",
+                "desaparecen la cazadora y el bloque «Sara»; la camiseta sigue; «Carrito (1)»."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "una línea."
+          }
+        },
+        {
+          "id": "CP-11",
+          "requisitos": "RF-22",
+          "tipo": "Límite",
+          "es": "Eliminar un artículo",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Eliminar un artículo",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-22 · Eliminar un artículo"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "el artículo quitado desaparece y los demás se mantienen."
+              ],
+              [
+                "Datos",
+                "solo CAMISETA-PB."
+              ],
+              [
+                "Pasos",
+                "quitarla."
+              ],
+              [
+                "Esperado",
+                "carrito vacío y «Carrito (0)»."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "ninguna línea."
+          }
+        },
+        {
+          "id": "CP-12",
+          "requisitos": "RF-23",
+          "tipo": "Positivo",
+          "es": "Subtotal por marca y total general",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Subtotal por marca y total general",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-23 · Subtotal por marca y total general"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(CA-01, documental): dado un carrito vacío, cuando el cliente añade un producto de la marca A y otro de la marca B, entonces el carrito los muestra agrupados por marca, con subtotal por marca y total general."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB y BASICA-AZUL."
+              ],
+              [
+                "Pasos",
+                "añadirlas y abrir el carrito."
+              ],
+              [
+                "Esperado",
+                "subtotales 17,95 € y 14,95 €; productos 32,90 €; envío 6,40 €; total 39,30 €."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-13",
+          "requisitos": "RF-24",
+          "tipo": "Positivo",
+          "es": "El carrito conserva su contenido entre visitas",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "El carrito conserva su contenido entre visitas",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-24 · El carrito conserva su contenido entre visitas"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "quien vuelve con el mismo navegador encuentra su carrito; otro navegador no lo ve."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB."
+              ],
+              [
+                "Pasos",
+                "añadirla, cerrar la pestaña, abrir otra en el mismo navegador e ir al carrito."
+              ],
+              [
+                "Esperado",
+                "la camiseta sigue."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "el mismo carrito."
+          }
+        },
+        {
+          "id": "CP-14",
+          "requisitos": "RF-24",
+          "tipo": "Negativo",
+          "es": "El carrito conserva su contenido entre visitas",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "El carrito conserva su contenido entre visitas",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-24 · El carrito conserva su contenido entre visitas"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "quien vuelve con el mismo navegador encuentra su carrito; otro navegador no lo ve."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB en un primer navegador."
+              ],
+              [
+                "Pasos",
+                "abrir el carrito en un segundo navegador limpio."
+              ],
+              [
+                "Esperado",
+                "el segundo carrito está vacío."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "el primero no cambia."
+          }
+        },
+        {
+          "id": "CP-15",
+          "requisitos": "RF-25",
+          "tipo": "Positivo",
+          "es": "El carrito conserva su contenido tras iniciar sesión",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "El carrito conserva su contenido tras iniciar sesión",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-25 · El carrito conserva su contenido tras iniciar sesión"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "lo añadido sin sesión sigue en el carrito al entrar en la cuenta."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB; cuenta de cliente con el carrito vacío."
+              ],
+              [
+                "Pasos",
+                "añadir sin sesión, iniciar sesión y abrir el carrito."
+              ],
+              [
+                "Esperado",
+                "la camiseta está en el carrito de la cuenta."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "el carrito pasa a ser de la cuenta (vaciarlo al terminar)."
+          }
+        },
+        {
+          "id": "CP-16",
+          "requisitos": "RF-25",
+          "tipo": "Límite",
+          "es": "El carrito conserva su contenido tras iniciar sesión",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "El carrito conserva su contenido tras iniciar sesión",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-25 · El carrito conserva su contenido tras iniciar sesión"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "lo añadido sin sesión sigue en el carrito al entrar en la cuenta."
+              ],
+              [
+                "Datos",
+                "BASICA-AZUL (stock 3): 2 unidades en la cuenta y 2 añadidas sin sesión."
+              ],
+              [
+                "Pasos",
+                "iniciar sesión."
+              ],
+              [
+                "Esperado",
+                "quedan 3 unidades, no 4, y se avisa del recorte."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "carrito de la cuenta con 3 (vaciarlo al terminar)."
+          }
+        },
+        {
+          "id": "CP-17",
+          "requisitos": "RF-26",
+          "tipo": "Negativo",
+          "es": "Avisa si un artículo deja de estar disponible",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Avisa si un artículo deja de estar disponible",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-26 · Avisa si un artículo deja de estar disponible"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "el carrito señala el artículo que ya no se puede comprar y no deja pagar hasta resolverlo."
+              ],
+              [
+                "Datos",
+                "BASICA-AZUL en el carrito; después su stock pasa a 0."
+              ],
+              [
+                "Pasos",
+                "recargar el carrito."
+              ],
+              [
+                "Esperado",
+                "aviso en esa línea, opción de quitarla y no se puede tramitar el pedido."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "la línea sigue hasta que la persona la quite; stock restaurado."
+          }
+        },
+        {
+          "id": "CP-18",
+          "requisitos": "RF-26",
+          "tipo": "Límite",
+          "es": "Avisa si un artículo deja de estar disponible",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Avisa si un artículo deja de estar disponible",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-26 · Avisa si un artículo deja de estar disponible"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "el carrito señala el artículo que ya no se puede comprar y no deja pagar hasta resolverlo."
+              ],
+              [
+                "Datos",
+                "3 unidades de BASICA-AZUL en el carrito; después su stock pasa a 2."
+              ],
+              [
+                "Pasos",
+                "recargar el carrito."
+              ],
+              [
+                "Esperado",
+                "aviso de que solo quedan 2, opción de ajustar y no se puede pagar con 3."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "stock restaurado."
+          }
+        },
+        {
+          "id": "CP-19",
+          "requisitos": "RF-27",
+          "tipo": "Positivo",
+          "es": "Avisa de cambios de precio",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Avisa de cambios de precio",
+            "estado": "borrador · sube",
+            "campos": [
+              [
+                "Requisito",
+                "RF-27 · Avisa de cambios de precio"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "si el precio cambia, se muestran el anterior y el actual y el total usa el actual."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB a 17,95 €; después pasa a 19,95 €."
+              ],
+              [
+                "Pasos",
+                "recargar el carrito."
+              ],
+              [
+                "Esperado",
+                "aviso con 17,95 € y 19,95 €; total 23,40 € (19,95 + 3,45)."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "precio restaurado."
+          }
+        },
+        {
+          "id": "CP-20",
+          "requisitos": "RF-27",
+          "tipo": "Positivo",
+          "es": "Avisa de cambios de precio",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Avisa de cambios de precio",
+            "estado": "borrador · baja",
+            "campos": [
+              [
+                "Requisito",
+                "RF-27 · Avisa de cambios de precio"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "si el precio cambia, se muestran el anterior y el actual y el total usa el actual."
+              ],
+              [
+                "Datos",
+                "igual, pero pasa a 15,95 €."
+              ],
+              [
+                "Pasos",
+                "recargar el carrito."
+              ],
+              [
+                "Esperado",
+                "aviso con 17,95 € y 15,95 €; total 19,40 €."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "precio restaurado."
+          }
+        },
+        {
+          "id": "CP-21",
+          "requisitos": "RF-28",
+          "tipo": "Positivo",
+          "es": "Plazos de entrega de cada marca",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Plazos de entrega de cada marca",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-28 · Plazos de entrega de cada marca"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(CA-02, documental): dado un carrito con productos de dos marcas, cuando el cliente abre el carrito, entonces ve el plazo de entrega, el coste de envío y las condiciones de cada marca en la misma pantalla."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB y CAZADORA-S."
+              ],
+              [
+                "Pasos",
+                "abrir el carrito."
+              ],
+              [
+                "Esperado",
+                "PushAndBear «3–5 días» y Sara «2–4 días», cada uno en su bloque."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-22",
+          "requisitos": "RF-28",
+          "tipo": "Negativo",
+          "es": "Plazos de entrega de cada marca",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Plazos de entrega de cada marca",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-28 · Plazos de entrega de cada marca"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "(CA-02, documental): dado un carrito con productos de dos marcas, cuando el cliente abre el carrito, entonces ve el plazo de entrega, el coste de envío y las condiciones de cada marca en la misma pantalla."
+              ],
+              [
+                "Datos",
+                "CAZADORA-S y CAMISETA-PB; se retiran las condiciones de Sara."
+              ],
+              [
+                "Pasos",
+                "abrir el carrito."
+              ],
+              [
+                "Esperado",
+                "Sara no muestra plazo ni envío inventados y no se da un total."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "condiciones restauradas."
+          }
+        },
+        {
+          "id": "CP-23",
+          "requisitos": "RF-29",
+          "tipo": "Positivo",
+          "es": "Costes de envío por marca y total (con CR-58)",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Costes de envío por marca y total (con CR-58)",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-29 · Costes de envío por marca y total (con CR-58)"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(CA-02, documental): dado un carrito con productos de dos marcas, cuando el cliente abre el carrito, entonces ve el plazo de entrega, el coste de envío y las condiciones de cada marca en la misma pantalla."
+              ],
+              [
+                "Datos",
+                "BASICA-AZUL."
+              ],
+              [
+                "Pasos",
+                "con 1 unidad, mirar el envío; subir a 3."
+              ],
+              [
+                "Esperado",
+                "primero 2,95 € (total 17,90 €); después «Gratis» (total 44,85 €)."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "3 unidades."
+          }
+        },
+        {
+          "id": "CP-24",
+          "requisitos": "RF-29",
+          "tipo": "Límite inferior",
+          "es": "Costes de envío por marca y total (con CR-58)",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Costes de envío por marca y total (con CR-58)",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-29 · Costes de envío por marca y total (con CR-58)"
+              ],
+              [
+                "Tipo",
+                "Límite inferior"
+              ],
+              [
+                "Criterio",
+                "(CA-02, documental): dado un carrito con productos de dos marcas, cuando el cliente abre el carrito, entonces ve el plazo de entrega, el coste de envío y las condiciones de cada marca en la misma pantalla."
+              ],
+              [
+                "Datos",
+                "CAZADORA-S con su precio cambiado a 40,00 € antes de añadirla."
+              ],
+              [
+                "Pasos",
+                "añadirla y abrir el carrito."
+              ],
+              [
+                "Esperado",
+                "envío 2,95 € e indicación de que faltan 0,01 €."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "precio restaurado."
+          }
+        },
+        {
+          "id": "CP-25",
+          "requisitos": "RF-29",
+          "tipo": "Límite superior",
+          "es": "Costes de envío por marca y total (con CR-58)",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Costes de envío por marca y total (con CR-58)",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-29 · Costes de envío por marca y total (con CR-58)"
+              ],
+              [
+                "Tipo",
+                "Límite superior"
+              ],
+              [
+                "Criterio",
+                "(CA-02, documental): dado un carrito con productos de dos marcas, cuando el cliente abre el carrito, entonces ve el plazo de entrega, el coste de envío y las condiciones de cada marca en la misma pantalla."
+              ],
+              [
+                "Datos",
+                "la misma a 40,01 €."
+              ],
+              [
+                "Pasos",
+                "añadirla y abrir el carrito."
+              ],
+              [
+                "Esperado",
+                "envío «Gratis»."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "precio restaurado."
+          }
+        },
+        {
+          "id": "CP-26",
+          "requisitos": "RF-30",
+          "tipo": "Positivo",
+          "es": "Condiciones de todas las marcas, de forma conjunta",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Condiciones de todas las marcas, de forma conjunta",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-30 · Condiciones de todas las marcas, de forma conjunta"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(CA-02, documental): dado un carrito con productos de dos marcas, cuando el cliente abre el carrito, entonces ve el plazo de entrega, el coste de envío y las condiciones de cada marca en la misma pantalla."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB y CAZADORA-S."
+              ],
+              [
+                "Pasos",
+                "abrir el carrito."
+              ],
+              [
+                "Esperado",
+                "un mismo apartado recoge envío, plazo y devolución de PushAndBear y de Sara."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-27",
+          "requisitos": "RF-31",
+          "tipo": "Positivo",
+          "es": "Vaciar el carrito",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Vaciar el carrito",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-31 · Vaciar el carrito"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "el cliente puede quitar todo de una vez."
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB y CAZADORA-S."
+              ],
+              [
+                "Pasos",
+                "«Vaciar carrito» y confirmar."
+              ],
+              [
+                "Esperado",
+                "carrito vacío y «Carrito (0)», también tras recargar."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "ninguna línea."
+          }
+        },
+        {
+          "id": "CP-28",
+          "requisitos": "RF-32",
+          "tipo": "Positivo",
+          "es": "Número de artículos en la cabecera",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Número de artículos en la cabecera",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-32 · Número de artículos en la cabecera"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "la cabecera muestra la suma de las cantidades."
+              ],
+              [
+                "Datos",
+                "2 unidades de CAMISETA-PB y 1 de CAZADORA-S."
+              ],
+              [
+                "Pasos",
+                "añadirlas y visitar el catálogo y el carrito."
+              ],
+              [
+                "Esperado",
+                "«Carrito (3)» en las dos páginas."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-29",
+          "requisitos": "RF-32",
+          "tipo": "Límite",
+          "es": "Número de artículos en la cabecera",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Número de artículos en la cabecera",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-32 · Número de artículos en la cabecera"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "la cabecera muestra la suma de las cantidades."
+              ],
+              [
+                "Datos",
+                "carrito vacío."
+              ],
+              [
+                "Pasos",
+                "abrir el catálogo."
+              ],
+              [
+                "Esperado",
+                "«Carrito (0)»."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "no se crea carrito."
+          }
+        },
+        {
+          "id": "CP-30",
+          "requisitos": "RF-33",
+          "tipo": "Positivo",
+          "es": "Mover un artículo del carrito a favoritos",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Mover un artículo del carrito a favoritos",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-33 · Mover un artículo del carrito a favoritos"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "con cuenta, el artículo pasa a favoritos y sale del carrito; si no se puede guardar, sigue en el carrito."
+              ],
+              [
+                "Datos",
+                "cuenta de cliente; CAMISETA-PB en el carrito."
+              ],
+              [
+                "Pasos",
+                "«Mover a favoritos» y abrir favoritos."
+              ],
+              [
+                "Esperado",
+                "ya no está en el carrito y aparece en favoritos."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "un favorito (quitarlo al terminar)."
+          }
+        },
+        {
+          "id": "CP-31",
+          "requisitos": "RF-33",
+          "tipo": "Negativo",
+          "es": "Mover un artículo del carrito a favoritos",
+          "en": "",
+          "resultado": "Sin ejecutar",
+          "segundos": null,
+          "ficha": {
+            "titulo": "Mover un artículo del carrito a favoritos",
+            "estado": "borrador pendiente de aprobación",
+            "campos": [
+              [
+                "Requisito",
+                "RF-33 · Mover un artículo del carrito a favoritos"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "con cuenta, el artículo pasa a favoritos y sale del carrito; si no se puede guardar, sigue en el carrito."
+              ],
+              [
+                "Datos",
+                "sin sesión; CAMISETA-PB en el carrito."
+              ],
+              [
+                "Pasos",
+                "«Mover a favoritos»."
+              ],
+              [
+                "Esperado",
+                "se indica que los favoritos son para cuentas de cliente y la prenda sigue en el carrito."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
         }
       ]
     }
