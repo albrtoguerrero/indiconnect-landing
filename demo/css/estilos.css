@@ -54,6 +54,14 @@ a:hover { text-decoration-thickness: 2px; }
 #menu-cuenta ul, .menu-tienda { display: flex; flex-wrap: wrap; gap: var(--e5); list-style: none; margin: 0; padding: 0; align-items: center; }
 #menu-cuenta a, .menu-tienda a, .boton-salir { display: inline-block; padding: var(--e1) 0; font: inherit; font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); text-decoration: none; color: var(--texto); background: none; border: 0; border-bottom: 1px solid transparent; cursor: pointer; }
 #menu-cuenta a:hover, .menu-tienda a:hover, .boton-salir:hover, #menu-cuenta a[aria-current="page"], .menu-tienda a[aria-current] { border-bottom-color: var(--texto); }
+/* Círculo con la inicial: indica que hay sesión iniciada (feedback del Hito 4) */
+#menu-cuenta a.avatar-cuenta, .menu-tienda a.avatar-cuenta {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 1.875rem; height: 1.875rem; padding: 0; border: 1px solid var(--texto); border-radius: 50%;
+  background: var(--texto); color: var(--fondo); font-size: var(--mini); letter-spacing: 0; line-height: 1;
+}
+#menu-cuenta a.avatar-cuenta:hover, .menu-tienda a.avatar-cuenta:hover { background: var(--fondo); color: var(--texto); border-color: var(--texto); }
+.avatar-cuenta .solo-lector { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .boton-salir { color: var(--texto-suave); }
 .boton-salir:hover { color: var(--texto); }
 .boton-salir[disabled] { opacity: .65; cursor: wait; }
