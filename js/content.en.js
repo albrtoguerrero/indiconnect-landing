@@ -1913,6 +1913,13 @@ window.CONTENT_EN = {
         title: "One model in several colours, one card; conditions at the end of payment",
         what: "The catalogue shows one card per model, with one circle per colour that opens the page of that colour, and accepting the conditions becomes the last thing before «Realizar pago», worded «He leído y acepto las condiciones de compra». Built and tested on the feat/hito4-feedback branch; pending review and merge.",
         why: "Feedback from the lecturer after the Milestone 4 presentation, applied as the Product Owner decided. Recorded in CR-59 and CR-60."
+      },
+      {
+        date: "2026-12-15",
+        who: "Alberto Guerrero",
+        title: "User circle when signed in and animation when saving a favourite",
+        what: "When signed in, a circle with the person's initial appears at the far right of the header. When a product is saved to favourites, the button's star fills, jumps and releases small sparkles. Built and tested on the feat/logged-in-and-favourite-feedback branch; pending integration.",
+        why: "Feedback from the lecturer after the Milestone 4 presentation, applied as decided by the Product Owner. Recorded in CR-61 and CR-62."
       }
     ]
   },

@@ -1908,6 +1908,13 @@ window.CONTENT = {
         title: "Un modelo en varios colores, una sola tarjeta; condiciones al final del pago",
         what: "El catálogo muestra una tarjeta por modelo, con un círculo por color que lleva a la ficha de ese color, y la aceptación de las condiciones pasa a ser lo último antes de «Realizar pago», con el texto «He leído y acepto las condiciones de compra». Programado y probado en la rama feat/hito4-feedback; pendiente de revisión y de integración.",
         why: "Comentarios del profesor tras la presentación del Hito 4, aplicados según decidió el Product Owner. Constan en CR-59 y CR-60."
+      },
+      {
+        date: "2026-12-15",
+        who: "Alberto Guerrero",
+        title: "Círculo de usuario con sesión iniciada y animación al guardar un favorito",
+        what: "Con la sesión iniciada aparece, en el extremo derecho de la cabecera, un círculo con la inicial de la persona. Al guardar un producto en favoritos, la estrella del botón se rellena, salta y suelta unos destellos. Programado y probado en la rama feat/logged-in-and-favourite-feedback; pendiente de integración.",
+        why: "Comentarios del profesor tras la presentación del Hito 4, aplicados según decidió el Product Owner. Constan en CR-61 y CR-62."
       }
     ]
   },
