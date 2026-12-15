@@ -70,8 +70,8 @@ IMITADOS = {
     'src/operacion/dominio/registroHistorial.js': 'caede60d78d9d89d24ec29a462d1810a0ac66c4b',
     'src/operacion/api/rutas.js': '2e7b536e21daa3b7a0b357a763791d1426d465df',
     # Catálogo (A1): consultas, inicio, marca y relacionados que imita catalogo-demo.js
-    'src/catalogo/datos/repositorioCatalogo.js': 'e4e35240c4446e86e4a8023407f1119709e13be3',
-    'src/catalogo/dominio/servicioCatalogo.js': '22597bc333b47cdc6f61eb0a5723a8ad215aea0e',
+    'src/catalogo/datos/repositorioCatalogo.js': '383d7cfcefde9ac6dc5e00b62f452c8adf8adc5c',
+    'src/catalogo/dominio/servicioCatalogo.js': 'e1748663e088580d814c149bee5769ec73caf931',
     'src/catalogo/dominio/servicioFicha.js': '13be5c1b87c16ef7d3bcfe6024237fbfdec83141',
 }
 # Cálculo de totales, validación del pago y reglas del catálogo: se copian tal cual. origen → (destino, sustituciones)
@@ -313,6 +313,7 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
     ],
     'catalogo-comun.js': [
         ('href: `/producto/${p.id}`', 'href: `producto.html?id=${p.id}`', 2),
+        ('href: `/producto/${c.id}`', 'href: `producto.html?id=${c.id}`', 2),  # círculos de color de la tarjeta
         ("import { el } from './ui.js';\n",
          "import { el } from './ui.js';\n"
          "import { sesionVigente } from './servidor-demo.js';\n"
@@ -354,7 +355,7 @@ SIMULADOR = '''// Catálogo simulado para la demostración pública. Imita /api/
 import { catalogoPublico, marcasTodas } from './gestion-estado.js';
 import { IDENTIDADES, DESTACADOS } from './catalogo-datos.js';
 import { leerFiltros, normalizar, POR_PAGINA } from './filtros-catalogo.js';
-import { aCentimos, compararTallas } from './reglas-catalogo.js';
+import { aCentimos, compararTallas, agruparPorModelo, modelosPorMarca } from './reglas-catalogo.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -409,12 +410,19 @@ function listar(parametros) {
     && (f.precioMax === null || precio(p) <= aCentimos(f.precioMax))
     && f.palabras.every((w) => normalizar(`${p.nombre} ${p.marca.nombre} ${p.categoria.nombre}`).includes(w)));
   if (COMPARAR[f.orden]) filtrados.sort(COMPARAR[f.orden]);
+  // Un modelo en varios colores sale como una sola tarjeta (CR-59); el total y el contador por marca cuentan modelos.
+  const grupable = (p) => ({ ...p, marca_id: p.marca.id, categoria_id: p.categoria.id,
+    colores: [...new Set(fichas[p.id].variantes.map((v) => v.color))] });
+  const tarjetas = agruparPorModelo(filtrados.map(grupable), todos.map(grupable))
+    .map(({ marca_id, categoria_id, colores, colores_modelo, ...tarjeta }) => (colores_modelo ? { ...tarjeta, colores: colores_modelo } : tarjeta));
+  const modelos = modelosPorMarca(todos.map(grupable));
   const salto = (f.pagina - 1) * POR_PAGINA;
   return {
     status: 200,
     datos: {
-      productos: filtrados.slice(salto, salto + POR_PAGINA), total: filtrados.length, pagina: f.pagina,
-      paginas: Math.ceil(filtrados.length / POR_PAGINA), por_pagina: POR_PAGINA, marcas, filtros: opciones(todos, fichas),
+      productos: tarjetas.slice(salto, salto + POR_PAGINA), total: tarjetas.length, pagina: f.pagina,
+      paginas: Math.ceil(tarjetas.length / POR_PAGINA), por_pagina: POR_PAGINA,
+      marcas: marcas.map((m) => ({ ...m, productos: modelos.get(m.id) ?? 0 })), filtros: opciones(todos, fichas),
     },
   };
 }
@@ -669,26 +677,53 @@ def datos_del_catalogo(app, api):
         if imagen:
             imagen['ruta'] = imagen['ruta'].removeprefix('/')
 
+    def semilla(nombre):
+        return json.loads(fuente(app, f'datos/semilla/{SEMILLA}/{nombre}.json'))
+
+    def ficha_de(id_):
+        ficha = leer(f'{api}/{id_}')
+        for imagen in ficha['imagenes']:
+            hacer_relativa(imagen)
+        return ficha
+
+    def tarjeta_de(ficha):
+        """La tarjeta de un producto, reconstruida desde su ficha (el listado ya viene agrupado por modelo, CR-59)."""
+        imagenes = ficha['imagenes']
+        return {'id': ficha['id'], 'nombre': ficha['nombre'], 'marca': ficha['marca'], 'categoria': ficha['categoria'],
+                'precio_desde': ficha['precio_desde'],
+                'imagen': {'ruta': imagenes[0]['ruta'], 'texto_alternativo': imagenes[0]['texto_alternativo']} if imagenes else None,
+                'imagen_secundaria': imagenes[1]['ruta'] if len(imagenes) > 1 else None}
+
     listado = leer(api)
     for n in range(2, listado['paginas'] + 1):
         listado['productos'] += leer(f'{api}?pagina={n}')['productos']
     if not listado['productos']:
         fallar('La API no devuelve productos. Carga los datos de prueba (npm run semilla).')
+    # La demo necesita cada color como producto propio (carrito, favoritos, fichas): su catálogo simulado los agrupa.
     fichas = {}
+    productos = []
     for p in listado['productos']:
         hacer_relativa(p['imagen'])
         if p.get('imagen_secundaria'):
             p['imagen_secundaria'] = p['imagen_secundaria'].removeprefix('/')
-        ficha = leer(f"{api}/{p['id']}")
-        for imagen in ficha['imagenes']:
-            hacer_relativa(imagen)
-        fichas[p['id']] = ficha
+        if p.get('colores'):
+            for c in p['colores']:
+                fichas[c['id']] = ficha_de(c['id'])
+                productos.append(tarjeta_de(fichas[c['id']]))
+        else:
+            fichas[p['id']] = ficha_de(p['id'])
+            if tarjeta_de(fichas[p['id']]) != {k: p.get(k) for k in tarjeta_de(fichas[p['id']])}:
+                fallar(f"La tarjeta de {p['nombre']} no coincide con la reconstruida desde su ficha.")
+            productos.append(p)
+    # «novedad»: el orden de la API sin agrupar (creado_en descendente, nombre, id)
+    creados = {p['id']: p['creado_en'] for p in semilla('productos')}
+    productos.sort(key=lambda p: (p['nombre'], p['id']))
+    productos.sort(key=lambda p: creados[p['id']], reverse=True)  # estable: los empates conservan el orden anterior
+    for marca in listado['marcas']:
+        marca['productos'] = sum(1 for p in productos if p['marca']['id'] == marca['id'])
 
     def compacto(valor):
         return json.dumps(valor, ensure_ascii=False, separators=(',', ':'))
-
-    def semilla(nombre):
-        return json.loads(fuente(app, f'datos/semilla/{SEMILLA}/{nombre}.json'))
 
     identidades = {m['id']: {'descripcion': m['descripcion'], **m['identidad']} for m in semilla('marcas') if m['activa']}
     for identidad in identidades.values():
@@ -699,7 +734,7 @@ def datos_del_catalogo(app, api):
              f"export const IDENTIDADES = {compacto(identidades)};\n"
              f'export const DESTACADOS = {compacto(destacados)};\n'
              f"export const MARCAS = {compacto(listado['marcas'])};\n"
-             'export const PRODUCTOS = [\n' + ''.join(f'  {compacto(p)},\n' for p in listado['productos']) + '];\n'
+             'export const PRODUCTOS = [\n' + ''.join(f'  {compacto(p)},\n' for p in productos) + '];\n'
              'export const FICHAS = {\n'
              + ''.join(f'  {compacto(i)}: {compacto(f)},\n' for i, f in fichas.items()) + '};\n')
     return texto, fichas, len(listado['marcas'])

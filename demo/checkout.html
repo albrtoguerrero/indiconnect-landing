@@ -126,16 +126,6 @@
             <p class="vendedor" id="vendedor">Vendedor: el grupo</p>
             <ul id="notas-envio" class="notas-envio"></ul>
             <p><button type="button" id="cambiar-envio" class="enlace-boton">Cambiar el envío</button></p>
-            <!-- U-10 · RF-43: aceptación obligatoria de la versión vigente; el texto se lee sin salir del checkout -->
-            <div class="interruptor aceptar-condiciones">
-              <input type="checkbox" id="aceptar-condiciones" role="switch" aria-describedby="motivo-pagar">
-              <label for="aceptar-condiciones">Acepto las condiciones de compra</label>
-            </div>
-            <details id="panel-condiciones" class="panel-condiciones-compra">
-              <summary>Leer las condiciones de compra</summary>
-              <div id="texto-condiciones"></div>
-            </details>
-            <p id="enlace-condiciones"></p>
             <fieldset id="metodo-pago" class="metodo-pago">
               <legend>Método de pago (simulado)</legend>
               <label><input type="radio" name="metodo" value="tarjeta" checked> Tarjeta</label>
@@ -185,6 +175,16 @@
               <p id="nota-demo" class="nota-demo">Solo disponible en el entorno de demostración.</p>
               <p id="aviso-demo" class="aviso-demo" role="status" hidden><span aria-hidden="true">i </span>Modo demo activo. El próximo pago simulado fallará a propósito para probar el error.</p>
             </div>
+            <!-- U-10 · RF-43: aceptación obligatoria de la versión vigente, lo último antes de pagar; el texto se lee sin salir del checkout -->
+            <div class="interruptor aceptar-condiciones">
+              <input type="checkbox" id="aceptar-condiciones" aria-describedby="motivo-pagar">
+              <label for="aceptar-condiciones">He leído y acepto las condiciones de compra</label>
+            </div>
+            <details id="panel-condiciones" class="panel-condiciones-compra">
+              <summary>Leer las condiciones de compra</summary>
+              <div id="texto-condiciones"></div>
+            </details>
+            <p id="enlace-condiciones"></p>
             <button type="button" id="pagar" class="boton ancho">Realizar pago</button>
             <p id="motivo-pagar" class="motivo-pagar"></p>
             <div id="pago-rechazado" class="pago-rechazado" role="alert" hidden></div>

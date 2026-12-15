@@ -4,7 +4,7 @@
 import { catalogoPublico, marcasTodas } from './gestion-estado.js';
 import { IDENTIDADES, DESTACADOS } from './catalogo-datos.js';
 import { leerFiltros, normalizar, POR_PAGINA } from './filtros-catalogo.js';
-import { aCentimos, compararTallas } from './reglas-catalogo.js';
+import { aCentimos, compararTallas, agruparPorModelo, modelosPorMarca } from './reglas-catalogo.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -59,12 +59,19 @@ function listar(parametros) {
     && (f.precioMax === null || precio(p) <= aCentimos(f.precioMax))
     && f.palabras.every((w) => normalizar(`${p.nombre} ${p.marca.nombre} ${p.categoria.nombre}`).includes(w)));
   if (COMPARAR[f.orden]) filtrados.sort(COMPARAR[f.orden]);
+  // Un modelo en varios colores sale como una sola tarjeta (CR-59); el total y el contador por marca cuentan modelos.
+  const grupable = (p) => ({ ...p, marca_id: p.marca.id, categoria_id: p.categoria.id,
+    colores: [...new Set(fichas[p.id].variantes.map((v) => v.color))] });
+  const tarjetas = agruparPorModelo(filtrados.map(grupable), todos.map(grupable))
+    .map(({ marca_id, categoria_id, colores, colores_modelo, ...tarjeta }) => (colores_modelo ? { ...tarjeta, colores: colores_modelo } : tarjeta));
+  const modelos = modelosPorMarca(todos.map(grupable));
   const salto = (f.pagina - 1) * POR_PAGINA;
   return {
     status: 200,
     datos: {
-      productos: filtrados.slice(salto, salto + POR_PAGINA), total: filtrados.length, pagina: f.pagina,
-      paginas: Math.ceil(filtrados.length / POR_PAGINA), por_pagina: POR_PAGINA, marcas, filtros: opciones(todos, fichas),
+      productos: tarjetas.slice(salto, salto + POR_PAGINA), total: tarjetas.length, pagina: f.pagina,
+      paginas: Math.ceil(tarjetas.length / POR_PAGINA), por_pagina: POR_PAGINA,
+      marcas: marcas.map((m) => ({ ...m, productos: modelos.get(m.id) ?? 0 })), filtros: opciones(todos, fichas),
     },
   };
 }
