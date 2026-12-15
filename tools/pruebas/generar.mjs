@@ -151,6 +151,32 @@ function comunDe(md) {
   };
 }
 
+// Informe de ejecución: cabecera (líneas en negrita) y secciones con párrafos, listas y tablas
+function informeDe(md) {
+  const lineas = md.split('\n');
+  const informe = { titulo: limpio((lineas.find((l) => l.startsWith('# ')) ?? '').replace(/^# /, '')), cabecera: [], secciones: [] };
+  let sec = null, tabla = null;
+  for (const linea of lineas) {
+    const l = linea.trim();
+    if (!l || l.startsWith('# ')) { tabla = null; continue; }
+    if (l.startsWith('## ')) { sec = { titulo: limpio(l.slice(3)), bloques: [] }; informe.secciones.push(sec); tabla = null; continue; }
+    if (esFilaTabla(l)) {
+      if (/^[-: |]+$/.test(l)) continue;
+      if (!tabla) { tabla = { tabla: { headers: celdas(l), rows: [] } }; sec.bloques.push(tabla); } else tabla.tabla.rows.push(celdas(l));
+      continue;
+    }
+    tabla = null;
+    const campo = l.match(/^\*\*([^:*]+):\*\*\s*(.*)$/);
+    if (!sec && campo) { informe.cabecera.push([campo[1], limpio(campo[2])]); continue; }
+    if (!sec) continue;
+    if (l.startsWith('- ')) {
+      const prev = sec.bloques.at(-1);
+      if (prev?.lista) prev.lista.push(limpio(l.slice(2))); else sec.bloques.push({ lista: [limpio(l.slice(2))] });
+    } else sec.bloques.push({ p: limpio(l) });
+  }
+  return informe;
+}
+
 const areas = AREAS.map((def) => {
   const codigoSpec = leer(path.join(carpetaApp, def.spec));
   const fichas = def.fichas ? leer(path.join(carpetaApp, def.fichas)) : '';
@@ -190,7 +216,7 @@ const areas = AREAS.map((def) => {
   casos.sort((a, b) => a.id.localeCompare(b.id, 'es', { numeric: true }));
   return {
     id: def.id, nombre: def.nombre, requisitos: def.requisitos, spec: def.spec,
-    fichas: def.fichas, informe: def.informe, comun: fichas ? comunDe(fichas) : null, cases: casos,
+    fichas: def.fichas, informe: def.informe, informeDoc: def.informe ? informeDe(leer(path.join(carpetaApp, def.informe))) : null, comun: fichas ? comunDe(fichas) : null, cases: casos,
   };
 });
 

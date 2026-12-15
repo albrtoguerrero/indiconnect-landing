@@ -12,6 +12,220 @@
       "spec": "tests/e2e/login.spec.ts",
       "fichas": "docs/pruebas/h5-login-fichas.md",
       "informe": "docs/pruebas/h5-login-informe.md",
+      "informeDoc": {
+        "titulo": "Hito 5 · Informe de la primera ejecución de las pruebas de inicio de sesión",
+        "cabecera": [
+          [
+            "Fecha",
+            "15 de diciembre de 2026."
+          ],
+          [
+            "Alcance",
+            "RF-73 (registro), RF-74 (iniciar y cerrar sesión), RF-76 (recuperar contraseña) y RF-90 (acceso por rol). Doce casos, CP-L01 a CP-L12, definidos en docs/pruebas/h5-login-fichas.md."
+          ],
+          [
+            "Prueba",
+            "tests/e2e/login.spec.ts, Playwright 1.66.0 sobre Microsoft Edge (motor Chromium), Node 24.19.0, Windows 11."
+          ],
+          [
+            "Comando",
+            "npx playwright test login.spec.ts (el servidor de pruebas arranca solo, con la base indiconnect_e2e recién migrada y con la semilla v2)."
+          ],
+          [
+            "Estado del código",
+            "rama test/e2e-playwright, sin confirmar en git. La aplicación no se modificó para las pruebas."
+          ]
+        ],
+        "secciones": [
+          {
+            "titulo": "Resultado",
+            "bloques": [
+              {
+                "p": "12 de 12 casos pasan. Dos ejecuciones completas seguidas del fichero dieron el mismo resultado (la segunda: 12 passed, 13,8 s). La batería e2e completa, con las 3 pruebas del carrito, dio 15 passed."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Qué comprueba",
+                    "Resultado",
+                    "Duración"
+                  ],
+                  "rows": [
+                    [
+                      "CP-L01",
+                      "Cada rol entra, llega a su zona y la sesión sigue al recargar",
+                      "Pasa",
+                      "1,1 s"
+                    ],
+                    [
+                      "CP-L02",
+                      "El error no revela qué cuentas existen (pantalla y respuesta del servidor)",
+                      "Pasa",
+                      "0,5 s"
+                    ],
+                    [
+                      "CP-L03",
+                      "Bloqueo al quinto intento fallido, con Retry-After de unos 15 minutos",
+                      "Pasa",
+                      "0,8 s"
+                    ],
+                    [
+                      "CP-L04",
+                      "Al cerrar sesión lo privado pide acceso; «Atrás» y una copia de la sesión no sirven",
+                      "Pasa",
+                      "1,9 s"
+                    ],
+                    [
+                      "CP-L05",
+                      "Sesión caducada obliga a entrar; la actividad renueva los 30 minutos",
+                      "Pasa",
+                      "1,3 s"
+                    ],
+                    [
+                      "CP-L06",
+                      "Cada rol solo entra en su zona (pantalla y API, 403 sin datos)",
+                      "Pasa",
+                      "1,3 s"
+                    ],
+                    [
+                      "CP-L07",
+                      "Registro correcto, entrada con la cuenta nueva y contraseña guardada como hash",
+                      "Pasa",
+                      "0,6 s"
+                    ],
+                    [
+                      "CP-L08",
+                      "Correo repetido en mayúsculas rechazado (pantalla y API 409)",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-L09",
+                      "Contraseña de 7, 8, 64 y 65 caracteres (pantalla y API)",
+                      "Pasa",
+                      "1,2 s"
+                    ],
+                    [
+                      "CP-L10",
+                      "Recuperar la contraseña; sesión anterior invalidada; la antigua ya no entra",
+                      "Pasa",
+                      "1,3 s"
+                    ],
+                    [
+                      "CP-L11",
+                      "La recuperación responde igual con y sin cuenta",
+                      "Pasa",
+                      "0,4 s"
+                    ],
+                    [
+                      "CP-L12",
+                      "El enlace sirve una vez y caduca; los demás pendientes se anulan",
+                      "Pasa",
+                      "1,1 s"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Defectos de la aplicación",
+            "bloques": [
+              {
+                "p": "Ninguno. Ningún caso encontró un comportamiento distinto del requisito."
+              }
+            ]
+          },
+          {
+            "titulo": "Fallos de la propia prueba durante la puesta a punto",
+            "bloques": [
+              {
+                "p": "La primera ejecución del fichero completo dio 6 fallos y 6 aciertos. Los seis eran defectos del código de la prueba, no de la aplicación, y se corrigieron sin cambiar ningún resultado esperado:"
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Causa",
+                    "Corrección"
+                  ],
+                  "rows": [
+                    [
+                      "CP-L02",
+                      "El navegador descarta el cuerpo de una respuesta tras navegar",
+                      "Leer el cuerpo en cuanto llega la respuesta"
+                    ],
+                    [
+                      "CP-L04",
+                      "Se pulsaba «Atrás» dos veces y la segunda se abortaba",
+                      "Una sola vez, comprobando que no se ve la página privada"
+                    ],
+                    [
+                      "CP-L06",
+                      "Se abría la zona ajena antes de terminar el inicio de sesión y se leía la respuesta de otra página",
+                      "Esperar a que el inicio de sesión termine antes de seguir"
+                    ],
+                    [
+                      "CP-L08, CP-L09, CP-L12",
+                      "La API de cuentas devuelve el error dentro de error ({ error: { codigo, … } }), como dice docs/api/login.md, y la prueba lo buscaba fuera",
+                      "Leer error.codigo y error.campos"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "La API de gestión (CP-L06) sí devuelve { codigo, mensaje } sin error, como dice docs/api/gestion.md."
+              }
+            ]
+          },
+          {
+            "titulo": "Comprobación de que las pruebas pueden fallar",
+            "bloques": [
+              {
+                "p": "Se alteró un valor de la aplicación solo durante una ejecución (variable de entorno) y se comprobó que el caso correspondiente falla:"
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Alteración",
+                    "Caso",
+                    "Resultado"
+                  ],
+                  "rows": [
+                    [
+                      "LOGIN_MAX_ATTEMPTS=6 en lugar de 5",
+                      "CP-L03",
+                      "Falla: esperaba 429 y recibió 401"
+                    ],
+                    [
+                      "SESSION_IDLE_MINUTES=5 en lugar de 30",
+                      "CP-L05",
+                      "Falla: la sesión renovada quedaba en 300 s y se esperaban más de 1500 s"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "No se alteró ningún otro valor: el resto de casos no se ha comprobado de esta manera."
+              }
+            ]
+          },
+          {
+            "titulo": "Límites de esta ejecución",
+            "bloques": [
+              {
+                "lista": [
+                  "Solo un navegador (Edge, motor Chromium) y una resolución de escritorio.",
+                  "No se cubren el desbloqueo a los 15 minutos (pruebas unitarias), la caducidad real esperando 30 minutos (se simula moviendo caduca_en en la base de pruebas) ni «Recordarme» (CA-21, descartado).",
+                  "Los casos comparten la base de datos y se ejecutan en orden, con un solo proceso: algunos dejan cuentas nuevas, una contraseña cambiada (cliente2) o una cuenta bloqueada (marca.reska) hasta la siguiente carga de la semilla.",
+                  "La revisión del código de las pruebas por el equipo y el visto bueno de Lucía (testing) están pendientes; no constan en este informe."
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "comun": {
         "estado": "fichas aprobadas una a una por el Product Owner (14 y 15 de diciembre de 2026) y ejecutadas el 15 de diciembre de 2026.",
         "precondicion": "aplicación arrancada sobre indiconnect_e2e recién cargada (semilla v2) y navegador limpio, sin sesión. La contraseña de las cuentas de demostración se lee de datos/semilla/v2/credenciales-demo.json.",
@@ -788,6 +1002,7 @@
       "spec": "tests/e2e/carrito.spec.ts",
       "fichas": "docs/pruebas/h5-carrito-fichas.md",
       "informe": null,
+      "informeDoc": null,
       "comun": {
         "estado": "borrador pendiente de aprobación del Product Owner. Fecha: 14 de diciembre de 2026.",
         "precondicion": "aplicación arrancada sobre indiconnect_e2e recién cargada (semilla v2), navegador limpio (sin sesión y con el carrito vacío). Las fichas que cambian precio, stock o condiciones lo hacen solo en esa base y lo restauran al terminar.",
