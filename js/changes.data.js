@@ -720,6 +720,18 @@
     "why": "Comentario del profesor tras la presentación del Hito 4: al añadir a favoritos debe notarse, con una animación o una estrella. El Product Owner decidió cómo aplicarlo el 15 de diciembre de 2026.",
     "note": "Pendiente de aprobación formal del cambio.",
     "status": "programado y probado en la rama feat/logged-in-and-favourite-feedback (comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
+   },
+   {
+    "id": "CR-63",
+    "date": "2026-12-15",
+    "who": "Alberto Guerrero",
+    "title": "Valores definitivos del inicio de sesión y retirada de «Recordarme»",
+    "reqs": "RF-73 · RF-74 · RF-76 · A5·RN-02, RN-04, RN-05, RN-06 · RNF-25, RNF-26 · CA-21",
+    "before": "Cinco valores figuraban como provisionales o «por definir · PO»: intentos fallidos, duración del bloqueo, caducidad de la sesión, caducidad del enlace de recuperación y longitud de la contraseña. «Recordarme» durante 10 días (CA-21) constaba como aprobado en el diseño, pero no estaba en los requisitos ni programado.",
+    "after": "Quedan fijados: 5 intentos fallidos, 15 minutos de bloqueo, 30 minutos de sesión sin actividad (cada actividad renueva el plazo), 30 minutos de validez del enlace de recuperación y contraseña de 8 a 64 caracteres. «Recordarme» se retira: la sesión siempre caduca por inactividad y CA-21 deja de aplicarse.",
+    "why": "El Product Owner fijó los valores al definir las pruebas del inicio de sesión del Hito 5, que los toman como resultado esperado. Cierra los pendientes PEN-01 y PEN-02. La aplicación ya aplica estos valores.",
+    "note": "Las pruebas automáticas de login (CP-L01 a CP-L12) los comprueban. Pendiente de aprobación formal del cambio en el documento.",
+    "status": "valores confirmados por el Product Owner el 15 de diciembre de 2026; ya son los que aplica la aplicación y los comprueban las pruebas CP-L03, CP-L05, CP-L09 y CP-L12"
    }
   ],
   "requirements": [
@@ -1696,6 +1708,19 @@
         "line": 8
        }
       ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-73_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "La contraseña tiene entre 8 y 64 caracteres, sin reglas de composición, y solo se guarda como hash con sal (A5·RN-02).",
+        "line": 2
+       }
+      ]
      }
     ]
    },
@@ -1807,6 +1832,36 @@
         "section": "rules",
         "cr": "CR-61",
         "text": "Con la sesión iniciada, arriba a la derecha se ve un círculo con la inicial del nombre de la persona; sin sesión se ve «Iniciar sesión» (CR-61)."
+       }
+      ]
+     },
+     {
+      "v": 6,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-74_v6.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "Se limitan los intentos: 5 fallos seguidos con el mismo correo → bloqueo temporal de 15 minutos (A5·RN-04, RNF-26).",
+        "line": 3
+       },
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "La sesión caduca a los 30 minutos sin actividad (cada actividad renueva el plazo) y se invalida al cerrar sesión (A5·RN-05, RNF-25).",
+        "line": 4
+       },
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "La contraseña tiene entre 8 y 64 caracteres, sin reglas de composición (A5·RN-02).",
+        "line": 7
+       },
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "No hay «Recordarme»: la sesión siempre caduca por inactividad (CR-63; CA-21 retirado)."
        }
       ]
      }
@@ -1955,6 +2010,25 @@
         "section": "rules",
         "cr": "CR-21",
         "text": "Al cambiar la contraseña, con un enlace o desde el perfil, dejan de valer todos los enlaces de recuperación pendientes."
+       }
+      ]
+     },
+     {
+      "v": 5,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-76_v5.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "El token es de un solo uso y caduca a los 30 minutos (A5·RN-06).",
+        "line": 2
+       },
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "La nueva contraseña cumple la misma longitud que en el registro: entre 8 y 64 caracteres (A5·RN-02).",
+        "line": 4
        }
       ]
      }
@@ -2681,6 +2755,18 @@
     "why": "Feedback from the lecturer after the Milestone 4 presentation: adding to favourites should be noticeable, with an animation or a star. The Product Owner decided how to apply it on 15 December 2026.",
     "note": "Formal approval of the change is pending.",
     "status": "programado y probado en la rama feat/logged-in-and-favourite-feedback (comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
+   },
+   {
+    "id": "CR-63",
+    "date": "2026-12-15",
+    "who": "Alberto Guerrero",
+    "title": "Final sign-in values and removal of «Recordarme»",
+    "reqs": "RF-73 · RF-74 · RF-76 · A5·RN-02, RN-04, RN-05, RN-06 · RNF-25, RNF-26 · CA-21",
+    "before": "Five values were provisional or «to be defined · PO»: failed attempts, lock duration, session expiry, recovery link expiry and password length. «Recordarme» for 10 days (CA-21) was listed as approved in the design, but was neither in the requirements nor built.",
+    "after": "They are now fixed: 5 failed attempts, 15 minutes of lock, 30 minutes of session without activity (each activity renews the period), 30 minutes of validity of the recovery link and a password of 8 to 64 characters. «Recordarme» is removed: the session always expires by inactivity and CA-21 no longer applies.",
+    "why": "The Product Owner set the values when defining the Milestone 5 sign-in tests, which take them as the expected result. It closes the pending items PEN-01 and PEN-02. The application already applies these values.",
+    "note": "The automated login tests (CP-L01 to CP-L12) check them. Formal approval of the change in the document is pending.",
+    "status": "valores confirmados por el Product Owner el 15 de diciembre de 2026; ya son los que aplica la aplicación y los comprueban las pruebas CP-L03, CP-L05, CP-L09 y CP-L12"
    }
   ],
   "requirements": [
@@ -3657,6 +3743,19 @@
         "line": 8
        }
       ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-73_v4.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "The password has 8 to 64 characters, with no composition rules, and is stored only as a salted hash (A5·RN-02).",
+        "line": 2
+       }
+      ]
      }
     ]
    },
@@ -3768,6 +3867,36 @@
         "section": "rules",
         "cr": "CR-61",
         "text": "When signed in, a circle with the initial of the person’s name is shown at the far right of the header; without a session «Iniciar sesión» is shown (CR-61)."
+       }
+      ]
+     },
+     {
+      "v": 6,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-74_v6.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "Attempts are limited: 5 failures in a row with the same email → temporary lock of 15 minutes (A5·RN-04, RNF-26).",
+        "line": 3
+       },
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "The session expires after 30 minutes without activity (each activity renews the period) and is invalidated on sign-out (A5·RN-05, RNF-25).",
+        "line": 4
+       },
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "The password has 8 to 64 characters, with no composition rules (A5·RN-02).",
+        "line": 7
+       },
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "There is no «Recordarme»: the session always expires by inactivity (CR-63; CA-21 withdrawn)."
        }
       ]
      }
@@ -3916,6 +4045,25 @@
         "section": "rules",
         "cr": "CR-21",
         "text": "Changing the password, through a link or from the profile, invalidates every pending recovery link."
+       }
+      ]
+     },
+     {
+      "v": 5,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-76_v5.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "The token is single-use and expires after 30 minutes (A5·RN-06).",
+        "line": 2
+       },
+       {
+        "section": "rules",
+        "cr": "CR-63",
+        "text": "The new password meets the same length as at registration: 8 to 64 characters (A5·RN-02).",
+        "line": 4
        }
       ]
      }
