@@ -944,6 +944,24 @@
     ]);
   }
 
+  // Una ficha de prueba con el formato acordado: campos, pasos y postcondición
+  function fichaView(t, x, desc) {
+    var f = x.ficha, body = [];
+    if (f.estado) { body.push(el("p", { "class": "note" }, [el("strong", { text: t.fichaState + ": " }), document.createTextNode(f.estado)])); }
+    body.push(el("dl", { "class": "ai-model" }, f.campos.map(function (r) {
+      return el("div", {}, [el("dt", { text: r[0] }), el("dd", { text: r[1] })]);
+    })));
+    if (f.pasos.length) {
+      body.push(textTable({ caption: x.id + " · " + t.fichaSteps[0] + "s", headers: t.fichaSteps, rows: f.pasos }));
+    }
+    f.texto.forEach(function (p) { body.push(el("p", { text: p })); });
+    if (f.post) { body.push(el("p", {}, [el("strong", { text: t.fichaPost + ": " }), document.createTextNode(f.post)])); }
+    return el("details", { "class": "subnote ficha" }, [
+      el("summary", { text: x.id + " · " + desc }),
+      el("div", { "class": "subnote-body" }, body)
+    ]);
+  }
+
   function paintTesting(statsBox, folds, t, d, isEn) {
     var pick = function (o) { return (isEn && o.en) ? o.en : o.es; };
     var cases = [];
@@ -985,9 +1003,23 @@
       add(t.docCodigo, a.spec);
       var docLine = el("p", { "class": "note" }, [el("strong", { text: t.areaDocs + ": " })].concat(docs));
       if (!a.fichas) { docLine.appendChild(document.createTextNode(" " + t.docNone)); }
+      var parts = [tableWrap(t.caseCaption.replace("{area}", name), table), docLine];
+      if (a.comun) {
+        parts.push(el("p", { "class": "note" }, [el("strong", { text: t.fichaState + ": " }), document.createTextNode(a.comun.estado)]));
+        if (a.comun.precondicion) {
+          parts.push(el("p", { "class": "note" }, [el("strong", { text: t.fichaCommon + ": " }), document.createTextNode(a.comun.precondicion)]));
+        }
+        if (a.comun.preguntas.length) {
+          parts.push(el("p", { "class": "note" }, [el("strong", { text: t.fichaOpen + ":" })]));
+          parts.push(list(a.comun.preguntas));
+        }
+      }
+      parts.push(subTitle(t.fichasTitle));
+      parts.push(el("p", { "class": "note", text: t.fichasIntro }));
+      a.cases.forEach(function (x) { if (x.ficha) { parts.push(fichaView(t, x, pick(x))); } });
       return el("details", { "class": "subnote" }, [
         el("summary", { text: name + " · " + a.requisitos + " · " + t.casesCount.replace("{n}", a.cases.length) }),
-        el("div", { "class": "subnote-body" }, [tableWrap(t.caseCaption.replace("{area}", name), table), docLine])
+        el("div", { "class": "subnote-body" }, parts)
       ]);
     });
     folds.appendChild(fold(t.catalogTitle + " (" + cases.length + ")", [

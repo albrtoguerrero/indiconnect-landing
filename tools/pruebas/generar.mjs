@@ -39,7 +39,7 @@ const AREAS = [
     nombre: { es: 'Carrito (casos piloto)', en: 'Cart (pilot cases)' },
     requisitos: 'RF-19 · RF-24',
     spec: 'tests/e2e/carrito.spec.ts',
-    fichas: null, // el borrador de fichas del carrito aún no está aprobado
+    fichas: 'docs/pruebas/h5-carrito-fichas.md', // borrador: la propia ficha indica su estado
     informe: null,
   },
 ];
@@ -78,10 +78,84 @@ function tipoDe(textoFichas, codigo) {
   return cabecera ? cabecera[1] : '';
 }
 
+// ---------- Fichas: el texto de cada ficha, con su formato, se copia a la documental ----------
+const limpio = (s) => s.replace(/\*\*/g, '').replace(/`/g, '').trim();
+const celdas = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => limpio(c));
+const esFilaTabla = (l) => l.trim().startsWith('|');
+
+// Fichas con tablas (login): ## CP-Lxx · título, Estado, tabla Campo/Contenido, tabla Paso, texto, Postcondición
+function fichasConTablas(md) {
+  const out = {};
+  for (const bloque of md.split(/\n---\n/)) {
+    const cab = bloque.match(/^## (CP-[A-Z]*\d+) · (.+)$/m);
+    if (!cab) continue;
+    const ficha = { titulo: limpio(cab[2]), estado: '', campos: [], pasos: [], texto: [], post: '' };
+    let tabla = null;
+    for (const linea of bloque.split('\n')) {
+      const l = linea.trim();
+      if (!l || l.startsWith('## ')) { tabla = null; continue; }
+      if (l.startsWith('**Estado:**')) { ficha.estado = limpio(l.replace('**Estado:**', '')); continue; }
+      if (l.startsWith('**Postcondición:**')) { ficha.post = limpio(l.replace('**Postcondición:**', '')); continue; }
+      if (esFilaTabla(l)) {
+        const c = celdas(l);
+        if (/^[-: |]+$/.test(l)) continue;
+        if (c[0] === 'Campo') { tabla = 'campos'; continue; }
+        if (c[0] === 'Paso') { tabla = 'pasos'; continue; }
+        if (tabla === 'campos') ficha.campos.push([c[0], c.slice(1).join(' | ')]);
+        else if (tabla === 'pasos') ficha.pasos.push(c);
+        continue;
+      }
+      tabla = null;
+      ficha.texto.push(limpio(l.replace(/^- /, '')));
+    }
+    out[cab[1]] = ficha;
+  }
+  return out;
+}
+
+// Fichas con viñetas (carrito): ## RF-xx · título + Criterio, y debajo ### CP-nn · Tipo con - **Campo:** valor
+function fichasConVinetas(md) {
+  const out = {};
+  let rf = null;
+  for (const bloque of md.split(/\n(?=#{2,3} )/)) {
+    const h2 = bloque.match(/^## (RF-\d+) · (.+)$/m);
+    if (h2 && bloque.startsWith('## ')) {
+      const crit = bloque.match(/^\*\*Criterio[^\n]*$/m);
+      rf = { id: h2[1], titulo: limpio(h2[2]), criterio: crit ? limpio(crit[0]) : '' };
+      continue;
+    }
+    const h3 = bloque.match(/^### (CP-\d+) · (.+)$/m);
+    if (!h3 || !rf) continue;
+    const [, tipo, nota] = limpio(h3[2]).match(/^([^(]+?)\s*(?:\((.*)\))?$/);
+    const ficha = { titulo: rf.titulo, estado: nota ? 'borrador · ' + nota : 'borrador pendiente de aprobación', campos: [['Requisito', rf.id + ' · ' + rf.titulo], ['Tipo', tipo]], pasos: [], texto: [], post: '' };
+    if (rf.criterio) ficha.campos.push(['Criterio', rf.criterio.replace(/^Criterio\s*/, '').replace(/^:\s*/, '')]);
+    for (const linea of bloque.split('\n').slice(1)) {
+      const m = linea.trim().match(/^- \*\*([^:]+):\*\*\s*(.*)$/);
+      if (!m) continue;
+      if (m[1] === 'Postcondición') ficha.post = limpio(m[2]); else ficha.campos.push([m[1], limpio(m[2])]);
+    }
+    out[h3[1]] = ficha;
+  }
+  return out;
+}
+
+// Datos comunes de un fichero de fichas: estado, precondición común y preguntas abiertas
+function comunDe(md) {
+  const estado = md.match(/^\*\*Estado:\*\*\s*(.+)$/m);
+  const pre = md.match(/^\*\*Precondición común:\*\*\s*(.+)$/m);
+  const preg = md.match(/^## Preguntas abiertas\n+([\s\S]*?)(?=\n## |$)/m);
+  return {
+    estado: estado ? limpio(estado[1]) : '',
+    precondicion: pre ? limpio(pre[1]) : '',
+    preguntas: preg ? preg[1].split('\n').filter((l) => /^\d+\./.test(l.trim())).map((l) => limpio(l.replace(/^\d+\.\s*/, ''))) : [],
+  };
+}
+
 const areas = AREAS.map((def) => {
   const codigoSpec = leer(path.join(carpetaApp, def.spec));
   const fichas = def.fichas ? leer(path.join(carpetaApp, def.fichas)) : '';
   const casos = [];
+  const fichasMap = fichas ? (/^## CP-[A-Z]/m.test(fichas) ? fichasConTablas(fichas) : fichasConVinetas(fichas)) : {};
   for (const m of codigoSpec.matchAll(/^test\('((CP-[A-Z]*\d+) · ([^']*?): ([^']*))'/gm)) {
     const [, titulo, id, requisitos, descripcion] = m;
     const res = porTitulo.get(titulo);
@@ -94,11 +168,29 @@ const areas = AREAS.map((def) => {
       en: previo?.en ?? '', // lo traduce una persona; mientras falte, la web muestra el español
       resultado: res?.estado ?? 'Sin ejecutar',
       segundos: res?.segundos ?? null,
+      ficha: fichasMap[id] ?? null,
     });
   }
+  // casos que solo existen como ficha (aún sin programar)
+  for (const [id, f] of Object.entries(fichasMap)) {
+    if (casos.some((c) => c.id === id)) continue;
+    const previo = casoAnterior(def.id, id);
+    const campo = (k) => f.campos.find((x) => x[0] === k)?.[1] ?? '';
+    casos.push({
+      id,
+      requisitos: [...campo('Requisito').matchAll(/RF-\d+/g)].map((x) => x[0]).join(' · '),
+      tipo: campo('Tipo'),
+      es: f.titulo,
+      en: previo?.en ?? '',
+      resultado: 'Sin ejecutar',
+      segundos: null,
+      ficha: f,
+    });
+  }
+  casos.sort((a, b) => a.id.localeCompare(b.id, 'es', { numeric: true }));
   return {
     id: def.id, nombre: def.nombre, requisitos: def.requisitos, spec: def.spec,
-    fichas: def.fichas, informe: def.informe, cases: casos,
+    fichas: def.fichas, informe: def.informe, comun: fichas ? comunDe(fichas) : null, cases: casos,
   };
 });
 
