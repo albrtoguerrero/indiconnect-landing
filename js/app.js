@@ -505,7 +505,7 @@
     { id: "contexto", sections: ["inicio", "problema", "como-funciona", "negocio"] },
     { id: "definicion", sections: ["alcance", "decisiones", "riesgos", "diseno"] },
     { id: "requisitos", sections: ["requisitos", "cambios", "validacion", "trazabilidad"] },
-    { id: "seguimiento", sections: ["avances", "documentacion", "evolucion", "uso-ia", "equipo"] }
+    { id: "seguimiento", sections: ["avances", "documentacion", "evolucion", "testing", "uso-ia", "equipo"] }
   ];
   var currentView = null;
 
@@ -906,6 +906,116 @@
     return box;
   }
 
+  /* ---------- testing: herramienta, método y catálogo de pruebas (data/pruebas.json) ---------- */
+
+  function renderTesting() {
+    fill("testing", function (c, hid) {
+      var t = C.testing;
+      var isEn = C === window.CONTENT_EN;
+      c.appendChild(heading(hid, t.title));
+      c.appendChild(el("p", { "class": "lead", text: t.intro }));
+      var statsBox = el("div", {}, []);
+      c.appendChild(statsBox);
+      // Cada parte es un desplegable cerrado, para que la sección no ocupe tanto
+      var folds = el("div", { "class": "test-folds" }, []);
+      c.appendChild(folds);
+      folds.appendChild(fold(t.toolTitle, [
+        el("dl", { "class": "ai-model" }, t.tool.map(function (r) {
+          return el("div", {}, [el("dt", { text: r[0] }), el("dd", { text: r[1] })]);
+        }))
+      ]));
+      folds.appendChild(fold(t.methodTitle, [
+        el("p", { "class": "lead", text: t.methodIntro }),
+        el("ul", { "class": "cards cards--rules" }, t.method.map(function (m) {
+          return el("li", { "class": "card" }, [el("h4", { text: m.title }), el("p", { text: m.text })]);
+        }))
+      ]));
+      fetch("data/pruebas.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+        .then(function (d) { paintTesting(statsBox, folds, t, d, isEn); })
+        .catch(function () { folds.appendChild(el("p", { "class": "note", text: t.error })); });
+    });
+  }
+
+  function fold(title, children) {
+    return el("details", { "class": "subnote test-fold" }, [
+      el("summary", { text: title }),
+      el("div", { "class": "subnote-body" }, children)
+    ]);
+  }
+
+  function paintTesting(statsBox, folds, t, d, isEn) {
+    var pick = function (o) { return (isEn && o.en) ? o.en : o.es; };
+    var cases = [];
+    d.areas.forEach(function (a) { cases = cases.concat(a.cases); });
+    var passing = cases.filter(function (x) { return x.resultado === "Pasa"; }).length;
+    var failing = cases.filter(function (x) { return x.resultado === "Falla"; }).length;
+    var stats = [
+      [t.summary.cases, cases.length], [t.summary.pass, passing], [t.summary.fail, failing],
+      [t.summary.runs, d.runs.length], [t.summary.defects, d.defects.length]
+    ];
+    statsBox.appendChild(el("dl", { "class": "test-stats" }, stats.map(function (s) {
+      return el("div", {}, [el("dt", { text: s[0] }), el("dd", { text: String(s[1]) })]);
+    })));
+    statsBox.appendChild(el("p", { "class": "note", text: t.updated + " " + formatDate(d.actualizado) + "." }));
+
+    var areaFolds = d.areas.map(function (a) {
+      var name = a.nombre[isEn ? "en" : "es"];
+      var table = el("table", { "class": "table--text" }, [
+        el("caption", { text: t.caseCaption.replace("{area}", name) }),
+        el("thead", {}, [el("tr", {}, t.caseHeaders.map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+        el("tbody", {}, a.cases.map(function (x) {
+          return el("tr", {}, [
+            el("th", { scope: "row", text: x.id }),
+            el("td", { text: x.requisitos }),
+            el("td", { text: (t.types && t.types[x.tipo]) || x.tipo }),
+            el("td", { text: pick(x) }),
+            el("td", {}, [badge(x.resultado)]),
+            el("td", { text: x.segundos == null ? "" : x.segundos + " " + t.seconds })
+          ]);
+        }))
+      ]);
+      var docs = [];
+      var add = function (label, file) {
+        if (docs.length) { docs.push(document.createTextNode(" · ")); }
+        docs.push(el("a", { href: d.repositorio + file, text: label }));
+      };
+      if (a.fichas) { add(t.docFichas, a.fichas); }
+      if (a.informe) { add(t.docInforme, a.informe); }
+      add(t.docCodigo, a.spec);
+      var docLine = el("p", { "class": "note" }, [el("strong", { text: t.areaDocs + ": " })].concat(docs));
+      if (!a.fichas) { docLine.appendChild(document.createTextNode(" " + t.docNone)); }
+      return el("details", { "class": "subnote" }, [
+        el("summary", { text: name + " · " + a.requisitos + " · " + t.casesCount.replace("{n}", a.cases.length) }),
+        el("div", { "class": "subnote-body" }, [tableWrap(t.caseCaption.replace("{area}", name), table), docLine])
+      ]);
+    });
+    folds.appendChild(fold(t.catalogTitle + " (" + cases.length + ")", [
+      el("p", { "class": "lead", text: t.catalogIntro })
+    ].concat(areaFolds)));
+
+    folds.appendChild(fold(t.runsTitle + " (" + d.runs.length + ")", [
+      el("p", { "class": "lead", text: t.runsIntro }),
+      textTable({
+        caption: t.runCaption, headers: t.runHeaders,
+        rows: d.runs.slice().reverse().map(function (r) {
+          return [formatDate(r.fecha), String(r.casos), String(r.pasan), String(r.fallan), pick(r.nota)];
+        })
+      })
+    ]));
+
+    folds.appendChild(fold(t.defectsTitle + " (" + d.defects.length + ")", [
+      d.defects.length
+        ? textTable({
+          caption: t.defectCaption, headers: t.defectHeaders,
+          rows: d.defects.map(function (x) { return [pick(x), x.caso || "", x.estado || ""]; })
+        })
+        : el("p", { "class": "note", text: t.defectsNone })
+    ]));
+
+    folds.appendChild(fold(t.limitsTitle, [list(d.limits.map(function (x) { return pick(x); }))]));
+  }
+
   function renderAiUse() {
     fill("uso-ia", function (c, hid) {
       var a = C.aiUse;
@@ -1157,7 +1267,7 @@
   /* ---------- idioma ---------- */
 
   var HOSTS = ["inicio", "problema", "como-funciona", "negocio", "alcance", "decisiones", "riesgos",
-    "requisitos", "cambios", "validacion", "trazabilidad", "diseno", "avances", "documentacion", "evolucion", "uso-ia", "equipo"];
+    "requisitos", "cambios", "validacion", "trazabilidad", "diseno", "avances", "documentacion", "evolucion", "testing", "uso-ia", "equipo"];
 
   function clear(node) {
     while (node.firstChild) { node.removeChild(node.firstChild); }
@@ -1186,6 +1296,7 @@
     renderArchive();
     renderValidation();
     renderEvolution();
+    renderTesting();
     renderAiUse();
     renderTeam();
     renderFooter();

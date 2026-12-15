@@ -37,6 +37,9 @@ window.CONTENT_EN = {
       "Borrador": "Draft",
       "En revisión": "In review",
       "Aprobado": "Approved",
+      "Pasa": "Passes",
+      "Falla": "Fails",
+      "Sin ejecutar": "Not run",
       "Descartado": "Discarded",
       "Pendiente": "Pending",
       "En curso": "In progress",
@@ -100,6 +103,7 @@ window.CONTENT_EN = {
     { id: "avances", label: "Progress" },
     { id: "documentacion", label: "Documentation" },
     { id: "evolucion", label: "Evolution" },
+    { id: "testing", label: "Testing" },
     { id: "uso-ia", label: "Use of AI" },
     { id: "equipo", label: "Team" }
   ],
@@ -1921,6 +1925,54 @@ window.CONTENT_EN = {
         why: "Closes the pending items PEN-01 and PEN-02 and gives the Milestone 5 tests a final expected result. Recorded in CR-63."
       }
     ]
+  },
+
+  testing: {
+    title: "Testing",
+    intro: "This section explains how the application is tested, with which tool and what has been tested so far. Each test starts from a card approved by the Product Owner, runs automatically and is documented here.",
+    toolTitle: "The tool: Playwright",
+    tool: [
+      ["What it is", "Playwright, by Microsoft, opens a real browser and walks through the application as a person would: it types, clicks, changes page and checks what it sees. These are end-to-end tests."],
+      ["Browser", "Microsoft Edge, which uses the Chromium engine. On Windows Edge is used because it is already installed and signed."],
+      ["Code", "The tests are written in TypeScript in the tests/e2e folder of the application, one file per area."],
+      ["Data", "Each run starts the application on its own database, freshly created with the demo data, without touching the development one."],
+      ["How it runs", "With a single command, npx playwright test. If a case fails, it saves a screenshot and a step-by-step trace to see what happened."],
+      ["Result", "A report with each case in green or red, its duration and, if it fails, the cause."]
+    ],
+    methodTitle: "How we work",
+    methodIntro: "What matters is not only that the tests pass, but that they measure what the requirement says.",
+    method: [
+      { title: "One card per case", text: "Before coding anything, each case is written on a card with its requirement, type (positive, negative or boundary), data, steps and expected result. The Product Owner approves it." },
+      { title: "The expected result comes from the requirement", text: "What is expected is taken from the requirements and acceptance criteria, not from what the screen does. That way a test can find a defect instead of confirming it." },
+      { title: "Each role in its own browser", text: "Customer, brand and operator use isolated browsers, so their sessions do not mix." },
+      { title: "A test is not weakened to make it pass", text: "If a check fails, we investigate whether it is a defect of the application or of the test. Changing a test is a person's decision and is recorded." },
+      { title: "We check that it can fail", text: "For some cases a value of the application is altered during a run and we verify that the test fails. The cases checked this way are listed in the limits." },
+      { title: "Everything is documented", text: "Cards, code, report and this catalogue: nothing runs without being recorded here." }
+    ],
+    summary: { cases: "Cases", pass: "Passing", fail: "Failing", runs: "Runs", defects: "Open defects" },
+    catalogTitle: "Case catalogue",
+    catalogIntro: "All the cases written, by area. Open the area you want to see.",
+    caseHeaders: ["Case", "Requirement", "Type", "What it checks", "Result", "Duration"],
+    caseCaption: "Test cases of {area}",
+    types: { "Positivo": "Positive", "Negativo": "Negative", "Límite": "Boundary" },
+    casesCount: "{n} cases",
+    areaDocs: "Documents",
+    docFichas: "Approved cards",
+    docInforme: "Run report",
+    docCodigo: "Test code",
+    docNone: "The cards of this area are still a draft.",
+    runsTitle: "Runs",
+    runsIntro: "Every time a batch of tests is run it is recorded here with its result.",
+    runHeaders: ["Date", "Cases", "Passing", "Failing", "Note"],
+    runCaption: "Run history",
+    defectsTitle: "Application defects",
+    defectsNone: "None so far: the tests run to date have not found any behaviour different from the requirement.",
+    defectHeaders: ["Defect", "Case", "Status"],
+    defectCaption: "Defects found",
+    limitsTitle: "Limits of the tests",
+    seconds: "s",
+    error: "The test catalogue could not be loaded.",
+    updated: "Updated on"
   },
 
   aiUse: {
