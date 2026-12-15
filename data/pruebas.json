@@ -1,0 +1,214 @@
+{
+  "actualizado": "2026-12-15",
+  "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-playwright/",
+  "areas": [
+    {
+      "id": "login",
+      "nombre": {
+        "es": "Inicio de sesión, registro y recuperación",
+        "en": "Sign-in, registration and recovery"
+      },
+      "requisitos": "RF-73 · RF-74 · RF-76 · RF-90",
+      "spec": "tests/e2e/login.spec.ts",
+      "fichas": "docs/pruebas/h5-login-fichas.md",
+      "informe": "docs/pruebas/h5-login-informe.md",
+      "cases": [
+        {
+          "id": "CP-L01",
+          "requisitos": "RF-74",
+          "tipo": "Positivo",
+          "es": "cada rol entra, llega a su zona y la sesión sigue abierta al recargar",
+          "en": "each role signs in, reaches its zone and the session stays open on reload",
+          "resultado": "Pasa",
+          "segundos": 1.1
+        },
+        {
+          "id": "CP-L02",
+          "requisitos": "RF-74",
+          "tipo": "Negativo",
+          "es": "el error de inicio de sesión no revela qué cuentas existen",
+          "en": "the sign-in error does not reveal which accounts exist",
+          "resultado": "Pasa",
+          "segundos": 0.5
+        },
+        {
+          "id": "CP-L03",
+          "requisitos": "RF-74",
+          "tipo": "Límite",
+          "es": "bloqueo tras cinco intentos fallidos",
+          "en": "lockout after five failed attempts",
+          "resultado": "Pasa",
+          "segundos": 0.8
+        },
+        {
+          "id": "CP-L04",
+          "requisitos": "RF-74",
+          "tipo": "Positivo",
+          "es": "al cerrar sesión, lo privado vuelve a pedir acceso",
+          "en": "after signing out, private pages ask for access again",
+          "resultado": "Pasa",
+          "segundos": 1.9
+        },
+        {
+          "id": "CP-L05",
+          "requisitos": "RF-74",
+          "tipo": "Límite",
+          "es": "la sesión caducada obliga a entrar de nuevo y la actividad la renueva",
+          "en": "an expired session forces a new sign-in and activity renews it",
+          "resultado": "Pasa",
+          "segundos": 1.3
+        },
+        {
+          "id": "CP-L06",
+          "requisitos": "RF-90",
+          "tipo": "Negativo",
+          "es": "cada rol solo entra en su zona",
+          "en": "each role only enters its own zone",
+          "resultado": "Pasa",
+          "segundos": 1.3
+        },
+        {
+          "id": "CP-L07",
+          "requisitos": "RF-73",
+          "tipo": "Positivo",
+          "es": "una persona nueva crea su cuenta y entra",
+          "en": "a new person creates an account and signs in",
+          "resultado": "Pasa",
+          "segundos": 0.6
+        },
+        {
+          "id": "CP-L08",
+          "requisitos": "RF-73",
+          "tipo": "Negativo",
+          "es": "no se puede registrar dos veces el mismo correo",
+          "en": "the same email cannot be registered twice",
+          "resultado": "Pasa",
+          "segundos": 0.4
+        },
+        {
+          "id": "CP-L09",
+          "requisitos": "RF-73",
+          "tipo": "Límite",
+          "es": "los límites de la contraseña, 7, 8, 64 y 65 caracteres",
+          "en": "password limits: 7, 8, 64 and 65 characters",
+          "resultado": "Pasa",
+          "segundos": 1.2
+        },
+        {
+          "id": "CP-L10",
+          "requisitos": "RF-76",
+          "tipo": "Positivo",
+          "es": "recuperar la contraseña con el enlace",
+          "en": "recover the password with the link",
+          "resultado": "Pasa",
+          "segundos": 1.6
+        },
+        {
+          "id": "CP-L11",
+          "requisitos": "RF-76",
+          "tipo": "Negativo",
+          "es": "la recuperación no revela si un correo tiene cuenta",
+          "en": "recovery does not reveal whether an email has an account",
+          "resultado": "Pasa",
+          "segundos": 0.4
+        },
+        {
+          "id": "CP-L12",
+          "requisitos": "RF-76",
+          "tipo": "Límite",
+          "es": "el enlace de recuperación sirve una sola vez y caduca",
+          "en": "the recovery link works once and expires",
+          "resultado": "Pasa",
+          "segundos": 1.1
+        }
+      ]
+    },
+    {
+      "id": "carrito",
+      "nombre": {
+        "es": "Carrito (casos piloto)",
+        "en": "Cart (pilot cases)"
+      },
+      "requisitos": "RF-19 · RF-24",
+      "spec": "tests/e2e/carrito.spec.ts",
+      "fichas": null,
+      "informe": null,
+      "cases": [
+        {
+          "id": "CP-01",
+          "requisitos": "RF-19 · RF-24",
+          "tipo": "Positivo",
+          "es": "productos de dos marcas en un único carrito que persiste",
+          "en": "products from two brands in a single cart that persists",
+          "resultado": "Pasa",
+          "segundos": 0.9
+        },
+        {
+          "id": "CP-02",
+          "requisitos": "RF-19",
+          "tipo": "Positivo",
+          "es": "el panel de confirmación se cierra con Escape",
+          "en": "the confirmation panel closes with Escape",
+          "resultado": "Pasa",
+          "segundos": 0.3
+        },
+        {
+          "id": "CP-03",
+          "requisitos": "RF-19",
+          "tipo": "Límite",
+          "es": "no se puede pasar del stock disponible",
+          "en": "the available stock cannot be exceeded",
+          "resultado": "Pasa",
+          "segundos": 0.4
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "2026-12-15T12:37:45.359Z",
+      "fecha": "2026-12-15",
+      "areas": {
+        "login": {
+          "casos": 12,
+          "pasan": 12
+        },
+        "carrito": {
+          "casos": 3,
+          "pasan": 3
+        }
+      },
+      "casos": 15,
+      "pasan": 15,
+      "fallan": 0,
+      "playwright": "1.66.0",
+      "nota": {
+        "es": "Primera ejecución de las pruebas de inicio de sesión (12 casos) y de los 3 casos piloto del carrito. Ningún defecto de la aplicación.",
+        "en": "First run of the sign-in tests (12 cases) and of the 3 pilot cart cases. No application defects."
+      }
+    }
+  ],
+  "defects": [],
+  "limits": [
+    {
+      "es": "Solo un navegador (Microsoft Edge, motor Chromium) y una resolución de escritorio.",
+      "en": "Only one browser (Microsoft Edge, Chromium engine) and one desktop resolution."
+    },
+    {
+      "es": "Los casos comparten la base de datos y se ejecutan en orden: algunos dejan cuentas nuevas, una contraseña cambiada o una cuenta bloqueada hasta la siguiente carga de datos.",
+      "en": "The cases share the database and run in order: some leave new accounts, a changed password or a locked account until the data is reloaded."
+    },
+    {
+      "es": "La caducidad real de 30 minutos no se espera: se simula moviendo la fecha en la base de pruebas.",
+      "en": "The real 30-minute expiry is not waited for: it is simulated by moving the date in the test database."
+    },
+    {
+      "es": "Solo se ha comprobado que una prueba falla al alterar un valor de la aplicación en CP-L03 y CP-L05.",
+      "en": "Only CP-L03 and CP-L05 have been checked to fail when an application value is altered."
+    },
+    {
+      "es": "El código de las pruebas aún no lo ha revisado otra persona del equipo.",
+      "en": "The test code has not yet been reviewed by another team member."
+    }
+  ]
+}

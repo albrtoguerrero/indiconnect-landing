@@ -91,6 +91,7 @@ window.CONTENT = {
     { id: "avances", label: "Avances" },
     { id: "documentacion", label: "Documentación" },
     { id: "evolucion", label: "Evolución" },
+    { id: "testing", label: "Testing" },
     { id: "uso-ia", label: "Uso de IA" },
     { id: "equipo", label: "Equipo" }
   ],
@@ -1916,6 +1917,54 @@ window.CONTENT = {
         why: "Cierra los pendientes PEN-01 y PEN-02 y da a las pruebas del Hito 5 un resultado esperado definitivo. Consta en CR-63."
       }
     ]
+  },
+
+  testing: {
+    title: "Testing",
+    intro: "Aquí se explica cómo se prueba la aplicación, con qué herramienta y qué se ha probado ya. Cada prueba parte de una ficha aprobada por el Product Owner, se ejecuta de forma automática y queda documentada en esta sección.",
+    toolTitle: "La herramienta: Playwright",
+    tool: [
+      ["Qué es", "Playwright, de Microsoft, abre un navegador de verdad y recorre la aplicación como lo haría una persona: escribe, pulsa, cambia de página y comprueba lo que ve. Son pruebas de extremo a extremo."],
+      ["Navegador", "Microsoft Edge, que usa el motor Chromium. En Windows se usa Edge porque ya está instalado y firmado."],
+      ["Código", "Las pruebas están escritas en TypeScript en la carpeta tests/e2e de la aplicación, un fichero por área."],
+      ["Datos", "Cada ejecución arranca la aplicación sobre su propia base de datos, recién creada con los datos de demostración, sin tocar la de desarrollo."],
+      ["Cómo se ejecuta", "Con un solo comando, npx playwright test. Si un caso falla, guarda una captura y una traza paso a paso para ver qué pasó."],
+      ["Resultado", "Un informe con cada caso en verde o en rojo, su duración y, si falla, la causa."]
+    ],
+    methodTitle: "Cómo trabajamos",
+    methodIntro: "Lo importante no es solo que las pruebas pasen, sino que midan lo que dice el requisito.",
+    method: [
+      { title: "Una ficha por caso", text: "Antes de programar nada, cada caso se escribe en una ficha con su requisito, tipo (positivo, negativo o límite), datos, pasos y resultado esperado. La aprueba el Product Owner." },
+      { title: "El resultado sale del requisito", text: "Lo esperado se toma de los requisitos y de los criterios de aceptación, no de lo que hace la pantalla. Así una prueba puede encontrar un defecto en vez de confirmarlo." },
+      { title: "Cada rol, en su navegador", text: "Cliente, marca y operador usan navegadores aislados, para que sus sesiones no se mezclen." },
+      { title: "Sin debilitar una prueba para que pase", text: "Si una comprobación falla, se investiga si es un defecto de la aplicación o de la prueba. Cambiar una prueba es una decisión de una persona y queda anotada." },
+      { title: "Se comprueba que puede fallar", text: "Para algunos casos se altera un valor de la aplicación durante una ejecución y se verifica que la prueba falla. Los casos comprobados así se indican en los límites." },
+      { title: "Todo queda documentado", text: "Fichas, código, informe y este catálogo: nada se ejecuta sin que conste aquí." }
+    ],
+    summary: { cases: "Casos", pass: "Superados", fail: "Fallan", runs: "Ejecuciones", defects: "Defectos abiertos" },
+    catalogTitle: "Catálogo de casos",
+    catalogIntro: "Todos los casos programados, por área. Despliegue el área que quiera ver.",
+    caseHeaders: ["Caso", "Requisito", "Tipo", "Qué comprueba", "Resultado", "Duración"],
+    caseCaption: "Casos de prueba de {area}",
+    types: { "Positivo": "Positivo", "Negativo": "Negativo", "Límite": "Límite" },
+    casesCount: "{n} casos",
+    areaDocs: "Documentos",
+    docFichas: "Fichas aprobadas",
+    docInforme: "Informe de ejecución",
+    docCodigo: "Código de las pruebas",
+    docNone: "Las fichas de esta área aún están en borrador.",
+    runsTitle: "Ejecuciones",
+    runsIntro: "Cada vez que se ejecuta una tanda de pruebas se anota aquí con su resultado.",
+    runHeaders: ["Fecha", "Casos", "Superados", "Fallan", "Nota"],
+    runCaption: "Historial de ejecuciones",
+    defectsTitle: "Defectos de la aplicación",
+    defectsNone: "Ninguno por ahora: las pruebas ejecutadas hasta la fecha no han encontrado ningún comportamiento distinto del requisito.",
+    defectHeaders: ["Defecto", "Caso", "Estado"],
+    defectCaption: "Defectos encontrados",
+    limitsTitle: "Límites de las pruebas",
+    seconds: "s",
+    error: "No se ha podido cargar el catálogo de pruebas.",
+    updated: "Actualizado el"
   },
 
   aiUse: {

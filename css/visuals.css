@@ -283,3 +283,13 @@
   #site-nav a[aria-current="true"] { color: var(--brand-a); box-shadow: inset 3px 0 0 var(--brand-a); }
   #site-nav a[aria-current="true"] .nav-ico { stroke: var(--brand-a); }
 }
+
+/* Sección «Testing» */
+.test-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0; margin: 0 0 .5rem; border: 1px solid var(--border); background: var(--surface); }
+.test-stats > div { padding: .75rem 1rem; border-left: 1px solid var(--border); }
+.test-stats > div:first-child { border-left: 0; }
+.test-stats dt { color: var(--muted); font-size: .9rem; }
+.test-stats dd { margin: 0; font-size: 1.75rem; font-weight: 600; }
+.badge--pasa { background: var(--b-ok-bg); color: var(--b-ok-fg); }
+.badge--falla { background: var(--b-bad-bg); color: var(--b-bad-fg); }
+.badge--sin-ejecutar { background: var(--b-neu-bg); color: var(--b-neu-fg); }

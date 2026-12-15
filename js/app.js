@@ -505,7 +505,7 @@
     { id: "contexto", sections: ["inicio", "problema", "como-funciona", "negocio"] },
     { id: "definicion", sections: ["alcance", "decisiones", "riesgos", "diseno"] },
     { id: "requisitos", sections: ["requisitos", "cambios", "validacion", "trazabilidad"] },
-    { id: "seguimiento", sections: ["avances", "documentacion", "evolucion", "uso-ia", "equipo"] }
+    { id: "seguimiento", sections: ["avances", "documentacion", "evolucion", "testing", "uso-ia", "equipo"] }
   ];
   var currentView = null;
 
@@ -906,6 +906,106 @@
     return box;
   }
 
+  /* ---------- testing: herramienta, método y catálogo de pruebas (data/pruebas.json) ---------- */
+
+  function renderTesting() {
+    fill("testing", function (c, hid) {
+      var t = C.testing;
+      var isEn = C === window.CONTENT_EN;
+      c.appendChild(heading(hid, t.title));
+      c.appendChild(el("p", { "class": "lead", text: t.intro }));
+      c.appendChild(subTitle(t.toolTitle));
+      c.appendChild(el("dl", { "class": "ai-model" }, t.tool.map(function (r) {
+        return el("div", {}, [el("dt", { text: r[0] }), el("dd", { text: r[1] })]);
+      })));
+      c.appendChild(subTitle(t.methodTitle));
+      c.appendChild(el("p", { "class": "lead", text: t.methodIntro }));
+      c.appendChild(el("ul", { "class": "cards cards--rules" }, t.method.map(function (m) {
+        return el("li", { "class": "card" }, [el("h4", { text: m.title }), el("p", { text: m.text })]);
+      })));
+
+      var box = el("div", {}, []);
+      c.appendChild(box);
+      fetch("data/pruebas.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+        .then(function (d) { paintTesting(box, t, d, isEn); })
+        .catch(function () { box.appendChild(el("p", { "class": "note", text: t.error })); });
+    });
+  }
+
+  function paintTesting(box, t, d, isEn) {
+    var pick = function (o) { return (isEn && o.en) ? o.en : o.es; };
+    var cases = [];
+    d.areas.forEach(function (a) { cases = cases.concat(a.cases); });
+    var passing = cases.filter(function (x) { return x.resultado === "Pasa"; }).length;
+    var failing = cases.filter(function (x) { return x.resultado === "Falla"; }).length;
+    var stats = [
+      [t.summary.cases, cases.length], [t.summary.pass, passing], [t.summary.fail, failing],
+      [t.summary.runs, d.runs.length], [t.summary.defects, d.defects.length]
+    ];
+    box.appendChild(el("dl", { "class": "test-stats" }, stats.map(function (s) {
+      return el("div", {}, [el("dt", { text: s[0] }), el("dd", { text: String(s[1]) })]);
+    })));
+    box.appendChild(el("p", { "class": "note", text: t.updated + " " + formatDate(d.actualizado) + "." }));
+
+    box.appendChild(subTitle(t.catalogTitle));
+    box.appendChild(el("p", { "class": "lead", text: t.catalogIntro }));
+    d.areas.forEach(function (a) {
+      var name = a.nombre[isEn ? "en" : "es"];
+      var table = el("table", { "class": "table--text" }, [
+        el("caption", { text: t.caseCaption.replace("{area}", name) }),
+        el("thead", {}, [el("tr", {}, t.caseHeaders.map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+        el("tbody", {}, a.cases.map(function (x) {
+          return el("tr", {}, [
+            el("th", { scope: "row", text: x.id }),
+            el("td", { text: x.requisitos }),
+            el("td", { text: (t.types && t.types[x.tipo]) || x.tipo }),
+            el("td", { text: pick(x) }),
+            el("td", {}, [badge(x.resultado)]),
+            el("td", { text: x.segundos == null ? "" : x.segundos + " " + t.seconds })
+          ]);
+        }))
+      ]);
+      var docs = [];
+      var add = function (label, file) {
+        if (docs.length) { docs.push(document.createTextNode(" · ")); }
+        docs.push(el("a", { href: d.repositorio + file, text: label }));
+      };
+      if (a.fichas) { add(t.docFichas, a.fichas); }
+      if (a.informe) { add(t.docInforme, a.informe); }
+      add(t.docCodigo, a.spec);
+      var docLine = el("p", { "class": "note" }, [el("strong", { text: t.areaDocs + ": " })].concat(docs));
+      if (!a.fichas) { docLine.appendChild(document.createTextNode(" " + t.docNone)); }
+      box.appendChild(el("details", { "class": "subnote", open: "" }, [
+        el("summary", { text: name + " · " + a.requisitos + " · " + t.casesCount.replace("{n}", a.cases.length) }),
+        tableWrap(t.caseCaption.replace("{area}", name), table),
+        docLine
+      ]));
+    });
+
+    box.appendChild(subTitle(t.runsTitle));
+    box.appendChild(el("p", { "class": "lead", text: t.runsIntro }));
+    box.appendChild(textTable({
+      caption: t.runCaption, headers: t.runHeaders,
+      rows: d.runs.slice().reverse().map(function (r) {
+        return [formatDate(r.fecha), String(r.casos), String(r.pasan), String(r.fallan), pick(r.nota)];
+      })
+    }));
+
+    box.appendChild(subTitle(t.defectsTitle));
+    if (!d.defects.length) {
+      box.appendChild(el("p", { "class": "note", text: t.defectsNone }));
+    } else {
+      box.appendChild(textTable({
+        caption: t.defectCaption, headers: t.defectHeaders,
+        rows: d.defects.map(function (x) { return [pick(x), x.caso || "", x.estado || ""]; })
+      }));
+    }
+
+    box.appendChild(subTitle(t.limitsTitle));
+    box.appendChild(list(d.limits.map(function (x) { return pick(x); })));
+  }
+
   function renderAiUse() {
     fill("uso-ia", function (c, hid) {
       var a = C.aiUse;
@@ -1157,7 +1257,7 @@
   /* ---------- idioma ---------- */
 
   var HOSTS = ["inicio", "problema", "como-funciona", "negocio", "alcance", "decisiones", "riesgos",
-    "requisitos", "cambios", "validacion", "trazabilidad", "diseno", "avances", "documentacion", "evolucion", "uso-ia", "equipo"];
+    "requisitos", "cambios", "validacion", "trazabilidad", "diseno", "avances", "documentacion", "evolucion", "testing", "uso-ia", "equipo"];
 
   function clear(node) {
     while (node.firstChild) { node.removeChild(node.firstChild); }
@@ -1186,6 +1286,7 @@
     renderArchive();
     renderValidation();
     renderEvolution();
+    renderTesting();
     renderAiUse();
     renderTeam();
     renderFooter();

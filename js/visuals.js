@@ -606,6 +606,7 @@
     "avances": "M4 20h16M7 17v-5M12 17V6M17 17v-8",
     "documentacion": "M4 5h16v14H4zM4 10h16M9 5v14M13 13h4M13 16h3",
     "evolucion": "M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l3 2",
+    "testing": "M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3M7.5 15h9",
     "uso-ia": "M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z",
     "equipo": "M6 8a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5M16 11a3 3 0 1 0 0-6M17.5 15.2c2.2.5 3.8 2.2 3.8 4.8"
   };
@@ -613,7 +614,7 @@
     { es: "Contexto", en: "Context", ids: ["problema", "como-funciona", "negocio"] },
     { es: "Definición", en: "Definition", ids: ["alcance", "decisiones", "riesgos", "diseno"] },
     { es: "Requisitos", en: "Requirements", ids: ["requisitos", "validacion", "trazabilidad"] },
-    { es: "Seguimiento", en: "Tracking", ids: ["avances", "documentacion", "evolucion", "uso-ia", "equipo"] }
+    { es: "Seguimiento", en: "Tracking", ids: ["avances", "documentacion", "evolucion", "testing", "uso-ia", "equipo"] }
   ];
   var SIDE = {
     es: {
