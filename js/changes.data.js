@@ -696,6 +696,30 @@
     "why": "Comentario del profesor tras la presentación del Hito 4: la aceptación debe ir al final y con una redacción más habitual. El Product Owner decidió cómo aplicarlo el 15 de diciembre de 2026.",
     "note": "No cambia la regla de negocio (la aceptación de la versión vigente es obligatoria), solo su lugar y su texto. Pendiente de aprobación formal del cambio.",
     "status": "programado y probado en la rama feat/hito4-feedback (382 pruebas automáticas y comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
+   },
+   {
+    "id": "CR-61",
+    "date": "2026-12-15",
+    "who": "Alberto Guerrero",
+    "title": "Círculo con la inicial arriba a la derecha cuando hay sesión iniciada",
+    "reqs": "RF-74 · menú de cuenta (A5)",
+    "before": "Con la sesión iniciada, la cabecera de la tienda mostraba el texto «Mi cuenta» y no había una señal clara de estar dentro de la cuenta.",
+    "after": "Con la sesión iniciada, arriba, en el extremo derecho de la cabecera, aparece un círculo con la inicial del nombre de la persona. En la tienda sustituye al texto «Mi cuenta» y lleva a «Mis pedidos»; en las páginas de la cuenta (pedidos, favoritos, perfil) va a la derecha de «Cerrar sesión», el último elemento del menú, y lleva al perfil. Para lectores de pantalla dice «Mi cuenta · sesión iniciada como» y el nombre. Sin sesión se sigue viendo «Iniciar sesión».",
+    "why": "Comentario del profesor tras la presentación del Hito 4: debe haber un distintivo, por ejemplo un círculo de usuario, para que se sepa que se está dentro de la cuenta. El Product Owner decidió cómo aplicarlo el 15 de diciembre de 2026.",
+    "note": "Solo para el cliente; los portales de marca y de operador no lo llevan por decisión del Product Owner. Pendiente de aprobación formal del cambio.",
+    "status": "programado y probado en la rama feat/logged-in-and-favourite-feedback (comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
+   },
+   {
+    "id": "CR-62",
+    "date": "2026-12-15",
+    "who": "Alberto Guerrero",
+    "title": "Animación al añadir un producto a favoritos",
+    "reqs": "Favoritos (CR-37, CR-41) · ficha de producto (RF-10)",
+    "before": "El botón «Añadir a favoritos» solo cambiaba su texto y mostraba un aviso; el cambio pasaba desapercibido.",
+    "after": "El botón lleva una estrella que, al guardar el producto, se rellena, salta y suelta unos destellos. Al quitarlo de favoritos la estrella se vacía sin animación. La animación no se reproduce al cargar la ficha de un producto que ya era favorito ni cuando la persona tiene activada la reducción de movimiento. El texto del botón y el aviso se mantienen.",
+    "why": "Comentario del profesor tras la presentación del Hito 4: al añadir a favoritos debe notarse, con una animación o una estrella. El Product Owner decidió cómo aplicarlo el 15 de diciembre de 2026.",
+    "note": "Pendiente de aprobación formal del cambio.",
+    "status": "programado y probado en la rama feat/logged-in-and-favourite-feedback (comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
    }
   ],
   "requirements": [
@@ -1773,6 +1797,18 @@
         "line": 3
        }
       ]
+     },
+     {
+      "v": 5,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-74_v5.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-61",
+        "text": "Con la sesión iniciada, arriba a la derecha se ve un círculo con la inicial del nombre de la persona; sin sesión se ve «Iniciar sesión» (CR-61)."
+       }
+      ]
      }
     ]
    },
@@ -2621,6 +2657,30 @@
     "why": "Feedback from the lecturer after the Milestone 4 presentation: acceptance should come last and with a more usual wording. The Product Owner decided how to apply it on 15 December 2026.",
     "note": "The business rule does not change (accepting the current version is mandatory), only its place and wording. Formal approval of the change is pending.",
     "status": "programado y probado en la rama feat/hito4-feedback (382 pruebas automáticas y comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
+   },
+   {
+    "id": "CR-61",
+    "date": "2026-12-15",
+    "who": "Alberto Guerrero",
+    "title": "Circle with the initial at the top right when signed in",
+    "reqs": "RF-74 · account menu (A5)",
+    "before": "When signed in, the shop header showed the text «Mi cuenta» and there was no clear sign of being inside the account.",
+    "after": "When signed in, a circle with the initial of the person’s name appears at the far right of the header. In the shop it replaces the «Mi cuenta» text and leads to «Mis pedidos»; on the account pages (orders, favourites, profile) it sits to the right of «Cerrar sesión», the last item of the menu, and leads to the profile. Screen readers hear «Mi cuenta · sesión iniciada como» and the name. Without a session «Iniciar sesión» is still shown.",
+    "why": "Feedback from the lecturer after the Milestone 4 presentation: there should be a visible sign, for example a user circle, that the person is inside their account. The Product Owner decided how to apply it on 15 December 2026.",
+    "note": "Customers only; the brand and operator portals do not have it, by decision of the Product Owner. Formal approval of the change is pending.",
+    "status": "programado y probado en la rama feat/logged-in-and-favourite-feedback (comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
+   },
+   {
+    "id": "CR-62",
+    "date": "2026-12-15",
+    "who": "Alberto Guerrero",
+    "title": "Animation when adding a product to favourites",
+    "reqs": "Favourites (CR-37, CR-41) · product page (RF-10)",
+    "before": "The «Añadir a favoritos» button only changed its text and showed a notice; the change went unnoticed.",
+    "after": "The button carries a star that, when the product is saved, fills, jumps and releases small sparkles. When the product is removed from favourites the star empties without animation. The animation does not play when the page of an already favourite product loads, nor when the person has reduced motion turned on. The button text and the notice remain.",
+    "why": "Feedback from the lecturer after the Milestone 4 presentation: adding to favourites should be noticeable, with an animation or a star. The Product Owner decided how to apply it on 15 December 2026.",
+    "note": "Formal approval of the change is pending.",
+    "status": "programado y probado en la rama feat/logged-in-and-favourite-feedback (comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
    }
   ],
   "requirements": [
@@ -3696,6 +3756,18 @@
         "cr": "CR-20",
         "text": "E-05 · no valid session: redirect to sign-in (the expired-session message if there was a session; otherwise just a request to sign in) and remember the intended page; return to it only if it is on the same site, otherwise open «Mis pedidos».",
         "line": 3
+       }
+      ]
+     },
+     {
+      "v": 5,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-74_v5.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-61",
+        "text": "When signed in, a circle with the initial of the person’s name is shown at the far right of the header; without a session «Iniciar sesión» is shown (CR-61)."
        }
       ]
      }
