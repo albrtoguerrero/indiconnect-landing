@@ -672,9 +672,89 @@
     "why": "Propuesta de Lucía tras sus pruebas: comprar más a una misma marca para no pagar su envío, como en las tiendas de referencia (sustituye a la regla de CR-33 de no tener envío gratis).",
     "note": "Sustituye a lo decidido en CR-33 y en la nota de CR-57 sobre el envío gratis. Aprobado por el Product Owner el 10 de diciembre de 2026. El umbral de 40 € es una hipótesis de diseño y está en un solo sitio del código (src/carrito/dominio/envioGratis.js). Las condiciones de compra (versión 1) se actualizan con la nueva regla.",
     "status": "programado y probado (371 pruebas automáticas) el 9 de diciembre de 2026; aprobado por el Product Owner e integrado en la rama principal el 10 de diciembre (PR 31); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-59",
+    "date": "2026-12-15",
+    "who": "Alberto Guerrero",
+    "title": "Un modelo en varios colores sale una sola vez en el catálogo",
+    "reqs": "RF-01 · RF-06 · RF-10",
+    "before": "Cada color de un mismo modelo (por ejemplo, las tres camisetas oversize) salía como una tarjeta distinta en el catálogo (CR-54 solo los enlazaba en la ficha).",
+    "after": "El listado muestra una sola tarjeta por modelo, con el nombre sin el color y, debajo, un círculo por cada color; cada círculo lleva a la ficha de ese color. La tarjeta enseña el primer color por orden alfabético (con un filtro de color, el filtrado) y su precio «desde» es el menor de los colores que cumplen los filtros. El total de resultados, las páginas y el número de cada marca en el filtro cuentan modelos, no colores. Un color sin tono conocido se muestra con su nombre.",
+    "why": "Comentario del profesor tras la presentación del Hito 4: no hace falta repetir el mismo modelo en el catálogo; basta una tarjeta que permita elegir el color. El Product Owner decidió cómo aplicarlo el 15 de diciembre de 2026.",
+    "note": "Se reconocen como el mismo modelo los productos de la misma marca y categoría cuyo nombre solo cambia en el color final (regla de CR-54). Los productos destacados de la portada y los favoritos siguen mostrándose por producto. Pendiente de aprobación formal del cambio.",
+    "status": "programado y probado en la rama feat/hito4-feedback (382 pruebas automáticas y comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
+   },
+   {
+    "id": "CR-60",
+    "date": "2026-12-15",
+    "who": "Alberto Guerrero",
+    "title": "La aceptación de las condiciones va lo último antes de pagar",
+    "reqs": "RF-43 · U-10",
+    "before": "La casilla «Acepto las condiciones de compra» estaba en el resumen del pago, antes del método de pago, y era un interruptor.",
+    "after": "La aceptación pasa a ser lo último antes de «Realizar pago»: una casilla con el texto «He leído y acepto las condiciones de compra», seguida del texto de las condiciones y del enlace a ellas. Sin marcarla, «Realizar pago» sigue desactivado con su motivo (E-07).",
+    "why": "Comentario del profesor tras la presentación del Hito 4: la aceptación debe ir al final y con una redacción más habitual. El Product Owner decidió cómo aplicarlo el 15 de diciembre de 2026.",
+    "note": "No cambia la regla de negocio (la aceptación de la versión vigente es obligatoria), solo su lugar y su texto. Pendiente de aprobación formal del cambio.",
+    "status": "programado y probado en la rama feat/hito4-feedback (382 pruebas automáticas y comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
    }
   ],
   "requirements": [
+   {
+    "id": "RF-01",
+    "source": "catalogue",
+    "title": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
+    "statement": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-01_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-01_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-59",
+        "text": "Un mismo modelo en varios colores (misma marca y categoría, nombre que solo cambia en el color) sale como una sola tarjeta, con un círculo por color que lleva a la ficha de ese color (CR-59). El total y las páginas cuentan modelos."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-06",
+    "source": "catalogue",
+    "title": "Se puede filtrar por color",
+    "statement": "Se puede filtrar por color",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-06_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-06_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-59",
+        "text": "Con un filtro de color, la tarjeta del modelo enseña el color filtrado y sus círculos siguen mostrando todos los colores del modelo (CR-59)."
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "RF-10",
     "source": "catalogue",
@@ -1037,6 +1117,34 @@
         "cr": "CR-43",
         "text": "El segundo paso, «Realizar pago», permite elegir tarjeta, Bizum o PayPal. La tarjeta de prueba (titular, número, caducidad y código) se comprueba solo en el navegador; Bizum y PayPal no piden ningún dato. Nada de ello se envía ni se guarda, y el resultado del pago sigue siendo simulado.",
         "line": 3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-43",
+    "source": "catalogue",
+    "title": "El cliente acepta las condiciones de compra",
+    "statement": "El cliente acepta las condiciones de compra",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-43_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-43_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-60",
+        "text": "La casilla «He leído y acepto las condiciones de compra» es lo último antes de «Realizar pago», con el texto de las condiciones y su enlace justo debajo (CR-60)."
        }
       ]
      }
@@ -2489,9 +2597,89 @@
     "why": "Lucía’s proposal after testing: buying more from one brand to avoid paying its shipping, as the reference shops do (replaces the CR-33 no-free-shipping rule).",
     "note": "It overrides what CR-33 and the CR-57 note decided about free shipping. Approved by the Product Owner on 10 December 2026. The 40 € threshold is a design hypothesis and lives in a single place in the code (src/carrito/dominio/envioGratis.js). The terms of purchase (version 1) are updated with the new rule.",
     "status": "programado y probado (371 pruebas automáticas) el 9 de diciembre de 2026; aprobado por el Product Owner e integrado en la rama principal el 10 de diciembre (PR 31); pendiente de revisión y de pruebas manuales"
+   },
+   {
+    "id": "CR-59",
+    "date": "2026-12-15",
+    "who": "Alberto Guerrero",
+    "title": "A model in several colours appears once in the catalogue",
+    "reqs": "RF-01 · RF-06 · RF-10",
+    "before": "Each colour of one model (for example the three oversize tees) appeared as a separate card in the catalogue (CR-54 only linked them on the product page).",
+    "after": "The listing shows one card per model, with the name without the colour and, below it, one circle per colour; each circle opens the page of that colour. The card shows the first colour in alphabetical order (with a colour filter, the filtered one) and its «from» price is the lowest of the colours that meet the filters. The result total, the pages and the number next to each brand in the filter count models, not colours. A colour with no known shade is shown by name.",
+    "why": "Feedback from the lecturer after the Milestone 4 presentation: the same model need not be repeated in the catalogue; one card that lets you choose the colour is enough. The Product Owner decided how to apply it on 15 December 2026.",
+    "note": "Products of the same brand and category whose name differs only in the trailing colour count as the same model (rule from CR-54). The featured products on the home page and the favourites are still shown per product. Formal approval of the change is pending.",
+    "status": "programado y probado en la rama feat/hito4-feedback (382 pruebas automáticas y comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
+   },
+   {
+    "id": "CR-60",
+    "date": "2026-12-15",
+    "who": "Alberto Guerrero",
+    "title": "Accepting the conditions comes last before paying",
+    "reqs": "RF-43 · U-10",
+    "before": "The «Acepto las condiciones de compra» box sat in the payment summary, before the payment method, and was a switch.",
+    "after": "Acceptance is now the last thing before «Realizar pago»: a checkbox reading «He leído y acepto las condiciones de compra», followed by the text of the conditions and the link to them. Without ticking it, «Realizar pago» stays disabled with its reason (E-07).",
+    "why": "Feedback from the lecturer after the Milestone 4 presentation: acceptance should come last and with a more usual wording. The Product Owner decided how to apply it on 15 December 2026.",
+    "note": "The business rule does not change (accepting the current version is mandatory), only its place and wording. Formal approval of the change is pending.",
+    "status": "programado y probado en la rama feat/hito4-feedback (382 pruebas automáticas y comprobación en navegador) el 15 de diciembre de 2026; pendiente de revisión y de integración en la rama principal"
    }
   ],
   "requirements": [
+   {
+    "id": "RF-01",
+    "source": "catalogue",
+    "title": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
+    "statement": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-01_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-01_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-59",
+        "text": "One model in several colours (same brand and category, name differing only in the colour) appears as a single card, with one circle per colour that opens the page of that colour (CR-59). The total and the pages count models."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-06",
+    "source": "catalogue",
+    "title": "Se puede filtrar por color",
+    "statement": "Se puede filtrar por color",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-06_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-06_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-59",
+        "text": "With a colour filter, the model card shows the filtered colour and its circles still show all the colours of the model (CR-59)."
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "RF-10",
     "source": "catalogue",
@@ -2854,6 +3042,34 @@
         "cr": "CR-43",
         "text": "The second step, «Realizar pago» (make the payment), offers card, Bizum or PayPal. The test card (holder, number, expiry and code) is checked only in the browser; Bizum and PayPal ask for no data. None of it is sent or stored, and the payment result is still simulated.",
         "line": 3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "RF-43",
+    "source": "catalogue",
+    "title": "El cliente acepta las condiciones de compra",
+    "statement": "El cliente acepta las condiciones de compra",
+    "rules": [],
+    "errors": [],
+    "versions": [
+     {
+      "v": 1,
+      "date": "2026-10-23",
+      "file": "docs/requisitos/RF-43_v1.docx",
+      "edits": []
+     },
+     {
+      "v": 2,
+      "date": "2026-12-15",
+      "file": "docs/requisitos/RF-43_v2.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-60",
+        "text": "The «He leído y acepto las condiciones de compra» checkbox is the last thing before «Realizar pago», with the text of the conditions and its link right below (CR-60)."
        }
       ]
      }
@@ -3636,7 +3852,7 @@
   ]
  }
 };
-  var ultimo = "2026-12-09";
+  var ultimo = "2026-12-15";
   [[window.CONTENT, datos.es], [window.CONTENT_EN, datos.en]].forEach(function (par) {
     if (!par[0]) { return; }
     par[0].changes.items = par[1].items;
