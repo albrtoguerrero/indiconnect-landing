@@ -59,13 +59,31 @@ function fotoTarjeta(p) {
   return foto;
 }
 
+// Círculos de color de un modelo que existe en varios colores: cada uno lleva a la ficha de ese color.
+// Van fuera del enlace de la tarjeta (un enlace no puede contener otros enlaces). Un color sin tono conocido
+// se muestra como texto, nunca se inventa un tono.
+function circulosColor(p) {
+  return el('ul', { class: 'colores-tarjeta', 'aria-label': `Colores de ${p.nombre}` },
+    ...p.colores.map((c) => {
+      const tono = tonoDe(c.color);
+      if (!tono) return el('li', {}, el('a', { href: `producto.html?id=${c.id}`, class: 'texto-color', title: c.color }, c.color));
+      const punto = el('span', { class: 'punto-color', 'aria-hidden': 'true' });
+      punto.style.backgroundColor = tono; // por CSSOM: la política de contenido no admite estilos en línea
+      return el('li', {}, el('a', { href: `producto.html?id=${c.id}`, class: 'circulo-color', title: c.color },
+        punto, el('span', { class: 'solo-lector' }, `${p.nombre} en ${c.color}`)));
+    }));
+}
+
 export function tarjetaProducto(p) {
-  return el('li', {},
-    el('a', { class: 'tarjeta-producto', href: `producto.html?id=${p.id}` },
-      fotoTarjeta(p),
-      el('span', { class: 'tarjeta-nombre' }, p.nombre),
-      el('span', { class: 'tarjeta-marca' }, p.marca.nombre), // RF-02 · A1·RN-01
-      el('span', { class: 'tarjeta-precio' }, `desde ${formatearPrecio(p.precio_desde)}`))); // A1·RN-06
+  const precio = el('span', { class: 'tarjeta-precio' }, `desde ${formatearPrecio(p.precio_desde)}`); // A1·RN-06
+  const tarjeta = el('a', { class: 'tarjeta-producto', href: `producto.html?id=${p.id}` },
+    fotoTarjeta(p),
+    el('span', { class: 'tarjeta-nombre' }, p.nombre),
+    el('span', { class: 'tarjeta-marca' }, p.marca.nombre)); // RF-02 · A1·RN-01
+  if (!p.colores?.length) { tarjeta.append(precio); return el('li', {}, tarjeta); }
+  // Con círculos de color, estos van encima del precio y el precio queda fuera del enlace (un enlace no contiene
+  // otros enlaces); así todos los precios de una fila quedan a la misma altura.
+  return el('li', { class: 'con-colores' }, tarjeta, circulosColor(p), precio);
 }
 
 // Foto de la cinta de la portada. La copia que cierra el bucle no se lee ni recibe el foco.

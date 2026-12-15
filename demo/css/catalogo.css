@@ -45,6 +45,16 @@
 .tarjeta-marca { color: var(--texto-suave); }
 .tarjeta-precio { margin-top: auto; padding-top: var(--e2); font-variant-numeric: tabular-nums; }
 
+/* Modelo en varios colores: círculos bajo la tarjeta, cada uno a la ficha de su color */
+.con-colores { display: flex; flex-direction: column; }
+.con-colores .tarjeta-producto { height: auto; flex: 1; }
+.con-colores > .tarjeta-precio { margin-top: 0; padding-top: 0; }
+.colores-tarjeta { display: flex; flex-wrap: wrap; gap: 0; list-style: none; margin: var(--e2) 0 0 -.3rem; padding: 0; }
+.circulo-color { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 1.5rem; height: 1.5rem; border-radius: 50%; }
+.punto-color { display: block; width: .9rem; height: .9rem; border-radius: 50%; border: 1px solid var(--borde-campo); box-sizing: border-box; }
+.circulo-color:hover .punto-color, .circulo-color:focus-visible .punto-color { outline: 1px solid var(--texto); outline-offset: 2px; }
+.texto-color { font-size: var(--mini); text-transform: uppercase; letter-spacing: var(--espaciado); margin-right: var(--e3); }
+
 /* E-06: marcador con el texto alternativo */
 .marcador-imagen { display: flex; flex-direction: column; justify-content: center; gap: var(--e1); aspect-ratio: 2 / 3; margin-bottom: var(--e3); padding: var(--e4); border: 1px dashed var(--borde-campo); background: var(--fondo-activo); color: var(--texto-suave); font-size: var(--mini); text-align: center; }
 .marcador-titulo { color: var(--texto); text-transform: uppercase; letter-spacing: var(--espaciado); }
