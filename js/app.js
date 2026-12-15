@@ -962,6 +962,28 @@
     ]);
   }
 
+  // Informe de una ejecución, tal como está redactado (en español)
+  function informeView(t, inf) {
+    var body = [];
+    if (inf.cabecera.length) {
+      body.push(el("dl", { "class": "ai-model" }, inf.cabecera.map(function (r) {
+        return el("div", {}, [el("dt", { text: r[0] }), el("dd", { text: r[1] })]);
+      })));
+    }
+    inf.secciones.forEach(function (s) {
+      body.push(subTitle(s.titulo));
+      s.bloques.forEach(function (b) {
+        if (b.p) { body.push(el("p", { text: b.p })); }
+        else if (b.lista) { body.push(list(b.lista)); }
+        else if (b.tabla) { body.push(textTable({ caption: s.titulo, headers: b.tabla.headers, rows: b.tabla.rows })); }
+      });
+    });
+    return el("details", { "class": "subnote" }, [
+      el("summary", { text: inf.titulo }),
+      el("div", { "class": "subnote-body" }, body)
+    ]);
+  }
+
   function paintTesting(statsBox, folds, t, d, isEn) {
     var pick = function (o) { return (isEn && o.en) ? o.en : o.es; };
     var cases = [];
@@ -994,16 +1016,7 @@
           ]);
         }))
       ]);
-      var docs = [];
-      var add = function (label, file) {
-        if (docs.length) { docs.push(document.createTextNode(" · ")); }
-        docs.push(el("a", { href: d.repositorio + file, text: label }));
-      };
-      if (a.fichas) { add(t.docFichas, a.fichas); }
-      if (a.informe) { add(t.docInforme, a.informe); }
-      add(t.docCodigo, a.spec);
-      var docLine = el("p", { "class": "note" }, [el("strong", { text: t.areaDocs + ": " })].concat(docs));
-      if (!a.fichas) { docLine.appendChild(document.createTextNode(" " + t.docNone)); }
+      var docLine = el("p", { "class": "note" }, [el("strong", { text: t.docCodigo + ": " }), document.createTextNode(a.spec)]);
       var parts = [tableWrap(t.caseCaption.replace("{area}", name), table), docLine];
       if (a.comun) {
         parts.push(el("p", { "class": "note" }, [el("strong", { text: t.fichaState + ": " }), document.createTextNode(a.comun.estado)]));
@@ -1046,6 +1059,7 @@
       target.scrollIntoView({ block: "start" });
     });
 
+    var informes = d.areas.filter(function (a) { return a.informeDoc; }).map(function (a) { return informeView(t, a.informeDoc); });
     folds.appendChild(fold(t.runsTitle + " (" + d.runs.length + ")", [
       el("p", { "class": "lead", text: t.runsIntro }),
       textTable({
@@ -1054,7 +1068,7 @@
           return [formatDate(r.fecha), String(r.casos), String(r.pasan), String(r.fallan), pick(r.nota)];
         })
       })
-    ]));
+    ].concat(informes.length ? [subTitle(t.reportsTitle), el("p", { "class": "note", text: t.reportsIntro })].concat(informes) : [])));
 
     folds.appendChild(fold(t.defectsTitle + " (" + d.defects.length + ")", [
       d.defects.length
