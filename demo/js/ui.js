@@ -213,6 +213,17 @@ export async function cerrarSesion(boton) {
   mostrarError(document.getElementById('error-global'), r.error.mensaje);
 }
 
+// Círculo con la inicial de la persona: indica arriba a la derecha que ha iniciado sesión (feedback del Hito 4).
+// Convierte el enlace dado; el texto para lectores de pantalla dice quién es.
+export function pintarAvatar(enlace, nombre) {
+  const inicial = [...String(nombre ?? '').trim()][0]?.toLocaleUpperCase('es') ?? '•';
+  enlace.classList.add('avatar-cuenta');
+  enlace.title = nombre;
+  enlace.replaceChildren(
+    el('span', { 'aria-hidden': 'true' }, inicial),
+    el('span', { class: 'solo-lector' }, `Mi cuenta · sesión iniciada como ${nombre}`));
+}
+
 // Menú de cuenta en toda pantalla autenticada: «Catálogo · Mis pedidos · Perfil · Carrito (N) · Cerrar sesión».
 // El número del carrito lo rellena cabecera-carrito.js (RF-32).
 export function montarMenu() {
@@ -227,7 +238,15 @@ export function montarMenu() {
   const salir = el('button', { type: 'button', class: 'boton-salir' }, 'Cerrar sesión');
   salir.addEventListener('click', () => cerrarSesion(salir));
   const carrito = el('li', {}, el('a', { id: 'enlace-carrito', href: 'carrito.html' }, 'Carrito (', el('span', { id: 'contador-carrito' }, '0'), ')'));
-  nav.replaceChildren(el('ul', {}, enlace('catalogo.html', 'Catálogo'), enlace('mis-pedidos.html', 'Mis pedidos'), enlace('favoritos.html', 'Favoritos'), enlace('perfil.html', 'Perfil'), carrito, el('li', {}, salir)));
+  const salirItem = el('li', {}, salir);
+  nav.replaceChildren(el('ul', {}, enlace('catalogo.html', 'Catálogo'), enlace('mis-pedidos.html', 'Mis pedidos'), enlace('favoritos.html', 'Favoritos'), enlace('perfil.html', 'Perfil'), carrito, salirItem));
+  // El círculo con la inicial va a la derecha del todo, detrás de «Cerrar sesión».
+  api('GET', '/api/perfil').then((r) => {
+    if (!r.ok) return;
+    const cuenta = el('a', { href: '/perfil' });
+    pintarAvatar(cuenta, r.datos.nombre);
+    salirItem.after(el('li', {}, cuenta));
+  });
 
   if ('BroadcastChannel' in window) {
     canalSesion = new BroadcastChannel('indiconnect-sesion');

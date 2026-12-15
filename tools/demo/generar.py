@@ -316,7 +316,7 @@ export async function pedirCarrito(metodo, ruta, cuerpo) {
         ('href: `/producto/${c.id}`', 'href: `producto.html?id=${c.id}`', 2),  # círculos de color de la tarjeta
         ("import { el } from './ui.js';\n",
          "import { el } from './ui.js';\n"
-         "import { sesionVigente } from './servidor-demo.js';\n"
+         "import { cuentaVigente } from './servidor-demo.js';\n"
          "import { consultarCatalogo } from './catalogo-demo.js';\n", 1),
         ('''// Petición GET al catálogo. Devuelve { ok, status, datos } y nunca lanza.
 export async function pedir(ruta) {
@@ -340,8 +340,11 @@ export async function pedir(ruta) {
         ('''    try {
       const res = await fetch('/api/perfil', { credentials: 'same-origin' });
       conSesion = res.ok;
+      if (res.ok) nombre = (await res.json().catch(() => null))?.nombre ?? '';
     } catch { /* sin conexión: se queda como estaba */ }
-''', '''    conSesion = sesionVigente();
+''', '''    const cuenta = cuentaVigente();
+    conSesion = Boolean(cuenta);
+    nombre = cuenta?.nombre ?? '';
 ''', 1),
         ("  window.addEventListener('pageshow', (e) => { if (e.persisted) comprobar(); });\n",
          "  window.addEventListener('pageshow', (e) => { if (e.persisted) comprobar(); });\n"

@@ -1,7 +1,8 @@
 // Utilidades compartidas por el listado (UI1) y la ficha (UI2) del catálogo.
 import { el } from './ui.js';
-import { sesionVigente } from './servidor-demo.js';
+import { cuentaVigente } from './servidor-demo.js';
 import { consultarCatalogo } from './catalogo-demo.js';
+import { pintarAvatar } from './ui.js';
 
 // Textos exactos del diseño (bloque A1)
 export const TEXTOS_A1 = {
@@ -134,14 +135,28 @@ export function crearPaginacion({ rejilla, zona, texto, boton, rutaDe, alCargar,
 export function prepararCabecera() {
   const enlace = document.getElementById('enlace-cuenta');
   let conSesion = false;
+  let nombre = '';
   // Tras iniciar sesión se vuelve a la página actual, con sus filtros.
   const rutaLogin = () => `login.html?destino=${encodeURIComponent(location.pathname + location.search)}`;
   const pintar = () => {
-    enlace.textContent = conSesion ? 'Mi cuenta' : 'Iniciar sesión';
+    if (conSesion) {
+      pintarAvatar(enlace, nombre); // círculo con la inicial: se ve que hay sesión iniciada
+    } else {
+      enlace.classList.remove('avatar-cuenta');
+      enlace.removeAttribute('title');
+      enlace.textContent = 'Iniciar sesión';
+    }
     enlace.href = conSesion ? 'mis-pedidos.html' : rutaLogin();
+    // Con sesión, el círculo va a la derecha del todo, detrás del carrito; sin ella, «Iniciar sesión» queda antes.
+    const item = enlace.parentElement;
+    const carritoItem = document.getElementById('enlace-carrito')?.closest('li');
+    if (conSesion) item.parentElement.append(item);
+    else if (carritoItem) carritoItem.before(item);
   };
   const comprobar = async () => {
-    conSesion = sesionVigente();
+    const cuenta = cuentaVigente();
+    conSesion = Boolean(cuenta);
+    nombre = cuenta?.nombre ?? '';
     pintar();
   };
   // Los filtros cambian la dirección después de pintar la cabecera.

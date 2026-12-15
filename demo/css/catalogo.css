@@ -168,7 +168,24 @@
 .relacionados h2 { margin-bottom: var(--e5); }
 
 /* Favoritos (CR-37) */
-.boton-favorito { margin-top: var(--e3); }
+.boton-favorito { margin-top: var(--e3); display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); }
+/* Estrella del botón: vacía al principio, rellena al guardar; al guardar salta y suelta destellos */
+.icono-favorito { position: relative; display: inline-flex; flex: none; width: 1.125rem; height: 1.125rem; }
+.estrella { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.boton-favorito[aria-pressed="true"] .estrella { fill: currentColor; }
+.destello { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: currentColor; opacity: 0; }
+.destello:nth-child(2) { --dx: 0; --dy: -20px; }
+.destello:nth-child(3) { --dx: 18px; --dy: -10px; }
+.destello:nth-child(4) { --dx: 18px; --dy: 10px; }
+.destello:nth-child(5) { --dx: 0; --dy: 20px; }
+.destello:nth-child(6) { --dx: -18px; --dy: 10px; }
+.destello:nth-child(7) { --dx: -18px; --dy: -10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .boton-favorito.recien .estrella { animation: salto-estrella .6s cubic-bezier(.3, 1.6, .5, 1); }
+  .boton-favorito.recien .destello { animation: destello .65s ease-out; }
+}
+@keyframes salto-estrella { 0% { transform: scale(1); } 40% { transform: scale(1.6) rotate(-14deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes destello { 0% { opacity: 1; transform: translate(0, 0) scale(.4); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); } }
 .aviso-favorito, .nota-favoritos { margin: var(--e2) 0 0; color: var(--texto-suave); font-size: var(--mini); }
 .aviso-favorito:empty { margin: 0; }
 .nota-favoritos { margin-bottom: var(--e5); }
