@@ -956,7 +956,7 @@
     }
     f.texto.forEach(function (p) { body.push(el("p", { text: p })); });
     if (f.post) { body.push(el("p", {}, [el("strong", { text: t.fichaPost + ": " }), document.createTextNode(f.post)])); }
-    return el("details", { "class": "subnote ficha" }, [
+    return el("details", { "class": "subnote ficha", id: "ficha-" + x.id }, [
       el("summary", { text: x.id + " · " + desc }),
       el("div", { "class": "subnote-body" }, body)
     ]);
@@ -977,6 +977,7 @@
     })));
     statsBox.appendChild(el("p", { "class": "note", text: t.updated + " " + formatDate(d.actualizado) + "." }));
 
+    var fichaFolds = [];
     var areaFolds = d.areas.map(function (a) {
       var name = a.nombre[isEn ? "en" : "es"];
       var table = el("table", { "class": "table--text" }, [
@@ -984,7 +985,7 @@
         el("thead", {}, [el("tr", {}, t.caseHeaders.map(function (h) { return el("th", { scope: "col", text: h }); }))]),
         el("tbody", {}, a.cases.map(function (x) {
           return el("tr", {}, [
-            el("th", { scope: "row", text: x.id }),
+            el("th", { scope: "row" }, [x.ficha ? el("a", { href: "#ficha-" + x.id, "class": "ficha-link", "data-ficha": x.id, text: x.id }) : document.createTextNode(x.id)]),
             el("td", { text: x.requisitos }),
             el("td", { text: (t.types && t.types[x.tipo]) || x.tipo }),
             el("td", { text: pick(x) }),
@@ -1014,9 +1015,13 @@
           parts.push(list(a.comun.preguntas));
         }
       }
-      parts.push(subTitle(t.fichasTitle));
-      parts.push(el("p", { "class": "note", text: t.fichasIntro }));
-      a.cases.forEach(function (x) { if (x.ficha) { parts.push(fichaView(t, x, pick(x))); } });
+      var fichaItems = a.cases.filter(function (x) { return x.ficha; }).map(function (x) { return fichaView(t, x, pick(x)); });
+      if (fichaItems.length) {
+        fichaFolds.push(el("details", { "class": "subnote" }, [
+          el("summary", { text: name + " · " + fichaItems.length }),
+          el("div", { "class": "subnote-body" }, fichaItems)
+        ]));
+      }
       return el("details", { "class": "subnote" }, [
         el("summary", { text: name + " · " + a.requisitos + " · " + t.casesCount.replace("{n}", a.cases.length) }),
         el("div", { "class": "subnote-body" }, parts)
@@ -1025,6 +1030,21 @@
     folds.appendChild(fold(t.catalogTitle + " (" + cases.length + ")", [
       el("p", { "class": "lead", text: t.catalogIntro })
     ].concat(areaFolds)));
+
+    var nFichas = 0;
+    d.areas.forEach(function (a) { a.cases.forEach(function (x) { if (x.ficha) { nFichas++; } }); });
+    folds.appendChild(fold(t.fichasTitle + " (" + nFichas + ")", [el("p", { "class": "lead", text: t.fichasIntro })].concat(fichaFolds)));
+
+    // Pulsar un código de la tabla abre la ficha correspondiente y se desplaza a ella
+    folds.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a.ficha-link") : null;
+      if (!a) { return; }
+      e.preventDefault();
+      var target = folds.querySelector("#ficha-" + a.getAttribute("data-ficha"));
+      if (!target) { return; }
+      for (var n = target; n && n !== folds; n = n.parentNode) { if (n.tagName === "DETAILS") { n.open = true; } }
+      target.scrollIntoView({ block: "start" });
+    });
 
     folds.appendChild(fold(t.runsTitle + " (" + d.runs.length + ")", [
       el("p", { "class": "lead", text: t.runsIntro }),
