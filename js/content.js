@@ -205,7 +205,7 @@ window.CONTENT = {
       },
       {
         title: "Duración de «Recordarme»",
-        status: "Aprobado",
+        status: "Descartado",
         text: "Se adoptan 10 días, el valor de las historias de usuario y el más prudente; los 30 días de los requisitos de cuenta quedan descartados. La cuenta está en la Fase 2: al abrirla se actualizan requisito, historia y criterios."
       },
       {
@@ -455,14 +455,6 @@ window.CONTENT = {
     "pendingTitle": "Pendiente de decidir",
     "pending": [
       {
-        "id": "PEN-01",
-        "text": "«Recordarme» durante 10 días (CA-21) figura como aprobado en el diseño, pero no aparece en el documento de requisitos del login ni está programado."
-      },
-      {
-        "id": "PEN-02",
-        "text": "Valores provisionales que debe fijar el PO: 5 intentos, 15 minutos de bloqueo, 30 minutos de sesión y 30 del enlace de recuperación."
-      },
-      {
         "id": "PEN-03",
         "text": "Recuperación de contraseña: el requisito solo genera enlace si la cuenta existe, pero la demo muestra siempre uno (inservible si no existe) para no revelar qué correos están registrados."
       },
@@ -590,7 +582,7 @@ window.CONTENT = {
         task: "Documento de diseño › apartado 9.5 (Hito 3)"
       },
       {
-        need: "Soporte", reqs: "RF-74", id: "CA-21", title: "«Recordarme» dura 10 días",
+        need: "Soporte", reqs: "RF-74", id: "CA-21", title: "«Recordarme» dura 10 días (retirado, CR-63)",
         gherkin: ["Dado un cliente que inicia sesión marcando «Recordarme»", "Cuando vuelve antes de que pasen 10 días", "Entonces sigue con la sesión iniciada; después de 10 días se le pide iniciar sesión de nuevo"],
         task: "Documento de diseño › apartado 9.5 (Hito 3)"
       },
@@ -1915,6 +1907,13 @@ window.CONTENT = {
         title: "Círculo de usuario con sesión iniciada y animación al guardar un favorito",
         what: "Con la sesión iniciada aparece, en el extremo derecho de la cabecera, un círculo con la inicial de la persona. Al guardar un producto en favoritos, la estrella del botón se rellena, salta y suelta unos destellos. Programado y probado en la rama feat/logged-in-and-favourite-feedback; pendiente de integración.",
         why: "Comentarios del profesor tras la presentación del Hito 4, aplicados según decidió el Product Owner. Constan en CR-61 y CR-62."
+      },
+      {
+        date: "2026-12-15",
+        who: "Alberto Guerrero",
+        title: "Valores definitivos del inicio de sesión y pruebas automáticas de login",
+        what: "Quedan fijados 5 intentos fallidos, 15 minutos de bloqueo, 30 minutos de sesión sin actividad, 30 minutos del enlace de recuperación y contraseña de 8 a 64 caracteres, y se retira «Recordarme». Las doce pruebas automáticas del inicio de sesión (CP-L01 a CP-L12) se ejecutaron el 15 de diciembre con 12 de 12 superadas y ningún defecto de la aplicación. Están en la rama test/e2e-playwright, pendientes de revisión.",
+        why: "Cierra los pendientes PEN-01 y PEN-02 y da a las pruebas del Hito 5 un resultado esperado definitivo. Consta en CR-63."
       }
     ]
   },

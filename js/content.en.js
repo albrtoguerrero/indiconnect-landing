@@ -214,7 +214,7 @@ window.CONTENT_EN = {
       },
       {
         title: "Duration of “Remember me”",
-        status: "Aprobado",
+        status: "Descartado",
         text: "10 days is adopted, the user stories’ value and the more cautious one; the 30 days of the account requirements are discarded. The account belongs to Phase 2: when it opens, requirement, story and criteria are updated."
       },
       {
@@ -460,14 +460,6 @@ window.CONTENT_EN = {
     "pendingTitle": "Pending decisions",
     "pending": [
       {
-        "id": "PEN-01",
-        "text": "«Remember me» for 10 days (CA-21) appears as approved in the design, but it is neither in the login requirements document nor coded."
-      },
-      {
-        "id": "PEN-02",
-        "text": "Provisional values the PO must set: 5 attempts, 15 minutes of lockout, 30 minutes of session and 30 for the recovery link."
-      },
-      {
         "id": "PEN-03",
         "text": "Password recovery: the requirement only creates a link if the account exists, but the demo always shows one (useless if it does not) so as not to reveal which addresses are registered."
       },
@@ -595,7 +587,7 @@ window.CONTENT_EN = {
         task: "Design document › section 9.5 (Milestone 3)"
       },
       {
-        need: "Support", reqs: "RF-74", id: "CA-21", title: "«Remember me» lasts 10 days",
+        need: "Support", reqs: "RF-74", id: "CA-21", title: "«Remember me» lasts 10 days (withdrawn, CR-63)",
         gherkin: ["Given a customer who logs in ticking «Remember me»", "When they come back within 10 days", "Then they are still logged in; after 10 days they must log in again"],
         task: "Design document › section 9.5 (Milestone 3)"
       },
@@ -1920,6 +1912,13 @@ window.CONTENT_EN = {
         title: "User circle when signed in and animation when saving a favourite",
         what: "When signed in, a circle with the person's initial appears at the far right of the header. When a product is saved to favourites, the button's star fills, jumps and releases small sparkles. Built and tested on the feat/logged-in-and-favourite-feedback branch; pending integration.",
         why: "Feedback from the lecturer after the Milestone 4 presentation, applied as decided by the Product Owner. Recorded in CR-61 and CR-62."
+      },
+      {
+        date: "2026-12-15",
+        who: "Alberto Guerrero",
+        title: "Final sign-in values and automated login tests",
+        what: "Fixed: 5 failed attempts, 15 minutes of lock, 30 minutes of session without activity, 30 minutes for the recovery link and a password of 8 to 64 characters; «Remember me» is removed. The twelve automated sign-in tests (CP-L01 to CP-L12) ran on 15 December with 12 of 12 passing and no application defects. They are on the test/e2e-playwright branch, pending review.",
+        why: "Closes the pending items PEN-01 and PEN-02 and gives the Milestone 5 tests a final expected result. Recorded in CR-63."
       }
     ]
   },
