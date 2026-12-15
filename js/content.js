@@ -1954,7 +1954,7 @@ window.CONTENT = {
     docCodigo: "Código de las pruebas",
     docNone: "",
     fichasTitle: "Fichas de prueba",
-    fichasIntro: "Cada caso tiene su ficha, con el formato acordado: requisito, tipo, criterio, datos, precondición, pasos con su resultado esperado y postcondición. Aquí está el texto completo de cada una; las fichas se redactan en español.",
+    fichasIntro: "Cada caso tiene su ficha, con el formato acordado (también se abre pulsando su código en el catálogo): requisito, tipo, criterio, datos, precondición, pasos con su resultado esperado y postcondición. Aquí está el texto completo de cada una; las fichas se redactan en español.",
     fichaState: "Estado",
     fichaSteps: ["Paso", "Acción", "Resultado esperado"],
     fichaPost: "Postcondición",

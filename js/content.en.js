@@ -1962,7 +1962,7 @@ window.CONTENT_EN = {
     docCodigo: "Test code",
     docNone: "",
     fichasTitle: "Test cards",
-    fichasIntro: "Each case has its card, in the agreed format: requirement, type, criterion, data, precondition, steps with their expected result, and postcondition. The full text of each one is here; the cards are written in Spanish.",
+    fichasIntro: "Each case has its card, in the agreed format (it also opens by clicking its code in the catalogue): requirement, type, criterion, data, precondition, steps with their expected result, and postcondition. The full text of each one is here; the cards are written in Spanish.",
     fichaState: "Status",
     fichaSteps: ["Step", "Action", "Expected result"],
     fichaPost: "Postcondition",
