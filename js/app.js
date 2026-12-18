@@ -1044,6 +1044,16 @@
       el("p", { "class": "lead", text: t.catalogIntro })
     ].concat(areaFolds)));
 
+    if (d.coverage && d.coverage.length) {
+      var cov = [textTable({
+        caption: t.coverageCaption, headers: t.coverageHeaders,
+        rows: d.coverage.map(function (c) { return [c.req + " · " + c.titulo[isEn ? "en" : "es"], pick(c.unit), pick(c.integ), pick(c.e2e)]; })
+      })];
+      if (d.vitest) {
+        cov.push(el("p", { "class": "note" }, [el("strong", { text: t.vitestLabel + " (" + formatDate(d.vitest.fecha) + "): " }), document.createTextNode(d.vitest.pasan + " / " + d.vitest.total + ". " + pick(d.vitest))]));
+      }
+      folds.appendChild(fold(t.coverageTitle, [el("p", { "class": "lead", text: t.coverageIntro })].concat(cov)));
+    }
     var nFichas = 0;
     d.areas.forEach(function (a) { a.cases.forEach(function (x) { if (x.ficha) { nFichas++; } }); });
     folds.appendChild(fold(t.fichasTitle + " (" + nFichas + ")", [el("p", { "class": "lead", text: t.fichasIntro })].concat(fichaFolds)));

@@ -2340,6 +2340,92 @@
       }
     }
   ],
+  "vitest": {
+    "fecha": "2026-12-18",
+    "total": 371,
+    "pasan": 371,
+    "fallan": 0,
+    "es": "Batería completa de vitest (unitarias e integración) sobre una base de pruebas nueva, creada con las 17 migraciones: 371 de 371 pasan. Sobre la base de pruebas antigua fallaban 57 por un esquema desactualizado (la columna pedido.numero medía 12 caracteres y la migración actual la declara de 30); no era un defecto de la aplicación.",
+    "en": "Full vitest suite (unit and integration) on a fresh test database created with the 17 migrations: 371 of 371 pass. On the old test database 57 failed because of an outdated schema (the pedido.numero column was 12 characters long and the current migration declares 30); it was not an application defect."
+  },
+  "coverage": [
+    {
+      "req": "RF-73",
+      "titulo": {
+        "es": "Registro",
+        "en": "Registration"
+      },
+      "unit": {
+        "es": "credenciales.test.js (U-01 a U-03: el hash no contiene la contraseña, sal, verificación) · validacion.test.js (U-V1 a U-V3: correo y contraseña de 8 a 64, igual en pantalla y servidor)",
+        "en": "credenciales.test.js (U-01 to U-03: the hash does not contain the password, salt, verification) · validacion.test.js (U-V1 to U-V3: email and 8 to 64 character password, same on screen and server)"
+      },
+      "integ": {
+        "es": "registro.test.js (6): crea la cuenta y guarda solo el hash, correo repetido en mayúsculas, correo mal formado, contraseña corta y larga, nombre vacío",
+        "en": "registro.test.js (6): creates the account and stores only the hash, repeated email in capitals, malformed email, short and long password, empty name"
+      },
+      "e2e": {
+        "es": "CP-L07 · CP-L08 · CP-L09",
+        "en": "CP-L07 · CP-L08 · CP-L09"
+      }
+    },
+    {
+      "req": "RF-74",
+      "titulo": {
+        "es": "Iniciar y cerrar sesión",
+        "en": "Sign in and sign out"
+      },
+      "unit": {
+        "es": "limitador.test.js (U-05, U-06: bloqueo en el intento N, desbloqueo al cumplirse el tiempo, un éxito reinicia el contador) · credenciales.test.js (U-03)",
+        "en": "limitador.test.js (U-05, U-06: lockout at attempt N, unlock when the time has passed, a success resets the counter) · credenciales.test.js (U-03)"
+      },
+      "integ": {
+        "es": "sesion.test.js (9): cookie HttpOnly y SameSite, mismo mensaje con correo inexistente o contraseña errónea, bloqueo, cierre de sesión, caducidad por inactividad, cookie inventada, protección CSRF",
+        "en": "sesion.test.js (9): HttpOnly and SameSite cookie, same message for unknown email or wrong password, lockout, sign-out, expiry by inactivity, forged cookie, CSRF protection"
+      },
+      "e2e": {
+        "es": "CP-L01 · CP-L02 · CP-L03 · CP-L04 · CP-L05",
+        "en": "CP-L01 · CP-L02 · CP-L03 · CP-L04 · CP-L05"
+      }
+    },
+    {
+      "req": "RF-76",
+      "titulo": {
+        "es": "Recuperar la contraseña",
+        "en": "Password recovery"
+      },
+      "unit": {
+        "es": "credenciales.test.js (U-04: tokens aleatorios y hash distinto del token)",
+        "en": "credenciales.test.js (U-04: random tokens and a hash different from the token)"
+      },
+      "integ": {
+        "es": "recuperacion.test.js (9): misma respuesta exista o no la cuenta, el token sirve una vez, token inventado o caducado, contraseña corta sin consumir el token, solo el hash del token en base de datos, sin llamadas externas, los demás enlaces caducan",
+        "en": "recuperacion.test.js (9): same response whether or not the account exists, the token works once, forged or expired token, short password without consuming the token, only the token hash in the database, no external calls, other links expire"
+      },
+      "e2e": {
+        "es": "CP-L10 · CP-L11 · CP-L12",
+        "en": "CP-L10 · CP-L11 · CP-L12"
+      }
+    },
+    {
+      "req": "RF-90",
+      "titulo": {
+        "es": "Acceso por rol",
+        "en": "Role-based access"
+      },
+      "unit": {
+        "es": "No consta una prueba unitaria propia: la regla se comprueba en integración",
+        "en": "There is no unit test of its own: the rule is checked at integration level"
+      },
+      "integ": {
+        "es": "a6-api.test.js: matriz de acceso de cada ruta de gestión con cada rol y sin sesión (200, 403 o 401), páginas sin sesión que llevan al login, rol equivocado que ve la pantalla de acceso denegado, usuario inactivo",
+        "en": "a6-api.test.js: access matrix of every management route with each role and without a session (200, 403 or 401), pages without a session that lead to the login, wrong role that sees the access denied screen, inactive user"
+      },
+      "e2e": {
+        "es": "CP-L06",
+        "en": "CP-L06"
+      }
+    }
+  ],
   "defects": [],
   "limits": [
     {
