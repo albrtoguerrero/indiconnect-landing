@@ -1,0 +1,62 @@
+// Paso 1 · RF-73 · POST /api/cuentas
+import { describe, it, expect, beforeEach } from 'vitest';
+import { obtenerPool } from '../../src/db/pool.js';
+import { MENSAJES, mensaje } from '../../src/cuentas/dominio/errores.js';
+import { config } from '../../src/config/index.js';
+import { limpiarBD, nuevaApp, registrar, correo, CONTRASENA } from '../utilidades.js';
+
+let app;
+beforeEach(async () => { await limpiarBD(); app = nuevaApp(); });
+
+const contarClientes = async () => Number((await obtenerPool().query('SELECT count(*) FROM cliente')).rows[0].count);
+
+describe('RF-73 · Registro', () => {
+  it('A-01 · CA-A5-01 · A5·IN-02 · A5·RN-02: crea CLIENTE y guarda solo el hash', async () => {
+    const res = await registrar(app);
+    expect(res.status).toBe(201);
+    expect(res.body).toEqual({ id: expect.any(String), nombre: 'Ana Prueba', correo: correo('prueba') });
+    expect(res.headers['set-cookie']).toBeUndefined(); // no inicia sesión (provisional)
+    const { rows } = await obtenerPool().query('SELECT hash_contrasena FROM cliente');
+    expect(rows[0].hash_contrasena).not.toContain(CONTRASENA);
+  });
+
+  it('A-02 · CA-A5-02 · E-01 · A5·IN-01: rechaza PRUEBA@ si existe prueba@ y no crea otra cuenta', async () => {
+    await registrar(app);
+    const res = await registrar(app, { email: 'PRUEBA@indiconnect.test' });
+    expect(res.status).toBe(409);
+    expect(res.body.error).toEqual({ codigo: 'E-01', mensaje: MENSAJES['E-01'] });
+    expect(await contarClientes()).toBe(1);
+  });
+
+  it('A-03 · E-02 · A5·RN-01: correo mal formado', async () => {
+    const res = await registrar(app, { email: 'sin-arroba' });
+    expect(res.status).toBe(400);
+    expect(res.body.error.codigo).toBe('E-02');
+    expect(res.body.error.campos).toEqual({ correo: 'formato' });
+    expect(await contarClientes()).toBe(0);
+  });
+
+  it('A-04 · E-02 · A5·RN-02: contraseña más corta que el mínimo configurado', async () => {
+    const corta = 'x'.repeat(config.passwordMinLength - 1);
+    const res = await registrar(app, { contrasena: corta });
+    expect(res.status).toBe(400);
+    expect(res.body.error.campos).toEqual({ contrasena: 'longitud' });
+    expect(res.body.error.mensaje).toBe(mensaje('E-02'));
+    expect(res.body.error.mensaje).toContain(String(config.passwordMinLength));
+  });
+
+  it('A-04c · E-02 · A5·RN-02: máximo configurado de la contraseña', async () => {
+    const larga = await registrar(app, { contrasena: 'x'.repeat(config.passwordMaxLength + 1) });
+    expect(larga.status).toBe(400);
+    expect(larga.body.error.campos).toEqual({ contrasena: 'longitud' });
+    expect(await contarClientes()).toBe(0);
+    expect((await registrar(app, { contrasena: 'x'.repeat(config.passwordMaxLength) })).status).toBe(201);
+  });
+
+  it('A-04b · E-02: nombre vacío y cuerpo no JSON', async () => {
+    const res = await registrar(app, { nombre: '   ' });
+    expect(res.body.error.campos).toEqual({ nombre: 'obligatorio' });
+    const vacio = await (await import('supertest')).default(app).post('/api/cuentas').send('texto');
+    expect(vacio.status).toBe(400);
+  });
+});

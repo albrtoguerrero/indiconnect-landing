@@ -1,0 +1,63 @@
+// Casos de prueba del carrito. El resultado esperado sale del requisito, no de lo que hace la pantalla.
+// Datos (semilla v2): productos, tallas y stock sintéticos.
+import { test, expect, type Page } from '@playwright/test';
+
+const CAMISETA_PUSHANDBEAR = '/producto/a7300000-0000-4000-8000-000000000220'; // oversize negra · 17,95 €
+const CAZADORA_SARA = '/producto/a7300000-0000-4000-8000-000000000215'; // polipiel · 79,95 €
+const BASICA_SARA = '/producto/a7300000-0000-4000-8000-000000000011'; // azul marino M · 3 en stock
+
+async function anadir(page: Page, ruta: string, talla: string) {
+  await page.goto(ruta);
+  await page.getByRole('radio', { name: talla, exact: true }).check();
+  await page.getByRole('button', { name: 'Añadir al carrito' }).click();
+}
+
+test('CP-01 · RF-19 · RF-24: productos de dos marcas en un único carrito que persiste', async ({ page }) => {
+  await anadir(page, CAMISETA_PUSHANDBEAR, 'M');
+  // Regla de RF-19: un panel confirma qué se ha añadido y ofrece dos salidas
+  const panel = page.getByRole('status').filter({ hasText: 'Añadido al carrito' });
+  await expect(panel).toContainText('Camiseta oversize negra');
+  await expect(panel).toContainText('Talla M · negro');
+  await expect(panel).toContainText('17,95 €');
+  await expect(panel.locator('img')).toBeVisible(); // la foto
+  await expect(panel.getByRole('link', { name: 'Ver carrito' })).toBeVisible();
+  await expect(panel.getByRole('link', { name: 'Seguir comprando' })).toBeVisible();
+
+  await anadir(page, CAZADORA_SARA, 'M');
+  await page.getByRole('link', { name: 'Ver carrito' }).click();
+
+  const pushAndBear = page.getByRole('region', { name: 'PushAndBear' });
+  const sara = page.getByRole('region', { name: 'Sara' });
+  await expect(pushAndBear).toContainText('Camiseta oversize negra');
+  await expect(sara).toContainText('Cazadora de polipiel con cuello de pelo');
+
+  await page.reload();
+  await expect(pushAndBear).toContainText('Camiseta oversize negra');
+  await expect(sara).toContainText('Cazadora de polipiel con cuello de pelo');
+  await expect(page.getByRole('link', { name: /^Carrito/ })).toHaveText('Carrito (2)'); // RF-32
+});
+
+test('CP-02 · RF-19: el panel de confirmación se cierra con Escape', async ({ page }) => {
+  await anadir(page, CAMISETA_PUSHANDBEAR, 'M');
+  const confirmacion = page.getByText('Añadido al carrito.');
+  await expect(confirmacion).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(confirmacion).toBeHidden();
+});
+
+test('CP-03 · RF-19 (A2·E-02): no se puede pasar del stock disponible', async ({ page }) => {
+  await anadir(page, BASICA_SARA, 'M');
+  const boton = page.getByRole('button', { name: 'Añadir al carrito' });
+  const contador = page.getByRole('link', { name: /^Carrito/ });
+  await expect(contador).toHaveText('Carrito (1)');
+  for (const unidades of [2, 3]) {
+    await boton.click();
+    await expect(contador).toHaveText(`Carrito (${unidades})`);
+  }
+
+  await boton.click(); // la cuarta unidad no existe
+
+  await expect(page.getByRole('alert').filter({ hasText: 'Solo quedan' }))
+    .toContainText('Solo quedan 3 unidades de este artículo.');
+  await expect(contador).toHaveText('Carrito (3)');
+});

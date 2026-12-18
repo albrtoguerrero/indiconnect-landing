@@ -1,0 +1,33 @@
+// DOM6 · Limitador de intentos · RF-74 · A5·RN-04 · E-04
+import { describe, it, expect } from 'vitest';
+import { crearLimitador } from '../../src/cuentas/dominio/limitadorIntentos.js';
+import { config } from '../../src/config/index.js';
+
+const N = config.loginMaxAttempts;
+const BLOQUEO_MS = config.loginLockMinutes * 60_000;
+
+describe('DOM6 · limitador', () => {
+  it('U-05 · E-04: permite N-1 fallos y bloquea en el N-ésimo', () => {
+    let ahora = 0;
+    const l = crearLimitador({ ahora: () => ahora });
+    for (let i = 1; i < N; i++) expect(l.registrarFallo('a@indiconnect.test').bloqueado).toBe(false);
+    const estado = l.registrarFallo('a@indiconnect.test');
+    expect(estado.bloqueado).toBe(true);
+    expect(estado.segundosRestantes).toBe(BLOQUEO_MS / 1000);
+    expect(l.estado('otra@indiconnect.test').bloqueado).toBe(false); // por clave
+  });
+
+  it('U-06 · E-04: desbloquea al cumplirse el tiempo y un éxito reinicia el contador', () => {
+    let ahora = 0;
+    const l = crearLimitador({ ahora: () => ahora });
+    for (let i = 0; i < N; i++) l.registrarFallo('a');
+    ahora = BLOQUEO_MS - 1;
+    expect(l.estado('a').bloqueado).toBe(true);
+    ahora = BLOQUEO_MS;
+    expect(l.estado('a').bloqueado).toBe(false);
+
+    for (let i = 1; i < N; i++) l.registrarFallo('b');
+    l.reiniciar('b');
+    expect(l.registrarFallo('b').bloqueado).toBe(false);
+  });
+});

@@ -1,0 +1,36 @@
+// DOM5 · Utilidad de credenciales
+import { describe, it, expect } from 'vitest';
+import {
+  hashContrasena, verificarContrasena, generarToken, hashToken, esFormatoToken, derivarCsrf,
+} from '../../src/cuentas/dominio/credenciales.js';
+
+const CLAVE = 'ClaveDePrueba1';
+
+describe('DOM5 · credenciales', () => {
+  it('U-01 · CA-A5-01 · A5·IN-02 · RNF-18: el hash no contiene la contraseña', async () => {
+    const hash = await hashContrasena(CLAVE);
+    expect(hash).not.toContain(CLAVE);
+    expect(hash.startsWith('scrypt$')).toBe(true);
+  });
+
+  it('U-02 · A5·RN-02 · AD-02: dos hashes de la misma contraseña son distintos (sal)', async () => {
+    expect(await hashContrasena(CLAVE)).not.toBe(await hashContrasena(CLAVE));
+  });
+
+  it('U-03 · A5·RN-02: verificación correcta e incorrecta', async () => {
+    const hash = await hashContrasena(CLAVE);
+    expect(await verificarContrasena(CLAVE, hash)).toBe(true);
+    expect(await verificarContrasena('OtraClave99', hash)).toBe(false);
+    expect(await verificarContrasena(CLAVE, 'formato-raro')).toBe(false);
+  });
+
+  it('U-04 · RF-76 · A5·RN-06 · A5·IN-02: tokens aleatorios y hash distinto del token', () => {
+    const t1 = generarToken();
+    const t2 = generarToken();
+    expect(t1).not.toBe(t2);
+    expect(esFormatoToken(t1)).toBe(true);
+    expect(hashToken(t1)).toMatch(/^[0-9a-f]{64}$/);
+    expect(hashToken(t1)).not.toContain(t1);
+    expect(derivarCsrf(t1)).not.toBe(derivarCsrf(t2));
+  });
+});

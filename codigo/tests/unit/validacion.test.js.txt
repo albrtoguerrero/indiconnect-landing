@@ -1,0 +1,52 @@
+// Reglas de correo y contraseña: pantalla y servidor deben coincidir.
+import { describe, it, expect } from 'vitest';
+import { normalizarCorreo, correoValido as correoServidor } from '../../src/cuentas/dominio/correo.js';
+import { contrasenaValida } from '../../src/cuentas/dominio/validacion.js';
+import { config } from '../../src/config/index.js';
+import {
+  CONTRASENA_MIN, CONTRASENA_MAX, correoValido, longitudContrasenaValida,
+} from '../../public/js/validacion.js';
+
+const VALIDOS = [
+  'prueba@indiconnect.test', '  Prueba@IndiConnect.TEST ', 'ana.garcia+pedidos@correo.indiconnect.test',
+  "o'neil@mi-dominio.es", 'ana@dominio.xn--p1ai', `${'a'.repeat(64)}@indiconnect.test`,
+];
+const INVALIDOS = [
+  '', 'sin-arroba', '@indiconnect.test', 'ana@', 'ana@dominio', 'ana@@indiconnect.test', 'a@b@indiconnect.test',
+  'ana @indiconnect.test', '.ana@indiconnect.test', 'ana.@indiconnect.test', 'an..a@indiconnect.test',
+  'ana@.test', 'ana@indiconnect..test', 'ana@indiconnect.test.', 'ana@-indiconnect.test', 'ana@indiconnect-.test',
+  'ana@indiconnect.t', 'ana@indiconnect.123', 'ana@indi_connect.test', 'ana,luis@indiconnect.test',
+  '<ana>@indiconnect.test', 'año@indiconnect.test', `${'a'.repeat(65)}@indiconnect.test`,
+  `ana@${`${'a'.repeat(63)}.`.repeat(4)}test`,
+];
+
+describe('Validación de entradas', () => {
+  it('U-V1 · RNF-20: acepta los mismos correos en pantalla y servidor', () => {
+    for (const correo of VALIDOS) {
+      expect(correoValido(correo), correo).toBe(true);
+      expect(correoServidor(normalizarCorreo(correo)), correo).toBe(true);
+    }
+  });
+
+  it('U-V2 · RNF-20: rechaza los mismos correos en pantalla y servidor', () => {
+    for (const correo of INVALIDOS) {
+      expect(correoValido(correo), correo).toBe(false);
+      expect(correoServidor(normalizarCorreo(correo)), correo).toBe(false);
+    }
+  });
+
+  it('U-V3 · A5·RN-02: 8–64 puntos de código tras NFC, igual en pantalla y servidor', () => {
+    expect([CONTRASENA_MIN, CONTRASENA_MAX]).toEqual([config.passwordMinLength, config.passwordMaxLength]);
+    expect([CONTRASENA_MIN, CONTRASENA_MAX]).toEqual([8, 64]);
+    const casos = [
+      ['x'.repeat(7), false], ['x'.repeat(8), true], ['x'.repeat(64), true], ['x'.repeat(65), false],
+      ['😀'.repeat(7), false], ['😀'.repeat(8), true], ['😀'.repeat(64), true], ['😀'.repeat(65), false],
+      ['e\u0301'.repeat(7), false], ['e\u0301'.repeat(64), true], [' '.repeat(8), true],
+    ];
+    for (const [contrasena, esperado] of casos) {
+      expect(longitudContrasenaValida(contrasena), contrasena).toBe(esperado);
+      expect(contrasenaValida(contrasena), contrasena).toBe(esperado);
+    }
+    for (const valor of [undefined, null, 12345678, ['x'.repeat(8)]]) expect(contrasenaValida(valor)).toBe(false);
+  });
+});

@@ -1,0 +1,436 @@
+// A6 · Marcas y operación del grupo: control de acceso (AD-01), CA-08 a CA-15 y CA-A6-01 a CA-A6-07.
+import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
+import request from 'supertest';
+import { crearCargadorSemilla } from '../../src/demo/dominio/cargadorSemilla.js';
+import { crearServicioReinicio } from '../../src/demo/dominio/servicioReinicio.js';
+import { crearVerificadorEntorno } from '../../src/demo/dominio/verificadorEntorno.js';
+import { calcularComision } from '../../src/pedidos/dominio/comision.js';
+import { limpiarTodo, appDemo, leerFichero, db } from '../demo/utilidades.js';
+import { entrar, CORREOS } from './sesiones.js';
+
+const CONTACTO = { nombre: 'Persona de ejemplo', correo: 'persona@ejemplo.test', calle: 'Calle de ejemplo 1', ciudad: 'Ciudad de ejemplo', codigoPostal: '28001' };
+const TABLAS = 'historial_estado, fallo_confirmacion, auditoria_gestion, reserva_stock, linea_pedido, subpedido, pedido, intento_pago, envio_seleccion, checkout, direccion, linea_carrito, carrito';
+const MARCA = { sara: 'a7100000-0000-4000-8000-000000000001', pushandbear: 'a7100000-0000-4000-8000-000000000002', tradivarus: 'a7100000-0000-4000-8000-000000000003' };
+const E01 = { codigo: 'A6-E-01', mensaje: 'No tienes acceso a esta sección.' };
+const E02 = { codigo: 'A6-E-02', mensaje: 'Tu sesión ha caducado. Inicia sesión para continuar.' };
+const E04 = { codigo: 'A6-E-04', mensaje: 'No hemos encontrado ese subpedido.' };
+
+let productos; let variantes; let comisiones; let app;
+const deMarca = (marcaId) => variantes.filter((v) => {
+  const p = productos.find((x) => x.id === v.producto_id);
+  return p.activo && p.marca_id === marcaId && v.stock >= 5;
+});
+const cuenta = async (t, w = 'true', p = []) => (await db().query(`SELECT count(*)::int AS n FROM ${t} WHERE ${w}`, p)).rows[0].n;
+const sub = async (id) => (await db().query('SELECT estado, importe::text, comision::text FROM subpedido WHERE id = $1', [id])).rows[0];
+
+// Compra por la API de la tienda (invitado). marcas: lista de ids de marca; devuelve el pedido o la respuesta de error.
+async function comprar(marcas = [MARCA.sara, MARCA.pushandbear], cuerpo = {}) {
+  const ag = request.agent(app);
+  for (const m of marcas) await ag.post('/api/carrito/lineas').send({ varianteId: deMarca(m)[0].id, cantidad: 1 });
+  const id = (await ag.post('/api/checkout')).body.id;
+  await ag.put(`/api/checkout/${id}/contacto`).send(CONTACTO);
+  await ag.post(`/api/checkout/${id}/aceptacion`).send({ version: (await ag.get('/api/checkout/condiciones')).body.version }); // A3 · Fase 2 · RF-43: aceptar antes de pagar
+  // A3 exige la huella de lo que se ha revisado (A3·RN-05): se lee del resumen justo antes de pagar.
+  const revision = (await ag.get(`/api/checkout/${id}/resumen`)).body.revision;
+  const r = await ag.post(`/api/checkout/${id}/pago`).set('Idempotency-Key', crypto.randomUUID()).send({ revision, ...cuerpo });
+  return { ag, checkoutId: id, r, p: r.body.pedido };
+}
+const subDe = (p, marcaId) => p.subpedidos.find((s) => s.marca.id === marcaId);
+const cambiar = (s, id, estado) => s.con(s.ag.patch(`/api/subpedidos/${id}/estado`)).send({ estado });
+
+async function cliente() {
+  const correo = `cliente.a6.${crypto.randomUUID().slice(0, 8)}@indiconnect.test`;
+  await request(app).post('/api/cuentas').send({ nombre: 'Cliente de prueba', correo, contrasena: 'ClaveDePrueba1' });
+  return entrar(app, correo, 'ClaveDePrueba1');
+}
+
+beforeAll(async () => {
+  await limpiarTodo();
+  await crearCargadorSemilla().cargar();
+  [productos, variantes, comisiones] = await Promise.all(['productos.json', 'variantes.json', 'comisiones.json'].map((f) => leerFichero(f)));
+});
+beforeEach(async () => {
+  await db().query(`TRUNCATE ${TABLAS}`);
+  for (const v of variantes) await db().query('UPDATE variante SET stock = $2 WHERE id = $1', [v.id, v.stock]);
+  await db().query("UPDATE marca SET activa = true, baja_en = NULL WHERE id = ANY($1)", [Object.values(MARCA)]);
+  await db().query('DELETE FROM sesion WHERE usuario_id IS NOT NULL');
+  for (const c of comisiones) await db().query('UPDATE comision_config SET porcentaje = $2 WHERE marca_id = $1', [c.marca_id, c.porcentaje]);
+  await db().query('UPDATE usuario SET activo = true');
+  app = appDemo();
+});
+
+describe('RF-90 · DOM1 · matriz de acceso (RA-01 · AD-01)', () => {
+  it('cada ruta de gestión con cada rol y sin sesión: 200 / 403 (E-01) / 401 (E-02)', async () => {
+    const { p } = await comprar();
+    const subA = subDe(p, MARCA.sara).id;
+    const varA = deMarca(MARCA.sara)[0].id;
+    const rutas = [
+      { m: 'get', u: '/api/marca/subpedidos', ok: 'marca' },
+      { m: 'get', u: '/api/marca/productos', ok: 'marca' },
+      { m: 'put', u: `/api/marca/variantes/${varA}/stock`, b: { stock: 7 }, ok: 'marca' },
+      { m: 'patch', u: `/api/subpedidos/${subA}/estado`, b: { estado: 'confirmado' }, ok: 'marca' },
+      { m: 'get', u: '/api/operador/marcas', ok: 'operador' },
+      { m: 'put', u: `/api/operador/marcas/${MARCA.pushandbear}/comision`, b: { porcentaje: '12.00' }, ok: 'operador' },
+      { m: 'get', u: '/api/operador/pedidos', ok: 'operador' },
+      { m: 'get', u: `/api/operador/subpedidos/${subA}/historial`, ok: 'operador' },
+      { m: 'get', u: '/api/operador/comision', ok: 'operador' },
+      { m: 'get', u: '/api/operador/ventas', ok: 'operador' },
+      { m: 'get', u: '/api/operador/fallos', ok: 'operador' },
+    ];
+    const sesiones = {
+      cliente: await cliente(),
+      marca: await entrar(app, CORREOS.sara),
+      operador: await entrar(app, CORREOS.operador),
+    };
+    for (const r of rutas) {
+      const sin = await request(app)[r.m](r.u).send(r.b ?? {});
+      expect(sin.status, `${r.u} sin sesión`).toBe(401);
+      expect(sin.body).toEqual(E02);
+      for (const [rol, s] of Object.entries(sesiones)) {
+        const res = await s.con(s.ag[r.m](r.u)).send(r.b ?? {});
+        if (rol === r.ok) expect(res.status, `${r.u} ${rol}`).toBe(200);
+        else {
+          expect(res.status, `${r.u} ${rol}`).toBe(403);
+          expect(res.body).toEqual(E01); // sin revelar datos
+        }
+      }
+    }
+  });
+
+  it('páginas: sin sesión redirigen al login recordando el destino; rol equivocado ve W-A6-7', async () => {
+    const sin = await request(app).get('/operador/pedidos');
+    expect(sin.status).toBe(303);
+    expect(sin.headers.location).toBe('/login?destino=%2Foperador%2Fpedidos');
+    const marca = await entrar(app, CORREOS.sara);
+    const d = await marca.ag.get('/operador');
+    expect(d.status).toBe(403);
+    expect(d.text).toContain('Acceso denegado');
+    expect(d.text).toContain('Tu rol (marca) no permite abrir el panel del operador. No se muestra información de otras marcas.');
+    expect(d.text).toContain('href="/marca"');
+    expect(d.text).not.toContain('PushAndBear');
+    expect((await marca.ag.get('/marca')).status).toBe(200);
+    const op = await entrar(app, CORREOS.operador);
+    expect((await op.ag.get('/marca/catalogo')).status).toBe(403);
+    expect((await op.ag.get('/operador/fallos')).status).toBe(200);
+    const cli = await cliente();
+    expect((await cli.ag.get('/marca')).text).toContain('Acceso denegado');
+  });
+
+  it('RNF-23: modificar sin token CSRF se rechaza', async () => {
+    const op = await entrar(app, CORREOS.operador);
+    const r = await op.ag.put(`/api/operador/marcas/${MARCA.pushandbear}/comision`).send({ porcentaje: '20' });
+    expect(r.status).toBe(403);
+    expect(r.body.codigo).toBe('A6-CSRF');
+    const otro = await op.con(op.ag.put(`/api/operador/marcas/${MARCA.pushandbear}/comision`).set('Origin', 'https://otro.example')).send({ porcentaje: '20' });
+    expect(otro.status).toBe(403);
+    expect((await db().query('SELECT porcentaje::text FROM comision_config WHERE marca_id = $1', [MARCA.pushandbear])).rows[0].porcentaje).toBe('12.00');
+  });
+});
+
+describe('CA-A6-01 · CA-A6-02 · inicio de sesión y sesión caducada', () => {
+  it('misma pantalla: cada rol a su sitio; usuario inactivo recibe el error genérico', async () => {
+    expect((await entrar(app, CORREOS.sara)).res.body).toMatchObject({ rol: 'marca', destino: '/marca' });
+    expect((await entrar(app, CORREOS.operador)).res.body).toMatchObject({ rol: 'operador', destino: '/operador' });
+    const c = await cliente();
+    expect(c.res.body.destino).toBeUndefined();
+    await db().query('UPDATE usuario SET activo = false WHERE correo = $1', [CORREOS.pushandbear]);
+    const r = await entrar(app, CORREOS.pushandbear);
+    const mal = await entrar(app, CORREOS.tradivarus, 'Incorrecta123');
+    expect(r.res.status).toBe(401);
+    expect(r.res.body).toEqual(mal.res.body);
+    await db().query('UPDATE usuario SET activo = true WHERE correo = $1', [CORREOS.pushandbear]);
+  });
+
+  it('A5 (cambio mínimo): no se puede registrar un cliente con el correo de un usuario interno', async () => {
+    const r = await request(app).post('/api/cuentas').send({ nombre: 'X', correo: CORREOS.operador, contrasena: 'ClaveDePrueba1' });
+    expect(r.status).toBe(409);
+    expect(await cuenta('cliente', 'correo = $1', [CORREOS.operador])).toBe(0);
+  });
+
+  it('sesión caducada → API 401 (E-02) y página al login', async () => {
+    const m = await entrar(app, CORREOS.sara);
+    await db().query("UPDATE sesion SET creada_en = now() - interval '1 day', caduca_en = now() - interval '1 minute' WHERE usuario_id IS NOT NULL");
+    expect((await m.ag.get('/api/marca/subpedidos')).body).toEqual(E02);
+    expect((await m.ag.get('/marca')).status).toBe(303);
+  });
+});
+
+describe('Portal de marca (RF-80 · RF-81 · RF-91)', () => {
+  it('CA-08: la marca A solo ve lo suyo; el subpedido de B es «no encontrado»', async () => {
+    const { p } = await comprar();
+    const a = await entrar(app, CORREOS.sara);
+    const lista = (await a.ag.get('/api/marca/subpedidos')).body;
+    expect(lista.subpedidos.map((s) => s.id)).toEqual([subDe(p, MARCA.sara).id]);
+    expect(JSON.stringify(lista)).not.toMatch(/persona@ejemplo|Persona de ejemplo/); // sin datos personales
+    const r = await cambiar(a, subDe(p, MARCA.pushandbear).id, 'confirmado');
+    expect(r.status).toBe(404);
+    expect(r.body).toEqual(E04);
+    expect((await sub(subDe(p, MARCA.pushandbear).id)).estado).toBe('pendiente');
+  });
+
+  it('E-10 y filtros: sin resultados → aviso; estado no válido → E-05', async () => {
+    await comprar();
+    const a = await entrar(app, CORREOS.sara);
+    expect((await a.ag.get('/api/marca/subpedidos?estado=enviado')).body).toMatchObject({ subpedidos: [], aviso: 'No hay datos para mostrar con estos filtros.' });
+    expect((await a.ag.get('/api/marca/subpedidos?estado=otro')).body).toMatchObject({ codigo: 'E-05', campo: 'estado' });
+    expect((await a.ag.get('/api/marca/subpedidos?desde=2000-01-01')).body.subpedidos).toHaveLength(1);
+    expect((await a.ag.get('/api/marca/subpedidos?desde=ayer')).body.campo).toBe('desde');
+  });
+
+  it('CA-09 · CA-A6-06: confirmar → preparar sin cambiar importe; historial con anterior, nuevo, usuario e instante', async () => {
+    const { p } = await comprar();
+    const A = subDe(p, MARCA.sara);
+    const a = await entrar(app, CORREOS.sara);
+    expect((await a.ag.get('/api/marca/subpedidos')).body.subpedidos[0].siguiente).toBe('confirmado'); // no «preparado»
+    expect((await cambiar(a, A.id, 'confirmado')).status).toBe(200);
+    expect((await sub(A.id)).comision).toBe(calcularComision(A.importe, '10.00')); // comisión al confirmar (A4)
+    expect((await cambiar(a, A.id, 'preparado')).status).toBe(200);
+    expect((await sub(A.id)).importe).toBe(A.importe); // RN-03
+    const h = (await db().query('SELECT estado_anterior, estado_nuevo, usuario_id, origen, instante FROM historial_estado WHERE subpedido_id = $1 ORDER BY instante', [A.id])).rows;
+    expect(h.map((x) => [x.estado_anterior, x.estado_nuevo, x.origen])).toEqual([[null, 'pendiente', 'sistema'], ['pendiente', 'confirmado', 'marca'], ['confirmado', 'preparado', 'marca']]);
+    expect(h[0].usuario_id).toBeNull();
+    expect(h[2].usuario_id).toBe('a7710000-0000-4000-8000-000000000001');
+    expect(h.every((x) => x.instante instanceof Date)).toBe(true);
+    // El operador lo consulta (U-10): «POR» = sistema y nombre de la marca
+    const op = await entrar(app, CORREOS.operador);
+    const hist = (await op.ag.get(`/api/operador/subpedidos/${A.id}/historial`)).body.historial;
+    expect(hist.map((x) => [x.deEtiqueta, x.aEtiqueta, x.por])).toEqual([['—', 'Pendiente', 'sistema'], ['Pendiente', 'Confirmado', 'Sara'], ['Confirmado', 'Preparado', 'Sara']]);
+  });
+
+  it('cancelación del cliente queda en el historial con origen «cliente»', async () => {
+    const { ag, p } = await comprar();
+    const B = subDe(p, MARCA.pushandbear);
+    await ag.post(`/api/subpedidos/${B.id}/cancelacion`).send({});
+    const h = (await db().query("SELECT origen, usuario_id FROM historial_estado WHERE subpedido_id = $1 AND estado_nuevo = 'cancelado'", [B.id])).rows;
+    expect(h).toEqual([{ origen: 'cliente', usuario_id: null }]);
+  });
+
+  it('CA-10 y transiciones por la API de marca: permitidas avanzan; prohibidas E-03 sin cambios', async () => {
+    const { p } = await comprar();
+    const A = subDe(p, MARCA.sara);
+    const a = await entrar(app, CORREOS.sara);
+    expect((await cambiar(a, A.id, 'preparado')).body).toEqual({ codigo: 'A6-E-03', mensaje: 'No se puede pasar de «Pendiente» a «Preparado».' });
+    for (const e of ['confirmado', 'preparado', 'enviado']) expect((await cambiar(a, A.id, e)).status).toBe(200);
+    const r = await cambiar(a, A.id, 'preparado');
+    expect(r.status).toBe(409);
+    expect(r.body).toEqual({ codigo: 'A6-E-03', mensaje: 'No se puede pasar de «Enviado» a «Preparado».' });
+    expect((await sub(A.id)).estado).toBe('enviado');
+    expect(await cuenta('historial_estado', 'subpedido_id = $1', [A.id])).toBe(4); // creación + 3 cambios
+  });
+
+  it('CA-A6-03 · RN-08: el operador no cambia estados', async () => {
+    const { p } = await comprar();
+    const op = await entrar(app, CORREOS.operador);
+    expect((await cambiar(op, subDe(p, MARCA.sara).id, 'confirmado')).body).toEqual(E01);
+  });
+});
+
+describe('Catálogo y stock de marca (RF-82 · RF-83)', () => {
+  const categoria = async () => (await db().query('SELECT id FROM categoria ORDER BY nombre LIMIT 1')).rows[0].id;
+  const nuevo = async (extra = {}) => ({
+    nombre: 'Chaqueta ligera de ejemplo', descripcion: 'Producto sintético de prueba.', categoriaId: await categoria(),
+    variantes: [{ talla: 'M', color: 'negro', precio: '89.90', stock: 6 }], ...extra,
+  });
+
+  it('CA-A6-04: el producto creado aparece con su marca; retirado deja de verse sin borrarse; otra marca recibe 404', async () => {
+    const a = await entrar(app, CORREOS.sara);
+    const r = await a.con(a.ag.post('/api/marca/productos')).send(await nuevo());
+    expect(r.status).toBe(201);
+    const ficha = await request(app).get(`/api/productos/${r.body.id}`);
+    expect(ficha.status).toBe(200);
+    expect(JSON.stringify(ficha.body)).toContain('Sara');
+    const b = await entrar(app, CORREOS.pushandbear);
+    expect((await b.con(b.ag.put(`/api/marca/productos/${r.body.id}`)).send(await nuevo())).status).toBe(404);
+    expect((await b.con(b.ag.delete(`/api/marca/productos/${r.body.id}`)).send({})).status).toBe(404);
+    expect((await a.con(a.ag.delete(`/api/marca/productos/${r.body.id}`)).send({})).status).toBe(200);
+    expect((await request(app).get(`/api/productos/${r.body.id}`)).status).toBe(404);
+    expect(await cuenta('producto', 'id = $1 AND activo = false', [r.body.id])).toBe(1);
+  });
+
+  it('E-05: nombre vacío, precio no positivo o con 3 decimales, marca real → rechazo junto al campo y catálogo intacto', async () => {
+    const a = await entrar(app, CORREOS.sara);
+    const antes = await cuenta('producto');
+    const alta = (b) => a.con(a.ag.post('/api/marca/productos')).send(b);
+    expect((await alta(await nuevo({ nombre: ' ' }))).body).toEqual({ codigo: 'A6-E-05', mensaje: 'Escribe un nombre y un precio mayor que 0.', campo: 'nombre' });
+    expect((await alta(await nuevo({ variantes: [{ talla: 'M', color: 'negro', precio: '0', stock: 1 }] }))).body.campo).toBe('precio');
+    expect((await alta(await nuevo({ variantes: [{ talla: 'M', color: 'negro', precio: '1.999', stock: 1 }] }))).body.campo).toBe('precio');
+    expect((await alta(await nuevo({ variantes: [] }))).body.campo).toBe('variantes');
+    expect((await alta(await nuevo({ nombre: 'Camiseta Zara' }))).body.mensaje).toBe('No se admiten nombres de marcas reales.');
+    expect(await cuenta('producto')).toBe(antes);
+  });
+
+  it('CA-15: stock -3 se rechaza y sigue en 5; no numérico → mismo error con campo; válido se refleja en el catálogo', async () => {
+    const v = deMarca(MARCA.sara)[0];
+    await db().query('UPDATE variante SET stock = 5 WHERE id = $1', [v.id]);
+    const a = await entrar(app, CORREOS.sara);
+    const poner = (stock) => a.con(a.ag.put(`/api/marca/variantes/${v.id}/stock`)).send({ stock });
+    expect((await poner(-3)).body).toEqual({ codigo: 'A6-E-06', mensaje: 'El stock no puede ser negativo.', campo: 'stock' });
+    expect((await poner('abc')).body.campo).toBe('stock');
+    expect((await poner(2.5)).status).toBe(400);
+    expect((await db().query('SELECT stock FROM variante WHERE id = $1', [v.id])).rows[0].stock).toBe(5);
+    expect((await poner(9)).body).toEqual({ id: v.id, stock: 9 });
+    const b = await entrar(app, CORREOS.pushandbear);
+    expect((await b.con(b.ag.put(`/api/marca/variantes/${v.id}/stock`)).send({ stock: 1 })).status).toBe(404);
+  });
+});
+
+describe('Panel del operador (RF-84 a RF-89)', () => {
+  const datosAlta = (extra = {}) => ({
+    nombre: 'Ejemplo Norte', descripcion: 'Marca sintética de prueba.', costeEnvio: '3.50', plazoMin: 2, plazoMax: 5,
+    politicaDevolucion: '30 días (ejemplo).', porcentaje: '9.50', correo: 'marca.norte@indiconnect.test', ...extra,
+  });
+
+  it('CA-A6-05: alta completa en una transacción; el usuario nuevo entra en su portal; E-09 sin distinguir mayúsculas', async () => {
+    const op = await entrar(app, CORREOS.operador);
+    const r = await op.con(op.ag.post('/api/operador/marcas')).send(datosAlta());
+    expect(r.status).toBe(201);
+    const id = r.body.id;
+    expect(await cuenta('condicion_marca', 'marca_id = $1', [id])).toBe(1);
+    expect(await cuenta('comision_config', "marca_id = $1 AND porcentaje = '9.50'", [id])).toBe(1);
+    expect(await cuenta('metodo_envio', "marca_id = $1 AND nombre = 'Estándar' AND coste = '3.50'", [id])).toBe(1);
+    expect(r.body.usuario.contrasena.length).toBeGreaterThanOrEqual(8);
+    expect(await cuenta('usuario', 'marca_id = $1 AND hash_contrasena LIKE $2', [id, 'scrypt$%'])).toBe(1);
+    const nueva = await entrar(app, 'marca.norte@indiconnect.test', r.body.usuario.contrasena);
+    expect(nueva.res.body.destino).toBe('/marca');
+    expect((await nueva.ag.get('/api/marca/subpedidos')).body.marca).toBe('Ejemplo Norte');
+    const marcas = await cuenta('marca');
+    const dup = await op.con(op.ag.post('/api/operador/marcas')).send(datosAlta({ nombre: 'EJEMPLO norte', correo: 'otra@indiconnect.test' }));
+    expect(dup.body).toEqual({ codigo: 'A6-E-09', mensaje: 'Ya existe una marca con ese nombre.', campo: 'nombre' });
+    expect((await op.con(op.ag.post('/api/operador/marcas')).send(datosAlta({ nombre: 'Zara Sur', correo: 'z@indiconnect.test' }))).body.codigo).toBe('A6-E-05');
+    expect((await op.con(op.ag.post('/api/operador/marcas')).send(datosAlta({ nombre: 'Otra', correo: CORREOS.pushandbear }))).status).toBe(409);
+    expect((await op.con(op.ag.post('/api/operador/marcas')).send(datosAlta({ nombre: 'Otra', correo: 'x@indiconnect.test', porcentaje: '120' }))).body.codigo).toBe('A6-E-08');
+    expect(await cuenta('marca')).toBe(marcas); // nada a medias
+    expect(await cuenta('usuario', 'correo = ANY($1)', [['otra@indiconnect.test', 'z@indiconnect.test', 'x@indiconnect.test']])).toBe(0);
+  });
+
+  it('CA-11: 120 % o 12,345 % se rechazan; el cambio válido solo afecta a subpedidos que se creen después', async () => {
+    const op = await entrar(app, CORREOS.operador);
+    const poner = (porcentaje) => op.con(op.ag.put(`/api/operador/marcas/${MARCA.sara}/comision`)).send({ porcentaje });
+    expect((await poner('120')).body).toEqual({ codigo: 'A6-E-08', mensaje: 'La comisión debe estar entre 0 y 100.', campo: 'porcentaje' });
+    expect((await poner('12.345')).body.mensaje).toBe('La comisión admite como máximo dos decimales.');
+    const { p: antes } = await comprar([MARCA.sara]);
+    expect((await poner('15')).body).toEqual({ id: MARCA.sara, porcentaje: '15.00' });
+    const { p: despues } = await comprar([MARCA.sara]);
+    const pct = async (id) => (await db().query('SELECT porcentaje_comision::text AS p FROM subpedido WHERE id = $1', [id])).rows[0].p;
+    expect(await pct(antes.subpedidos[0].id)).toBe('10.00');
+    expect(await pct(despues.subpedidos[0].id)).toBe('15.00');
+  });
+
+  it('CA-12: 100 € enviado + 50 € preparado + 30 € cancelado al 10 % → ventas 150,00 € y comisión 15,00 €', async () => {
+    const a = await entrar(app, CORREOS.sara);
+    const compras = [];
+    for (const importe of ['100.00', '50.00', '30.00']) {
+      const c = await comprar([MARCA.sara]);
+      await db().query("UPDATE subpedido SET importe = $2, porcentaje_comision = '10.00' WHERE id = $1", [c.p.subpedidos[0].id, importe]);
+      compras.push(c);
+    }
+    const [s100, s50, s30] = compras.map((c) => c.p.subpedidos[0].id);
+    for (const e of ['confirmado', 'preparado', 'enviado']) await cambiar(a, s100, e);
+    for (const e of ['confirmado', 'preparado']) await cambiar(a, s50, e);
+    await cambiar(a, s30, 'confirmado');
+    await compras[2].ag.post(`/api/subpedidos/${s30}/cancelacion`).send({});
+    const op = await entrar(app, CORREOS.operador);
+    for (const ruta of ['/api/operador/comision', '/api/operador/ventas']) {
+      const r = (await op.ag.get(ruta)).body;
+      expect(r.marcas.find((m) => m.nombre === 'Sara')).toMatchObject({ subpedidos: 2, ventas: '150.00', comisionAcumulada: '15.00', subpedidosSinComision: 0 });
+      expect(r.marcas.find((m) => m.nombre === 'Reska')).toMatchObject({ subpedidos: 0, ventas: '0.00', comisionAcumulada: '0.00' }); // marcas con 0
+    }
+  });
+
+  it('CR-36: un subpedido entregado sigue contando en ventas y comisión', async () => {
+    const a = await entrar(app, CORREOS.sara);
+    const c = await comprar([MARCA.sara]);
+    const id = c.p.subpedidos[0].id;
+    await db().query("UPDATE subpedido SET importe = '40.00', porcentaje_comision = '10.00' WHERE id = $1", [id]);
+    for (const e of ['confirmado', 'preparado', 'enviado', 'entregado']) expect((await cambiar(a, id, e)).status).toBe(200);
+    const op = await entrar(app, CORREOS.operador);
+    const r = (await op.ag.get('/api/operador/comision')).body;
+    expect(r.marcas.find((m) => m.nombre === 'Sara')).toMatchObject({ subpedidos: 1, ventas: '40.00', comisionAcumulada: '4.00' });
+  });
+
+  it('CA-13: baja sin confirmar → E-07 sin cambios; confirmada → fuera del catálogo, sin borrar y con subpedidos en curso', async () => {
+    const { p } = await comprar([MARCA.sara, MARCA.tradivarus]);
+    const C = subDe(p, MARCA.tradivarus);
+    const c = await entrar(app, CORREOS.tradivarus);
+    await cambiar(c, C.id, 'confirmado');
+    await cambiar(c, C.id, 'preparado');
+    const op = await entrar(app, CORREOS.operador);
+    const r = await op.con(op.ag.delete(`/api/operador/marcas/${MARCA.tradivarus}`)).send({});
+    expect(r.status).toBe(409);
+    expect(r.body).toMatchObject({ codigo: 'A6-E-07', mensaje: 'La Tradivarus tiene 1 subpedidos pendientes. ¿Dar de baja igualmente?', subpedidosEnCurso: 1 });
+    expect(await cuenta('marca', 'id = $1 AND activa', [MARCA.tradivarus])).toBe(1);
+    const productoC = deMarca(MARCA.tradivarus)[0].producto_id;
+    expect((await request(app).get(`/api/productos/${productoC}`)).status).toBe(200);
+    expect((await op.con(op.ag.delete(`/api/operador/marcas/${MARCA.tradivarus}`)).send({ confirmar: true })).status).toBe(200);
+    expect(await cuenta('marca', 'id = $1 AND NOT activa AND baja_en IS NOT NULL', [MARCA.tradivarus])).toBe(1);
+    expect((await request(app).get(`/api/productos/${productoC}`)).status).toBe(404);
+    expect((await sub(C.id)).estado).toBe('preparado');
+    expect((await cambiar(c, C.id, 'enviado')).status).toBe(200); // el usuario sigue activo (PROVISIONAL)
+    expect((await op.con(op.ag.post(`/api/operador/marcas/${MARCA.tradivarus}/reactivacion`)).send({})).body.activa).toBe(true);
+  });
+
+  it('CA-14: la Tradivarus no confirma → sin pedido; el operador ve el intento «Revertido»', async () => {
+    const { r, checkoutId } = await comprar([MARCA.sara, MARCA.tradivarus], { forzarRechazoMarca: MARCA.tradivarus });
+    expect(r.status).toBe(409);
+    expect(await cuenta('pedido')).toBe(0);
+    expect(await cuenta('fallo_confirmacion', 'checkout_id = $1', [checkoutId])).toBe(1);
+    const op = await entrar(app, CORREOS.operador);
+    const f = (await op.ag.get('/api/operador/fallos')).body.fallos;
+    expect(f).toHaveLength(1);
+    expect(f[0]).toMatchObject({ pedidoPretendido: '(no creado)', marca: 'Tradivarus', causa: 'La marca no confirmó', estado: 'Revertido' });
+    expect(Number.isNaN(Date.parse(f[0].instante))).toBe(false);
+  });
+
+  it('RF-86: pedidos con subpedidos y filtros; sin resultados → E-10', async () => {
+    const { p } = await comprar();
+    const op = await entrar(app, CORREOS.operador);
+    const r = (await op.ag.get('/api/operador/pedidos')).body;
+    expect(r.pedidos[0]).toMatchObject({ numero: p.numero, importe: p.importeTotal, estadoGlobalEtiqueta: 'Pendiente' });
+    expect(r.pedidos[0].subpedidos.map((s) => s.letra)).toEqual(['A', 'B']);
+    expect((await op.ag.get('/api/operador/pedidos?estado=completado')).body).toMatchObject({ pedidos: [], aviso: 'No hay datos para mostrar con estos filtros.' });
+    expect((await op.ag.get('/api/operador/subpedidos/00000000-0000-4000-8000-000000000000/historial')).body).toEqual(E04);
+  });
+});
+
+describe('Auditoría, inmutabilidad y reinicio (CA-A6-06 · CA-A6-07 · RF-93)', () => {
+  it('CA-A6-07: alta, baja, comisión, catálogo y stock dejan fila con usuario e instante', async () => {
+    const op = await entrar(app, CORREOS.operador);
+    const alta = await op.con(op.ag.post('/api/operador/marcas')).send({
+      nombre: 'Ejemplo Sur', descripcion: 'Sintética.', costeEnvio: '2', plazoMin: 1, plazoMax: 3, politicaDevolucion: 'Ejemplo.', porcentaje: '5', correo: 'marca.sur@indiconnect.test',
+    });
+    await op.con(op.ag.put(`/api/operador/marcas/${alta.body.id}/comision`)).send({ porcentaje: '6' });
+    await op.con(op.ag.delete(`/api/operador/marcas/${alta.body.id}`)).send({});
+    const a = await entrar(app, CORREOS.sara);
+    await a.con(a.ag.put(`/api/marca/variantes/${deMarca(MARCA.sara)[0].id}/stock`)).send({ stock: 8 });
+    const cat = (await db().query('SELECT id FROM categoria LIMIT 1')).rows[0].id;
+    await a.con(a.ag.post('/api/marca/productos')).send({ nombre: 'Gorro de ejemplo', descripcion: '', categoriaId: cat, variantes: [{ talla: 'Única', color: 'gris', precio: '9.90', stock: 3 }] });
+    const filas = (await db().query('SELECT accion, usuario_id, instante, detalle FROM auditoria_gestion ORDER BY instante')).rows;
+    expect(filas.map((f) => f.accion)).toEqual(['alta_marca', 'cambio_comision', 'baja_marca', 'cambio_stock', 'alta_producto']);
+    expect(filas.every((f) => f.usuario_id && f.instante)).toBe(true);
+    expect(JSON.stringify(filas)).not.toMatch(/contrasena|scrypt/); // sin datos sensibles
+  });
+
+  it('IN-04: UPDATE y DELETE sobre HISTORIAL_ESTADO y AUDITORIA_GESTION fallan; el reinicio sí las vacía y borra marcas del operador', async () => {
+    await comprar();
+    await expect(db().query("UPDATE historial_estado SET estado_nuevo = 'enviado'")).rejects.toThrow(/solo inserción/);
+    await expect(db().query('DELETE FROM historial_estado')).rejects.toThrow(/solo inserción/);
+    const op = await entrar(app, CORREOS.operador);
+    await op.con(op.ag.post('/api/operador/marcas')).send({
+      nombre: 'Ejemplo Este', descripcion: 'Sintética.', costeEnvio: '2', plazoMin: 1, plazoMax: 3, politicaDevolucion: 'Ejemplo.', porcentaje: '5', correo: 'marca.este@indiconnect.test',
+    });
+    await expect(db().query('DELETE FROM auditoria_gestion')).rejects.toThrow(/solo inserción/);
+    await comprar([MARCA.sara, MARCA.tradivarus], { forzarRechazoMarca: MARCA.tradivarus });
+    const reinicio = crearServicioReinicio({ cargador: crearCargadorSemilla(), verificador: crearVerificadorEntorno({ entorno: () => 'demo' }) });
+    const r = await reinicio.reiniciar({ confirmar: true });
+    expect(r.tablasVaciadas).toEqual(expect.arrayContaining(['historial_estado', 'fallo_confirmacion', 'auditoria_gestion']));
+    expect([await cuenta('historial_estado'), await cuenta('fallo_confirmacion'), await cuenta('auditoria_gestion')]).toEqual([0, 0, 0]);
+    expect(await cuenta('marca', "nombre = 'Ejemplo Este'")).toBe(0);
+    expect(await cuenta('usuario', "correo = 'marca.este@indiconnect.test'")).toBe(0);
+  });
+
+  it('IN-01: un usuario de rol marca sin marca (o un operador con marca) se rechaza', async () => {
+    const rol = async (n) => (await db().query('SELECT id FROM rol WHERE nombre = $1', [n])).rows[0].id;
+    await expect(db().query("INSERT INTO usuario (id, correo, hash_contrasena, rol_id) VALUES (gen_random_uuid(), 'm@indiconnect.test', 'scrypt$x', $1)", [await rol('marca')])).rejects.toThrow(/IN-01/);
+    await expect(db().query("INSERT INTO usuario (id, correo, hash_contrasena, rol_id, marca_id) VALUES (gen_random_uuid(), 'o@indiconnect.test', 'scrypt$x', $1, $2)", [await rol('operador'), MARCA.sara])).rejects.toThrow(/IN-01/);
+  });
+});

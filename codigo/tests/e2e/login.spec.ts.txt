@@ -1,0 +1,457 @@
+// Casos de prueba del inicio de sesión (RF-73, RF-74, RF-76). Fichas: docs/pruebas/h5-login-fichas.md.
+// El resultado esperado sale del requisito, no de lo que hace la pantalla.
+// Datos (semilla v2): cuentas de demostración; la contraseña pública se lee de su fichero, no se escribe aquí.
+import { readFileSync } from 'node:fs';
+import pg from 'pg';
+import { test, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
+
+const { contrasena: CONTRASENA } = JSON.parse(
+  readFileSync(new URL('../../datos/semilla/v2/credenciales-demo.json', import.meta.url), 'utf8'),
+);
+
+const CLIENTE = 'cliente1@indiconnect.test';
+const MARCA = 'marca.sara@indiconnect.test';
+const OPERADOR = 'operador@indiconnect.test';
+const E03 = 'Correo o contraseña incorrectos.';
+const E04 = 'Demasiados intentos. Espera unos minutos para volver a probar.';
+const E06 = 'El enlace ya no es válido. Pide uno nuevo.';
+const AVISO_RECUPERACION = 'Si la cuenta existe, hemos enviado un enlace. (Simulación)';
+
+// Base de datos de pruebas (la misma que arranca tests/e2e/servidor.mjs). Solo para preparar y comprobar datos.
+process.loadEnvFile();
+const urlBase = new URL(process.env.DATABASE_URL!);
+urlBase.pathname = '/indiconnect_e2e';
+async function sql<T = Record<string, unknown>>(texto: string, valores: unknown[] = []): Promise<T[]> {
+  const cliente = new pg.Client({ connectionString: urlBase.href });
+  await cliente.connect();
+  try {
+    return (await cliente.query(texto, valores)).rows as T[];
+  } finally {
+    await cliente.end();
+  }
+}
+// Contraseñas de prueba de la longitud pedida: letras y cifras que no se parecen a ninguna cuenta real.
+const contrasenaDe = (longitud: number) => 'Pb7k-'.repeat(20).slice(0, longitud);
+
+async function entrar(page: Page, correo: string, contrasena: string = CONTRASENA) {
+  await page.goto('/login');
+  await page.getByLabel('Correo').fill(correo);
+  await page.getByLabel('Contraseña', { exact: true }).fill(contrasena);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await page.waitForURL((url) => !url.pathname.startsWith('/login')); // ya está dentro
+}
+
+// Cada rol usa su propio navegador aislado: las sesiones no se mezclan.
+async function conNavegadorPropio(browser: Browser, hacer: (page: Page) => Promise<void>) {
+  const contexto = await browser.newContext();
+  try {
+    await hacer(await contexto.newPage());
+  } finally {
+    await contexto.close();
+  }
+}
+
+test('CP-L01 · RF-74: cada rol entra, llega a su zona y la sesión sigue abierta al recargar', async ({ browser }) => {
+  const roles = [
+    { nombre: 'Cliente', correo: CLIENTE, ruta: /\/mis-pedidos$/, titulo: 'Mis pedidos' },
+    { nombre: 'Marca', correo: MARCA, ruta: /\/marca$/, titulo: 'Subpedidos de la marca' },
+    { nombre: 'Operador', correo: OPERADOR, ruta: /\/operador$/, titulo: 'Marcas y comisión' },
+  ];
+  for (const rol of roles) {
+    await test.step(rol.nombre, () => conNavegadorPropio(browser, async (page) => {
+      await entrar(page, rol.correo);
+      await expect(page).toHaveURL(rol.ruta);
+      await expect(page.getByRole('heading', { level: 1, name: rol.titulo })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible();
+
+      await page.reload(); // la sesión no se pierde
+      await expect(page).toHaveURL(rol.ruta);
+      await expect(page.getByRole('heading', { level: 1, name: rol.titulo })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible();
+    }));
+  }
+});
+
+// ---------------------------------------------------------------------------------------------
+// Ayudas de las pruebas siguientes
+
+const ZONAS = [
+  { nombre: 'Cliente', correo: CLIENTE, privada: '/mis-pedidos', titulo: 'Mis pedidos' },
+  { nombre: 'Marca', correo: MARCA, privada: '/marca', titulo: 'Subpedidos de la marca' },
+  { nombre: 'Operador', correo: OPERADOR, privada: '/operador', titulo: 'Marcas y comisión' },
+];
+
+const enviarLogin = (page: Page, correo: string, contrasena: string) => page.getByLabel('Correo').fill(correo)
+  .then(() => page.getByLabel('Contraseña', { exact: true }).fill(contrasena))
+  .then(() => page.getByRole('button', { name: 'Entrar' }).click());
+
+// Lanza el inicio de sesión desde la pantalla y devuelve la respuesta del servidor.
+async function intentar(page: Page, correo: string, contrasena: string) {
+  await page.goto('/login');
+  const respuesta = page.waitForResponse((r) => r.url().endsWith('/api/sesion') && r.request().method() === 'POST');
+  await enviarLogin(page, correo, contrasena);
+  const r = await respuesta;
+  // El cuerpo se lee ya: después de navegar el navegador lo descarta
+  return { status: r.status(), retryAfter: r.headers()['retry-after'], cuerpo: await r.text() };
+}
+
+const alerta = (page: Page, texto: string) => page.getByRole('alert').filter({ hasText: texto });
+const pideIniciarSesion = async (page: Page) => {
+  await expect(page).toHaveURL(/\/login/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Iniciar sesión' })).toBeVisible();
+};
+
+// Pide el enlace de recuperación desde la pantalla y devuelve su dirección (token en el fragmento).
+async function pedirEnlace(page: Page, correo: string) {
+  await page.goto('/recuperar');
+  await page.getByLabel('Correo').fill(correo);
+  await page.getByRole('button', { name: 'Enviar enlace de recuperación' }).click();
+  await expect(page.getByRole('status').filter({ hasText: AVISO_RECUPERACION })).toBeVisible();
+  const enlace = await page.locator('#enlace-demo-url').getAttribute('href');
+  expect(enlace).toMatch(/^\/recuperar#token=[\w-]+$/);
+  return enlace!;
+}
+const tokenDe = (enlace: string) => enlace.split('#token=')[1];
+
+async function guardarContrasena(page: Page, enlace: string, contrasena: string) {
+  await page.goto('/recuperar'); // desde otra página, para que el fragmento se lea bien
+  await page.goto(enlace);
+  await page.getByLabel('Nueva contraseña', { exact: true }).fill(contrasena);
+  await page.getByRole('button', { name: 'Guardar contraseña' }).click();
+}
+
+async function solicitarPorApi(contexto: BrowserContext, correo: string) {
+  const r = await contexto.request.post('/api/recuperacion', { data: { correo } });
+  return { r, cuerpo: await r.json() };
+}
+
+async function registrar(page: Page, nombre: string, correo: string, contrasena: string) {
+  await page.goto('/registro');
+  await page.getByLabel('Nombre').fill(nombre);
+  await page.getByLabel('Correo').fill(correo);
+  await page.getByLabel('Contraseña', { exact: true }).fill(contrasena);
+  await page.getByRole('button', { name: 'Crear cuenta' }).click();
+}
+
+// ---------------------------------------------------------------------------------------------
+
+test('CP-L02 · RF-74: el error de inicio de sesión no revela qué cuentas existen', async ({ page }) => {
+  const existente = await intentar(page, 'cliente2@indiconnect.test', 'ClaveErronea-123');
+  await expect(alerta(page, E03)).toHaveText(E03);
+  await pideIniciarSesion(page);
+  const textoExistente = await alerta(page, E03).innerText();
+
+  const inexistente = await intentar(page, 'nadie@indiconnect.test', 'ClaveErronea-123');
+  await expect(alerta(page, E03)).toHaveText(E03);
+  await pideIniciarSesion(page);
+  expect(await alerta(page, E03).innerText()).toBe(textoExistente); // carácter por carácter
+
+  // La respuesta del servidor también es idéntica: mismo código y mismo contenido
+  expect(existente.status).toBe(401);
+  expect(inexistente.status).toBe(401);
+  expect(inexistente.cuerpo).toBe(existente.cuerpo);
+
+  await page.goto('/mis-pedidos'); // no se abrió ninguna sesión
+  await pideIniciarSesion(page);
+});
+
+test('CP-L03 · RF-74 (RNF-26): bloqueo tras cinco intentos fallidos', async ({ page }) => {
+  const reska = 'marca.reska@indiconnect.test';
+  for (const n of [1, 2, 3, 4]) {
+    const r = await intentar(page, reska, `ClaveErronea-${n}`);
+    expect(r.status, `intento ${n}`).toBe(401);
+    await expect(alerta(page, E03)).toBeVisible();
+  }
+
+  const quinto = await intentar(page, reska, 'ClaveErronea-5');
+  expect(quinto.status).toBe(429);
+  await expect(alerta(page, E04)).toBeVisible();
+  const espera = Number(quinto.retryAfter); // segundos
+  expect(espera).toBeGreaterThan(14 * 60 - 30); // unos 15 minutos
+  expect(espera).toBeLessThanOrEqual(15 * 60);
+
+  const sexto = await intentar(page, reska, CONTRASENA); // la contraseña correcta tampoco entra
+  expect(sexto.status).toBe(429);
+  await expect(alerta(page, E04)).toBeVisible();
+
+  await page.goto('/marca');
+  await pideIniciarSesion(page);
+});
+
+test('CP-L04 · RF-74: al cerrar sesión, lo privado vuelve a pedir acceso', async ({ browser }) => {
+  for (const zona of ZONAS) {
+    await test.step(zona.nombre, () => conNavegadorPropio(browser, async (page) => {
+      await entrar(page, zona.correo);
+      await expect(page).toHaveURL(new RegExp(`${zona.privada}$`));
+      const copia = (await page.context().cookies()).filter((c) => c.name === 'sid'); // sesión anterior
+      expect(copia).toHaveLength(1);
+
+      await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+      await expect(page).toHaveURL(/\/login/);
+      await page.goto(zona.privada);
+      await pideIniciarSesion(page);
+
+      await page.goBack(); // «Atrás» no devuelve la página privada
+      await expect(page).not.toHaveURL(new RegExp(`${zona.privada}$`));
+      await expect(page.getByRole('heading', { level: 1, name: zona.titulo })).toHaveCount(0);
+
+      // Una copia de la sesión anterior es rechazada por el servidor
+      const otro = await browser.newContext();
+      try {
+        await otro.addCookies(copia);
+        const pagina = await otro.newPage();
+        await pagina.goto(zona.privada);
+        await pideIniciarSesion(pagina);
+      } finally {
+        await otro.close();
+      }
+    }));
+  }
+});
+
+test('CP-L05 · RF-74 (RNF-25): la sesión caducada obliga a entrar de nuevo y la actividad la renueva', async ({ browser }) => {
+  const sesionDe = async (correo: string) => (await sql<{ id: string }>(
+    `SELECT s.id FROM sesion s
+       LEFT JOIN cliente c ON c.id = s.cliente_id LEFT JOIN usuario u ON u.id = s.usuario_id
+      WHERE COALESCE(c.correo, u.correo) = $1 AND NOT s.invalidada ORDER BY s.creada_en DESC LIMIT 1`, [correo]))[0].id;
+
+  for (const zona of ZONAS) {
+    await test.step(zona.nombre, () => conNavegadorPropio(browser, async (page) => {
+      await entrar(page, zona.correo); // 1
+      await expect(page).toHaveURL(new RegExp(`${zona.privada}$`));
+      const id = await sesionDe(zona.correo);
+
+      // 2 · a un minuto de caducar, la actividad vuelve a dejarla a unos 30 minutos
+      await sql(`UPDATE sesion SET creada_en = now() - interval '29 minutes', caduca_en = now() + interval '1 minute' WHERE id = $1`, [id]);
+      await page.goto(zona.privada);
+      await expect(page.getByRole('heading', { level: 1, name: zona.titulo })).toBeVisible();
+      const [{ restante }] = await sql<{ restante: number }>(`SELECT EXTRACT(EPOCH FROM caduca_en - now())::int AS restante FROM sesion WHERE id = $1`, [id]);
+      expect(restante).toBeGreaterThan(25 * 60);
+      expect(restante).toBeLessThanOrEqual(30 * 60);
+
+      // 3 · se da por caducada: sin efecto visible hasta que se vuelve a pedir algo
+      await sql(`UPDATE sesion SET creada_en = now() - interval '2 hours', caduca_en = now() - interval '1 minute' WHERE id = $1`, [id]);
+      await expect(page.getByRole('heading', { level: 1, name: zona.titulo })).toBeVisible();
+
+      // 4
+      await page.goto(zona.privada);
+      await pideIniciarSesion(page);
+    }));
+  }
+});
+
+test('CP-L06 · RF-90 (RNF-24): cada rol solo entra en su zona', async ({ browser }) => {
+  const casos = [
+    { nombre: 'Cliente', correo: CLIENTE, ajena: '/marca', api: '/api/operador/pedidos',
+      detalle: 'Tu rol (cliente) no permite abrir esta sección.', vuelta: /\/catalogo$/ },
+    { nombre: 'Marca', correo: MARCA, ajena: '/operador', api: '/api/operador/pedidos',
+      detalle: 'Tu rol (marca) no permite abrir el panel del operador. No se muestra información de otras marcas.', vuelta: /\/marca$/ },
+    { nombre: 'Operador', correo: OPERADOR, ajena: '/marca', api: '/api/marca/subpedidos',
+      detalle: 'Tu rol (operador) no permite abrir el portal de marca.', vuelta: /\/operador$/ },
+  ];
+  for (const caso of casos) {
+    await test.step(caso.nombre, () => conNavegadorPropio(browser, async (page) => {
+      await entrar(page, caso.correo);
+      const respuesta = await page.goto(caso.ajena);
+      expect(respuesta!.status()).toBe(403);
+      await expect(page.getByRole('heading', { level: 1, name: /Acceso denegado/ })).toBeVisible();
+      await expect(page.getByText('No tienes acceso a esta sección.')).toBeVisible();
+      await expect(page.getByText(caso.detalle, { exact: true })).toBeVisible();
+
+      // Paso 5 (opción B): la API de la zona ajena también responde 403, sin datos
+      const api = await page.request.get(caso.api);
+      expect(api.status()).toBe(403);
+      expect(await api.json()).toEqual({ codigo: 'A6-E-01', mensaje: 'No tienes acceso a esta sección.' });
+
+      await page.goto(caso.ajena);
+      await page.getByRole('link', { name: 'Volver a mi portal' }).click();
+      await expect(page).toHaveURL(caso.vuelta);
+    }));
+  }
+});
+
+test('CP-L07 · RF-73: una persona nueva crea su cuenta y entra', async ({ browser, page }) => {
+  const correo = 'ana.prueba@indiconnect.test';
+  const contrasena = contrasenaDe(12);
+
+  await registrar(page, 'Ana Prueba', correo, contrasena);
+  await expect(page).toHaveURL(/\/login\?registrado=1$/);
+  await expect(page.getByRole('status').filter({ hasText: 'Cuenta creada. Ya puedes iniciar sesión.' })).toBeVisible();
+  const [cuenta] = await sql<{ nombre: string; hash_contrasena: string }>('SELECT nombre, hash_contrasena FROM cliente WHERE correo = $1', [correo]);
+  expect(cuenta.nombre).toBe('Ana Prueba');
+
+  // Opción B: entra con la cuenta nueva y la contraseña no se guarda tal cual
+  await conNavegadorPropio(browser, async (otra) => {
+    await entrar(otra, correo, contrasena);
+    await expect(otra).toHaveURL(/\/mis-pedidos$/);
+    await expect(otra.getByText('Aún no tienes pedidos.')).toBeVisible();
+    await expect(otra.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible();
+  });
+  expect(cuenta.hash_contrasena).not.toBe(contrasena);
+  expect(cuenta.hash_contrasena).not.toContain(contrasena);
+});
+
+test('CP-L08 · RF-73: no se puede registrar dos veces el mismo correo', async ({ page }) => {
+  const [antes] = await sql<{ nombre: string }>("SELECT nombre FROM cliente WHERE correo = 'cliente2@indiconnect.test'");
+  await registrar(page, 'Otra Persona', 'CLIENTE2@INDICONNECT.TEST', contrasenaDe(12));
+
+  const aviso = alerta(page, 'Este correo ya tiene una cuenta. Inicia sesión o recupera tu contraseña.');
+  await expect(aviso).toBeVisible();
+  await expect(page).toHaveURL(/\/registro$/);
+  await expect(aviso.getByRole('link', { name: 'Iniciar sesión' })).toBeVisible();
+  await expect(aviso.getByRole('link', { name: 'Recuperar contraseña' })).toBeVisible();
+  await expect(page.getByLabel('Nombre')).toHaveValue('Otra Persona'); // I-02: lo escrito se conserva
+  await expect(page.getByLabel('Correo')).toHaveValue('CLIENTE2@INDICONNECT.TEST');
+
+  // Opción B: la API responde 409 y no se crea ni cambia nada
+  const api = await page.request.post('/api/cuentas', {
+    data: { nombre: 'Otra Persona', correo: 'CLIENTE2@INDICONNECT.TEST', contrasena: contrasenaDe(12) },
+  });
+  expect(api.status()).toBe(409);
+  expect((await api.json()).error.codigo).toBe('E-01');
+  const cuentas = await sql<{ nombre: string }>("SELECT nombre FROM cliente WHERE lower(correo) = 'cliente2@indiconnect.test'");
+  expect(cuentas).toHaveLength(1);
+  expect(cuentas[0].nombre).toBe(antes.nombre);
+});
+
+test('CP-L09 · RF-73: los límites de la contraseña, 7, 8, 64 y 65 caracteres', async ({ browser, page }) => {
+  const MENSAJE = 'La contraseña debe tener entre 8 y 64 caracteres.';
+  const intento = (longitud: number) => ({ longitud, correo: `limite.${longitud}@indiconnect.test`, contrasena: contrasenaDe(longitud) });
+
+  for (const { longitud, correo, contrasena } of [7, 65].map(intento)) {
+    await registrar(page, 'Límite Prueba', correo, contrasena); // pasos 1 y 4
+    await expect(page.getByText(MENSAJE)).toBeVisible();
+    await expect(page).toHaveURL(/\/registro$/);
+    expect(await sql('SELECT 1 FROM cliente WHERE correo = $1', [correo]), `${longitud} caracteres`).toHaveLength(0);
+  }
+  for (const { correo, contrasena } of [8, 64].map(intento)) {
+    await registrar(page, 'Límite Prueba', correo, contrasena); // pasos 2 y 3
+    await expect(page).toHaveURL(/\/login\?registrado=1$/);
+    expect(await sql('SELECT 1 FROM cliente WHERE correo = $1', [correo])).toHaveLength(1);
+  }
+
+  // Opción B · paso 5: la API rechaza 7 y 65 y no crea nada
+  for (const { longitud, correo, contrasena } of [7, 65].map(intento)) {
+    const r = await page.request.post('/api/cuentas', { data: { nombre: 'Límite Prueba', correo, contrasena } });
+    expect(r.status(), `${longitud} caracteres`).toBe(400);
+    const { error } = await r.json();
+    expect(error.codigo).toBe('E-02');
+    expect(error.campos.contrasena).toBe('longitud');
+    expect(await sql('SELECT 1 FROM cliente WHERE correo = $1', [correo])).toHaveLength(0);
+  }
+  // Opción B · paso 6: con 8 y 64 caracteres se entra con exactamente esa contraseña
+  for (const { correo, contrasena } of [8, 64].map(intento)) {
+    await conNavegadorPropio(browser, async (otra) => {
+      await entrar(otra, correo, contrasena);
+      await expect(otra).toHaveURL(/\/mis-pedidos$/);
+    });
+  }
+});
+
+test('CP-L10 · RF-76: recuperar la contraseña con el enlace', async ({ browser, page }) => {
+  const correo = 'cliente2@indiconnect.test';
+  const nueva = contrasenaDe(12);
+
+  // Opción B · paso 4 (preparación): la cuenta tiene una sesión abierta en otro navegador
+  const abierta = await browser.newContext();
+  try {
+    const otra = await abierta.newPage();
+    await entrar(otra, correo);
+    await expect(otra).toHaveURL(/\/mis-pedidos$/);
+
+    const enlace = await pedirEnlace(page, correo); // 1
+    await guardarContrasena(page, enlace, nueva); // 2
+    await expect(page.getByRole('status').filter({ hasText: 'Contraseña guardada. Inicia sesión.' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Iniciar sesión' }).last()).toBeVisible();
+    expect(page.url()).not.toContain('token');
+
+    await conNavegadorPropio(browser, async (nuevo) => { // 3
+      await entrar(nuevo, correo, nueva);
+      await expect(nuevo).toHaveURL(/\/mis-pedidos$/);
+    });
+
+    await otra.goto('/mis-pedidos'); // 4 · la sesión abierta antes ya no sirve
+    await pideIniciarSesion(otra);
+  } finally {
+    await abierta.close();
+  }
+
+  await conNavegadorPropio(browser, async (viejo) => { // 5 · la contraseña antigua ya no entra
+    const r = await intentar(viejo, correo, CONTRASENA);
+    expect(r.status).toBe(401);
+    await expect(alerta(viejo, E03)).toBeVisible();
+  });
+});
+
+test('CP-L11 · RF-76 (RN-07): la recuperación no revela si un correo tiene cuenta', async ({ page }) => {
+  const conCuenta = await pedirEnlace(page, CLIENTE); // 1
+  const textoConCuenta = await page.getByRole('status').innerText();
+  const sinCuenta = await pedirEnlace(page, 'nadie@indiconnect.test'); // 2
+  expect(await page.getByRole('status').innerText()).toBe(textoConCuenta); // 3 · lo mismo, sin error
+  await expect(page.getByRole('alert')).toBeHidden();
+
+  // Opción B · paso 4: la API responde igual en los dos casos
+  const a = await solicitarPorApi(page.context(), CLIENTE);
+  const b = await solicitarPorApi(page.context(), 'nadie@indiconnect.test');
+  expect(a.r.status()).toBe(202);
+  expect(b.r.status()).toBe(202);
+  expect(b.cuerpo.mensaje).toBe(a.cuerpo.mensaje);
+  // Paso 5: el enlace tiene la misma forma, pero el del correo sin cuenta no sirve
+  expect(a.cuerpo.enlaceDemo).toMatch(/^\/recuperar#token=[\w-]+$/);
+  expect(b.cuerpo.enlaceDemo).toMatch(/^\/recuperar#token=[\w-]+$/);
+  expect(tokenDe(sinCuenta)).toHaveLength(tokenDe(conCuenta).length);
+  await guardarContrasena(page, sinCuenta, contrasenaDe(12));
+  await expect(alerta(page, E06)).toBeVisible();
+  expect(await sql(`SELECT 1 FROM token_recuperacion t JOIN cliente c ON c.id = t.cliente_id WHERE c.correo = 'nadie@indiconnect.test'`)).toHaveLength(0);
+});
+
+test('CP-L12 · RF-76: el enlace de recuperación sirve una sola vez y caduca', async ({ page }) => {
+  const correo = 'cliente2@indiconnect.test';
+  const ctx = page.context();
+  const guardarPorApi = (token: string, contrasenaNueva: string) =>
+    ctx.request.put(`/api/recuperacion/${encodeURIComponent(token)}`, { data: { contrasenaNueva } });
+  const entra = async (contrasena: string) => (await ctx.request.post('/api/sesion', { data: { correo, contrasena } })).status();
+  const primera = contrasenaDe(12);
+
+  const enlace1 = await pedirEnlace(page, correo); // 1 · se usa una vez
+  await guardarContrasena(page, enlace1, primera);
+  await expect(page.getByRole('status').filter({ hasText: 'Contraseña guardada. Inicia sesión.' })).toBeVisible();
+
+  await guardarContrasena(page, enlace1, contrasenaDe(13)); // 2 · el mismo enlace, otra vez
+  await expect(alerta(page, E06)).toBeVisible();
+  await expect(alerta(page, E06).getByRole('link', { name: 'Pedir un enlace nuevo' })).toBeVisible();
+  expect(await entra(primera)).toBe(200); // sigue siendo la del paso 1
+
+  const enlace2 = (await solicitarPorApi(ctx, correo)).cuerpo.enlaceDemo as string; // 3 · se da por caducado
+  await sql(`UPDATE token_recuperacion SET caduca_en = now() - interval '1 minute'
+              WHERE NOT usado AND cliente_id = (SELECT id FROM cliente WHERE correo = $1)`, [correo]);
+  await guardarContrasena(page, enlace2, contrasenaDe(14)); // 4
+  await expect(alerta(page, E06)).toBeVisible();
+  expect(await entra(primera)).toBe(200);
+
+  // Opción B · paso 5: la API responde E-06 con el usado y con el caducado
+  for (const token of [tokenDe(enlace1), tokenDe(enlace2)]) {
+    const r = await guardarPorApi(token, contrasenaDe(15));
+    expect(r.status()).toBe(400);
+    expect((await r.json()).error.codigo).toBe('E-06');
+  }
+  // y con una contraseña corta sobre un token vigente responde E-02 sin consumirlo
+  const vigente = tokenDe((await solicitarPorApi(ctx, correo)).cuerpo.enlaceDemo);
+  const otroVigente = tokenDe((await solicitarPorApi(ctx, correo)).cuerpo.enlaceDemo);
+  const tercero = tokenDe((await solicitarPorApi(ctx, correo)).cuerpo.enlaceDemo);
+  const corta = await guardarPorApi(vigente, 'corta');
+  expect(corta.status()).toBe(400);
+  const { error: errorCorta } = await corta.json();
+  expect(errorCorta.codigo).toBe('E-02');
+  expect(errorCorta.campos.contrasenaNueva).toBe('longitud');
+  const final = contrasenaDe(16);
+  expect((await guardarPorApi(vigente, final)).status()).toBe(200); // no se había consumido
+
+  // Opción B · paso 6: al guardar con uno, los demás enlaces pendientes quedan anulados
+  for (const token of [otroVigente, tercero]) {
+    const r = await guardarPorApi(token, contrasenaDe(17));
+    expect(r.status()).toBe(400);
+    expect((await r.json()).error.codigo).toBe('E-06');
+  }
+  expect(await entra(final)).toBe(200);
+});

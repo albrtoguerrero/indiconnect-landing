@@ -1,0 +1,11 @@
+// Utilidad de Lucía: carga .env y fuerza entorno de pruebas antes de importar la app.
+import { afterAll } from 'vitest';
+
+try { process.loadEnvFile('.env'); } catch { /* sin .env: se usan variables del sistema */ }
+process.env.NODE_ENV = 'test';
+process.env.DEMO_MODE = 'true';
+
+afterAll(async () => {
+  const { cerrarPool } = await import('../src/db/pool.js');
+  await cerrarPool();
+});
