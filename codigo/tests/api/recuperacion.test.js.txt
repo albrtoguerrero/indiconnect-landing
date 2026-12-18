@@ -1,0 +1,104 @@
+// Paso 3 · RF-76 · /api/recuperacion
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import request from 'supertest';
+import { obtenerPool } from '../../src/db/pool.js';
+import { MENSAJES } from '../../src/cuentas/dominio/errores.js';
+import { config } from '../../src/config/index.js';
+import { reloj } from '../../src/config/reloj.js';
+import { limpiarBD, nuevaApp, registrar, entrar, correo, tokenDeEnlace, CONTRASENA } from '../utilidades.js';
+
+const NUEVA = 'ClaveNueva2026';
+let app;
+beforeEach(async () => { await limpiarBD(); app = nuevaApp(); await registrar(app); });
+afterEach(() => { reloj.reiniciar(); vi.restoreAllMocks(); });
+
+const solicitar = (email) => request(app).post('/api/recuperacion').send({ correo: email });
+const guardar = (token, contrasenaNueva = NUEVA) =>
+  request(app).put(`/api/recuperacion/${token}`).send({ contrasenaNueva });
+
+describe('RF-76 · Recuperación simulada', () => {
+  it('A-12 · CA-A5-06 · A5·RN-07 · AD-03: misma respuesta exista o no la cuenta', async () => {
+    const a = await solicitar(correo('prueba'));
+    const b = await solicitar(correo('noexiste'));
+    expect(a.status).toBe(202);
+    expect(b.status).toBe(202);
+    expect(a.body.mensaje).toBe(MENSAJES.OK_RECUPERACION);
+    expect(b.body.mensaje).toBe(a.body.mensaje);
+    expect(Object.keys(b.body)).toEqual(Object.keys(a.body));
+    expect(a.body.enlaceDemo).toMatch(/^\/recuperar#token=[A-Za-z0-9_-]{43}$/);
+    expect(b.body.enlaceDemo).toMatch(/^\/recuperar#token=[A-Za-z0-9_-]{43}$/);
+  });
+
+  it('A-13 · CA-A5-07 · E-06 · A5·RN-06: el token solo sirve una vez', async () => {
+    const token = tokenDeEnlace((await solicitar(correo('prueba'))).body.enlaceDemo);
+    expect((await guardar(token)).status).toBe(200);
+    const segunda = await guardar(token, 'OtraClave2026');
+    expect(segunda.status).toBe(400);
+    expect(segunda.body.error).toEqual({ codigo: 'E-06', mensaje: MENSAJES['E-06'] });
+    // La contraseña es la del primer uso, no la del segundo intento.
+    expect((await entrar(app, correo('prueba'), NUEVA)).res.status).toBe(200);
+    expect((await entrar(app, correo('prueba'), 'OtraClave2026')).res.status).toBe(401);
+  });
+
+  it('A-14 · E-06 · A5·RN-06: token inventado, de cuenta inexistente o caducado; contraseña intacta', async () => {
+    expect((await guardar('inventado')).body.error.codigo).toBe('E-06');
+    const deInexistente = tokenDeEnlace((await solicitar(correo('noexiste'))).body.enlaceDemo);
+    expect((await guardar(deInexistente)).body.error.codigo).toBe('E-06');
+
+    const token = tokenDeEnlace((await solicitar(correo('prueba'))).body.enlaceDemo);
+    reloj.avanzar(config.resetTokenMinutes * 60_000 + 1000);
+    const r = await guardar(token);
+    expect(r.status).toBe(400);
+    expect(r.body.error.codigo).toBe('E-06');
+    reloj.reiniciar();
+    expect((await entrar(app, correo('prueba'), CONTRASENA)).res.status).toBe(200);
+  });
+
+  it('A-14b · E-02: contraseña nueva corta no consume el token', async () => {
+    const token = tokenDeEnlace((await solicitar(correo('prueba'))).body.enlaceDemo);
+    const corta = await guardar(token, 'x');
+    expect(corta.status).toBe(400);
+    expect(corta.body.error.codigo).toBe('E-02');
+    expect((await guardar(token)).status).toBe(200);
+  });
+
+  it('A-15 · A5·IN-02: en BD solo se guarda el hash del token', async () => {
+    const token = tokenDeEnlace((await solicitar(correo('prueba'))).body.enlaceDemo);
+    const { rows } = await obtenerPool().query('SELECT token_hash FROM token_recuperacion');
+    expect(rows).toHaveLength(1);
+    expect(rows[0].token_hash).not.toBe(token);
+    expect(rows[0].token_hash).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it('A-16 · AD-04 · R-02: no se hacen llamadas externas (correo simulado)', async () => {
+    const espia = vi.spyOn(globalThis, 'fetch');
+    await solicitar(correo('prueba'));
+    expect(espia).not.toHaveBeenCalled();
+  });
+
+  it('D-03 · A5·RN-06: al restablecer caducan los demás enlaces pendientes de esa cuenta', async () => {
+    const antiguo = tokenDeEnlace((await solicitar(correo('prueba'))).body.enlaceDemo);
+    const reciente = tokenDeEnlace((await solicitar(correo('prueba'))).body.enlaceDemo);
+    expect((await guardar(reciente)).status).toBe(200);
+    expect((await guardar(antiguo, 'OtraClave2026')).body.error.codigo).toBe('E-06');
+    expect((await entrar(app, correo('prueba'), NUEVA)).res.status).toBe(200);
+  });
+
+  it('D-03: cambiar la contraseña en el perfil también los anula; cambiar solo el nombre no', async () => {
+    const { agente, csrf } = await entrar(app);
+    const perfil = (cuerpo) => agente.put('/api/perfil').set('X-CSRF-Token', csrf).send(cuerpo);
+    const enlace = tokenDeEnlace((await solicitar(correo('prueba'))).body.enlaceDemo);
+    expect((await perfil({ nombre: 'Otro Nombre' })).status).toBe(200);
+    const { rows } = await obtenerPool().query('SELECT usado FROM token_recuperacion');
+    expect(rows).toEqual([{ usado: false }]);
+    expect((await perfil({ contrasenaActual: CONTRASENA, contrasenaNueva: NUEVA })).status).toBe(200);
+    expect((await guardar(enlace, 'OtraClave2026')).body.error.codigo).toBe('E-06');
+  });
+
+  it('A-16b · PROVISIONAL: restablecer invalida las sesiones abiertas', async () => {
+    const { agente } = await entrar(app);
+    const token = tokenDeEnlace((await solicitar(correo('prueba'))).body.enlaceDemo);
+    await guardar(token);
+    expect((await agente.get('/api/perfil')).status).toBe(401);
+  });
+});

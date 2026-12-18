@@ -1,0 +1,29 @@
+// Arranca la aplicación para Playwright sobre una base de datos propia (indiconnect_e2e),
+// recién migrada y con los datos de demostración v2. No toca la base de desarrollo.
+import { execFileSync } from 'node:child_process';
+import pg from 'pg';
+
+process.loadEnvFile();
+const BASE_E2E = 'indiconnect_e2e';
+const desarrollo = new URL(process.env.DATABASE_URL);
+if (!['localhost', '127.0.0.1'].includes(desarrollo.hostname)) {
+  throw new Error('Las pruebas e2e solo se ejecutan contra una base de datos local.');
+}
+
+const admin = new pg.Client({ connectionString: desarrollo.href });
+await admin.connect();
+const { rowCount } = await admin.query('SELECT 1 FROM pg_database WHERE datname = $1', [BASE_E2E]);
+if (!rowCount) await admin.query(`CREATE DATABASE ${BASE_E2E}`);
+await admin.end();
+
+const pruebas = new URL(desarrollo);
+pruebas.pathname = `/${BASE_E2E}`;
+Object.assign(process.env, {
+  DATABASE_URL: pruebas.href, APP_ENTORNO: 'demo', SEMILLA_VERSION: 'v2', PORT: '3100',
+  APP_ORIGIN: 'http://localhost:3100', // la app solo admite cambios desde su propio origen
+});
+
+const node = (...args) => execFileSync(process.execPath, args, { stdio: 'inherit', env: process.env });
+node('scripts/migrate.js');
+node('src/demo/cli.js', 'reiniciar', '--confirmar');
+await import('../../src/server.js');

@@ -12,7 +12,7 @@
 // Lo que sale de la aplicación (código y tipo del caso, requisitos, resultado) se reescribe siempre.
 // Lo que escribe una persona (el texto en inglés de cada caso, las notas, los defectos, los límites)
 // se conserva entre ejecuciones.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -42,6 +42,24 @@ const AREAS = [
     fichas: 'docs/pruebas/h5-carrito-fichas.md', // borrador: la propia ficha indica su estado
     informe: null,
   },
+];
+
+// Código de las pruebas que se publica en la documental (copia de texto en codigo/<ruta>.txt).
+// El repositorio de la aplicación es privado: sin esta copia, nadie ajeno al equipo podría leerlo.
+const CODIGO = [
+  { ruta: 'tests/e2e/login.spec.ts', nivel: 'e2e', es: 'Sistema: los 12 casos de login (CP-L01 a CP-L12), con Playwright', en: 'System: the 12 login cases (CP-L01 to CP-L12), with Playwright' },
+  { ruta: 'tests/e2e/carrito.spec.ts', nivel: 'e2e', es: 'Sistema: los 3 casos piloto del carrito (CP-01 a CP-03), con Playwright', en: 'System: the 3 pilot cart cases (CP-01 to CP-03), with Playwright' },
+  { ruta: 'tests/e2e/servidor.mjs', nivel: 'e2e', es: 'Arranque de la aplicación sobre su propia base de pruebas, recreada con la semilla v2', en: 'Starts the application on its own test database, recreated with seed v2' },
+  { ruta: 'playwright.config.ts', nivel: 'e2e', es: 'Configuración de Playwright: Edge, un solo proceso, sin reintentos, informes', en: 'Playwright configuration: Edge, a single worker, no retries, reports' },
+  { ruta: 'tests/api/sesion.test.js', nivel: 'integ', es: 'Integración · RF-74: inicio y cierre de sesión', en: 'Integration · RF-74: sign in and sign out' },
+  { ruta: 'tests/api/registro.test.js', nivel: 'integ', es: 'Integración · RF-73: registro', en: 'Integration · RF-73: registration' },
+  { ruta: 'tests/api/recuperacion.test.js', nivel: 'integ', es: 'Integración · RF-76: recuperación de contraseña', en: 'Integration · RF-76: password recovery' },
+  { ruta: 'tests/gestion/a6-api.test.js', nivel: 'integ', es: 'Integración · RF-90: acceso por rol a las zonas de gestión', en: 'Integration · RF-90: role-based access to the management zones' },
+  { ruta: 'tests/unit/credenciales.test.js', nivel: 'unit', es: 'Unitaria: hash, sal y tokens', en: 'Unit: hash, salt and tokens' },
+  { ruta: 'tests/unit/limitador.test.js', nivel: 'unit', es: 'Unitaria: limitador de intentos fallidos', en: 'Unit: failed-attempt limiter' },
+  { ruta: 'tests/unit/validacion.test.js', nivel: 'unit', es: 'Unitaria: validación de correo y contraseña', en: 'Unit: email and password validation' },
+  { ruta: 'tests/utilidades.js', nivel: 'integ', es: 'Utilidades compartidas por las pruebas de integración', en: 'Helpers shared by the integration tests' },
+  { ruta: 'tests/setup.js', nivel: 'integ', es: 'Preparación común de vitest (entorno de pruebas)', en: 'Common vitest setup (test environment)' },
 ];
 
 const leer = (ruta) => readFileSync(ruta, 'utf8').replace(/\r\n/g, '\n');
@@ -239,11 +257,21 @@ if (registrar && !runs.some((r) => r.id === id)) {
   });
 }
 
+// copia el código a la landing, sin cambiar una línea
+const codigo = CODIGO.map((c) => {
+  const texto = leer(path.join(carpetaApp, c.ruta));
+  const destino = path.join(RAIZ, 'codigo', c.ruta + '.txt');
+  mkdirSync(path.dirname(destino), { recursive: true });
+  writeFileSync(destino, texto);
+  return { ...c, lineas: texto.split('\n').length - (texto.endsWith('\n') ? 1 : 0) };
+});
+
 const salida = {
   actualizado: fecha,
   repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-playwright/',
   areas,
   runs,
+  codigo,
   vitest: anterior.vitest ?? null,
   coverage: anterior.coverage ?? [],
   defects: anterior.defects ?? [],

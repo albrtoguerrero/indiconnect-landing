@@ -1,0 +1,113 @@
+// Paso 2 · RF-74 · POST/DELETE /api/sesion
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import request from 'supertest';
+import { MENSAJES, mensaje } from '../../src/cuentas/dominio/errores.js';
+import { config } from '../../src/config/index.js';
+import { reloj } from '../../src/config/reloj.js';
+import { limpiarBD, nuevaApp, registrar, entrar, correo } from '../utilidades.js';
+
+let app;
+beforeEach(async () => { await limpiarBD(); app = nuevaApp(); await registrar(app); });
+afterEach(() => reloj.reiniciar());
+
+describe('RF-74 · Inicio y cierre de sesión', () => {
+  it('A-05 · CA-A5-03 · A5·AD-01 · RNF-19: login correcto con cookie HttpOnly y SameSite', async () => {
+    const { res, sid } = await entrar(app);
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ nombre: 'Ana Prueba', correo: correo('prueba') });
+    const cookieSid = res.headers['set-cookie'].find((c) => c.startsWith('sid='));
+    expect(cookieSid).toMatch(/HttpOnly/);
+    expect(cookieSid).toMatch(/SameSite=Lax/);
+    expect(cookieSid).toMatch(/Max-Age=/);
+    expect(sid).toHaveLength(43);
+  });
+
+  it('A-06 · CA-A5-04 · E-03 · A5·RN-03 · AD-03: misma respuesta para correo inexistente y contraseña errónea', async () => {
+    const a = await request(app).post('/api/sesion').send({ correo: correo('noexiste'), contrasena: 'ClaveDePrueba1' });
+    const b = await request(app).post('/api/sesion').send({ correo: correo('prueba'), contrasena: 'ClaveErronea1' });
+    expect(a.status).toBe(401);
+    expect(b.status).toBe(a.status);
+    expect(b.body).toEqual(a.body);
+    expect(a.body.error).toEqual({ codigo: 'E-03', mensaje: MENSAJES['E-03'] });
+    expect(a.headers['set-cookie']).toBeUndefined();
+    expect(b.headers['set-cookie']).toBeUndefined();
+  });
+
+  it('A-06b · E-02: un correo o contraseña imposibles se rechazan sin contar intento', async () => {
+    const casos = [
+      [{ correo: 'sin-arroba', contrasena: 'ClaveDePrueba1' }, { correo: 'formato' }],
+      [{ correo: correo('prueba'), contrasena: 'x'.repeat(config.passwordMinLength - 1) }, { contrasena: 'longitud' }],
+      [{ correo: correo('prueba'), contrasena: 'x'.repeat(config.passwordMaxLength + 1) }, { contrasena: 'longitud' }],
+      [{ correo: 'ana@dominio', contrasena: 'corta' }, { correo: 'formato', contrasena: 'longitud' }],
+    ];
+    for (const [cuerpo, campos] of casos) {
+      for (let i = 0; i <= config.loginMaxAttempts; i++) {
+        const r = await request(app).post('/api/sesion').send(cuerpo);
+        expect(r.status).toBe(400);
+        expect(r.body.error).toEqual({ codigo: 'E-02', mensaje: mensaje('E-02'), campos });
+        expect(r.headers['set-cookie']).toBeUndefined();
+      }
+    }
+    expect((await entrar(app)).res.status).toBe(200);
+  });
+
+  it('A-07 · E-04 · A5·RN-04: bloqueo tras N fallos (también con correo inexistente)', async () => {
+    for (const email of [correo('prueba'), correo('noexiste')]) {
+      for (let i = 1; i < config.loginMaxAttempts; i++) {
+        const r = await request(app).post('/api/sesion').send({ correo: email, contrasena: 'ClaveErronea1' });
+        expect(r.status).toBe(401);
+      }
+      const r = await request(app).post('/api/sesion').send({ correo: email, contrasena: 'ClaveErronea1' });
+      expect(r.status).toBe(429);
+      expect(r.body.error).toEqual({ codigo: 'E-04', mensaje: MENSAJES['E-04'] });
+      expect(Number(r.headers['retry-after'])).toBe(config.loginLockMinutes * 60);
+    }
+    // Durante el bloqueo ni la contraseña correcta entra.
+    const { res } = await entrar(app);
+    expect(res.status).toBe(429);
+    // Tras el bloqueo vuelve a funcionar.
+    reloj.avanzar(config.loginLockMinutes * 60_000);
+    expect((await entrar(app)).res.status).toBe(200);
+  });
+
+  it('A-08 · CA-A5-05 · E-05 · A5·RN-05 · A5·IN-04: tras logout se exige iniciar sesión', async () => {
+    const { agente, csrf, sid } = await entrar(app);
+    const fuera = await agente.delete('/api/sesion').set('X-CSRF-Token', csrf);
+    expect(fuera.status).toBe(204);
+    const r = await agente.get('/api/mis-pedidos');
+    expect(r.status).toBe(401);
+    expect(r.body.error).toEqual({ codigo: 'E-05', mensaje: MENSAJES['E-05'] });
+    // La cookie antigua reenviada a mano tampoco sirve (invalidada en servidor).
+    const reutilizada = await request(app).get('/api/mis-pedidos').set('Cookie', `sid=${sid}`);
+    expect(reutilizada.status).toBe(401);
+  });
+
+  it('A-09 · E-05 · A5·IN-04: sesión caducada por inactividad', async () => {
+    const { agente } = await entrar(app);
+    reloj.avanzar(config.sessionIdleMinutes * 60_000 - 60_000);
+    expect((await agente.get('/api/perfil')).status).toBe(200); // renueva
+    reloj.avanzar(config.sessionIdleMinutes * 60_000 + 1000);
+    const r = await agente.get('/api/perfil');
+    expect(r.status).toBe(401);
+    expect(r.body.error.codigo).toBe('E-05');
+  });
+
+  it('A-10 · A5·AD-01: cookie sid inventada no autentica', async () => {
+    const r = await request(app).get('/api/perfil').set('Cookie', 'sid=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
+    expect(r.status).toBe(401);
+  });
+
+  it('A-11 · RNF-23: DELETE /api/sesion sin X-CSRF-Token → 403 y la sesión sigue', async () => {
+    const { agente } = await entrar(app);
+    const r = await agente.delete('/api/sesion');
+    expect(r.status).toBe(403);
+    expect(r.body.error.codigo).toBe('CSRF');
+    expect((await agente.get('/api/perfil')).status).toBe(200);
+  });
+
+  it('A-11b · RNF-23: POST desde otro origen → 403', async () => {
+    const r = await request(app).post('/api/sesion').set('Origin', 'https://otro.example')
+      .send({ correo: correo('prueba'), contrasena: 'ClaveDePrueba1' });
+    expect(r.status).toBe(403);
+  });
+});

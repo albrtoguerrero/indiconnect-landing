@@ -1,0 +1,36 @@
+// Utilidades compartidas por las pruebas de API (Lucía).
+import request from 'supertest';
+import { crearApp } from '../src/app.js';
+import { obtenerPool } from '../src/db/pool.js';
+
+// Datos sintéticos (R-02): solo dominio .test
+export const CONTRASENA = 'ClaveDePrueba1';
+export const correo = (n) => `${n}@indiconnect.test`;
+
+export async function limpiarBD() {
+  await obtenerPool().query('TRUNCATE sesion, token_recuperacion, favorito, cliente');
+}
+
+export function nuevaApp(dep) {
+  return crearApp(dep);
+}
+
+export async function registrar(app, { nombre = 'Ana Prueba', email = correo('prueba'), contrasena = CONTRASENA } = {}) {
+  return request(app).post('/api/cuentas').send({ nombre, correo: email, contrasena });
+}
+
+// Devuelve un agente con cookies y el token CSRF de la sesión.
+export async function entrar(app, email = correo('prueba'), contrasena = CONTRASENA) {
+  const agente = request.agent(app);
+  const res = await agente.post('/api/sesion').send({ correo: email, contrasena });
+  return { agente, res, csrf: cookie(res, 'csrf'), sid: cookie(res, 'sid') };
+}
+
+export function cookie(res, nombre) {
+  const linea = (res.headers['set-cookie'] ?? []).find((c) => c.startsWith(`${nombre}=`));
+  return linea ? decodeURIComponent(linea.split(';')[0].slice(nombre.length + 1)) : undefined;
+}
+
+export function tokenDeEnlace(enlace) {
+  return enlace.split('#token=')[1];
+}

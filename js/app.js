@@ -1016,7 +1016,7 @@
           ]);
         }))
       ]);
-      var docLine = el("p", { "class": "note" }, [el("strong", { text: t.docCodigo + ": " }), document.createTextNode(a.spec)]);
+      var docLine = el("p", { "class": "note" }, [el("strong", { text: t.docCodigo + ": " }), el("a", { href: "codigo/" + a.spec + ".txt", target: "_blank", rel: "noopener", text: a.spec })]);
       var parts = [tableWrap(t.caseCaption.replace("{area}", name), table), docLine];
       if (a.comun) {
         parts.push(el("p", { "class": "note" }, [el("strong", { text: t.fichaState + ": " }), document.createTextNode(a.comun.estado)]));
@@ -1053,6 +1053,22 @@
         cov.push(el("p", { "class": "note" }, [el("strong", { text: t.vitestLabel + " (" + formatDate(d.vitest.fecha) + "): " }), document.createTextNode(d.vitest.pasan + " / " + d.vitest.total + ". " + pick(d.vitest))]));
       }
       folds.appendChild(fold(t.coverageTitle, [el("p", { "class": "lead", text: t.coverageIntro })].concat(cov)));
+    }
+    if (d.codigo && d.codigo.length) {
+      var levels = [["e2e", t.codeE2e], ["integ", t.codeInteg], ["unit", t.codeUnit]];
+      var codeParts = [el("p", { "class": "lead", text: t.codeIntro })];
+      levels.forEach(function (lv) {
+        var items = d.codigo.filter(function (c) { return c.nivel === lv[0]; });
+        if (!items.length) { return; }
+        codeParts.push(subTitle(lv[1]));
+        codeParts.push(el("ul", { "class": "" }, items.map(function (c) {
+          return el("li", {}, [
+            el("a", { href: "codigo/" + c.ruta + ".txt", target: "_blank", rel: "noopener", text: c.ruta }),
+            document.createTextNode(" · " + c.lineas + " " + t.codeLines + " · " + pick(c))
+          ]);
+        })));
+      });
+      folds.appendChild(fold(t.codeTitle + " (" + d.codigo.length + ")", codeParts));
     }
     var nFichas = 0;
     d.areas.forEach(function (a) { a.cases.forEach(function (x) { if (x.ficha) { nFichas++; } }); });

@@ -2340,6 +2340,99 @@
       }
     }
   ],
+  "codigo": [
+    {
+      "ruta": "tests/e2e/login.spec.ts",
+      "nivel": "e2e",
+      "es": "Sistema: los 12 casos de login (CP-L01 a CP-L12), con Playwright",
+      "en": "System: the 12 login cases (CP-L01 to CP-L12), with Playwright",
+      "lineas": 457
+    },
+    {
+      "ruta": "tests/e2e/carrito.spec.ts",
+      "nivel": "e2e",
+      "es": "Sistema: los 3 casos piloto del carrito (CP-01 a CP-03), con Playwright",
+      "en": "System: the 3 pilot cart cases (CP-01 to CP-03), with Playwright",
+      "lineas": 63
+    },
+    {
+      "ruta": "tests/e2e/servidor.mjs",
+      "nivel": "e2e",
+      "es": "Arranque de la aplicación sobre su propia base de pruebas, recreada con la semilla v2",
+      "en": "Starts the application on its own test database, recreated with seed v2",
+      "lineas": 29
+    },
+    {
+      "ruta": "playwright.config.ts",
+      "nivel": "e2e",
+      "es": "Configuración de Playwright: Edge, un solo proceso, sin reintentos, informes",
+      "en": "Playwright configuration: Edge, a single worker, no retries, reports",
+      "lineas": 30
+    },
+    {
+      "ruta": "tests/api/sesion.test.js",
+      "nivel": "integ",
+      "es": "Integración · RF-74: inicio y cierre de sesión",
+      "en": "Integration · RF-74: sign in and sign out",
+      "lineas": 113
+    },
+    {
+      "ruta": "tests/api/registro.test.js",
+      "nivel": "integ",
+      "es": "Integración · RF-73: registro",
+      "en": "Integration · RF-73: registration",
+      "lineas": 62
+    },
+    {
+      "ruta": "tests/api/recuperacion.test.js",
+      "nivel": "integ",
+      "es": "Integración · RF-76: recuperación de contraseña",
+      "en": "Integration · RF-76: password recovery",
+      "lineas": 104
+    },
+    {
+      "ruta": "tests/gestion/a6-api.test.js",
+      "nivel": "integ",
+      "es": "Integración · RF-90: acceso por rol a las zonas de gestión",
+      "en": "Integration · RF-90: role-based access to the management zones",
+      "lineas": 436
+    },
+    {
+      "ruta": "tests/unit/credenciales.test.js",
+      "nivel": "unit",
+      "es": "Unitaria: hash, sal y tokens",
+      "en": "Unit: hash, salt and tokens",
+      "lineas": 36
+    },
+    {
+      "ruta": "tests/unit/limitador.test.js",
+      "nivel": "unit",
+      "es": "Unitaria: limitador de intentos fallidos",
+      "en": "Unit: failed-attempt limiter",
+      "lineas": 33
+    },
+    {
+      "ruta": "tests/unit/validacion.test.js",
+      "nivel": "unit",
+      "es": "Unitaria: validación de correo y contraseña",
+      "en": "Unit: email and password validation",
+      "lineas": 52
+    },
+    {
+      "ruta": "tests/utilidades.js",
+      "nivel": "integ",
+      "es": "Utilidades compartidas por las pruebas de integración",
+      "en": "Helpers shared by the integration tests",
+      "lineas": 36
+    },
+    {
+      "ruta": "tests/setup.js",
+      "nivel": "integ",
+      "es": "Preparación común de vitest (entorno de pruebas)",
+      "en": "Common vitest setup (test environment)",
+      "lineas": 11
+    }
+  ],
   "vitest": {
     "fecha": "2026-12-18",
     "total": 371,
