@@ -244,6 +244,8 @@ const salida = {
   repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-playwright/',
   areas,
   runs,
+  vitest: anterior.vitest ?? null,
+  coverage: anterior.coverage ?? [],
   defects: anterior.defects ?? [],
   limits: anterior.limits ?? [],
 };
