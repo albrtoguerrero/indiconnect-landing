@@ -288,6 +288,7 @@ const salida = {
   areas,
   runs,
   codigo,
+  siguientes: anterior.siguientes ?? null, // reparto escrito a mano: qué toca probar ahora
   vitest: anterior.vitest ?? null,
   coverage: anterior.coverage ?? [],
   defects: anterior.defects ?? [],

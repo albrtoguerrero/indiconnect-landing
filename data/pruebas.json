@@ -4935,5 +4935,129 @@
       "es": "Catálogo: no se prueban el panel de filtros del móvil, el carrusel, las animaciones ni la guía de tallas; el fallo del servidor y el de las imágenes se simulan.",
       "en": "Catalogue: the mobile filter panel, carousel, animations and size guide are not tested; server and image failures are simulated."
     }
-  ]
+  ],
+  "siguientes": {
+    "titulo": {
+      "es": "Qué toca probar ahora · Lucía",
+      "en": "What to test next · Lucía"
+    },
+    "intro": {
+      "es": "Reparto a 26 de diciembre de 2026. Login, carrito y catálogo ya tienen prueba automatizada; estas son las tareas de Lucía (testing), en este orden.",
+      "en": "Assignment as of 26 December 2026. Sign-in, cart and catalogue already have automated tests; these are Lucía’s (testing) tasks, in this order."
+    },
+    "cabeceras": {
+      "es": [
+        "Orden",
+        "Tarea",
+        "Requisitos",
+        "Qué comprobar"
+      ],
+      "en": [
+        "Order",
+        "Task",
+        "Requirements",
+        "What to check"
+      ]
+    },
+    "filas": [
+      {
+        "es": [
+          "1",
+          "Revisar las pruebas ya hechas (PR 37 de la aplicación) y ejecutarlas en su equipo",
+          "Login, RF-01 a RF-33",
+          "Que salen 79 de 80 casos y que el único fallo es CP-09 (defecto D-01); que el código comprueba lo que dice cada ficha"
+        ],
+        "en": [
+          "1",
+          "Review the existing tests (application PR 37) and run them on her computer",
+          "Sign-in, RF-01 to RF-33",
+          "That 79 of 80 cases pass and the only failure is CP-09 (defect D-01); that the code checks what each test case says"
+        ]
+      },
+      {
+        "es": [
+          "2",
+          "Pago y checkout",
+          "RF-36 a RF-48",
+          "Envío y dirección, resumen por marca, aceptación de condiciones, pago simulado autorizado y rechazado"
+        ],
+        "en": [
+          "2",
+          "Checkout and payment",
+          "RF-36 to RF-48",
+          "Shipping and address, summary per brand, terms acceptance, simulated payment approved and declined"
+        ]
+      },
+      {
+        "es": [
+          "3",
+          "Pedidos y subpedidos",
+          "RF-51 a RF-65 · RF-67 · RF-68",
+          "Creación del pedido, un subpedido por marca, referencias, estados y descuento de stock"
+        ],
+        "en": [
+          "3",
+          "Orders and suborders",
+          "RF-51 to RF-65 · RF-67 · RF-68",
+          "Order creation, one suborder per brand, references, statuses and stock decrease"
+        ]
+      },
+      {
+        "es": [
+          "4",
+          "Seguimiento y cuenta del cliente",
+          "RF-71 · RF-72 · RF-75",
+          "Mis pedidos, detalle del pedido y perfil (RF-73, 74 y 76 ya están en login)"
+        ],
+        "en": [
+          "4",
+          "Tracking and customer account",
+          "RF-71 · RF-72 · RF-75",
+          "My orders, order detail and profile (RF-73, 74 and 76 are already covered by sign-in)"
+        ]
+      },
+      {
+        "es": [
+          "5",
+          "Favoritos",
+          "RF-14",
+          "Guardar, quitar y ver favoritos, con y sin sesión"
+        ],
+        "en": [
+          "5",
+          "Favourites",
+          "RF-14",
+          "Save, remove and view favourites, signed in or not"
+        ]
+      },
+      {
+        "es": [
+          "6",
+          "Marcas y operación del grupo",
+          "RF-80 a RF-86 · RF-88 · RF-89 · RF-91",
+          "Portal de marca y de operador: cada rol ve y cambia solo lo suyo (RF-90 ya está en login)"
+        ],
+        "en": [
+          "6",
+          "Brands and group operation",
+          "RF-80 to RF-86 · RF-88 · RF-89 · RF-91",
+          "Brand and operator portals: each role sees and changes only its own data (RF-90 is already covered by sign-in)"
+        ]
+      }
+    ],
+    "pasos": {
+      "es": [
+        "Para ejecutar: rama test/e2e-catalogo, crear el fichero .env a partir de .env.example, «docker compose up -d db», «npm install» y «npm run test:e2e». En Windows se usa Edge.",
+        "Para cada área nueva: fichas con casos positivo, negativo y límite, aprobadas por el Product Owner antes de programar. Sirve el prompt docs/pruebas/prompt-automatizar-testing.md.",
+        "Si un caso falla, se anota como defecto. No se cambia el resultado esperado para que pase.",
+        "Al terminar cada área: informe de la ejecución y actualización de esta sección."
+      ],
+      "en": [
+        "To run: branch test/e2e-catalogo, create the .env file from .env.example, then “docker compose up -d db”, “npm install” and “npm run test:e2e”. Edge is used on Windows.",
+        "For each new area: test cases with positive, negative and boundary scenarios, approved by the Product Owner before coding. The prompt docs/pruebas/prompt-automatizar-testing.md can be used.",
+        "If a case fails, it is recorded as a defect. The expected result is never changed to make it pass.",
+        "When each area is done: execution report and update of this section."
+      ]
+    }
+  }
 }
