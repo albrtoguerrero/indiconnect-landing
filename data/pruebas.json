@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-15",
-  "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-playwright/",
+  "actualizado": "2026-12-26",
+  "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-catalogo/",
   "areas": [
     {
       "id": "login",
@@ -33,7 +33,7 @@
           ],
           [
             "Estado del código",
-            "rama test/e2e-playwright, sin confirmar en git. La aplicación no se modificó para las pruebas."
+            "rama test/e2e-playwright. La aplicación no se modificó para las pruebas."
           ]
         ],
         "secciones": [
@@ -239,7 +239,7 @@
           "es": "cada rol entra, llega a su zona y la sesión sigue abierta al recargar",
           "en": "each role signs in, reaches its zone and the session stays open on reload",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1,
           "ficha": {
             "titulo": "Cada rol entra y llega a su zona",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, la sesión sigue abierta al recargar).",
@@ -802,7 +802,7 @@
           "es": "recuperar la contraseña con el enlace",
           "en": "recover the password with the link",
           "resultado": "Pasa",
-          "segundos": 1.6,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "Recuperar la contraseña con el enlace",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la sesión abierta deja de servir y la contraseña antigua ya no entra).",
@@ -995,16 +995,316 @@
     {
       "id": "carrito",
       "nombre": {
-        "es": "Carrito (casos piloto)",
-        "en": "Cart (pilot cases)"
+        "es": "Carrito",
+        "en": "Cart"
       },
-      "requisitos": "RF-19 · RF-24",
+      "requisitos": "RF-19 a RF-33",
       "spec": "tests/e2e/carrito.spec.ts",
       "fichas": "docs/pruebas/h5-carrito-fichas.md",
-      "informe": null,
-      "informeDoc": null,
+      "informe": "docs/pruebas/h5-carrito-informe.md",
+      "informeDoc": {
+        "titulo": "Hito 5 · Informe de la primera ejecución completa de las pruebas del carrito",
+        "cabecera": [
+          [
+            "Fecha",
+            "18 de diciembre de 2026."
+          ],
+          [
+            "Alcance",
+            "RF-19 a RF-33 (carrito). Treinta y un casos, CP-01 a CP-31, definidos en docs/pruebas/h5-carrito-fichas.md."
+          ],
+          [
+            "Prueba",
+            "tests/e2e/carrito.spec.ts, Playwright 1.66.0 sobre Microsoft Edge (motor Chromium), Node 24.19.0, Windows 11."
+          ],
+          [
+            "Comando",
+            "npx playwright test carrito.spec.ts (el servidor de pruebas arranca solo, con la base indiconnect_e2e recién migrada y con la semilla v2)."
+          ],
+          [
+            "Estado del código",
+            "rama test/e2e-playwright. La aplicación no se modificó para las pruebas."
+          ],
+          [
+            "Estado de las fichas",
+            "en borrador. El Product Owner encargó programarlas y ejecutarlas el 18 de diciembre de 2026; su aprobación sigue pendiente."
+          ]
+        ],
+        "secciones": [
+          {
+            "titulo": "Resultado",
+            "bloques": [
+              {
+                "p": "30 de 31 casos pasan y 1 falla (CP-09). La batería e2e completa, con los 12 casos de login, dio 42 pasan y 1 falla (43 casos)."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Requisito",
+                    "Resultado",
+                    "Duración"
+                  ],
+                  "rows": [
+                    [
+                      "CP-01",
+                      "RF-19 · RF-24",
+                      "Pasa",
+                      "1,0 s"
+                    ],
+                    [
+                      "CP-02",
+                      "RF-19",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-03",
+                      "RF-19",
+                      "Pasa",
+                      "0,4 s"
+                    ],
+                    [
+                      "CP-04",
+                      "RF-19",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-05",
+                      "RF-20",
+                      "Pasa",
+                      "0,5 s"
+                    ],
+                    [
+                      "CP-06",
+                      "RF-20",
+                      "Pasa",
+                      "0,5 s"
+                    ],
+                    [
+                      "CP-07",
+                      "RF-21",
+                      "Pasa",
+                      "0,4 s"
+                    ],
+                    [
+                      "CP-08",
+                      "RF-21",
+                      "Pasa",
+                      "0,4 s"
+                    ],
+                    [
+                      "CP-09",
+                      "RF-21",
+                      "Falla",
+                      "5,6 s"
+                    ],
+                    [
+                      "CP-10",
+                      "RF-22",
+                      "Pasa",
+                      "0,6 s"
+                    ],
+                    [
+                      "CP-11",
+                      "RF-22",
+                      "Pasa",
+                      "0,4 s"
+                    ],
+                    [
+                      "CP-12",
+                      "RF-23",
+                      "Pasa",
+                      "0,6 s"
+                    ],
+                    [
+                      "CP-13",
+                      "RF-24",
+                      "Pasa",
+                      "0,4 s"
+                    ],
+                    [
+                      "CP-14",
+                      "RF-24",
+                      "Pasa",
+                      "0,5 s"
+                    ],
+                    [
+                      "CP-15",
+                      "RF-25",
+                      "Pasa",
+                      "0,6 s"
+                    ],
+                    [
+                      "CP-16",
+                      "RF-25",
+                      "Pasa",
+                      "1,3 s"
+                    ],
+                    [
+                      "CP-17",
+                      "RF-26",
+                      "Pasa",
+                      "0,4 s"
+                    ],
+                    [
+                      "CP-18",
+                      "RF-26",
+                      "Pasa",
+                      "0,5 s"
+                    ],
+                    [
+                      "CP-19",
+                      "RF-27",
+                      "Pasa",
+                      "0,4 s"
+                    ],
+                    [
+                      "CP-20",
+                      "RF-27",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-21",
+                      "RF-28",
+                      "Pasa",
+                      "0,5 s"
+                    ],
+                    [
+                      "CP-22",
+                      "RF-28",
+                      "Pasa",
+                      "0,6 s"
+                    ],
+                    [
+                      "CP-23",
+                      "RF-29",
+                      "Pasa",
+                      "0,4 s"
+                    ],
+                    [
+                      "CP-24",
+                      "RF-29",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-25",
+                      "RF-29",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-26",
+                      "RF-30",
+                      "Pasa",
+                      "0,5 s"
+                    ],
+                    [
+                      "CP-27",
+                      "RF-31",
+                      "Pasa",
+                      "0,6 s"
+                    ],
+                    [
+                      "CP-28",
+                      "RF-32",
+                      "Pasa",
+                      "0,6 s"
+                    ],
+                    [
+                      "CP-29",
+                      "RF-32",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-30",
+                      "RF-33",
+                      "Pasa",
+                      "0,7 s"
+                    ],
+                    [
+                      "CP-31",
+                      "RF-33",
+                      "Pasa",
+                      "0,5 s"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Defectos de la aplicación",
+            "bloques": [
+              {
+                "p": "D-01 · CP-09 (RF-21). La aplicación limita cada línea a 10 unidades y muestra «Puedes añadir como máximo 10 unidades de cada artículo.»; con stock 23 no deja poner 23. El Product Owner decidió que el máximo por línea sea el stock disponible. Severidad media, prioridad media, abierto. No se ha modificado la aplicación."
+              }
+            ]
+          },
+          {
+            "titulo": "Fallos de la propia prueba durante la puesta a punto",
+            "bloques": [
+              {
+                "p": "La primera ejecución completa dio 4 fallos y 27 aciertos. Tres eran defectos del código de la prueba y uno, CP-09, es el defecto D-01. No se cambió ningún resultado esperado."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Causa",
+                    "Corrección"
+                  ],
+                  "rows": [
+                    [
+                      "CP-28",
+                      "El ayudante que añade prendas esperaba que el contador de la cabecera valiera 1 tras cada alta, y con prendas ya añadidas valía más",
+                      "Esperar el panel de confirmación «Añadido al carrito» y cerrarlo con Escape"
+                    ],
+                    [
+                      "CP-16",
+                      "Mismo fallo del ayudante (el contador no era el esperado en el segundo navegador)",
+                      "La misma corrección"
+                    ],
+                    [
+                      "CP-30",
+                      "La limpieza al terminar un caso anterior no esperaba a que el carrito cargara y no vació el carrito de la cuenta; quedaron 3 unidades que no eran de este caso",
+                      "La limpieza espera a que el carrito termine de cargar antes de decidir si hay que vaciarlo"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Comprobación de que las pruebas pueden fallar",
+            "bloques": [
+              {
+                "p": "CP-09 falla porque la aplicación incumple la decisión del Product Owner, lo que demuestra que la comprobación detecta ese incumplimiento. No se ha alterado ningún valor de la aplicación para comprobar los demás casos: de ellos no se ha comprobado que puedan fallar."
+              }
+            ]
+          },
+          {
+            "titulo": "Límites de esta ejecución",
+            "bloques": [
+              {
+                "lista": [
+                  "Solo un navegador (Edge, motor Chromium) y una resolución de escritorio.",
+                  "Los casos comparten la base de datos y se ejecutan en orden, con un solo proceso. Los casos que cambian precio, stock o condiciones de una marca los restauran al terminar; los que usan la cuenta de cliente la dejan con el carrito vacío.",
+                  "CP-31: la ficha esperaba un aviso de que los favoritos son para cuentas de cliente; la aplicación lleva a «Iniciar sesión». La prueba comprueba que se pide cuenta y que el artículo sigue en el carrito.",
+                  "No se prueba la caducidad de 30 días del carrito (provisional) ni la confirmación de vaciar como requisito: CP-27 la usa, pero no exige que exista.",
+                  "Las fichas no están aprobadas por el Product Owner y la revisión del código por el equipo (Lucía, testing) está pendiente; no constan en este informe."
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "comun": {
-        "estado": "borrador pendiente de aprobación del Product Owner. Fecha: 14 de diciembre de 2026.",
+        "estado": "fichas en borrador: la aprobación del Product Owner sigue pendiente. Redactadas el 14 de diciembre de 2026. El 18 de diciembre de 2026 el Product Owner encargó programarlas y ejecutarlas sin esperar a revisarlas una a una; eso no es su aprobación, y las fichas se aprobarán o corregirán después con el resultado a la vista.",
         "precondicion": "aplicación arrancada sobre indiconnect_e2e recién cargada (semilla v2), navegador limpio (sin sesión y con el carrito vacío). Las fichas que cambian precio, stock o condiciones lo hacen solo en esa base y lo restauran al terminar.",
         "preguntas": [
           "RF-31: la aplicación pide confirmación antes de vaciar y el requisito no lo menciona. CP-27 confirma, pero no exige que se pida."
@@ -1018,7 +1318,7 @@
           "es": "productos de dos marcas en un único carrito que persiste",
           "en": "products from two brands in a single cart that persists",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 1,
           "ficha": {
             "titulo": "Añadir productos de varias marcas a un único carrito",
             "estado": "borrador · ejecutado",
@@ -1141,10 +1441,10 @@
           "id": "CP-04",
           "requisitos": "RF-19",
           "tipo": "Negativo",
-          "es": "Añadir productos de varias marcas a un único carrito",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "una talla agotada no se puede añadir al carrito",
+          "en": "a sold-out size cannot be added to the cart",
+          "resultado": "Pasa",
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Añadir productos de varias marcas a un único carrito",
             "estado": "borrador pendiente de aprobación",
@@ -1183,10 +1483,10 @@
           "id": "CP-05",
           "requisitos": "RF-20",
           "tipo": "Positivo",
-          "es": "El carrito agrupa los artículos por marca",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "cada artículo está solo en el bloque de su marca",
+          "en": "each item is only in the block of its brand",
+          "resultado": "Pasa",
+          "segundos": 0.5,
           "ficha": {
             "titulo": "El carrito agrupa los artículos por marca",
             "estado": "borrador pendiente de aprobación",
@@ -1225,10 +1525,10 @@
           "id": "CP-06",
           "requisitos": "RF-20",
           "tipo": "Límite",
-          "es": "El carrito agrupa los artículos por marca",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "dos artículos de la misma marca van en un único bloque",
+          "en": "two items of the same brand go in a single block",
+          "resultado": "Pasa",
+          "segundos": 0.5,
           "ficha": {
             "titulo": "El carrito agrupa los artículos por marca",
             "estado": "borrador pendiente de aprobación",
@@ -1267,10 +1567,10 @@
           "id": "CP-07",
           "requisitos": "RF-21",
           "tipo": "Positivo",
-          "es": "Modificar la cantidad de un artículo",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "subir la cantidad recalcula importe y contador",
+          "en": "raising the quantity recalculates the amount and the counter",
+          "resultado": "Pasa",
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1309,10 +1609,10 @@
           "id": "CP-08",
           "requisitos": "RF-21",
           "tipo": "Negativo",
-          "es": "Modificar la cantidad de un artículo",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "una cantidad de 0 no cambia nada",
+          "en": "a quantity of 0 changes nothing",
+          "resultado": "Pasa",
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1351,13 +1651,13 @@
           "id": "CP-09",
           "requisitos": "RF-21",
           "tipo": "Límite",
-          "es": "Modificar la cantidad de un artículo",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "el máximo por línea es el stock disponible",
+          "en": "the maximum per line is the available stock",
+          "resultado": "Falla",
+          "segundos": 5.5,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
-            "estado": "borrador · valor provisional",
+            "estado": "borrador pendiente de aprobación",
             "campos": [
               [
                 "Requisito",
@@ -1373,30 +1673,34 @@
               ],
               [
                 "Datos",
-                "BASICA-BLANCA (stock 23, máximo 10 por línea)."
+                "BASICA-BLANCA (stock 23)."
               ],
               [
                 "Pasos",
-                "poner 10 y después 11."
+                "poner 23 y después 24."
               ],
               [
                 "Esperado",
-                "10 se acepta; con 11 aparece «Puedes añadir como máximo 10 unidades de cada artículo.» y sigue en 10."
+                "23 se acepta («Cantidad actualizada.»); con 24 aparece «Solo quedan 23 unidades de este artículo.» y sigue en 23. Decisión del Product Owner: el máximo por línea es el stock disponible, no un tope fijo."
+              ],
+              [
+                "Resultado 18/12/2026",
+                "falla. La aplicación aplica un tope fijo de 10 («Puedes añadir como máximo 10 unidades de cada artículo.») y rechaza 23. Ver defecto D-01."
               ]
             ],
             "pasos": [],
             "texto": [],
-            "post": "la línea guarda 10 unidades."
+            "post": "la línea guarda 23 unidades."
           }
         },
         {
           "id": "CP-10",
           "requisitos": "RF-22",
           "tipo": "Positivo",
-          "es": "Eliminar un artículo",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "quitar un artículo deja los demás",
+          "en": "removing an item leaves the others",
+          "resultado": "Pasa",
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Eliminar un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1435,10 +1739,10 @@
           "id": "CP-11",
           "requisitos": "RF-22",
           "tipo": "Límite",
-          "es": "Eliminar un artículo",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "quitar el último artículo deja el carrito vacío",
+          "en": "removing the last item leaves the cart empty",
+          "resultado": "Pasa",
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Eliminar un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1477,10 +1781,10 @@
           "id": "CP-12",
           "requisitos": "RF-23",
           "tipo": "Positivo",
-          "es": "Subtotal por marca y total general",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "subtotal por marca y total general",
+          "en": "subtotal per brand and overall total",
+          "resultado": "Pasa",
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Subtotal por marca y total general",
             "estado": "borrador pendiente de aprobación",
@@ -1519,10 +1823,10 @@
           "id": "CP-13",
           "requisitos": "RF-24",
           "tipo": "Positivo",
-          "es": "El carrito conserva su contenido entre visitas",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "el carrito sigue al cerrar la pestaña y abrir otra",
+          "en": "the cart stays after closing the tab and opening another",
+          "resultado": "Pasa",
+          "segundos": 0.4,
           "ficha": {
             "titulo": "El carrito conserva su contenido entre visitas",
             "estado": "borrador pendiente de aprobación",
@@ -1561,10 +1865,10 @@
           "id": "CP-14",
           "requisitos": "RF-24",
           "tipo": "Negativo",
-          "es": "El carrito conserva su contenido entre visitas",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "otro navegador no ve el carrito",
+          "en": "another browser does not see the cart",
+          "resultado": "Pasa",
+          "segundos": 0.5,
           "ficha": {
             "titulo": "El carrito conserva su contenido entre visitas",
             "estado": "borrador pendiente de aprobación",
@@ -1603,10 +1907,10 @@
           "id": "CP-15",
           "requisitos": "RF-25",
           "tipo": "Positivo",
-          "es": "El carrito conserva su contenido tras iniciar sesión",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "lo añadido sin sesión sigue en el carrito al iniciar sesión",
+          "en": "what was added without a session stays in the cart after signing in",
+          "resultado": "Pasa",
+          "segundos": 0.6,
           "ficha": {
             "titulo": "El carrito conserva su contenido tras iniciar sesión",
             "estado": "borrador pendiente de aprobación",
@@ -1645,10 +1949,10 @@
           "id": "CP-16",
           "requisitos": "RF-25",
           "tipo": "Límite",
-          "es": "El carrito conserva su contenido tras iniciar sesión",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "al unir carritos no se pasa del stock y se avisa",
+          "en": "when carts are merged the stock is not exceeded and a notice is shown",
+          "resultado": "Pasa",
+          "segundos": 1.3,
           "ficha": {
             "titulo": "El carrito conserva su contenido tras iniciar sesión",
             "estado": "borrador pendiente de aprobación",
@@ -1687,10 +1991,10 @@
           "id": "CP-17",
           "requisitos": "RF-26",
           "tipo": "Negativo",
-          "es": "Avisa si un artículo deja de estar disponible",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "un artículo que se agota se señala y no deja tramitar",
+          "en": "an item that sells out is flagged and checkout is blocked",
+          "resultado": "Pasa",
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Avisa si un artículo deja de estar disponible",
             "estado": "borrador pendiente de aprobación",
@@ -1729,10 +2033,10 @@
           "id": "CP-18",
           "requisitos": "RF-26",
           "tipo": "Límite",
-          "es": "Avisa si un artículo deja de estar disponible",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "si queda menos stock que en el carrito se ofrece ajustar",
+          "en": "if less stock is left than in the cart, adjusting is offered",
+          "resultado": "Pasa",
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Avisa si un artículo deja de estar disponible",
             "estado": "borrador pendiente de aprobación",
@@ -1771,10 +2075,10 @@
           "id": "CP-19",
           "requisitos": "RF-27",
           "tipo": "Positivo",
-          "es": "Avisa de cambios de precio",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "un cambio de precio se avisa y el total usa el actual",
+          "en": "a price change is flagged and the total uses the current price",
+          "resultado": "Pasa",
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Avisa de cambios de precio",
             "estado": "borrador · sube",
@@ -1813,10 +2117,10 @@
           "id": "CP-20",
           "requisitos": "RF-27",
           "tipo": "Positivo",
-          "es": "Avisa de cambios de precio",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "un cambio de precio se avisa y el total usa el actual",
+          "en": "a price change is flagged and the total uses the current price",
+          "resultado": "Pasa",
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Avisa de cambios de precio",
             "estado": "borrador · baja",
@@ -1855,10 +2159,10 @@
           "id": "CP-21",
           "requisitos": "RF-28",
           "tipo": "Positivo",
-          "es": "Plazos de entrega de cada marca",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "cada marca muestra su plazo de entrega en su bloque",
+          "en": "each brand shows its delivery time in its block",
+          "resultado": "Pasa",
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Plazos de entrega de cada marca",
             "estado": "borrador pendiente de aprobación",
@@ -1897,10 +2201,10 @@
           "id": "CP-22",
           "requisitos": "RF-28",
           "tipo": "Negativo",
-          "es": "Plazos de entrega de cada marca",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "sin condiciones de una marca no se inventan plazo ni total",
+          "en": "without a brand's conditions, no delivery time or total is made up",
+          "resultado": "Pasa",
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Plazos de entrega de cada marca",
             "estado": "borrador pendiente de aprobación",
@@ -1939,10 +2243,10 @@
           "id": "CP-23",
           "requisitos": "RF-29",
           "tipo": "Positivo",
-          "es": "Costes de envío por marca y total (con CR-58)",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "con más de 40 € de una marca su envío es gratis",
+          "en": "with more than 40 € from one brand, its shipping is free",
+          "resultado": "Pasa",
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Costes de envío por marca y total (con CR-58)",
             "estado": "borrador pendiente de aprobación",
@@ -1980,11 +2284,11 @@
         {
           "id": "CP-24",
           "requisitos": "RF-29",
-          "tipo": "Límite inferior",
-          "es": "Costes de envío por marca y total (con CR-58)",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "tipo": "Límite",
+          "es": "con 40,00 € de una marca el envío se cobra",
+          "en": "with 40,00 € from one brand the shipping is charged",
+          "resultado": "Pasa",
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Costes de envío por marca y total (con CR-58)",
             "estado": "borrador pendiente de aprobación",
@@ -2022,11 +2326,11 @@
         {
           "id": "CP-25",
           "requisitos": "RF-29",
-          "tipo": "Límite superior",
-          "es": "Costes de envío por marca y total (con CR-58)",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "tipo": "Límite",
+          "es": "con 40,01 € de una marca el envío es gratis",
+          "en": "with 40,01 € from one brand the shipping is free",
+          "resultado": "Pasa",
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Costes de envío por marca y total (con CR-58)",
             "estado": "borrador pendiente de aprobación",
@@ -2065,10 +2369,10 @@
           "id": "CP-26",
           "requisitos": "RF-30",
           "tipo": "Positivo",
-          "es": "Condiciones de todas las marcas, de forma conjunta",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "las condiciones de todas las marcas, juntas",
+          "en": "the conditions of all the brands, together",
+          "resultado": "Pasa",
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Condiciones de todas las marcas, de forma conjunta",
             "estado": "borrador pendiente de aprobación",
@@ -2107,10 +2411,10 @@
           "id": "CP-27",
           "requisitos": "RF-31",
           "tipo": "Positivo",
-          "es": "Vaciar el carrito",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "vaciar el carrito deja todo vacío, también tras recargar",
+          "en": "emptying the cart leaves everything empty, also after reloading",
+          "resultado": "Pasa",
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Vaciar el carrito",
             "estado": "borrador pendiente de aprobación",
@@ -2149,10 +2453,10 @@
           "id": "CP-28",
           "requisitos": "RF-32",
           "tipo": "Positivo",
-          "es": "Número de artículos en la cabecera",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "la cabecera suma las cantidades en el catálogo y en el carrito",
+          "en": "the header adds up the quantities in the catalogue and in the cart",
+          "resultado": "Pasa",
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Número de artículos en la cabecera",
             "estado": "borrador pendiente de aprobación",
@@ -2191,10 +2495,10 @@
           "id": "CP-29",
           "requisitos": "RF-32",
           "tipo": "Límite",
-          "es": "Número de artículos en la cabecera",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "con el carrito vacío la cabecera dice 0 y no se crea carrito",
+          "en": "with an empty cart the header says 0 and no cart is created",
+          "resultado": "Pasa",
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Número de artículos en la cabecera",
             "estado": "borrador pendiente de aprobación",
@@ -2233,10 +2537,10 @@
           "id": "CP-30",
           "requisitos": "RF-33",
           "tipo": "Positivo",
-          "es": "Mover un artículo del carrito a favoritos",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "mover a favoritos retira el artículo del carrito",
+          "en": "moving to favourites removes the item from the cart",
+          "resultado": "Pasa",
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Mover un artículo del carrito a favoritos",
             "estado": "borrador pendiente de aprobación",
@@ -2275,10 +2579,10 @@
           "id": "CP-31",
           "requisitos": "RF-33",
           "tipo": "Negativo",
-          "es": "Mover un artículo del carrito a favoritos",
-          "en": "",
-          "resultado": "Sin ejecutar",
-          "segundos": null,
+          "es": "sin cuenta no se mueve a favoritos y el artículo sigue en el carrito",
+          "en": "without an account nothing is moved to favourites and the item stays in the cart",
+          "resultado": "Pasa",
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Mover un artículo del carrito a favoritos",
             "estado": "borrador pendiente de aprobación",
@@ -2314,6 +2618,1921 @@
           }
         }
       ]
+    },
+    {
+      "id": "catalogo",
+      "nombre": {
+        "es": "Catálogo y ficha de producto",
+        "en": "Catalogue and product page"
+      },
+      "requisitos": "RF-01 a RF-13 · RF-15 a RF-18",
+      "spec": "tests/e2e/catalogo.spec.ts",
+      "fichas": "docs/pruebas/h5-catalogo-fichas.md",
+      "informe": "docs/pruebas/h5-catalogo-informe.md",
+      "informeDoc": {
+        "titulo": "Hito 5 · Informe de la primera ejecución de las pruebas del catálogo",
+        "cabecera": [
+          [
+            "Fecha",
+            "26 de diciembre de 2026."
+          ],
+          [
+            "Alcance",
+            "RF-01 a RF-13 y RF-15 a RF-18 (catálogo y navegación). Treinta y siete casos, CP-C01 a CP-C37, definidos en docs/pruebas/h5-catalogo-fichas.md."
+          ],
+          [
+            "Prueba",
+            "tests/e2e/catalogo.spec.ts, Playwright 1.66.0 sobre Microsoft Edge (motor Chromium), Node 24.19.0, Windows 11."
+          ],
+          [
+            "Comando",
+            "npx playwright test (el servidor de pruebas arranca solo, con la base indiconnect_e2e recién migrada y con la semilla v2)."
+          ],
+          [
+            "Estado del código",
+            "rama test/e2e-catalogo, creada sobre main (ef79839). La aplicación no se modificó."
+          ],
+          [
+            "Estado de las fichas",
+            "en borrador; la aprobación del Product Owner sigue pendiente."
+          ]
+        ],
+        "secciones": [
+          {
+            "titulo": "Resultado",
+            "bloques": [
+              {
+                "p": "37 de 37 casos del catálogo pasan. La batería e2e completa dio 79 de 80: el único fallo es CP-09 del carrito, el defecto D-01 ya registrado, que se repite sobre main."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Requisito",
+                    "Resultado",
+                    "Duración"
+                  ],
+                  "rows": [
+                    [
+                      "CP-C01",
+                      "RF-01 · RF-13",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C02",
+                      "RF-02",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C03",
+                      "RF-01",
+                      "Pasa",
+                      "1,1 s"
+                    ],
+                    [
+                      "CP-C04",
+                      "RF-01",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C05",
+                      "RF-03",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C06",
+                      "RF-03",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C07",
+                      "RF-04",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C08",
+                      "RF-03 · RF-04",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C09",
+                      "RF-05",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C10",
+                      "RF-06",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C11",
+                      "RF-05 · RF-06",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C12",
+                      "RF-07",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C13",
+                      "RF-07",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C14",
+                      "RF-07",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C15",
+                      "RF-07",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C16",
+                      "RF-08",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C17",
+                      "RF-08",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C18",
+                      "RF-08",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C19",
+                      "RF-08",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C20",
+                      "RF-09",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C21",
+                      "RF-09",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C22",
+                      "RF-09",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C23",
+                      "RF-09",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C24",
+                      "RF-03 · RF-10",
+                      "Pasa",
+                      "1,1 s"
+                    ],
+                    [
+                      "CP-C25",
+                      "RF-10",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C26",
+                      "RF-10",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C27",
+                      "RF-11",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C28",
+                      "RF-11",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C29",
+                      "RF-12 · RF-18",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C30",
+                      "RF-10",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C31",
+                      "RF-10",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C32",
+                      "RF-15",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C33",
+                      "RF-15",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C34",
+                      "RF-16",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C35",
+                      "RF-17",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-C36",
+                      "RF-17",
+                      "Pasa",
+                      "0,3 s"
+                    ],
+                    [
+                      "CP-C37",
+                      "RF-01",
+                      "Pasa",
+                      "0,2 s"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Defectos de la aplicación",
+            "bloques": [
+              {
+                "p": "Ninguno nuevo en el catálogo. Sigue abierto D-01 (carrito)."
+              }
+            ]
+          },
+          {
+            "titulo": "Fallos de la propia prueba durante la puesta a punto",
+            "bloques": [
+              {
+                "p": "La primera ejecución dio 35 aciertos y 2 fallos, ambos de la preparación del caso. No se cambió ningún resultado esperado."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Causa",
+                    "Corrección"
+                  ],
+                  "rows": [
+                    [
+                      "CP-C27",
+                      "La ficha abre en «azul marino», el primer color alfabético, donde la talla M sí tiene stock",
+                      "Elegir antes el color blanco"
+                    ],
+                    [
+                      "CP-C28",
+                      "La misma causa; además el radio del color cubre a su muestra y no se podía pulsar la etiqueta",
+                      "Marcar el radio del color"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Comprobación de que las pruebas pueden fallar",
+            "bloques": [
+              {
+                "p": "Se estropeó la aplicación a propósito y se restauró después:"
+              },
+              {
+                "lista": [
+                  "Sin deshabilitar las tallas agotadas, CP-C27 y CP-C28 fallan.",
+                  "Sin validar el rango de precio invertido, CP-C14 falla."
+                ]
+              },
+              {
+                "p": "No se comprobó así el resto de casos."
+              }
+            ]
+          },
+          {
+            "titulo": "Límites de esta ejecución",
+            "bloques": [
+              {
+                "lista": [
+                  "Solo un navegador (Edge) y una resolución de escritorio; no se prueba el panel de filtros del móvil.",
+                  "CP-C37 simula el error del servidor interceptando la petición; CP-C31 bloquea las imágenes.",
+                  "CP-C04 y CP-C36 cambian datos de la base de pruebas y los restauran al terminar.",
+                  "RF-14 (favoritos) queda para su bloque. Las animaciones, el carrusel y la guía de tallas no se prueban.",
+                  "La revisión del código por el equipo (Lucía, testing) está pendiente."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "comun": {
+        "estado": "fichas en borrador: la aprobación del Product Owner sigue pendiente. Redactadas el 26 de diciembre de 2026, a la vez que la prueba; el Product Owner pidió hacer la siguiente prueba con Playwright, sin revisar antes cada ficha.",
+        "precondicion": "aplicación arrancada sobre indiconnect_e2e recién cargada (semilla v2), navegador limpio y sin sesión.",
+        "preguntas": [
+          "RF-15: el cambio CR-24 dice «misma categoría o misma marca» y CR-47 «misma categoría y otra marca». La aplicación hace lo segundo y la prueba también; falta confirmar cuál es la regla y dejar una sola en la documental."
+        ]
+      },
+      "cases": [
+        {
+          "id": "CP-C01",
+          "requisitos": "RF-01 · RF-13",
+          "tipo": "Positivo",
+          "es": "21 modelos, 12 en la primera página y el resto con «Cargar más»",
+          "en": "21 models, 12 on the first page and the rest with “Load more”",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-01 · El sistema muestra un catálogo unificado con productos de todas las marcas del grupo"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Solo productos visibles (A1·RN-02); un modelo en varios colores sale una sola vez (CR-59); si falla la carga se avisa y se puede reintentar (A1·E-07)."
+              ],
+              [
+                "Datos",
+                "semilla v2 (25 productos, 21 modelos)."
+              ],
+              [
+                "Pasos",
+                "abrir el catálogo y pulsar «Cargar más»."
+              ],
+              [
+                "Esperado",
+                "«21 resultados», 12 tarjetas y «Página 1 de 2»; después 21 sin repetidos y sin botón «Cargar más»."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C02",
+          "requisitos": "RF-02",
+          "tipo": "Positivo",
+          "es": "cada tarjeta indica su marca",
+          "en": "every card shows its brand",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Cada producto indica a qué marca pertenece",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-02 · Cada producto indica a qué marca pertenece"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Toda tarjeta muestra su marca (A1·RN-01)."
+              ],
+              [
+                "Datos",
+                "las 21 tarjetas."
+              ],
+              [
+                "Pasos",
+                "cargar todo el catálogo."
+              ],
+              [
+                "Esperado",
+                "Sara 6, PushAndBear 5, Tradivarus 6 y Reska 4."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C03",
+          "requisitos": "RF-01",
+          "tipo": "Positivo",
+          "es": "un modelo en tres colores sale una sola vez, con un círculo por color",
+          "en": "a model in three colours appears once, with one dot per colour",
+          "resultado": "Pasa",
+          "segundos": 1.1,
+          "ficha": {
+            "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-01 · El sistema muestra un catálogo unificado con productos de todas las marcas del grupo"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Solo productos visibles (A1·RN-02); un modelo en varios colores sale una sola vez (CR-59); si falla la carga se avisa y se puede reintentar (A1·E-07)."
+              ],
+              [
+                "Datos",
+                "camiseta oversize en negro, blanco y marrón."
+              ],
+              [
+                "Pasos",
+                "buscar la tarjeta y pulsar el círculo negro."
+              ],
+              [
+                "Esperado",
+                "una sola tarjeta con tres círculos; el negro lleva a la ficha negra."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C04",
+          "requisitos": "RF-01",
+          "tipo": "Negativo",
+          "es": "un producto retirado no aparece en el catálogo",
+          "en": "a withdrawn product does not appear in the catalogue",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-01 · El sistema muestra un catálogo unificado con productos de todas las marcas del grupo"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Solo productos visibles (A1·RN-02); un modelo en varios colores sale una sola vez (CR-59); si falla la carga se avisa y se puede reintentar (A1·E-07)."
+              ],
+              [
+                "Datos",
+                "gorra marcada como retirada."
+              ],
+              [
+                "Pasos",
+                "abrir el catálogo y buscar «gorra»."
+              ],
+              [
+                "Esperado",
+                "20 resultados y 0 al buscarla."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "el producto vuelve a estar activo."
+          }
+        },
+        {
+          "id": "CP-C05",
+          "requisitos": "RF-03",
+          "tipo": "Positivo",
+          "es": "filtrar por una marca deja solo sus productos",
+          "en": "filtering by one brand leaves only its products",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Se puede filtrar el catálogo por marca",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-03 · Se puede filtrar el catálogo por marca"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Varias marcas se suman (O) y filtros distintos se combinan (Y) (A1·RN-03); volver de una ficha conserva el filtro (CR-53)."
+              ],
+              [
+                "Datos",
+                "marca Reska."
+              ],
+              [
+                "Pasos",
+                "marcar la casilla."
+              ],
+              [
+                "Esperado",
+                "sus 4 productos, todos de Reska."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C06",
+          "requisitos": "RF-03",
+          "tipo": "Positivo",
+          "es": "dos marcas se suman (O) y «Quitar todos» recupera el catálogo",
+          "en": "two brands add up (OR) and “Remove all” restores the catalogue",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Se puede filtrar el catálogo por marca",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-03 · Se puede filtrar el catálogo por marca"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Varias marcas se suman (O) y filtros distintos se combinan (Y) (A1·RN-03); volver de una ficha conserva el filtro (CR-53)."
+              ],
+              [
+                "Datos",
+                "Sara y PushAndBear."
+              ],
+              [
+                "Pasos",
+                "marcar las dos y pulsar «Quitar todos»."
+              ],
+              [
+                "Esperado",
+                "6, luego 11, y 21 al quitar."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin filtros."
+          }
+        },
+        {
+          "id": "CP-C07",
+          "requisitos": "RF-04",
+          "tipo": "Positivo",
+          "es": "filtrar por categoría",
+          "en": "filter by category",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Se puede filtrar por categoría",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-04 · Se puede filtrar por categoría"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Solo salen productos de la categoría elegida."
+              ],
+              [
+                "Datos",
+                "categoría Calzado."
+              ],
+              [
+                "Pasos",
+                "marcar la casilla."
+              ],
+              [
+                "Esperado",
+                "mocasín y los dos botines."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C08",
+          "requisitos": "RF-03 · RF-04",
+          "tipo": "Positivo",
+          "es": "filtros distintos se combinan (Y)",
+          "en": "different filters are combined (AND)",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Se puede filtrar el catálogo por marca",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-03 · Se puede filtrar el catálogo por marca"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Varias marcas se suman (O) y filtros distintos se combinan (Y) (A1·RN-03); volver de una ficha conserva el filtro (CR-53)."
+              ],
+              [
+                "Datos",
+                "categoría Calzado y marca Reska."
+              ],
+              [
+                "Pasos",
+                "marcar las dos."
+              ],
+              [
+                "Esperado",
+                "3 resultados y después solo los 2 botines de Reska."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C09",
+          "requisitos": "RF-05",
+          "tipo": "Positivo",
+          "es": "filtrar por talla",
+          "en": "filter by size",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Se puede filtrar por talla",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-05 · Se puede filtrar por talla"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Solo cuenta una talla con stock."
+              ],
+              [
+                "Datos",
+                "talla 41."
+              ],
+              [
+                "Pasos",
+                "marcar la casilla."
+              ],
+              [
+                "Esperado",
+                "mocasín y los dos botines."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C10",
+          "requisitos": "RF-06",
+          "tipo": "Positivo",
+          "es": "con filtro de color la tarjeta enseña ese color y mantiene todos los círculos",
+          "en": "with a colour filter the card shows that colour and keeps every dot",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Se puede filtrar por color",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-06 · Se puede filtrar por color"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Con filtro de color la tarjeta enseña ese color y conserva los círculos (CR-59)."
+              ],
+              [
+                "Datos",
+                "color negro."
+              ],
+              [
+                "Pasos",
+                "marcar la casilla."
+              ],
+              [
+                "Esperado",
+                "8 resultados; la camiseta oversize enlaza a la negra y muestra 3 círculos."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C11",
+          "requisitos": "RF-05 · RF-06",
+          "tipo": "Límite",
+          "es": "talla y color deben cumplirse en la misma variante con stock",
+          "en": "size and colour must be met by the same variant with stock",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Se puede filtrar por talla",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-05 · Se puede filtrar por talla"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Solo cuenta una talla con stock."
+              ],
+              [
+                "Datos",
+                "color negro y talla XL (la oversize negra XL está agotada)."
+              ],
+              [
+                "Pasos",
+                "marcar los dos."
+              ],
+              [
+                "Esperado",
+                "solo la cazadora doble faz y la falda midi; la camiseta oversize no sale."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C12",
+          "requisitos": "RF-07",
+          "tipo": "Límite",
+          "es": "el rango de precio incluye sus extremos",
+          "en": "the price range includes both ends",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Se puede filtrar por rango de precio",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-07 · Se puede filtrar por rango de precio"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Sobre el precio «desde», extremos incluidos; un criterio no válido no se aplica y se avisa junto al campo (A1·E-05)."
+              ],
+              [
+                "Datos",
+                "desde 44,95 hasta 44,95."
+              ],
+              [
+                "Pasos",
+                "aplicar precio."
+              ],
+              [
+                "Esperado",
+                "vaquero recto y pantalón de pinzas caqui."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C13",
+          "requisitos": "RF-07",
+          "tipo": "Límite",
+          "es": "solo «Desde» o solo «Hasta»",
+          "en": "only “From” or only “To”",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Se puede filtrar por rango de precio",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-07 · Se puede filtrar por rango de precio"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Sobre el precio «desde», extremos incluidos; un criterio no válido no se aplica y se avisa junto al campo (A1·E-05)."
+              ],
+              [
+                "Datos",
+                "solo desde 89,95; solo hasta 14.95."
+              ],
+              [
+                "Pasos",
+                "aplicar cada uno."
+              ],
+              [
+                "Esperado",
+                "abrigo y chaqueta de pelo; camiseta básica y gorra."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C14",
+          "requisitos": "RF-07",
+          "tipo": "Negativo",
+          "es": "un rango invertido no se aplica y se avisa junto al campo",
+          "en": "a reversed range is not applied and a warning appears next to the field",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Se puede filtrar por rango de precio",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-07 · Se puede filtrar por rango de precio"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Sobre el precio «desde», extremos incluidos; un criterio no válido no se aplica y se avisa junto al campo (A1·E-05)."
+              ],
+              [
+                "Datos",
+                "desde 50 hasta 20."
+              ],
+              [
+                "Pasos",
+                "aplicar precio."
+              ],
+              [
+                "Esperado",
+                "«Desde» no puede ser mayor que «Hasta», 21 resultados y la dirección no cambia."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C15",
+          "requisitos": "RF-07",
+          "tipo": "Negativo",
+          "es": "un importe no numérico no se aplica",
+          "en": "a non-numeric amount is not applied",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Se puede filtrar por rango de precio",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-07 · Se puede filtrar por rango de precio"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Sobre el precio «desde», extremos incluidos; un criterio no válido no se aplica y se avisa junto al campo (A1·E-05)."
+              ],
+              [
+                "Datos",
+                "desde «abc»."
+              ],
+              [
+                "Pasos",
+                "aplicar precio."
+              ],
+              [
+                "Esperado",
+                "«Escribe un importe, por ejemplo 20 o 19,95.»."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C16",
+          "requisitos": "RF-08",
+          "tipo": "Positivo",
+          "es": "la búsqueda ignora mayúsculas y acentos",
+          "en": "search ignores capitals and accents",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Se puede buscar por texto",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-08 · Se puede buscar por texto"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Nombre, marca y categoría, sin distinguir mayúsculas ni acentos; hasta 80 caracteres; sin resultados se avisa (A1·E-01)."
+              ],
+              [
+                "Datos",
+                "«ALGODON»."
+              ],
+              [
+                "Pasos",
+                "buscar."
+              ],
+              [
+                "Esperado",
+                "camiseta básica de algodón y gorra de algodón."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C17",
+          "requisitos": "RF-08",
+          "tipo": "Positivo",
+          "es": "busca también por nombre de marca",
+          "en": "search also matches the brand name",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Se puede buscar por texto",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-08 · Se puede buscar por texto"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Nombre, marca y categoría, sin distinguir mayúsculas ni acentos; hasta 80 caracteres; sin resultados se avisa (A1·E-01)."
+              ],
+              [
+                "Datos",
+                "«reska»."
+              ],
+              [
+                "Pasos",
+                "buscar."
+              ],
+              [
+                "Esperado",
+                "los 4 productos de Reska."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C18",
+          "requisitos": "RF-08",
+          "tipo": "Negativo",
+          "es": "sin resultados se avisa y se pueden quitar los filtros",
+          "en": "with no results a notice appears and the filters can be removed",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Se puede buscar por texto",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-08 · Se puede buscar por texto"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Nombre, marca y categoría, sin distinguir mayúsculas ni acentos; hasta 80 caracteres; sin resultados se avisa (A1·E-01)."
+              ],
+              [
+                "Datos",
+                "«paraguas»."
+              ],
+              [
+                "Pasos",
+                "buscar y pulsar «Quitar filtros»."
+              ],
+              [
+                "Esperado",
+                "«No hay resultados con estos filtros.» y después 21."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin filtros."
+          }
+        },
+        {
+          "id": "CP-C19",
+          "requisitos": "RF-08",
+          "tipo": "Límite",
+          "es": "el campo de búsqueda no admite más de 80 caracteres",
+          "en": "the search box takes no more than 80 characters",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Se puede buscar por texto",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-08 · Se puede buscar por texto"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Nombre, marca y categoría, sin distinguir mayúsculas ni acentos; hasta 80 caracteres; sin resultados se avisa (A1·E-01)."
+              ],
+              [
+                "Datos",
+                "90 caracteres."
+              ],
+              [
+                "Pasos",
+                "escribirlos en el buscador."
+              ],
+              [
+                "Esperado",
+                "el campo se queda en 80."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C20",
+          "requisitos": "RF-09",
+          "tipo": "Positivo",
+          "es": "ordenar por precio ascendente",
+          "en": "sort by price, low to high",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Se puede ordenar por precio, novedad o nombre",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-09 · Se puede ordenar por precio, novedad o nombre"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Por defecto, novedad (A1·RN-04); el orden queda en la dirección."
+              ],
+              [
+                "Datos",
+                "precio ascendente."
+              ],
+              [
+                "Pasos",
+                "elegir el orden."
+              ],
+              [
+                "Esperado",
+                "gorra, camiseta básica, camiseta oversize."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C21",
+          "requisitos": "RF-09",
+          "tipo": "Positivo",
+          "es": "ordenar por precio descendente",
+          "en": "sort by price, high to low",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Se puede ordenar por precio, novedad o nombre",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-09 · Se puede ordenar por precio, novedad o nombre"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Por defecto, novedad (A1·RN-04); el orden queda en la dirección."
+              ],
+              [
+                "Datos",
+                "precio descendente."
+              ],
+              [
+                "Pasos",
+                "elegir el orden."
+              ],
+              [
+                "Esperado",
+                "abrigo marinero, chaqueta de pelo, cazadora doble faz."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C22",
+          "requisitos": "RF-09",
+          "tipo": "Positivo",
+          "es": "ordenar por nombre (A–Z)",
+          "en": "sort by name (A–Z)",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Se puede ordenar por precio, novedad o nombre",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-09 · Se puede ordenar por precio, novedad o nombre"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Por defecto, novedad (A1·RN-04); el orden queda en la dirección."
+              ],
+              [
+                "Datos",
+                "nombre."
+              ],
+              [
+                "Pasos",
+                "elegir el orden."
+              ],
+              [
+                "Esperado",
+                "abrigo marinero, botín clásico, botín de suela gruesa."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C23",
+          "requisitos": "RF-09",
+          "tipo": "Positivo",
+          "es": "por defecto salen primero las novedades",
+          "en": "newest products come first by default",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Se puede ordenar por precio, novedad o nombre",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-09 · Se puede ordenar por precio, novedad o nombre"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Por defecto, novedad (A1·RN-04); el orden queda en la dirección."
+              ],
+              [
+                "Datos",
+                "sin elegir orden."
+              ],
+              [
+                "Pasos",
+                "abrir el catálogo."
+              ],
+              [
+                "Esperado",
+                "«Novedad»: camiseta oversize, minifalda, falda midi."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C24",
+          "requisitos": "RF-03 · RF-10",
+          "tipo": "Positivo",
+          "es": "volver de la ficha conserva el filtro",
+          "en": "going back from a product keeps the filter",
+          "resultado": "Pasa",
+          "segundos": 1.1,
+          "ficha": {
+            "titulo": "Se puede filtrar el catálogo por marca",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-03 · Se puede filtrar el catálogo por marca"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Varias marcas se suman (O) y filtros distintos se combinan (Y) (A1·RN-03); volver de una ficha conserva el filtro (CR-53)."
+              ],
+              [
+                "Datos",
+                "marca Reska."
+              ],
+              [
+                "Pasos",
+                "filtrar, abrir una ficha y pulsar «Volver al catálogo»."
+              ],
+              [
+                "Esperado",
+                "mismo filtro marcado y 4 resultados."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C25",
+          "requisitos": "RF-10",
+          "tipo": "Positivo",
+          "es": "la ficha muestra marca, nombre, imágenes, precio, tallas y descripción",
+          "en": "the product page shows brand, name, images, price, sizes and description",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-10 · Existe una ficha de producto con descripción, imágenes, precio y tallas"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Ficha con marca, galería, precio de la variante elegida (A1·RN-06), tallas y descripción; aviso si el producto no existe (A1·E-02) o una imagen no carga (A1·E-06)."
+              ],
+              [
+                "Datos",
+                "cazadora de polipiel."
+              ],
+              [
+                "Pasos",
+                "abrir la ficha, pasar de imagen y desplegar la descripción."
+              ],
+              [
+                "Esperado",
+                "nombre, Sara, «Desde 79,95 €», «1 de 2» → «2 de 2», 4 tallas y descripción visible."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C26",
+          "requisitos": "RF-10",
+          "tipo": "Positivo",
+          "es": "al elegir talla se muestra el precio de esa variante",
+          "en": "choosing a size shows the price of that variant",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-10 · Existe una ficha de producto con descripción, imágenes, precio y tallas"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Ficha con marca, galería, precio de la variante elegida (A1·RN-06), tallas y descripción; aviso si el producto no existe (A1·E-02) o una imagen no carga (A1·E-06)."
+              ],
+              [
+                "Datos",
+                "vaquero recto, talla XL."
+              ],
+              [
+                "Pasos",
+                "elegir la talla."
+              ],
+              [
+                "Esperado",
+                "«Desde 44,95 €» pasa a «49,95 €»."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C27",
+          "requisitos": "RF-11",
+          "tipo": "Negativo",
+          "es": "una talla agotada no se puede elegir y sin talla no se puede añadir",
+          "en": "a sold-out size cannot be chosen and nothing can be added without a size",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "La ficha muestra la disponibilidad por talla",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-11 · La ficha muestra la disponibilidad por talla"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Una talla sin stock se marca agotada y no se puede elegir; para añadir hay que elegir talla (A1·RN-07, E-04)."
+              ],
+              [
+                "Datos",
+                "camiseta básica en blanco, talla M sin stock."
+              ],
+              [
+                "Pasos",
+                "abrir la ficha, elegir blanco y después la talla L."
+              ],
+              [
+                "Esperado",
+                "M deshabilitada y «agotada»; el botón «Añadir al carrito» solo se activa al elegir L."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "nada añadido."
+          }
+        },
+        {
+          "id": "CP-C28",
+          "requisitos": "RF-11",
+          "tipo": "Positivo",
+          "es": "la disponibilidad cambia con el color",
+          "en": "availability changes with the colour",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "La ficha muestra la disponibilidad por talla",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-11 · La ficha muestra la disponibilidad por talla"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Una talla sin stock se marca agotada y no se puede elegir; para añadir hay que elegir talla (A1·RN-07, E-04)."
+              ],
+              [
+                "Datos",
+                "la misma camiseta."
+              ],
+              [
+                "Pasos",
+                "cambiar de blanco a azul marino."
+              ],
+              [
+                "Esperado",
+                "la talla M pasa de agotada a disponible."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "nada añadido."
+          }
+        },
+        {
+          "id": "CP-C29",
+          "requisitos": "RF-12 · RF-18",
+          "tipo": "Positivo",
+          "es": "la ficha muestra envío, plazo y devolución de su marca",
+          "en": "the product page shows the brand's shipping, delivery time and returns",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "La ficha muestra el plazo de entrega estimado de la marca",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-12 · La ficha muestra el plazo de entrega estimado de la marca"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Coste, plazo y política de devolución de la marca del producto (también RF-18, CR-45)."
+              ],
+              [
+                "Datos",
+                "cazadora de Sara."
+              ],
+              [
+                "Pasos",
+                "abrir la ficha."
+              ],
+              [
+                "Esperado",
+                "«Envío 2,95 € · Llega en 2–4 días.» y la devolución de Sara."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C30",
+          "requisitos": "RF-10",
+          "tipo": "Negativo",
+          "es": "un producto que no existe muestra un aviso y un enlace al catálogo",
+          "en": "a product that does not exist shows a notice and a link to the catalogue",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-10 · Existe una ficha de producto con descripción, imágenes, precio y tallas"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Ficha con marca, galería, precio de la variante elegida (A1·RN-06), tallas y descripción; aviso si el producto no existe (A1·E-02) o una imagen no carga (A1·E-06)."
+              ],
+              [
+                "Datos",
+                "identificador inexistente."
+              ],
+              [
+                "Pasos",
+                "abrir la ficha."
+              ],
+              [
+                "Esperado",
+                "«No hemos encontrado este producto.» y enlace al catálogo."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C31",
+          "requisitos": "RF-10",
+          "tipo": "Negativo",
+          "es": "si una imagen no carga se muestra un marcador con su texto",
+          "en": "if an image fails to load a placeholder with its text is shown",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-10 · Existe una ficha de producto con descripción, imágenes, precio y tallas"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Ficha con marca, galería, precio de la variante elegida (A1·RN-06), tallas y descripción; aviso si el producto no existe (A1·E-02) o una imagen no carga (A1·E-06)."
+              ],
+              [
+                "Datos",
+                "las imágenes del producto no cargan."
+              ],
+              [
+                "Pasos",
+                "abrir la ficha de la gorra."
+              ],
+              [
+                "Esperado",
+                "marcador «Imagen no disponible» con el texto de la imagen."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C32",
+          "requisitos": "RF-15",
+          "tipo": "Positivo",
+          "es": "los relacionados son de la misma categoría y de otra marca",
+          "en": "related products are from the same category and another brand",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Se muestran productos relacionados de otras marcas del grupo",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-15 · Se muestran productos relacionados de otras marcas del grupo"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Hasta 4, de la misma categoría y de otra marca (A1·RN-08); si no hay, no se muestra el apartado (A1·E-09)."
+              ],
+              [
+                "Datos",
+                "camiseta básica de Sara."
+              ],
+              [
+                "Pasos",
+                "abrir la ficha."
+              ],
+              [
+                "Esperado",
+                "4 relacionados de Prendas superiores, ninguno de Sara."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C33",
+          "requisitos": "RF-15",
+          "tipo": "Límite",
+          "es": "sin relacionados de otras marcas no se muestra el apartado",
+          "en": "with no related products from other brands the section is hidden",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Se muestran productos relacionados de otras marcas del grupo",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-15 · Se muestran productos relacionados de otras marcas del grupo"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Hasta 4, de la misma categoría y de otra marca (A1·RN-08); si no hay, no se muestra el apartado (A1·E-09)."
+              ],
+              [
+                "Datos",
+                "gorra, único accesorio."
+              ],
+              [
+                "Pasos",
+                "abrir la ficha."
+              ],
+              [
+                "Esperado",
+                "el apartado no se muestra."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C34",
+          "requisitos": "RF-16",
+          "tipo": "Positivo",
+          "es": "el inicio muestra las cuatro marcas y los destacados",
+          "en": "the home page shows the four brands and the featured products",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Existe una página de inicio con marcas y destacados",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-16 · Existe una página de inicio con marcas y destacados"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Las marcas activas y hasta 8 destacados; cada marca enlaza a su página."
+              ],
+              [
+                "Datos",
+                "4 marcas y 7 destacados en la semilla."
+              ],
+              [
+                "Pasos",
+                "abrir el inicio y pulsar Reska."
+              ],
+              [
+                "Esperado",
+                "4 marcas, 7 destacados y se abre la página de Reska."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C35",
+          "requisitos": "RF-17",
+          "tipo": "Positivo",
+          "es": "la página de marca muestra su identidad y solo su catálogo",
+          "en": "the brand page shows its identity and only its catalogue",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "Existe una página por marca con su identidad sintética y su catálogo",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-17 · Existe una página por marca con su identidad sintética y su catálogo"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Identidad y solo sus productos; una marca de baja no se encuentra (A1·E-03) y sus productos no salen (A1·RN-02)."
+              ],
+              [
+                "Datos",
+                "marca Reska."
+              ],
+              [
+                "Pasos",
+                "abrir su página."
+              ],
+              [
+                "Esperado",
+                "nombre, «4 productos», todos de Reska."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        },
+        {
+          "id": "CP-C36",
+          "requisitos": "RF-17",
+          "tipo": "Negativo",
+          "es": "una marca dada de baja no se encuentra y sus productos desaparecen",
+          "en": "a deactivated brand is not found and its products disappear",
+          "resultado": "Pasa",
+          "segundos": 0.3,
+          "ficha": {
+            "titulo": "Existe una página por marca con su identidad sintética y su catálogo",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-17 · Existe una página por marca con su identidad sintética y su catálogo"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Identidad y solo sus productos; una marca de baja no se encuentra (A1·E-03) y sus productos no salen (A1·RN-02)."
+              ],
+              [
+                "Datos",
+                "Reska dada de baja."
+              ],
+              [
+                "Pasos",
+                "abrir su página y el catálogo."
+              ],
+              [
+                "Esperado",
+                "«No hemos encontrado esta marca.» y 17 resultados."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "Reska vuelve a estar activa."
+          }
+        },
+        {
+          "id": "CP-C37",
+          "requisitos": "RF-01",
+          "tipo": "Negativo",
+          "es": "si falla la carga se avisa y «Reintentar» recupera el catálogo",
+          "en": "if loading fails a notice appears and “Retry” recovers the catalogue",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
+            "estado": "borrador · ejecutado",
+            "campos": [
+              [
+                "Requisito",
+                "RF-01 · El sistema muestra un catálogo unificado con productos de todas las marcas del grupo"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Criterio",
+                "(propuesto): Solo productos visibles (A1·RN-02); un modelo en varios colores sale una sola vez (CR-59); si falla la carga se avisa y se puede reintentar (A1·E-07)."
+              ],
+              [
+                "Datos",
+                "el servidor responde con error al listado."
+              ],
+              [
+                "Pasos",
+                "abrir el catálogo y pulsar «Reintentar» cuando ya responde."
+              ],
+              [
+                "Esperado",
+                "aviso «No hemos podido cargar el catálogo. Inténtalo de nuevo.» y después 21 resultados."
+              ]
+            ],
+            "pasos": [],
+            "texto": [],
+            "post": "sin cambios."
+          }
+        }
+      ]
     }
   ],
   "runs": [
@@ -2338,6 +4557,54 @@
         "es": "Primera ejecución de las pruebas de inicio de sesión (12 casos) y de los 3 casos piloto del carrito. Ningún defecto de la aplicación.",
         "en": "First run of the sign-in tests (12 cases) and of the 3 pilot cart cases. No application defects."
       }
+    },
+    {
+      "id": "2026-12-18T13:07:44.930Z",
+      "fecha": "2026-12-18",
+      "areas": {
+        "login": {
+          "casos": 12,
+          "pasan": 12
+        },
+        "carrito": {
+          "casos": 31,
+          "pasan": 30
+        }
+      },
+      "casos": 43,
+      "pasan": 42,
+      "fallan": 1,
+      "playwright": "1.66.0",
+      "nota": {
+        "es": "Primera ejecución completa del carrito (31 casos): 30 pasan y 1 falla (CP-09, defecto D-01). Las fichas del carrito siguen pendientes de aprobación.",
+        "en": ""
+      }
+    },
+    {
+      "id": "2026-12-26T12:51:35.383Z",
+      "fecha": "2026-12-26",
+      "areas": {
+        "login": {
+          "casos": 12,
+          "pasan": 12
+        },
+        "carrito": {
+          "casos": 31,
+          "pasan": 30
+        },
+        "catalogo": {
+          "casos": 37,
+          "pasan": 37
+        }
+      },
+      "casos": 80,
+      "pasan": 79,
+      "fallan": 1,
+      "playwright": "1.66.0",
+      "nota": {
+        "es": "Primera ejecución del catálogo (37 casos, todos pasan), sobre main. Batería completa: 79 de 80; el único fallo es CP-09 del carrito (defecto D-01). Las fichas del catálogo están pendientes de aprobación.",
+        "en": "First run of the catalogue (37 cases, all pass), on main. The whole battery: 79 of 80; the only failure is cart case CP-09 (defect D-01). Catalogue test cases await approval."
+      }
     }
   ],
   "codigo": [
@@ -2351,9 +4618,44 @@
     {
       "ruta": "tests/e2e/carrito.spec.ts",
       "nivel": "e2e",
-      "es": "Sistema: los 3 casos piloto del carrito (CP-01 a CP-03), con Playwright",
-      "en": "System: the 3 pilot cart cases (CP-01 to CP-03), with Playwright",
-      "lineas": 63
+      "es": "Sistema: los 31 casos del carrito (CP-01 a CP-31), con Playwright",
+      "en": "System: the 31 cart cases (CP-01 to CP-31), with Playwright",
+      "lineas": 452
+    },
+    {
+      "ruta": "tests/e2e/catalogo.spec.ts",
+      "nivel": "e2e",
+      "es": "Sistema: los 37 casos del catálogo (CP-C01 a CP-C37), con Playwright",
+      "en": "System: the 37 catalogue cases (CP-C01 to CP-C37), with Playwright",
+      "lineas": 384
+    },
+    {
+      "ruta": "tests/catalogo/api.test.js",
+      "nivel": "integ",
+      "es": "Integración · catálogo: listado, ficha y errores",
+      "en": "Integration · catalogue: listing, product page and errors",
+      "lineas": 329
+    },
+    {
+      "ruta": "tests/catalogo/fase2.test.js",
+      "nivel": "integ",
+      "es": "Integración · catálogo: filtros, búsqueda, orden y relacionados",
+      "en": "Integration · catalogue: filters, search, sorting and related products",
+      "lineas": 213
+    },
+    {
+      "ruta": "tests/catalogo/agrupacion.test.js",
+      "nivel": "integ",
+      "es": "Integración · catálogo: un modelo en varios colores",
+      "en": "Integration · catalogue: one model in several colours",
+      "lineas": 77
+    },
+    {
+      "ruta": "tests/catalogo/reglas.test.js",
+      "nivel": "unit",
+      "es": "Unitaria: reglas del catálogo",
+      "en": "Unit: catalogue rules",
+      "lineas": 135
     },
     {
       "ruta": "tests/e2e/servidor.mjs",
@@ -2517,9 +4819,93 @@
         "es": "CP-L06",
         "en": "CP-L06"
       }
+    },
+    {
+      "req": "RF-01 · RF-02 · RF-13",
+      "titulo": {
+        "es": "Catálogo unificado y paginación",
+        "en": "Unified catalogue and pagination"
+      },
+      "unit": {
+        "es": "reglas.test.js",
+        "en": "reglas.test.js"
+      },
+      "integ": {
+        "es": "api.test.js · agrupacion.test.js",
+        "en": "api.test.js · agrupacion.test.js"
+      },
+      "e2e": {
+        "es": "CP-C01 · CP-C02 · CP-C03 · CP-C04 · CP-C37",
+        "en": "CP-C01 · CP-C02 · CP-C03 · CP-C04 · CP-C37"
+      }
+    },
+    {
+      "req": "RF-03 a RF-09",
+      "titulo": {
+        "es": "Filtros, búsqueda y orden",
+        "en": "Filters, search and sorting"
+      },
+      "unit": {
+        "es": "reglas.test.js",
+        "en": "reglas.test.js"
+      },
+      "integ": {
+        "es": "fase2.test.js",
+        "en": "fase2.test.js"
+      },
+      "e2e": {
+        "es": "CP-C05 … CP-C24",
+        "en": "CP-C05 … CP-C24"
+      }
+    },
+    {
+      "req": "RF-10 a RF-12 · RF-18",
+      "titulo": {
+        "es": "Ficha de producto",
+        "en": "Product page"
+      },
+      "unit": {
+        "es": "reglas.test.js",
+        "en": "reglas.test.js"
+      },
+      "integ": {
+        "es": "api.test.js",
+        "en": "api.test.js"
+      },
+      "e2e": {
+        "es": "CP-C25 … CP-C31",
+        "en": "CP-C25 … CP-C31"
+      }
+    },
+    {
+      "req": "RF-15 a RF-17",
+      "titulo": {
+        "es": "Relacionados, inicio y marcas",
+        "en": "Related products, home and brands"
+      },
+      "unit": {
+        "es": "reglas.test.js",
+        "en": "reglas.test.js"
+      },
+      "integ": {
+        "es": "fase2.test.js",
+        "en": "fase2.test.js"
+      },
+      "e2e": {
+        "es": "CP-C32 … CP-C36",
+        "en": "CP-C32 … CP-C36"
+      }
     }
   ],
-  "defects": [],
+  "defects": [
+    {
+      "id": "D-01",
+      "caso": "CP-09",
+      "estado": "Abierto",
+      "es": "RF-21: la aplicación limita cada línea del carrito a 10 unidades, pero el Product Owner decidió que el máximo por línea sea el stock disponible. Con stock 23 no deja poner 23. Severidad media, prioridad media. La aplicación no se ha modificado.",
+      "en": "RF-21: the application limits each cart line to 10 units, but the Product Owner decided that the maximum per line is the available stock. With a stock of 23 it does not allow 23. Medium severity, medium priority. The application has not been modified."
+    }
+  ],
   "limits": [
     {
       "es": "Solo un navegador (Microsoft Edge, motor Chromium) y una resolución de escritorio.",
@@ -2534,12 +4920,20 @@
       "en": "The real 30-minute expiry is not waited for: it is simulated by moving the date in the test database."
     },
     {
-      "es": "Solo se ha comprobado que una prueba falla al alterar un valor de la aplicación en CP-L03 y CP-L05.",
-      "en": "Only CP-L03 and CP-L05 have been checked to fail when an application value is altered."
-    },
-    {
       "es": "El código de las pruebas aún no lo ha revisado otra persona del equipo.",
       "en": "The test code has not yet been reviewed by another team member."
+    },
+    {
+      "es": "Solo se ha comprobado que una prueba falla al alterar un valor de la aplicación en CP-L03 y CP-L05 (login). En el carrito, CP-09 falla por un incumplimiento real; el resto de casos no se ha comprobado de esta manera.",
+      "en": "Only CP-L03 and CP-L05 (login) have been checked to fail when an application value is altered. In the cart, CP-09 fails because of a real non-compliance; the other cases have not been checked this way."
+    },
+    {
+      "es": "Las fichas del carrito se programaron y ejecutaron por encargo del Product Owner el 18 de diciembre de 2026, pero su aprobación sigue pendiente.",
+      "en": "The cart cards were programmed and run at the Product Owner's request on 18 December 2026, but their approval is still pending."
+    },
+    {
+      "es": "Catálogo: no se prueban el panel de filtros del móvil, el carrusel, las animaciones ni la guía de tallas; el fallo del servidor y el de las imágenes se simulan.",
+      "en": "Catalogue: the mobile filter panel, carousel, animations and size guide are not tested; server and image failures are simulated."
     }
   ]
 }

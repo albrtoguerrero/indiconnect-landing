@@ -1,0 +1,213 @@
+// Bloque A1 · Fase 2 · Filtros, búsqueda, orden, páginas, inicio y marca (RF-04 … RF-09 · RF-13 · RF-16 · RF-17)
+// Los esperados se calculan a partir de los ficheros de la semilla; nada escrito a mano.
+import { describe, it, expect, beforeAll } from 'vitest';
+import request from 'supertest';
+import { crearCargadorSemilla } from '../../src/demo/dominio/cargadorSemilla.js';
+import { aCentimos, precioDesde } from '../../src/catalogo/dominio/reglas.js';
+import { normalizar, POR_PAGINA } from '../../src/catalogo/dominio/filtros.js';
+import { limpiarTodo, appDemo, leerFichero, db } from '../demo/utilidades.js';
+
+let app;
+let marcas;
+let categorias;
+let productos;
+let variantes;
+let visibles;
+
+const variantesDe = (id) => variantes.filter((v) => v.producto_id === id);
+const desde = (p) => aCentimos(precioDesde(variantesDe(p.id).map((v) => v.precio)));
+const nombreMarca = (id) => marcas.find((m) => m.id === id).nombre;
+const nombreCategoria = (id) => categorias.find((c) => c.id === id).nombre;
+const ids = (lista) => lista.map((p) => p.id).sort();
+const pedir = (consulta) => request(app).get(`/api/productos?${new URLSearchParams(consulta)}`);
+
+// Todas las páginas de una consulta.
+async function todos(consulta = {}) {
+  const primera = await pedir(consulta);
+  expect(primera.status).toBe(200);
+  const lista = [...primera.body.productos];
+  for (let n = 2; n <= primera.body.paginas; n += 1) lista.push(...(await pedir({ ...consulta, pagina: n })).body.productos);
+  expect(lista).toHaveLength(primera.body.total);
+  return lista;
+}
+
+beforeAll(async () => {
+  await limpiarTodo();
+  await crearCargadorSemilla().cargar();
+  app = appDemo();
+  [marcas, categorias, productos, variantes] = await Promise.all(
+    ['marcas.json', 'categorias.json', 'productos.json', 'variantes.json'].map((f) => leerFichero(f)),
+  );
+  const activa = new Map(marcas.map((m) => [m.id, m.activa]));
+  visibles = productos.filter((p) => p.activo && activa.get(p.marca_id) && variantesDe(p.id).length > 0);
+});
+
+describe('Filtros (CA-17 · A1·RN-03)', () => {
+  it('RF-04: por categoría, y varias categorías se unen', async () => {
+    const [a, b] = [...new Set(visibles.map((p) => p.categoria_id))];
+    expect(ids(await todos({ categoria: a }))).toEqual(ids(visibles.filter((p) => p.categoria_id === a)));
+    expect(ids(await todos({ categoria: `${a},${b}` }))).toEqual(ids(visibles.filter((p) => [a, b].includes(p.categoria_id))));
+  });
+
+  it('RF-05: por talla, solo productos con esa talla disponible', async () => {
+    for (const talla of new Set(variantes.map((v) => v.talla))) {
+      const esperados = visibles.filter((p) => variantesDe(p.id).some((v) => v.talla === talla && v.stock > 0));
+      expect(ids(await todos({ talla })), talla).toEqual(ids(esperados));
+    }
+  });
+
+  it('RF-06: por color, y varios colores se unen', async () => {
+    const [a, b] = [...new Set(variantes.map((v) => v.color))];
+    const con = (lista) => visibles.filter((p) => variantesDe(p.id).some((v) => lista.includes(v.color) && v.stock > 0));
+    expect(ids(await todos({ color: a }))).toEqual(ids(con([a])));
+    expect(ids(await todos({ color: `${a},${b}` }))).toEqual(ids(con([a, b])));
+  });
+
+  it('RF-05 · RF-06: talla y color tienen que darse en la misma variante', async () => {
+    const v = variantes.find((x) => x.stock > 0 && visibles.some((p) => p.id === x.producto_id));
+    const esperados = visibles.filter((p) => variantesDe(p.id).some((x) => x.talla === v.talla && x.color === v.color && x.stock > 0));
+    expect(ids(await todos({ talla: v.talla, color: v.color }))).toEqual(ids(esperados));
+  });
+
+  it('RF-07: por rango de precio «desde», con los dos extremos incluidos', async () => {
+    const precios = visibles.map(desde).sort((a, b) => a - b);
+    const [min, max] = [precios[2], precios[precios.length - 3]];
+    const euros = (c) => (c / 100).toFixed(2);
+    expect(ids(await todos({ precio_min: euros(min), precio_max: euros(max) })))
+      .toEqual(ids(visibles.filter((p) => desde(p) >= min && desde(p) <= max)));
+    expect(ids(await todos({ precio_max: euros(precios[0]) }))).toEqual(ids(visibles.filter((p) => desde(p) <= precios[0])));
+  });
+
+  it('A1·RN-03: filtros distintos se combinan con Y; sin coincidencias, lista vacía', async () => {
+    const p = visibles[0];
+    const r = await todos({ marca: p.marca_id, categoria: p.categoria_id });
+    expect(ids(r)).toEqual(ids(visibles.filter((x) => x.marca_id === p.marca_id && x.categoria_id === p.categoria_id)));
+    const vacio = await pedir({ marca: p.marca_id, talla: 'XXXL' });
+    expect(vacio.status).toBe(200);
+    expect(vacio.body).toMatchObject({ productos: [], total: 0, paginas: 0 });
+  });
+
+  it('la respuesta trae las opciones de cada filtro, sin depender de lo filtrado', async () => {
+    const sin = (await pedir({})).body.filtros;
+    const con = (await pedir({ talla: 'XXXL' })).body.filtros;
+    expect(con).toEqual(sin);
+    expect(sin.categorias.reduce((n, c) => n + c.productos, 0)).toBe(visibles.length);
+    const tallas = new Set(variantes.filter((v) => v.stock > 0 && visibles.some((p) => p.id === v.producto_id)).map((v) => v.talla));
+    expect(new Set(sin.tallas.map((t) => t.valor))).toEqual(tallas);
+  });
+});
+
+describe('Búsqueda (RF-08)', () => {
+  const coincide = (p, palabras) => {
+    const texto = normalizar(`${p.nombre} ${nombreMarca(p.marca_id)} ${nombreCategoria(p.categoria_id)}`);
+    return palabras.every((w) => texto.includes(w));
+  };
+
+  it('busca en nombre, marca y categoría, sin distinguir mayúsculas ni acentos', async () => {
+    const conAcento = visibles.find((p) => /[áéíóú]/.test(p.nombre));
+    const palabra = conAcento.nombre.split(' ').find((w) => /[áéíóú]/.test(w));
+    for (const q of [palabra, palabra.toUpperCase(), normalizar(palabra), nombreMarca(visibles[0].marca_id)]) {
+      const esperados = visibles.filter((p) => coincide(p, normalizar(q).split(' ')));
+      expect(esperados.length).toBeGreaterThan(0);
+      expect(ids(await todos({ q })), q).toEqual(ids(esperados));
+    }
+  });
+
+  it('con varias palabras, deben aparecer todas', async () => {
+    const p = visibles[0];
+    const q = `${p.nombre.split(' ')[0]} ${nombreMarca(p.marca_id)}`;
+    expect(ids(await todos({ q }))).toEqual(ids(visibles.filter((x) => coincide(x, normalizar(q).split(' ')))));
+  });
+
+  it('RNF-21: comodines y comillas se buscan como texto', async () => {
+    for (const q of ['%', '_', "' OR 1=1 --"]) expect((await pedir({ q })).body.total, q).toBe(0);
+    expect((await db().query('SELECT count(*)::int AS n FROM producto')).rows[0].n).toBe(productos.length);
+  });
+});
+
+describe('Orden (RF-09 · A1·RN-04)', () => {
+  const porNombre = (a, b) => (a.nombre < b.nombre ? -1 : a.nombre > b.nombre ? 1 : 0);
+
+  it('por precio en los dos sentidos y por nombre, en todas las páginas', async () => {
+    const casos = {
+      precio_asc: (a, b) => desde(a) - desde(b) || porNombre(a, b),
+      precio_desc: (a, b) => desde(b) - desde(a) || porNombre(a, b),
+      nombre: porNombre,
+    };
+    for (const [orden, comparar] of Object.entries(casos)) {
+      expect((await todos({ orden })).map((p) => p.nombre), orden).toEqual([...visibles].sort(comparar).map((p) => p.nombre));
+    }
+  });
+});
+
+describe('Páginas (RF-13 · A1·RN-05)', () => {
+  it(`bloques de ${POR_PAGINA}, sin repetir ni perder productos`, async () => {
+    const primera = (await pedir({})).body;
+    expect(primera).toMatchObject({ pagina: 1, por_pagina: POR_PAGINA, total: visibles.length, paginas: Math.ceil(visibles.length / POR_PAGINA) });
+    expect(primera.productos).toHaveLength(Math.min(POR_PAGINA, visibles.length));
+    const lista = await todos();
+    expect(new Set(lista.map((p) => p.id)).size).toBe(visibles.length);
+    expect((await pedir({ pagina: 999 })).body).toMatchObject({ productos: [], total: visibles.length });
+  });
+});
+
+describe('Parámetros no válidos (RNF-20)', () => {
+  it('400 E-05 con el nombre del campo', async () => {
+    const casos = [
+      [{ categoria: 'abc' }, 'categoria'], [{ talla: 'x'.repeat(31) }, 'talla'], [{ color: 'x'.repeat(31) }, 'color'],
+      [{ precio_min: 'gratis' }, 'precio_min'], [{ precio_max: '-1' }, 'precio_max'],
+      [{ precio_min: '50', precio_max: '10' }, 'precio_max'], [{ q: 'a'.repeat(81) }, 'q'],
+      [{ orden: 'azar' }, 'orden'], [{ pagina: '0' }, 'pagina'], [{ pagina: '1.5' }, 'pagina'],
+    ];
+    for (const [consulta, campo] of casos) {
+      const r = await pedir(consulta);
+      expect(r.status, campo).toBe(400);
+      expect(r.body.campo).toBe(campo);
+    }
+  });
+});
+
+describe('Inicio y marca (RF-16 · RF-17)', () => {
+  it('RF-16: marcas activas con su identidad e imagen, y productos destacados visibles', async () => {
+    const r = await request(app).get('/api/productos/inicio');
+    expect(r.status).toBe(200);
+    const activas = marcas.filter((m) => m.activa);
+    expect(r.body.marcas.map((m) => m.nombre)).toEqual(activas.map((m) => m.nombre).sort());
+    for (const m of r.body.marcas) {
+      const original = activas.find((x) => x.id === m.id);
+      expect(m).toMatchObject({ color: original.identidad.color, lema: original.identidad.lema, logo: original.identidad.logo, imagen: expect.stringMatching(/^\/img\//) });
+      expect((await request(app).get(m.logo)).headers['content-type']).toBe('image/jpeg');
+    }
+    const destacados = visibles.filter((p) => p.destacado);
+    expect(r.body.destacados).toHaveLength(Math.min(8, destacados.length));
+    for (const p of r.body.destacados) expect(destacados.map((d) => d.id)).toContain(p.id);
+  });
+
+  it('RF-17: identidad sintética de la marca con sus categorías', async () => {
+    for (const m of marcas.filter((x) => x.activa)) {
+      const r = await request(app).get(`/api/productos/marcas/${m.id}`);
+      expect(r.status).toBe(200);
+      expect(r.body).toEqual({
+        id: m.id, nombre: m.nombre, descripcion: m.descripcion, lema: m.identidad.lema, color: m.identidad.color, logo: m.identidad.logo,
+        categorias: [...new Set(visibles.filter((p) => p.marca_id === m.id).map((p) => nombreCategoria(p.categoria_id)))].sort(),
+      });
+    }
+  });
+
+  it('RF-17: marca inexistente o mal formada → 404 «No hemos encontrado esta marca.»', async () => {
+    for (const id of ['abc', '00000000-0000-4000-8000-000000000000']) {
+      const r = await request(app).get(`/api/productos/marcas/${id}`);
+      expect(r.status).toBe(404);
+      expect(r.body).toEqual({ codigo: 'A1-E-08', mensaje: 'No hemos encontrado esta marca.' });
+    }
+  });
+
+  it('W-A1-1 · W-A1-5: «/» y /marcas/{id} sirven sus páginas sin pedir sesión', async () => {
+    const inicio = await request(app).get('/');
+    expect(inicio.status).toBe(200);
+    expect(inicio.text).toContain('/js/inicio.js');
+    const marca = await request(app).get(`/marcas/${marcas[0].id}`);
+    expect(marca.status).toBe(200);
+    expect(marca.text).toContain('/js/marca-publica.js');
+  });
+});

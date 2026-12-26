@@ -1921,7 +1921,7 @@ window.CONTENT = {
 
   testing: {
     title: "Testing",
-    intro: "Aquí se explica cómo se prueba la aplicación, con qué herramienta y qué se ha probado ya. Cada prueba parte de una ficha aprobada por el Product Owner, se ejecuta de forma automática y queda documentada en esta sección.",
+    intro: "Aquí se explica cómo se prueba la aplicación, con qué herramienta y qué se ha probado ya. Cada prueba parte de una ficha, que indica si el Product Owner la ha aprobado, se ejecuta de forma automática y queda documentada en esta sección.",
     toolTitle: "La herramienta: Playwright",
     tool: [
       ["Qué es", "Playwright, de Microsoft, abre un navegador de verdad y recorre la aplicación como lo haría una persona: escribe, pulsa, cambia de página y comprueba lo que ve. Son pruebas de extremo a extremo."],

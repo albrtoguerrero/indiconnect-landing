@@ -1,0 +1,77 @@
+// Feedback del Hito 4: el mismo modelo en varios colores sale una sola vez en el listado.
+// Se prueba con la semilla v2, que es la que tiene modelos en varios colores (camiseta oversize, pantalón barril, mocasín).
+import { describe, it, expect, beforeAll } from 'vitest';
+import request from 'supertest';
+import { crearCargadorSemilla } from '../../src/demo/dominio/cargadorSemilla.js';
+import path from 'node:path';
+import { modeloSinColor } from '../../src/catalogo/dominio/reglas.js';
+import { limpiarTodo, appDemo, leerFichero, DIR_V1 } from '../demo/utilidades.js';
+
+const DIR_V2 = path.join(path.dirname(DIR_V1), 'v2');
+
+let app;
+let marcas;
+let productos;
+let variantes;
+
+const colorDe = (id) => variantes.find((v) => v.producto_id === id).color;
+const productoPorNombre = (nombre) => productos.find((p) => p.nombre === nombre);
+const listar = async (query = '') => {
+  const primera = await request(app).get(`/api/productos${query}`);
+  for (let n = 2; n <= (primera.body.paginas ?? 1); n += 1) {
+    const r = await request(app).get(`/api/productos${query}${query ? '&' : '?'}pagina=${n}`);
+    primera.body.productos.push(...r.body.productos);
+  }
+  return primera.body;
+};
+
+beforeAll(async () => {
+  await limpiarTodo();
+  await crearCargadorSemilla().cargar({ version: 'v2' });
+  app = appDemo();
+  [marcas, productos, variantes] = await Promise.all(['marcas.json', 'productos.json', 'variantes.json'].map((f) => leerFichero(f, DIR_V2)));
+});
+
+describe('GET /api/productos · modelos en varios colores', () => {
+  it('las tres camisetas oversize salen en una sola tarjeta con sus tres colores', async () => {
+    const r = await listar();
+    const tarjetas = r.productos.filter((p) => p.nombre === 'Camiseta oversize');
+    expect(tarjetas).toHaveLength(1);
+    expect(r.productos.some((p) => /^Camiseta oversize (negra|blanca|marrón)$/.test(p.nombre))).toBe(false);
+    const ids = ['Camiseta oversize negra', 'Camiseta oversize blanca', 'Camiseta oversize marrón'].map((n) => productoPorNombre(n).id);
+    expect(tarjetas[0].colores.map((c) => c.id).sort()).toEqual([...ids].sort());
+    expect(tarjetas[0].colores.map((c) => c.color)).toEqual(['blanco', 'marrón', 'negro']); // alfabético
+    expect(tarjetas[0].id).toBe(productoPorNombre('Camiseta oversize blanca').id); // el primero por orden alfabético
+  });
+
+  it('el total y las páginas cuentan modelos, no colores', async () => {
+    const r = await listar();
+    // Cada producto de la semilla tiene un solo color, así que el modelo es su nombre sin el color.
+    const claves = new Set(productos.map((p) => `${p.marca_id}|${p.categoria_id}|${modeloSinColor(p.nombre, colorDe(p.id)) ?? p.id}`));
+    expect(r.total).toBe(r.productos.length);
+    expect(r.total).toBeLessThan(productos.length);
+    expect(r.total).toBe(claves.size);
+  });
+
+  it('con un filtro de color, la tarjeta enseña ese color y los círculos siguen siendo todos', async () => {
+    const negro = await request(app).get('/api/productos?color=negro').then((x) => x.body);
+    const tarjeta = negro.productos.find((p) => p.nombre === 'Camiseta oversize');
+    expect(tarjeta.id).toBe(productoPorNombre('Camiseta oversize negra').id);
+    expect(tarjeta.colores).toHaveLength(3);
+  });
+
+  it('un producto sin otros colores sale igual que antes, sin círculos', async () => {
+    const r = await listar();
+    const gorra = r.productos.find((p) => p.nombre === 'Gorra de algodón');
+    expect(gorra).toBeDefined();
+    expect(gorra.colores).toBeUndefined();
+  });
+
+  it('el contador del filtro de marca cuenta modelos', async () => {
+    const r = await listar();
+    for (const m of r.marcas) {
+      expect(m.productos, m.nombre).toBe(r.productos.filter((p) => p.marca.id === m.id).length);
+    }
+    expect(marcas.length).toBeGreaterThan(0);
+  });
+});

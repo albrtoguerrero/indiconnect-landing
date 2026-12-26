@@ -1,6 +1,8 @@
 // Casos de prueba del carrito. El resultado esperado sale del requisito, no de lo que hace la pantalla.
 // Datos (semilla v2): productos, tallas y stock sintéticos.
-import { test, expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import pg from 'pg';
+import { test, expect, type Browser, type Locator, type Page } from '@playwright/test';
 
 const CAMISETA_PUSHANDBEAR = '/producto/a7300000-0000-4000-8000-000000000220'; // oversize negra · 17,95 €
 const CAZADORA_SARA = '/producto/a7300000-0000-4000-8000-000000000215'; // polipiel · 79,95 €
@@ -60,4 +62,391 @@ test('CP-03 · RF-19 (A2·E-02): no se puede pasar del stock disponible', async 
   await expect(page.getByRole('alert').filter({ hasText: 'Solo quedan' }))
     .toContainText('Solo quedan 3 unidades de este artículo.');
   await expect(contador).toHaveText('Carrito (3)');
+});
+
+// ---------------------------------------------------------------------------------------------
+// CP-04 a CP-31. Fichas: docs/pruebas/h5-carrito-fichas.md (borrador pendiente de aprobación).
+// El resultado esperado sale de los requisitos y de las fichas, no de lo que hace la pantalla.
+// ---------------------------------------------------------------------------------------------
+
+const BASICA_AZUL = { ruta: BASICA_SARA, talla: 'M', color: /azul marino/i, variante: 'a7400000-0000-4000-8000-000000000114', stock: 3 };
+const BASICA_BLANCA = { ruta: BASICA_SARA, talla: 'L', color: /blanco/i, variante: 'a7400000-0000-4000-8000-000000000113', stock: 23 };
+const CAMISETA_PB = { ruta: CAMISETA_PUSHANDBEAR, talla: 'M', color: undefined, variante: 'a7400000-0000-4000-8000-000000020202', precio: '17.95' };
+const CAZADORA_S = { ruta: CAZADORA_SARA, talla: 'M', color: undefined, variante: 'a7400000-0000-4000-8000-000000020152', precio: '79.95' };
+
+type Prenda = { ruta: string; talla: string; color?: RegExp };
+
+// Base de datos de pruebas: solo para preparar y restaurar datos (la misma que arranca servidor.mjs).
+process.loadEnvFile();
+const urlBd = new URL(process.env.DATABASE_URL!);
+urlBd.pathname = '/indiconnect_e2e';
+async function sql<T = Record<string, unknown>>(texto: string, valores: unknown[] = []): Promise<T[]> {
+  const cliente = new pg.Client({ connectionString: urlBd.href });
+  await cliente.connect();
+  try {
+    return (await cliente.query(texto, valores)).rows as T[];
+  } finally {
+    await cliente.end();
+  }
+}
+
+const { contrasena: CONTRASENA } = JSON.parse(
+  readFileSync(new URL('../../datos/semilla/v2/credenciales-demo.json', import.meta.url), 'utf8'),
+);
+
+async function anadirPrenda(page: Page, p: Prenda, veces = 1) {
+  await page.goto(p.ruta);
+  if (p.color) await page.getByRole('radio', { name: p.color }).check();
+  await page.getByRole('radio', { name: new RegExp(`^${p.talla}\\b`) }).check();
+  for (let i = 0; i < veces; i++) {
+    const confirmacion = page.getByRole('status').filter({ hasText: 'Añadido al carrito' });
+    await page.getByRole('button', { name: 'Añadir al carrito' }).click();
+    await expect(confirmacion).toBeVisible();
+    await page.keyboard.press('Escape'); // cierra el panel para que la siguiente confirmación sea nueva
+    await expect(confirmacion).toBeHidden();
+  }
+}
+
+async function iniciarSesion(page: Page, correo = 'cliente1@indiconnect.test') {
+  await page.goto('/login');
+  await page.getByLabel('Correo').fill(correo);
+  await page.getByLabel('Contraseña', { exact: true }).fill(CONTRASENA);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+}
+
+// Navegador limpio e independiente (otra persona u otro dispositivo)
+async function navegadorNuevo(browser: Browser) {
+  const contexto = await browser.newContext({ baseURL: test.info().project.use.baseURL });
+  return { contexto, pagina: await contexto.newPage() };
+}
+
+async function vaciarDesdePantalla(page: Page) {
+  await page.goto('/carrito');
+  const vaciar = page.getByRole('button', { name: 'Vaciar carrito' });
+  const yaVacio = page.getByText('Tu carrito está vacío.');
+  await expect(vaciar.or(yaVacio)).toBeVisible(); // espera a que el carrito termine de cargar
+  if (await vaciar.isVisible()) {
+    await vaciar.click();
+    await page.getByRole('button', { name: 'Vaciar', exact: true }).click();
+    await expect(page.getByText('Tu carrito está vacío.')).toBeVisible();
+  }
+}
+
+const marca = (page: Page, nombre: string) => page.getByRole('region', { name: nombre, exact: true });
+const resumenCarrito = (page: Page) => page.getByRole('complementary', { name: 'Resumen del carrito' });
+const dato = (zona: Locator, etiqueta: string) =>
+  zona.locator('dt').filter({ hasText: new RegExp(`^${etiqueta}$`) }).locator('xpath=following-sibling::dd[1]');
+const contadorCabecera = (page: Page) => page.getByRole('link', { name: /^Carrito/ });
+const estaTramitarDeshabilitado = (page: Page) => expect(page.getByRole('button', { name: 'Tramitar pedido' })).toBeDisabled();
+
+test('CP-04 · RF-19 (A1·E-04): una talla agotada no se puede añadir al carrito', async ({ page }) => {
+  await page.goto(CAMISETA_PUSHANDBEAR);
+  const xl = page.getByRole('radio', { name: /^XL\b/ });
+  await expect(xl).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Añadir al carrito' })).toBeVisible();
+  await expect(contadorCabecera(page)).toHaveText('Carrito (0)');
+  await page.goto('/carrito');
+  await expect(page.getByText('Tu carrito está vacío.')).toBeVisible();
+});
+
+test('CP-05 · RF-20: cada artículo está solo en el bloque de su marca', async ({ page }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  await anadirPrenda(page, CAZADORA_S);
+  await page.goto('/carrito');
+  await expect(marca(page, 'PushAndBear')).toContainText('Camiseta oversize negra');
+  await expect(marca(page, 'PushAndBear')).not.toContainText('Cazadora');
+  await expect(marca(page, 'Sara')).toContainText('Cazadora de polipiel');
+  await expect(marca(page, 'Sara')).not.toContainText('Camiseta oversize');
+});
+
+test('CP-06 · RF-20: dos artículos de la misma marca van en un único bloque', async ({ page }) => {
+  await anadirPrenda(page, CAZADORA_S);
+  await anadirPrenda(page, BASICA_AZUL);
+  await page.goto('/carrito');
+  await expect(page.locator('section.bloque-marca')).toHaveCount(1);
+  await expect(marca(page, 'Sara')).toContainText('Cazadora de polipiel');
+  await expect(marca(page, 'Sara')).toContainText('Camiseta básica de algodón');
+});
+
+test('CP-07 · RF-21: subir la cantidad recalcula importe y contador', async ({ page }) => {
+  await anadirPrenda(page, BASICA_AZUL);
+  await page.goto('/carrito');
+  await page.getByRole('button', { name: /^Añadir una unidad de/ }).click();
+  await expect(marca(page, 'Sara')).toContainText('29,90 €');
+  await expect(contadorCabecera(page)).toHaveText('Carrito (2)');
+});
+
+test('CP-08 · RF-21 (A2·E-03): una cantidad de 0 no cambia nada', async ({ page }) => {
+  await anadirPrenda(page, BASICA_AZUL);
+  await page.goto('/carrito');
+  const campo = page.getByLabel('Cantidad');
+  await campo.fill('0');
+  await campo.press('Enter');
+  await expect(page.getByRole('alert').filter({ hasText: 'Escribe una cantidad entera mayor que 0.' })).toBeVisible();
+  await expect(campo).toHaveValue('1');
+  await expect(contadorCabecera(page)).toHaveText('Carrito (1)');
+});
+
+// Decisión del Product Owner: el máximo por línea es el stock disponible (no un tope fijo de 10).
+test('CP-09 · RF-21 (A2·E-02): el máximo por línea es el stock disponible', async ({ page }) => {
+  await anadirPrenda(page, BASICA_BLANCA); // stock 23
+  await page.goto('/carrito');
+  const campo = page.getByLabel('Cantidad');
+  await campo.fill('23');
+  await campo.press('Enter');
+  await expect(page.getByRole('status').filter({ hasText: 'Cantidad actualizada.' })).toBeVisible();
+  await expect(campo).toHaveValue('23');
+  await campo.fill('24');
+  await campo.press('Enter');
+  await expect(page.getByRole('alert').filter({ hasText: 'Solo quedan 23 unidades de este artículo.' })).toBeVisible();
+  await expect(campo).toHaveValue('23');
+});
+
+test('CP-10 · RF-22: quitar un artículo deja los demás', async ({ page }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  await anadirPrenda(page, CAZADORA_S);
+  await page.goto('/carrito');
+  await page.getByRole('button', { name: /^Quitar Cazadora/ }).click();
+  await expect(page.getByRole('region', { name: 'Sara', exact: true })).toHaveCount(0);
+  await expect(marca(page, 'PushAndBear')).toContainText('Camiseta oversize negra');
+  await expect(contadorCabecera(page)).toHaveText('Carrito (1)');
+});
+
+test('CP-11 · RF-22: quitar el último artículo deja el carrito vacío', async ({ page }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  await page.goto('/carrito');
+  await page.getByRole('button', { name: /^Quitar Camiseta/ }).click();
+  await expect(page.getByText('Tu carrito está vacío.')).toBeVisible();
+  await expect(contadorCabecera(page)).toHaveText('Carrito (0)');
+});
+
+test('CP-12 · RF-23 (CA-01): subtotal por marca y total general', async ({ page }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  await anadirPrenda(page, BASICA_AZUL);
+  await page.goto('/carrito');
+  await expect(dato(marca(page, 'PushAndBear'), 'Subtotal')).toHaveText('17,95 €');
+  await expect(dato(marca(page, 'Sara'), 'Subtotal')).toHaveText('14,95 €');
+  const resumen = resumenCarrito(page);
+  await expect(dato(resumen, 'Subtotal de productos')).toHaveText('32,90 €');
+  await expect(dato(resumen, 'Envío total')).toHaveText('6,40 €');
+  await expect(dato(resumen, 'Total')).toHaveText('39,30 €');
+});
+
+test('CP-13 · RF-24: el carrito sigue al cerrar la pestaña y abrir otra', async ({ page, context }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  await page.close();
+  const otra = await context.newPage();
+  await otra.goto('/carrito');
+  await expect(marca(otra, 'PushAndBear')).toContainText('Camiseta oversize negra');
+});
+
+test('CP-14 · RF-24: otro navegador no ve el carrito', async ({ page, browser }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  const { contexto, pagina } = await navegadorNuevo(browser);
+  try {
+    await pagina.goto('/carrito');
+    await expect(pagina.getByText('Tu carrito está vacío.')).toBeVisible();
+    await expect(contadorCabecera(pagina)).toHaveText('Carrito (0)');
+  } finally {
+    await contexto.close();
+  }
+  await page.goto('/carrito');
+  await expect(marca(page, 'PushAndBear')).toContainText('Camiseta oversize negra');
+});
+
+test('CP-15 · RF-25: lo añadido sin sesión sigue en el carrito al iniciar sesión', async ({ page }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  await iniciarSesion(page);
+  try {
+    await page.goto('/carrito');
+    await expect(marca(page, 'PushAndBear')).toContainText('Camiseta oversize negra');
+  } finally {
+    await vaciarDesdePantalla(page);
+  }
+});
+
+test('CP-16 · RF-25 (A2·E-05): al unir carritos no se pasa del stock y se avisa', async ({ page, browser }) => {
+  // La cuenta ya tiene 2 unidades (stock 3)
+  await iniciarSesion(page);
+  await anadirPrenda(page, BASICA_AZUL, 2);
+  // Otra persona, sin sesión, añade 2 en otro navegador y después entra con la misma cuenta
+  const { contexto, pagina } = await navegadorNuevo(browser);
+  try {
+    await anadirPrenda(pagina, BASICA_AZUL, 2);
+    await iniciarSesion(pagina);
+    await pagina.goto('/carrito');
+    await expect(contadorCabecera(pagina)).toHaveText('Carrito (3)');
+    await expect(pagina.getByText(/Solo quedan 3 unidades de .*: hemos dejado 3 en lugar de 4\./)).toBeVisible();
+  } finally {
+    await vaciarDesdePantalla(pagina);
+    await contexto.close();
+  }
+});
+
+test('CP-17 · RF-26 (A2·E-04): un artículo que se agota se señala y no deja tramitar', async ({ page }) => {
+  await anadirPrenda(page, BASICA_AZUL);
+  await sql('UPDATE variante SET stock = 0 WHERE id = $1', [BASICA_AZUL.variante]);
+  try {
+    await page.goto('/carrito');
+    await expect(marca(page, 'Sara').getByText('No disponible')).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Quitar Camiseta básica/ })).toBeVisible();
+    await estaTramitarDeshabilitado(page);
+    await expect(page.getByRole('link', { name: 'Tramitar pedido' })).toHaveCount(0);
+  } finally {
+    await sql('UPDATE variante SET stock = $2 WHERE id = $1', [BASICA_AZUL.variante, BASICA_AZUL.stock]);
+  }
+});
+
+test('CP-18 · RF-26 (A2·E-04): si queda menos stock que en el carrito se ofrece ajustar', async ({ page }) => {
+  await anadirPrenda(page, BASICA_AZUL, 3);
+  await sql('UPDATE variante SET stock = 2 WHERE id = $1', [BASICA_AZUL.variante]);
+  try {
+    await page.goto('/carrito');
+    await expect(marca(page, 'Sara')).toContainText('Solo quedan 2 unidades de este artículo.');
+    await expect(page.getByRole('button', { name: 'Ajustar a 2' })).toBeVisible();
+    await estaTramitarDeshabilitado(page);
+  } finally {
+    await sql('UPDATE variante SET stock = $2 WHERE id = $1', [BASICA_AZUL.variante, BASICA_AZUL.stock]);
+  }
+});
+
+for (const [codigo, nuevo, total] of [['CP-19', '19.95', '23,40 €'], ['CP-20', '15.95', '19,40 €']] as const) {
+  test(`${codigo} · RF-27 (A2·E-03): un cambio de precio se avisa y el total usa el actual`, async ({ page }) => {
+    await anadirPrenda(page, CAMISETA_PB);
+    await sql('UPDATE variante SET precio = $2 WHERE id = $1', [CAMISETA_PB.variante, nuevo]);
+    try {
+      await page.goto('/carrito');
+      const aviso = page.getByRole('status').filter({ hasText: 'ha cambiado' });
+      await expect(aviso).toContainText('Antes 17,95 €');
+      await expect(aviso).toContainText(`ahora ${nuevo.replace('.', ',')} €`);
+      await expect(dato(resumenCarrito(page), 'Total')).toHaveText(total);
+    } finally {
+      await sql('UPDATE variante SET precio = $2 WHERE id = $1', [CAMISETA_PB.variante, CAMISETA_PB.precio]);
+    }
+  });
+}
+
+test('CP-21 · RF-28 (CA-02): cada marca muestra su plazo de entrega en su bloque', async ({ page }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  await anadirPrenda(page, CAZADORA_S);
+  await page.goto('/carrito');
+  await expect(dato(marca(page, 'PushAndBear'), 'Entrega')).toHaveText('Llega en 3–5 días');
+  await expect(dato(marca(page, 'Sara'), 'Entrega')).toHaveText('Llega en 2–4 días');
+});
+
+test('CP-22 · RF-28 (A2·E-08): sin condiciones de una marca no se inventan plazo ni total', async ({ page }) => {
+  await anadirPrenda(page, CAZADORA_S);
+  await anadirPrenda(page, CAMISETA_PB);
+  const [guardada] = await sql<Record<string, unknown>>(
+    "SELECT * FROM condicion_marca WHERE marca_id = 'a7100000-0000-4000-8000-000000000001'");
+  await sql("DELETE FROM condicion_marca WHERE marca_id = 'a7100000-0000-4000-8000-000000000001'");
+  try {
+    await page.goto('/carrito');
+    await expect(marca(page, 'Sara')).toContainText('Las condiciones de esta marca no están disponibles ahora.');
+    await expect(dato(marca(page, 'Sara'), 'Entrega')).not.toContainText('Llega en');
+    await expect(dato(resumenCarrito(page), 'Total')).toHaveText('No disponible');
+  } finally {
+    await sql(
+      `INSERT INTO condicion_marca (id, marca_id, coste_envio, plazo_dias_min, plazo_dias_max, politica_devolucion)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [guardada.id, guardada.marca_id, guardada.coste_envio, guardada.plazo_dias_min, guardada.plazo_dias_max, guardada.politica_devolucion]);
+  }
+});
+
+test('CP-23 · RF-29 (CR-58): con más de 40 € de una marca su envío es gratis', async ({ page }) => {
+  await anadirPrenda(page, BASICA_AZUL);
+  await page.goto('/carrito');
+  await expect(dato(marca(page, 'Sara'), 'Envío')).toHaveText('2,95 €');
+  await expect(dato(resumenCarrito(page), 'Total')).toHaveText('17,90 €');
+  const campo = page.getByLabel('Cantidad');
+  await campo.fill('3');
+  await campo.press('Enter');
+  await expect(dato(marca(page, 'Sara'), 'Envío')).toHaveText('Gratis');
+  await expect(dato(resumenCarrito(page), 'Total')).toHaveText('44,85 €');
+});
+
+for (const [codigo, precio, gratis] of [['CP-24', '40.00', false], ['CP-25', '40.01', true]] as const) {
+  test(`${codigo} · RF-29 (CR-58): con ${precio.replace('.', ',')} € de una marca el envío ${gratis ? 'es gratis' : 'se cobra'}`, async ({ page }) => {
+    await sql('UPDATE variante SET precio = $2 WHERE id = $1', [CAZADORA_S.variante, precio]);
+    try {
+      await anadirPrenda(page, CAZADORA_S);
+      await page.goto('/carrito');
+      if (gratis) {
+        await expect(dato(marca(page, 'Sara'), 'Envío')).toHaveText('Gratis');
+      } else {
+        await expect(dato(marca(page, 'Sara'), 'Envío')).toHaveText('2,95 €');
+        await expect(marca(page, 'Sara')).toContainText('Te faltan 0,01 €');
+      }
+    } finally {
+      await sql('UPDATE variante SET precio = $2 WHERE id = $1', [CAZADORA_S.variante, CAZADORA_S.precio]);
+    }
+  });
+}
+
+test('CP-26 · RF-30 (CA-02): las condiciones de todas las marcas, juntas', async ({ page }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  await anadirPrenda(page, CAZADORA_S);
+  await page.goto('/carrito');
+  const panel = page.getByRole('region', { name: 'Condiciones de las marcas' });
+  await expect(panel).toContainText('PushAndBear');
+  await expect(panel).toContainText('Llega en 3–5 días');
+  await expect(panel).toContainText('15 días para devol');
+  await expect(panel).toContainText('Sara');
+  await expect(panel).toContainText('Llega en 2–4 días');
+  await expect(panel).toContainText('30 días para devolver');
+});
+
+test('CP-27 · RF-31: vaciar el carrito deja todo vacío, también tras recargar', async ({ page }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  await anadirPrenda(page, CAZADORA_S);
+  await page.goto('/carrito');
+  await page.getByRole('button', { name: 'Vaciar carrito' }).click();
+  await page.getByRole('button', { name: 'Vaciar', exact: true }).click();
+  await expect(page.getByText('Tu carrito está vacío.')).toBeVisible();
+  await expect(contadorCabecera(page)).toHaveText('Carrito (0)');
+  await page.reload();
+  await expect(page.getByText('Tu carrito está vacío.')).toBeVisible();
+});
+
+test('CP-28 · RF-32: la cabecera suma las cantidades en el catálogo y en el carrito', async ({ page }) => {
+  await anadirPrenda(page, CAMISETA_PB, 2);
+  await anadirPrenda(page, CAZADORA_S);
+  await page.goto('/catalogo');
+  await expect(contadorCabecera(page)).toHaveText('Carrito (3)');
+  await page.goto('/carrito');
+  await expect(contadorCabecera(page)).toHaveText('Carrito (3)');
+});
+
+test('CP-29 · RF-32: con el carrito vacío la cabecera dice 0 y no se crea carrito', async ({ page }) => {
+  const [antes] = await sql<{ n: string }>('SELECT count(*) AS n FROM carrito');
+  await page.goto('/catalogo');
+  await expect(contadorCabecera(page)).toHaveText('Carrito (0)');
+  const [despues] = await sql<{ n: string }>('SELECT count(*) AS n FROM carrito');
+  expect(despues.n).toBe(antes.n);
+});
+
+test('CP-30 · RF-33: mover a favoritos retira el artículo del carrito', async ({ page }) => {
+  await iniciarSesion(page);
+  await anadirPrenda(page, CAMISETA_PB);
+  try {
+    await page.goto('/carrito');
+    await page.getByRole('button', { name: /^Mover Camiseta oversize negra a favoritos/ }).click();
+    await expect(page.getByText('Tu carrito está vacío.')).toBeVisible();
+    await page.goto('/favoritos');
+    await expect(page.getByRole('main')).toContainText('Camiseta oversize negra');
+  } finally {
+    await sql('DELETE FROM favorito WHERE producto_id = $1', ['a7300000-0000-4000-8000-000000000220']);
+    await vaciarDesdePantalla(page);
+  }
+});
+
+test('CP-31 · RF-33 (A1·S-A1-02): sin cuenta no se mueve a favoritos y el artículo sigue en el carrito', async ({ page }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  await page.goto('/carrito');
+  await page.getByRole('button', { name: /^Mover Camiseta oversize negra a favoritos/ }).click();
+  // Los favoritos exigen cuenta: se pide iniciar sesión (o se avisa de que son solo para cuentas)
+  await expect(page.getByText(/iniciar sesión|cuentas de cliente/i).first()).toBeVisible();
+  await page.goto('/carrito');
+  await expect(marca(page, 'PushAndBear')).toContainText('Camiseta oversize negra');
 });
