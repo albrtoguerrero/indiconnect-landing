@@ -1000,6 +1000,18 @@
     statsBox.appendChild(el("p", { "class": "note", text: t.updated + " " + formatDate(d.actualizado) + "." }));
 
     var fichaFolds = [];
+    // Reparto: qué toca probar ahora (abierto, para que se vea sin buscarlo)
+    var sig = d.siguientes;
+    if (sig) {
+      var lang = isEn ? "en" : "es";
+      var siguiente = fold(sig.titulo[lang], [
+        el("p", { "class": "lead", text: sig.intro[lang] }),
+        textTable({ caption: sig.titulo[lang], headers: sig.cabeceras[lang], rows: sig.filas.map(function (r) { return r[lang]; }) }),
+        list(sig.pasos[lang])
+      ]);
+      siguiente.open = true;
+      folds.insertBefore(siguiente, folds.firstChild);
+    }
     var areaFolds = d.areas.map(function (a) {
       var name = a.nombre[isEn ? "en" : "es"];
       var table = el("table", { "class": "table--text" }, [
