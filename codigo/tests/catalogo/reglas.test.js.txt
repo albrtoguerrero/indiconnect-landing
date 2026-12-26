@@ -1,0 +1,135 @@
+// Pruebas unitarias del dominio del catálogo (sin BD)
+import { describe, it, expect } from 'vitest';
+import {
+  esVisible, precioDesde, aCentimos, deCentimos, estaDisponible, compararTallas, modeloSinColor,
+  modeloDeProducto, agruparPorModelo, modelosPorMarca,
+} from '../../src/catalogo/dominio/reglas.js';
+import { leerFiltros } from '../../src/catalogo/dominio/filtros.js';
+
+describe('Listado agrupado por modelo (feedback del Hito 4)', () => {
+  const prod = (id, nombre, color, precio = '10.00', marca = 'm1', categoria = 'c1') =>
+    ({ id, nombre, colores: [color], marca_id: marca, categoria_id: categoria, precio_desde: precio });
+  const catalogo = [
+    prod('1', 'Camiseta oversize negra', 'negro'),
+    prod('2', 'Camiseta oversize blanca', 'blanco', '9.00'),
+    prod('3', 'Camiseta oversize marrón', 'marrón'),
+    prod('4', 'Gorra', 'negro'),
+    prod('5', 'Camiseta oversize negra', 'negro', '10.00', 'm2'),
+  ];
+
+  it('el nombre del modelo conserva mayúsculas y quita el color', () => {
+    expect(modeloDeProducto('Camiseta oversize negra', ['negro'])).toEqual({ clave: 'camiseta oversize', nombre: 'Camiseta oversize' });
+    expect(modeloDeProducto('Camiseta oversize negra', ['negro', 'blanco'])).toBeNull();
+    expect(modeloDeProducto('Gorra', ['negro'])).toBeNull();
+  });
+
+  it('los tres colores de una marca salen en una sola tarjeta, con todos los colores por orden alfabético', () => {
+    const tarjetas = agruparPorModelo(catalogo, catalogo);
+    const camiseta = tarjetas.find((t) => t.marca_id === 'm1' && t.nombre === 'Camiseta oversize');
+    expect(camiseta.id).toBe('2'); // primero por orden alfabético: blanco
+    expect(camiseta.colores_modelo).toEqual([{ id: '2', color: 'blanco' }, { id: '3', color: 'marrón' }, { id: '1', color: 'negro' }]);
+    expect(camiseta.precio_desde).toBe('9.00');
+    expect(tarjetas).toHaveLength(3); // camiseta de m1, gorra y camiseta de m2
+  });
+
+  it('un producto sin otros colores no cambia; la misma camiseta de otra marca no se mezcla', () => {
+    const tarjetas = agruparPorModelo(catalogo, catalogo);
+    expect(tarjetas.find((t) => t.id === '4')).toMatchObject({ nombre: 'Gorra' });
+    expect(tarjetas.find((t) => t.id === '4').colores_modelo).toBeUndefined();
+    expect(tarjetas.find((t) => t.id === '5')).toMatchObject({ nombre: 'Camiseta oversize negra' });
+  });
+
+  it('con un filtro de color la tarjeta enseña el color filtrado y los círculos siguen mostrando todos', () => {
+    const [tarjeta] = agruparPorModelo([catalogo[0]], catalogo);
+    expect(tarjeta.id).toBe('1');
+    expect(tarjeta.nombre).toBe('Camiseta oversize');
+    expect(tarjeta.colores_modelo.map((c) => c.color)).toEqual(['blanco', 'marrón', 'negro']);
+  });
+
+  it('el grupo ocupa el lugar de su primer producto en el orden pedido', () => {
+    const orden = [catalogo[3], catalogo[0], catalogo[1]]; // gorra, camiseta negra, camiseta blanca
+    expect(agruparPorModelo(orden, catalogo).map((t) => t.id)).toEqual(['4', '2']);
+  });
+
+  it('el contador por marca cuenta modelos, no colores', () => {
+    expect(modelosPorMarca(catalogo)).toEqual(new Map([['m1', 2], ['m2', 1]]));
+  });
+});
+
+describe('Mismo modelo en otro color', () => {
+  it('quita el color del final del nombre, también en femenino', () => {
+    expect(modeloSinColor('Camiseta oversize negra', 'negro')).toBe('camiseta oversize');
+    expect(modeloSinColor('Camiseta oversize marrón', 'marrón')).toBe('camiseta oversize');
+    expect(modeloSinColor('Mocasín negro', 'negro')).toBe('mocasín');
+    expect(modeloSinColor('Botín chelsea clásico', 'negro')).toBeNull();
+  });
+});
+
+describe('A1·RN-02 · visibilidad', () => {
+  it('solo es visible si el producto y la marca están activos y hay variantes', () => {
+    expect(esVisible({ activo: true, marcaActiva: true, numVariantes: 1 })).toBe(true);
+    expect(esVisible({ activo: false, marcaActiva: true, numVariantes: 3 })).toBe(false);
+    expect(esVisible({ activo: true, marcaActiva: false, numVariantes: 3 })).toBe(false);
+    expect(esVisible({ activo: true, marcaActiva: true, numVariantes: 0 })).toBe(false);
+  });
+});
+
+describe('A1·RN-06 · precio «desde» (RNF-76, sin coma flotante)', () => {
+  it('devuelve el mínimo con dos decimales', () => {
+    expect(precioDesde(['44.95', '19.95', '47.95'])).toBe('19.95');
+    expect(precioDesde(['0.30', '0.10', '0.20'])).toBe('0.10');
+    expect(precioDesde(['100.00', '99.99'])).toBe('99.99');
+    expect(precioDesde(['14.95'])).toBe('14.95');
+    expect(precioDesde([])).toBeNull();
+  });
+
+  it('convierte entre texto y céntimos sin perder precisión', () => {
+    expect(aCentimos('19.95')).toBe(1995);
+    expect(aCentimos('0.10') + aCentimos('0.20')).toBe(aCentimos('0.30'));
+    expect(deCentimos(5)).toBe('0.05');
+    expect(deCentimos(123456)).toBe('1234.56');
+  });
+});
+
+describe('A1·RN-07 · disponibilidad y orden de tallas', () => {
+  it('disponible solo con stock > 0', () => {
+    expect(estaDisponible(0)).toBe(false);
+    expect(estaDisponible(1)).toBe(true);
+  });
+
+  it('ordena las tallas de forma lógica', () => {
+    expect(['XL', 'S', 'L', 'M'].sort(compararTallas)).toEqual(['S', 'M', 'L', 'XL']);
+    expect(['41', '38', '40'].sort(compararTallas)).toEqual(['38', '40', '41']);
+  });
+});
+
+describe('DOM2 · filtros (AD-01)', () => {
+  const A = 'a7100000-0000-4000-8000-000000000001';
+  const B = 'a7100000-0000-4000-8000-000000000002';
+
+  it('A1·RN-03: lee varias marcas separadas por comas o repetidas, sin duplicados', () => {
+    expect(leerFiltros({}).marcas).toEqual([]);
+    expect(leerFiltros({ marca: `${A},${B}` }).marcas).toEqual([A, B]);
+    expect(leerFiltros({ marca: [A, `${B},${A}`] }).marcas).toEqual([A, B]);
+    expect(leerFiltros({ marca: '' }).marcas).toEqual([]);
+  });
+
+  it('RNF-20: rechaza valores que no son UUID con E-05 y campo «marca»', () => {
+    expect(() => leerFiltros({ marca: 'abc' })).toThrow(expect.objectContaining({ codigo: 'E-05', campo: 'marca' }));
+  });
+
+  it('RF-04 … RF-09 · RF-13: sin parámetros, sin filtros, por novedad y en la primera página', () => {
+    expect(leerFiltros({})).toEqual({
+      marcas: [], categorias: [], tallas: [], colores: [], precioMin: null, precioMax: null,
+      palabras: [], orden: 'novedad', pagina: 1,
+    });
+  });
+
+  it('RF-08: la búsqueda se parte en palabras en minúsculas y sin acentos', () => {
+    expect(leerFiltros({ q: '  Cinturón   PIEL ' }).palabras).toEqual(['cinturon', 'piel']);
+  });
+
+  it('ignora parámetros desconocidos sin romper', () => {
+    expect(leerFiltros({ inventado: 'x' }).marcas).toEqual([]);
+  });
+});

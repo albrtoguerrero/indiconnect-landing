@@ -1929,7 +1929,7 @@ window.CONTENT_EN = {
 
   testing: {
     title: "Testing",
-    intro: "This section explains how the application is tested, with which tool and what has been tested so far. Each test starts from a card approved by the Product Owner, runs automatically and is documented here.",
+    intro: "This section explains how the application is tested, with which tool and what has been tested so far. Each test starts from a card, which states whether the Product Owner has approved it, runs automatically and is documented here.",
     toolTitle: "The tool: Playwright",
     tool: [
       ["What it is", "Playwright, by Microsoft, opens a real browser and walks through the application as a person would: it types, clicks, changes page and checks what it sees. These are end-to-end tests."],

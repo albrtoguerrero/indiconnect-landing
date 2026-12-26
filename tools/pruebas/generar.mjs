@@ -36,11 +36,19 @@ const AREAS = [
   },
   {
     id: 'carrito',
-    nombre: { es: 'Carrito (casos piloto)', en: 'Cart (pilot cases)' },
-    requisitos: 'RF-19 · RF-24',
+    nombre: { es: 'Carrito', en: 'Cart' },
+    requisitos: 'RF-19 a RF-33',
     spec: 'tests/e2e/carrito.spec.ts',
     fichas: 'docs/pruebas/h5-carrito-fichas.md', // borrador: la propia ficha indica su estado
-    informe: null,
+    informe: 'docs/pruebas/h5-carrito-informe.md',
+  },
+  {
+    id: 'catalogo',
+    nombre: { es: 'Catálogo y ficha de producto', en: 'Catalogue and product page' },
+    requisitos: 'RF-01 a RF-13 · RF-15 a RF-18',
+    spec: 'tests/e2e/catalogo.spec.ts',
+    fichas: 'docs/pruebas/h5-catalogo-fichas.md', // borrador: la propia ficha indica su estado
+    informe: 'docs/pruebas/h5-catalogo-informe.md',
   },
 ];
 
@@ -48,7 +56,12 @@ const AREAS = [
 // El repositorio de la aplicación es privado: sin esta copia, nadie ajeno al equipo podría leerlo.
 const CODIGO = [
   { ruta: 'tests/e2e/login.spec.ts', nivel: 'e2e', es: 'Sistema: los 12 casos de login (CP-L01 a CP-L12), con Playwright', en: 'System: the 12 login cases (CP-L01 to CP-L12), with Playwright' },
-  { ruta: 'tests/e2e/carrito.spec.ts', nivel: 'e2e', es: 'Sistema: los 3 casos piloto del carrito (CP-01 a CP-03), con Playwright', en: 'System: the 3 pilot cart cases (CP-01 to CP-03), with Playwright' },
+  { ruta: 'tests/e2e/carrito.spec.ts', nivel: 'e2e', es: 'Sistema: los 31 casos del carrito (CP-01 a CP-31), con Playwright', en: 'System: the 31 cart cases (CP-01 to CP-31), with Playwright' },
+  { ruta: 'tests/e2e/catalogo.spec.ts', nivel: 'e2e', es: 'Sistema: los 37 casos del catálogo (CP-C01 a CP-C37), con Playwright', en: 'System: the 37 catalogue cases (CP-C01 to CP-C37), with Playwright' },
+  { ruta: 'tests/catalogo/api.test.js', nivel: 'integ', es: 'Integración · catálogo: listado, ficha y errores', en: 'Integration · catalogue: listing, product page and errors' },
+  { ruta: 'tests/catalogo/fase2.test.js', nivel: 'integ', es: 'Integración · catálogo: filtros, búsqueda, orden y relacionados', en: 'Integration · catalogue: filters, search, sorting and related products' },
+  { ruta: 'tests/catalogo/agrupacion.test.js', nivel: 'integ', es: 'Integración · catálogo: un modelo en varios colores', en: 'Integration · catalogue: one model in several colours' },
+  { ruta: 'tests/catalogo/reglas.test.js', nivel: 'unit', es: 'Unitaria: reglas del catálogo', en: 'Unit: catalogue rules' },
   { ruta: 'tests/e2e/servidor.mjs', nivel: 'e2e', es: 'Arranque de la aplicación sobre su propia base de pruebas, recreada con la semilla v2', en: 'Starts the application on its own test database, recreated with seed v2' },
   { ruta: 'playwright.config.ts', nivel: 'e2e', es: 'Configuración de Playwright: Edge, un solo proceso, sin reintentos, informes', en: 'Playwright configuration: Edge, a single worker, no retries, reports' },
   { ruta: 'tests/api/sesion.test.js', nivel: 'integ', es: 'Integración · RF-74: inicio y cierre de sesión', en: 'Integration · RF-74: sign in and sign out' },
@@ -79,7 +92,7 @@ const porTitulo = new Map();
     recorrer(s.suites);
     for (const spec of s.specs ?? []) {
       const r = spec.tests[0]?.results.at(-1);
-      porTitulo.set(spec.title, { estado: spec.ok ? 'Pasa' : 'Falla', segundos: Math.round((r?.duration ?? 0) / 100) / 10 });
+      porTitulo.set(spec.title, { estado: spec.ok ? 'Pasa' : 'Falla', segundos: Math.round((r?.duration ?? 0) / 100) / 10, archivo: spec.file ?? '' });
     }
   }
 })(resultados.suites);
@@ -142,7 +155,7 @@ function fichasConVinetas(md) {
       rf = { id: h2[1], titulo: limpio(h2[2]), criterio: crit ? limpio(crit[0]) : '' };
       continue;
     }
-    const h3 = bloque.match(/^### (CP-\d+) · (.+)$/m);
+    const h3 = bloque.match(/^### (CP-[A-Z]*\d+) · (.+)$/m);
     if (!h3 || !rf) continue;
     const [, tipo, nota] = limpio(h3[2]).match(/^([^(]+?)\s*(?:\((.*)\))?$/);
     const ficha = { titulo: rf.titulo, estado: nota ? 'borrador · ' + nota : 'borrador pendiente de aprobación', campos: [['Requisito', rf.id + ' · ' + rf.titulo], ['Tipo', tipo]], pasos: [], texto: [], post: '' };
@@ -200,18 +213,21 @@ const areas = AREAS.map((def) => {
   const fichas = def.fichas ? leer(path.join(carpetaApp, def.fichas)) : '';
   const casos = [];
   const fichasMap = fichas ? (/^## CP-[A-Z]/m.test(fichas) ? fichasConTablas(fichas) : fichasConVinetas(fichas)) : {};
-  for (const m of codigoSpec.matchAll(/^test\('((CP-[A-Z]*\d+) · ([^']*?): ([^']*))'/gm)) {
-    const [, titulo, id, requisitos, descripcion] = m;
-    const res = porTitulo.get(titulo);
+  // Los casos salen de los títulos que Playwright ejecutó, para incluir también los generados en bucles
+  for (const [titulo, res] of porTitulo) {
+    if (!res.archivo.replace(/\\/g, '/').endsWith(path.basename(def.spec))) continue;
+    const m = titulo.match(/^(CP-[A-Z]*\d+) · ([^:]*?): (.*)$/);
+    if (!m) continue;
+    const [, id, requisitos, descripcion] = m;
     const previo = casoAnterior(def.id, id);
     casos.push({
       id,
       requisitos: [...requisitos.matchAll(/RF-\d+/g)].map((x) => x[0]).join(' · '),
-      tipo: tipoDe(fichas, id) || previo?.tipo || '',
-      es: descripcion.replace(/\\'/g, "'"),
-      en: previo?.en ?? '', // lo traduce una persona; mientras falte, la web muestra el español
-      resultado: res?.estado ?? 'Sin ejecutar',
-      segundos: res?.segundos ?? null,
+      tipo: tipoDe(fichas, id) || fichasMap[id]?.campos.find((x) => x[0] === 'Tipo')?.[1]?.replace(/\s*\(.*$/, '').replace(/ (inferior|superior)$/, '') || previo?.tipo || '',
+      es: descripcion,
+      en: previo?.en ?? '',
+      resultado: res.estado,
+      segundos: res.segundos,
       ficha: fichasMap[id] ?? null,
     });
   }
@@ -268,7 +284,7 @@ const codigo = CODIGO.map((c) => {
 
 const salida = {
   actualizado: fecha,
-  repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-playwright/',
+  repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-catalogo/',
   areas,
   runs,
   codigo,
