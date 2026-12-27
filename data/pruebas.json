@@ -239,7 +239,7 @@
           "es": "cada rol entra, llega a su zona y la sesión sigue abierta al recargar",
           "en": "each role signs in, reaches its zone and the session stays open on reload",
           "resultado": "Pasa",
-          "segundos": 2.7,
+          "segundos": 2.9,
           "ficha": {
             "titulo": "Cada rol entra y llega a su zona",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, la sesión sigue abierta al recargar).",
@@ -299,7 +299,7 @@
           "es": "el error de inicio de sesión no revela qué cuentas existen",
           "en": "the sign-in error does not reveal which accounts exist",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "El error no revela qué cuentas existen",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, se compara la respuesta del servidor).",
@@ -355,7 +355,7 @@
           "es": "bloqueo tras cinco intentos fallidos",
           "en": "lockout after five failed attempts",
           "resultado": "Pasa",
-          "segundos": 2.1,
+          "segundos": 2.2,
           "ficha": {
             "titulo": "Bloqueo tras cinco intentos fallidos",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción A: «unos minutos» es válido; se comprueba que el servidor informa de unos 15 minutos).",
@@ -417,7 +417,7 @@
           "es": "al cerrar sesión, lo privado vuelve a pedir acceso",
           "en": "after signing out, private pages ask for access again",
           "resultado": "Pasa",
-          "segundos": 5.1,
+          "segundos": 5.2,
           "ficha": {
             "titulo": "Al cerrar sesión, lo privado vuelve a pedir acceso",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, «Atrás» no muestra la página privada y la sesión anterior no sirve en el servidor).",
@@ -480,7 +480,7 @@
           "es": "la sesión caducada obliga a entrar de nuevo y la actividad la renueva",
           "en": "an expired session forces a new sign-in and activity renews it",
           "resultado": "Pasa",
-          "segundos": 3.2,
+          "segundos": 3.3,
           "ficha": {
             "titulo": "La sesión caducada obliga a entrar de nuevo y la actividad la renueva",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la actividad renueva los 30 minutos).",
@@ -547,7 +547,7 @@
           "es": "cada rol solo entra en su zona",
           "en": "each role only enters its own zone",
           "resultado": "Pasa",
-          "segundos": 3.3,
+          "segundos": 3.4,
           "ficha": {
             "titulo": "Cada rol solo entra en su zona",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API de la zona ajena responde 403 sin datos).",
@@ -731,7 +731,7 @@
           "es": "los límites de la contraseña, 7, 8, 64 y 65 caracteres",
           "en": "password limits: 7, 8, 64 and 65 characters",
           "resultado": "Pasa",
-          "segundos": 3.2,
+          "segundos": 3.3,
           "ficha": {
             "titulo": "Los límites de la contraseña: 7, 8, 64 y 65 caracteres",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API rechaza 7 y 65 y se inicia sesión con las contraseñas de 8 y 64).",
@@ -802,7 +802,7 @@
           "es": "recuperar la contraseña con el enlace",
           "en": "recover the password with the link",
           "resultado": "Pasa",
-          "segundos": 3.4,
+          "segundos": 3.5,
           "ficha": {
             "titulo": "Recuperar la contraseña con el enlace",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la sesión abierta deja de servir y la contraseña antigua ya no entra).",
@@ -926,7 +926,7 @@
           "es": "el enlace de recuperación sirve una sola vez y caduca",
           "en": "the recovery link works once and expires",
           "resultado": "Pasa",
-          "segundos": 2.5,
+          "segundos": 2.7,
           "ficha": {
             "titulo": "El enlace de recuperación sirve una sola vez y caduca",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API responde E-06 y E-02 y los demás enlaces pendientes se anulan).",
@@ -1402,7 +1402,7 @@
           "es": "no se puede pasar del stock disponible",
           "en": "the available stock cannot be exceeded",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 1,
           "ficha": {
             "titulo": "Añadir productos de varias marcas a un único carrito",
             "estado": "borrador · ejecutado",
@@ -1486,7 +1486,7 @@
           "es": "cada artículo está solo en el bloque de su marca",
           "en": "each item is only in the block of its brand",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "El carrito agrupa los artículos por marca",
             "estado": "borrador pendiente de aprobación",
@@ -1528,7 +1528,7 @@
           "es": "dos artículos de la misma marca van en un único bloque",
           "en": "two items of the same brand go in a single block",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "El carrito agrupa los artículos por marca",
             "estado": "borrador pendiente de aprobación",
@@ -1570,7 +1570,7 @@
           "es": "subir la cantidad recalcula importe y contador",
           "en": "raising the quantity recalculates the amount and the counter",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1612,7 +1612,7 @@
           "es": "una cantidad de 0 no cambia nada",
           "en": "a quantity of 0 changes nothing",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1654,7 +1654,7 @@
           "es": "el máximo por línea es el stock disponible",
           "en": "the maximum per line is the available stock",
           "resultado": "Falla",
-          "segundos": 6.1,
+          "segundos": 6.2,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1700,7 +1700,7 @@
           "es": "quitar un artículo deja los demás",
           "en": "removing an item leaves the others",
           "resultado": "Pasa",
-          "segundos": 1.5,
+          "segundos": 1.4,
           "ficha": {
             "titulo": "Eliminar un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1826,7 +1826,7 @@
           "es": "el carrito sigue al cerrar la pestaña y abrir otra",
           "en": "the cart stays after closing the tab and opening another",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 1,
           "ficha": {
             "titulo": "El carrito conserva su contenido entre visitas",
             "estado": "borrador pendiente de aprobación",
@@ -1952,7 +1952,7 @@
           "es": "al unir carritos no se pasa del stock y se avisa",
           "en": "when carts are merged the stock is not exceeded and a notice is shown",
           "resultado": "Pasa",
-          "segundos": 3.3,
+          "segundos": 3.2,
           "ficha": {
             "titulo": "El carrito conserva su contenido tras iniciar sesión",
             "estado": "borrador pendiente de aprobación",
@@ -2036,7 +2036,7 @@
           "es": "si queda menos stock que en el carrito se ofrece ajustar",
           "en": "if less stock is left than in the cart, adjusting is offered",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "Avisa si un artículo deja de estar disponible",
             "estado": "borrador pendiente de aprobación",
@@ -2120,7 +2120,7 @@
           "es": "un cambio de precio se avisa y el total usa el actual",
           "en": "a price change is flagged and the total uses the current price",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Avisa de cambios de precio",
             "estado": "borrador · baja",
@@ -2204,7 +2204,7 @@
           "es": "sin condiciones de una marca no se inventan plazo ni total",
           "en": "without a brand's conditions, no delivery time or total is made up",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "Plazos de entrega de cada marca",
             "estado": "borrador pendiente de aprobación",
@@ -2414,7 +2414,7 @@
           "es": "vaciar el carrito deja todo vacío, también tras recargar",
           "en": "emptying the cart leaves everything empty, also after reloading",
           "resultado": "Pasa",
-          "segundos": 1.3,
+          "segundos": 1.4,
           "ficha": {
             "titulo": "Vaciar el carrito",
             "estado": "borrador pendiente de aprobación",
@@ -2498,7 +2498,7 @@
           "es": "con el carrito vacío la cabecera dice 0 y no se crea carrito",
           "en": "with an empty cart the header says 0 and no cart is created",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Número de artículos en la cabecera",
             "estado": "borrador pendiente de aprobación",
@@ -2582,7 +2582,7 @@
           "es": "sin cuenta no se mueve a favoritos y el artículo sigue en el carrito",
           "en": "without an account nothing is moved to favourites and the item stays in the cart",
           "resultado": "Pasa",
-          "segundos": 1,
+          "segundos": 1.1,
           "ficha": {
             "titulo": "Mover un artículo del carrito a favoritos",
             "estado": "borrador pendiente de aprobación",
@@ -2985,7 +2985,7 @@
           "es": "21 modelos, 12 en la primera página y el resto con «Cargar más»",
           "en": "21 models, 12 on the first page and the rest with “Load more”",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -3027,7 +3027,7 @@
           "es": "cada tarjeta indica su marca",
           "en": "every card shows its brand",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Cada producto indica a qué marca pertenece",
             "estado": "borrador · ejecutado",
@@ -3069,7 +3069,7 @@
           "es": "un modelo en tres colores sale una sola vez, con un círculo por color",
           "en": "a model in three colours appears once, with one dot per colour",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -3237,7 +3237,7 @@
           "es": "filtrar por categoría",
           "en": "filter by category",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Se puede filtrar por categoría",
             "estado": "borrador · ejecutado",
@@ -3405,7 +3405,7 @@
           "es": "talla y color deben cumplirse en la misma variante con stock",
           "en": "size and colour must be met by the same variant with stock",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Se puede filtrar por talla",
             "estado": "borrador · ejecutado",
@@ -3741,7 +3741,7 @@
           "es": "el campo de búsqueda no admite más de 80 caracteres",
           "en": "the search box takes no more than 80 characters",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Se puede buscar por texto",
             "estado": "borrador · ejecutado",
@@ -3867,7 +3867,7 @@
           "es": "ordenar por nombre (A–Z)",
           "en": "sort by name (A–Z)",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
             "estado": "borrador · ejecutado",
@@ -3909,7 +3909,7 @@
           "es": "por defecto salen primero las novedades",
           "en": "newest products come first by default",
           "resultado": "Pasa",
-          "segundos": 0.5,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
             "estado": "borrador · ejecutado",
@@ -4077,7 +4077,7 @@
           "es": "una talla agotada no se puede elegir y sin talla no se puede añadir",
           "en": "a sold-out size cannot be chosen and nothing can be added without a size",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "La ficha muestra la disponibilidad por talla",
             "estado": "borrador · ejecutado",
@@ -4287,7 +4287,7 @@
           "es": "los relacionados son de la misma categoría y de otra marca",
           "en": "related products are from the same category and another brand",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Se muestran productos relacionados de otras marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -4371,7 +4371,7 @@
           "es": "el inicio muestra las cuatro marcas y los destacados",
           "en": "the home page shows the four brands and the featured products",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 1.6,
           "ficha": {
             "titulo": "Existe una página de inicio con marcas y destacados",
             "estado": "borrador · ejecutado",
@@ -4413,7 +4413,7 @@
           "es": "la página de marca muestra su identidad y solo su catálogo",
           "en": "the brand page shows its identity and only its catalogue",
           "resultado": "Pasa",
-          "segundos": 0.4,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Existe una página por marca con su identidad sintética y su catálogo",
             "estado": "borrador · ejecutado",
@@ -4455,7 +4455,7 @@
           "es": "una marca dada de baja no se encuentra y sus productos desaparecen",
           "en": "a deactivated brand is not found and its products disappear",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Existe una página por marca con su identidad sintética y su catálogo",
             "estado": "borrador · ejecutado",
@@ -4497,7 +4497,7 @@
           "es": "si falla la carga se avisa y «Reintentar» recupera el catálogo",
           "en": "if loading fails a notice appears and “Retry” recovers the catalogue",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -5130,7 +5130,7 @@
           "es": "un único checkout para todo el carrito",
           "en": "a single checkout for the whole cart",
           "resultado": "Pasa",
-          "segundos": 1.9,
+          "segundos": 1.8,
           "ficha": {
             "titulo": "Un único checkout para todo el carrito",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5207,7 +5207,7 @@
           "es": "con el carrito vacío no hay checkout",
           "en": "with an empty cart there is no checkout",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Con el carrito vacío no hay checkout",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5284,7 +5284,7 @@
           "es": "errores del formulario: correo sin formato y ciudad vacía",
           "en": "form errors: badly formatted email and empty city",
           "resultado": "Pasa",
-          "segundos": 1.7,
+          "segundos": 1.8,
           "ficha": {
             "titulo": "Errores del formulario: correo sin formato y ciudad vacía",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5366,7 +5366,7 @@
           "es": "límites del código postal",
           "en": "postal code boundaries",
           "resultado": "Pasa",
-          "segundos": 2.1,
+          "segundos": 2.2,
           "ficha": {
             "titulo": "Límites del código postal",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5525,7 +5525,7 @@
           "es": "elegir envío exprés en una marca",
           "en": "choosing express shipping for one brand",
           "resultado": "Pasa",
-          "segundos": 3,
+          "segundos": 3.5,
           "ficha": {
             "titulo": "Elegir envío exprés en una marca",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5607,7 +5607,7 @@
           "es": "envío gratis por marca: 40,00 € y 40,01 €",
           "en": "free shipping per brand: €40.00 and €40.01",
           "resultado": "Pasa",
-          "segundos": 4.1,
+          "segundos": 4.3,
           "ficha": {
             "titulo": "Envío gratis por marca: 40,00 € y 40,01 €",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5853,7 +5853,7 @@
           "es": "no se paga si el carrito cambia después de revisarlo",
           "en": "no payment is taken if the cart changes after the review",
           "resultado": "Pasa",
-          "segundos": 2.3,
+          "segundos": 2.4,
           "ficha": {
             "titulo": "No se paga si el carrito cambia después de revisarlo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5935,7 +5935,7 @@
           "es": "un cambio de precio hay que confirmarlo",
           "en": "a price change has to be confirmed",
           "resultado": "Pasa",
-          "segundos": 1.5,
+          "segundos": 1.6,
           "ficha": {
             "titulo": "Un cambio de precio hay que confirmarlo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6104,7 +6104,7 @@
           "es": "pago con éxito: un único pedido",
           "en": "successful payment: a single order",
           "resultado": "Pasa",
-          "segundos": 2.5,
+          "segundos": 2.4,
           "ficha": {
             "titulo": "Pago con éxito: un único pedido",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6186,7 +6186,7 @@
           "es": "fallo forzado: rechazo, carrito conservado y reintento",
           "en": "forced failure: payment declined, cart kept and retry",
           "resultado": "Pasa",
-          "segundos": 2.2,
+          "segundos": 2.3,
           "ficha": {
             "titulo": "Fallo forzado: rechazo, carrito conservado y reintento",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6273,7 +6273,7 @@
           "es": "doble clic en «Realizar pago»",
           "en": "double click on “Realizar pago” (pay)",
           "resultado": "Pasa",
-          "segundos": 1.6,
+          "segundos": 1.7,
           "ficha": {
             "titulo": "Doble clic en «Realizar pago»",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6519,7 +6519,7 @@
           "es": "sin aceptar las condiciones no se puede pagar",
           "en": "payment is not possible without accepting the terms",
           "resultado": "Pasa",
-          "segundos": 2.2,
+          "segundos": 2,
           "ficha": {
             "titulo": "Sin aceptar las condiciones no se puede pagar",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6611,7 +6611,7 @@
           "es": "el vendedor es el grupo",
           "en": "the seller is the group",
           "resultado": "Pasa",
-          "segundos": 2,
+          "segundos": 1.9,
           "ficha": {
             "titulo": "El vendedor es el grupo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6683,7 +6683,7 @@
           "es": "comprar como invitado",
           "en": "buying as a guest",
           "resultado": "Pasa",
-          "segundos": 2.2,
+          "segundos": 2.1,
           "ficha": {
             "titulo": "Comprar como invitado",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6765,7 +6765,7 @@
           "es": "guardar la dirección para la siguiente compra",
           "en": "saving the address for the next purchase",
           "resultado": "Pasa",
-          "segundos": 5.1,
+          "segundos": 5,
           "ficha": {
             "titulo": "Guardar la dirección para la siguiente compra",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6995,6 +6995,1872 @@
           }
         }
       ]
+    },
+    {
+      "id": "pedidos",
+      "nombre": {
+        "es": "Pedido y subpedidos",
+        "en": "Order and suborders"
+      },
+      "requisitos": "RF-51 a RF-65 · RF-67 · RF-68",
+      "spec": "tests/e2e/pedidos.spec.ts",
+      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/",
+      "fichas": "docs/pruebas/h5-pedidos-fichas.md",
+      "informe": "docs/pruebas/h5-pedidos-informe.md",
+      "informeDoc": {
+        "titulo": "Hito 5 · Informe de ejecución de las pruebas del pedido y los subpedidos",
+        "cabecera": [
+          [
+            "Fecha",
+            "27 de diciembre de 2026."
+          ],
+          [
+            "Alcance",
+            "RF-51 a RF-65, RF-67 y RF-68. Dieciséis casos, CP-P01 a CP-P16, definidos en docs/pruebas/h5-pedidos-fichas.md."
+          ],
+          [
+            "Prueba",
+            "tests/e2e/pedidos.spec.ts, Playwright 1.66.0 sobre Microsoft Edge 159 (motor Chromium), Node 26.13.1, PostgreSQL 16 en Docker, Windows 11."
+          ],
+          [
+            "Comandos",
+            "npx playwright test pedidos.spec.ts y después npm run test:e2e, con un solo proceso y sin reintentos. Además, npm test en una base temporal."
+          ],
+          [
+            "Estado del código",
+            "rama test/e2e-checkout, commit ef8a46a, más las pruebas y las fichas del pedido, que en ese momento aún no tenían commit. La aplicación no se modificó."
+          ],
+          [
+            "Estado de las fichas",
+            "aprobadas por Lucía Guerra por delegación del Product Owner, 27/12/2026."
+          ]
+        ],
+        "secciones": [
+          {
+            "titulo": "Resultado",
+            "bloques": [
+              {
+                "p": "Los 16 casos pasan. No se han encontrado defectos nuevos."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Ejecución",
+                    "Casos",
+                    "Pasan",
+                    "Fallan",
+                    "Casos que fallan"
+                  ],
+                  "rows": [
+                    [
+                      "Pedidos, primera ejecución",
+                      "16",
+                      "16",
+                      "0",
+                      "—"
+                    ],
+                    [
+                      "Batería completa A, antes de corregir CP-P09",
+                      "119",
+                      "115",
+                      "4",
+                      "CP-09, CP-K05, CP-K12, CP-P09"
+                    ],
+                    [
+                      "Batería completa B, antes de corregir CP-P09",
+                      "119",
+                      "115",
+                      "4",
+                      "CP-09, CP-K05, CP-K12, CP-P09"
+                    ],
+                    [
+                      "Batería completa, 1.ª vez, código definitivo",
+                      "119",
+                      "116",
+                      "3",
+                      "CP-09, CP-K05, CP-K12"
+                    ],
+                    [
+                      "Batería completa, 2.ª vez, código definitivo",
+                      "119",
+                      "116",
+                      "3",
+                      "CP-09, CP-K05, CP-K12"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Las dos baterías con el código definitivo dieron el mismo resultado: no se observó ningún caso inestable. Los tres fallos que quedan son defectos de la aplicación ya conocidos y de otros bloques: CP-09 (D-01, carrito), CP-K05 (D-03) y CP-K12 (D-02), del checkout."
+              },
+              {
+                "p": "Vitest (unitarias e integración): 382 de 382 pasan, en 32 ficheros, sobre una base temporal nueva creada con las 17 migraciones. Incluye las reglas que las fichas citan como probadas en otra capa."
+              },
+              {
+                "p": "Duraciones de la última batería completa:"
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Requisito",
+                    "Criterio",
+                    "Nivel",
+                    "Tipo",
+                    "Resultado",
+                    "Duración"
+                  ],
+                  "rows": [
+                    [
+                      "CP-P01",
+                      "RF-51 · RF-52 · RF-53 · RF-57 · RF-58 · RF-65",
+                      "CA-04 (aprobado) · CA-A4-08 (propuesto) · CR-29 · U-01",
+                      "Sistema",
+                      "Positivo",
+                      "Pasa",
+                      "2,2 s"
+                    ],
+                    [
+                      "CP-P02",
+                      "RF-54 · RF-56",
+                      "CA-A4-02 (propuesto) · CR-58",
+                      "Sistema",
+                      "Positivo y límite",
+                      "Pasa",
+                      "2,1 s"
+                    ],
+                    [
+                      "CP-P03",
+                      "RF-64 · RF-52",
+                      "CA-A4-01 (propuesto), salvo la parte simultánea · CR-29",
+                      "Sistema",
+                      "Positivo y límite",
+                      "Pasa",
+                      "3,2 s"
+                    ],
+                    [
+                      "CP-P04",
+                      "RF-55 · RF-53",
+                      "Decisión 5; sin criterio propio",
+                      "Sistema",
+                      "Positivo",
+                      "Pasa",
+                      "4,0 s"
+                    ],
+                    [
+                      "CP-P05",
+                      "RF-57 · RF-52 · RF-65",
+                      "CA-05 (aprobado) · CA-A4-08 (propuesto) · A4·E-02 · U-05",
+                      "Sistema",
+                      "Negativo",
+                      "Pasa",
+                      "2,5 s"
+                    ],
+                    [
+                      "CP-P06",
+                      "RF-58",
+                      "CA-A4-05 (propuesto) · A4·E-01",
+                      "Sistema",
+                      "Negativo",
+                      "Pasa",
+                      "1,9 s"
+                    ],
+                    [
+                      "CP-P07",
+                      "RF-61 · RF-62",
+                      "CA-A4-06 y CA-A4-14 (propuestos) · CA-18 (aprobado)",
+                      "Sistema",
+                      "Límite",
+                      "Pasa",
+                      "2,8 s"
+                    ],
+                    [
+                      "CP-P08",
+                      "RF-51",
+                      "CA-A4-03 (propuesto)",
+                      "Sistema",
+                      "Límite",
+                      "Pasa",
+                      "2,4 s"
+                    ],
+                    [
+                      "CP-P09",
+                      "RF-51",
+                      "CA-A4-10 (propuesto) · E-06",
+                      "Sistema",
+                      "Negativo",
+                      "Pasa",
+                      "3,2 s"
+                    ],
+                    [
+                      "CP-P10",
+                      "RF-59 · RF-60",
+                      "CA-A4-11 (propuesto) · CR-39 · CR-43 · CR-56",
+                      "Sistema",
+                      "Positivo y límite",
+                      "Pasa",
+                      "13,8 s"
+                    ],
+                    [
+                      "CP-P11",
+                      "RF-60",
+                      "CA-A4-12 (propuesto) · A6·E-03",
+                      "Sistema",
+                      "Negativo",
+                      "Pasa",
+                      "2,9 s"
+                    ],
+                    [
+                      "CP-P12",
+                      "RF-68 · RF-59 · RF-62",
+                      "CA-A4-15 (propuesto) · A4·RN-13 · CR-30 · CA-18 (aprobado)",
+                      "Sistema",
+                      "Positivo",
+                      "Pasa",
+                      "3,9 s"
+                    ],
+                    [
+                      "CP-P13",
+                      "RF-68 · RF-60",
+                      "CA-A4-16 (propuesto) · A4·E-06",
+                      "Sistema",
+                      "Límite",
+                      "Pasa",
+                      "3,4 s"
+                    ],
+                    [
+                      "CP-P14",
+                      "RF-67",
+                      "CA-A4-17 (propuesto) · CR-30 · CR-36 · A4·E-06",
+                      "Sistema",
+                      "Positivo y límite",
+                      "Pasa",
+                      "7,1 s"
+                    ],
+                    [
+                      "CP-P15",
+                      "RF-67 · RF-68",
+                      "CA-A4-21 (propuesto), solo el acceso · E-06",
+                      "Sistema, sin navegador",
+                      "Negativo",
+                      "Pasa",
+                      "0,2 s"
+                    ],
+                    [
+                      "CP-P16",
+                      "RF-63",
+                      "CA-07 (aprobado, ejemplo ilustrativo) · CR-30 · decisión 3",
+                      "Sistema",
+                      "Positivo",
+                      "Pasa",
+                      "4,5 s"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Resultado esperado y observado",
+            "bloques": [
+              {
+                "p": "En los 16 casos, lo observado coincide con lo esperado en su ficha. No se cambió ningún resultado esperado."
+              }
+            ]
+          },
+          {
+            "titulo": "Defectos de la aplicación",
+            "bloques": [
+              {
+                "p": "Ninguno nuevo. Por eso no hay severidad ni prioridad que proponer."
+              },
+              {
+                "p": "Observaciones, que no son defectos de este bloque:"
+              },
+              {
+                "lista": [
+                  "CA-18, «Agotada». CA-18, aprobado, dice «Agotada» y la aplicación muestra «agotada». Es del bloque del catálogo y Lucía Guerra se lo comunica al Product Owner. CP-P07 y CP-P12 no distinguen mayúsculas (decisión 10).",
+                  "Aviso al cancelar el pedido. Dice «Pedido cancelado…» aunque quede un subpedido en marcha (decisión 7). La prueba no comprueba ese texto."
+                ]
+              }
+            ]
+          },
+          {
+            "titulo": "Fallos de la propia prueba durante la puesta a punto",
+            "bloques": [
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Clasificación",
+                    "Causa",
+                    "Corrección"
+                  ],
+                  "rows": [
+                    [
+                      "CP-P09",
+                      "Datos",
+                      "Suelto pasaba, pero falló en las baterías A y B al iniciar sesión con cliente2, antes de llegar a lo que comprueba. CP-L10, del login, se ejecuta antes y cambia la contraseña de esa cuenta",
+                      "CP-P09 devuelve a cliente2 la contraseña de la semilla en indiconnect_e2e antes de entrar. No se tocó la prueba del login ni el resultado esperado"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Comprobación de que las pruebas pueden fallar",
+            "bloques": [
+              {
+                "p": "Se estropeó a propósito una copia aislada de la aplicación, con otra base de datos y otro puerto. La aplicación del repositorio no se tocó."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Qué se estropeó en la copia",
+                    "¿Falla?"
+                  ],
+                  "rows": [
+                    [
+                      "CP-P01",
+                      "Cada subpedido devuelve los productos de todas las marcas",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P02",
+                      "El importe del subpedido no suma el envío",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P03",
+                      "Las letras de la referencia empiezan en B",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P04",
+                      "El portal enseña a una marca los subpedidos de las demás",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P05",
+                      "No se pide la confirmación a las marcas",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P06",
+                      "El fallo forzado del pago no tiene efecto",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P07",
+                      "La compra descuenta como mucho una unidad por línea",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P08",
+                      "El pedido muestra el precio actual del producto",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P09",
+                      "No se comprueba de quién es el pedido",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P10",
+                      "Los subpedidos cancelados cuentan para el estado del pedido",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P11",
+                      "Se permite pasar de «Pendiente» a «Preparado»",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P12",
+                      "Cancelar no devuelve el stock",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P13",
+                      "El servidor permite cancelar un subpedido preparado",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P14",
+                      "Cancelar el pedido cancela también lo ya preparado",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P15",
+                      "Cancelar no comprueba de quién es el pedido",
+                      "Sí"
+                    ],
+                    [
+                      "CP-P16",
+                      "La comisión sale un céntimo más alta",
+                      "Sí"
+                    ]
+                  ]
+                }
+              },
+              {
+                "lista": [
+                  "Cada caso se probó con una sola avería. Que falle con ella no demuestra que detecte cualquier otro error.",
+                  "CP-P09 falló ya en el paso sin sesión, así que el paso con cliente2 no se ha visto fallar por separado. La comprobación se hizo antes de corregir la contraseña de esa cuenta."
+                ]
+              }
+            ]
+          },
+          {
+            "titulo": "Métricas",
+            "bloques": [
+              {
+                "tabla": {
+                  "headers": [
+                    "Métrica",
+                    "Valor"
+                  ],
+                  "rows": [
+                    [
+                      "Cobertura diseñada: requisitos con al menos un caso",
+                      "17 de 17 (RF-51 a RF-65, RF-67 y RF-68)"
+                    ],
+                    [
+                      "Cobertura ejecutada: casos ejecutados",
+                      "16 de 16"
+                    ],
+                    [
+                      "Casos que pasan",
+                      "16 de 16 (100 %)"
+                    ],
+                    [
+                      "Pasan a la primera, sin corregir la prueba",
+                      "15 de 16 (94 %)"
+                    ],
+                    [
+                      "Comprobado que pueden fallar",
+                      "16 de 16 (100 %)"
+                    ],
+                    [
+                      "Defectos nuevos",
+                      "0"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Dependencias reales y simuladas",
+            "bloques": [
+              {
+                "lista": [
+                  "Reales: aplicación, base de datos PostgreSQL indiconnect_e2e y navegador.",
+                  "Simuladas por la propia aplicación: la pasarela de pago y la confirmación de las marcas. No se cobra nada.",
+                  "Todos los datos son ficticios y las contraseñas se leen del fichero de la semilla."
+                ]
+              }
+            ]
+          },
+          {
+            "titulo": "Límites de esta ejecución",
+            "bloques": [
+              {
+                "lista": [
+                  "Solo un navegador (Edge, motor Chromium) y una resolución de escritorio.",
+                  "Los casos comparten la base de datos y se ejecutan en orden, con un solo proceso. Restauran el stock y el precio; los pedidos creados quedan en la base de pruebas, que se recrea en cada ejecución.",
+                  "Las compras simultáneas (CA-A4-01 y CA-A4-07) no se prueban en el navegador; están en vitest (decisión 2).",
+                  "En CP-P11, CP-P13, CP-P14 y CP-P16 la marca cambia el estado por su API; el portal se recorre completo en CP-P10 (decisión 1).",
+                  "El precio de CP-P08 y el stock de una unidad de CP-P07 y CP-P12 se preparan directamente en la base de pruebas.",
+                  "La comisión de un subpedido no se ve en ninguna pantalla: CP-P16 mide cuánto sube la acumulada de la marca (decisión 3).",
+                  "La revisión del código de la prueba por el equipo está pendiente."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "comun": {
+        "estado": "las 16 fichas, CP-P01 a CP-P16, aprobadas por Lucía Guerra por delegación del Product Owner, 27/12/2026. Redactadas el mismo día.",
+        "precondicion": "aplicación arrancada sobre indiconnect_e2e recién cargada con la semilla v2. Cada caso hace su propia compra. Los que cambian precio o stock, y los que compran (la compra descuenta stock), lo restauran al terminar.",
+        "preguntas": []
+      },
+      "cases": [
+        {
+          "id": "CP-P01",
+          "requisitos": "RF-51 · RF-52 · RF-53 · RF-57 · RF-58 · RF-65",
+          "tipo": "Positivo",
+          "es": "un pedido y un subpedido por marca",
+          "en": "one order and one suborder per brand",
+          "resultado": "Pasa",
+          "segundos": 2.2,
+          "ficha": {
+            "titulo": "Un pedido y un subpedido por marca",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-51 · RF-52 · RF-53 · RF-57 · RF-58 · RF-65"
+              ],
+              [
+                "Criterio",
+                "CA-04 (aprobado) · CA-A4-08 (propuesto) · CR-29 · U-01"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Carrito MIXTO"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión."
+              ],
+              [
+                "Organización",
+                "Un solo test, un navegador"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-51: negativo en CP-P09; límite en CP-P08. RF-52: negativo en CP-P05; límite en CP-P03. RF-53: negativo en CP-P04. Límite: la regla no tiene un valor límite; un artículo es de una sola marca. RF-57: positivo en CP-P05; negativo en CP-P05. Límite (una marca que no responde a tiempo): en tests/pedidos/pedidos.test.js. RF-58: negativo en CP-P06. Límite: el pago se autoriza o se rechaza; no hay valor intermedio. RF-65: negativo en CP-P05. Límite: la confirmación se muestra o no; no hay valor límite."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Comprar MIXTO hasta pulsar «Realizar pago»",
+                "Se abre la confirmación: «Pedido confirmado» y «Un único pago simulado, dividido en subpedidos.». El foco está en el título"
+              ],
+              [
+                "2",
+                "Mirar los datos del pedido",
+                "Un número de pedido, estado «Pendiente», importe total 39,30 € y vendedor «el grupo»"
+              ],
+              [
+                "3",
+                "Mirar los subpedidos",
+                "Exactamente 2, en este orden: PushAndBear y Sara, los dos «Pendiente»"
+              ],
+              [
+                "4",
+                "Abrir los productos de cada uno",
+                "PushAndBear: solo «Camiseta oversize negra (M, negro) × 1 · 17,95 €». Sara: solo «Camiseta básica de algodón (L, blanco) × 1 · 14,95 €»"
+              ],
+              [
+                "5",
+                "Mirar el carrito y la base",
+                "«Carrito (0)». Un pedido y dos subpedidos para ese checkout"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Comprobar que cada bloque tiene una sola línea, además de cuál es: así se detecta un artículo repetido en las dos marcas."
+            ],
+            "post": "Un pedido nuevo; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P02",
+          "requisitos": "RF-54 · RF-56",
+          "tipo": "Positivo y límite",
+          "es": "los importes cuadran, también con envío gratis",
+          "en": "the amounts add up, also with free shipping",
+          "resultado": "Pasa",
+          "segundos": 2.1,
+          "ficha": {
+            "titulo": "Los importes cuadran, también con envío gratis",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-54 · RF-56"
+              ],
+              [
+                "Criterio",
+                "CA-A4-02 (propuesto) · CR-58"
+              ],
+              [
+                "Tipo",
+                "Positivo y límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "1 CAZADORA-S (79,95 €, envío gratis) y 2 CAMISETA-PB (35,90 €, envío 3,45 €)"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión."
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-54: Negativo: no hay ninguna entrada que rechazar; el importe lo calcula el servidor. RF-56: Negativo (importes que no cuadran, A4·E-03): en tests/pedidos/pedidos.test.js."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Llegar a la revisión con el envío estándar",
+                "Productos 115,85 €, envío 3,45 € y total 119,30 €"
+              ],
+              [
+                "2",
+                "Pagar y mirar los subpedidos",
+                "PushAndBear 39,35 € (35,90 + 3,45). Sara 79,95 € (79,95 + 0,00)"
+              ],
+              [
+                "3",
+                "Mirar el importe total",
+                "119,30 €: la suma de los dos subpedidos"
+              ],
+              [
+                "4",
+                "Mirar en la base el pedido y su intento de pago",
+                "Los dos son de 119,30, y hay un solo intento"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Calcular los importes desde la semilla y no solo comprobar que cuadran entre sí: podrían estar mal los dos."
+            ],
+            "post": "Un pedido nuevo; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P03",
+          "requisitos": "RF-64 · RF-52",
+          "tipo": "Positivo y límite",
+          "es": "número legible y una referencia por subpedido",
+          "en": "readable number and one reference per suborder",
+          "resultado": "Pasa",
+          "segundos": 3.2,
+          "ficha": {
+            "titulo": "Número legible y una referencia por subpedido",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-64 · RF-52"
+              ],
+              [
+                "Criterio",
+                "CA-A4-01 (propuesto), salvo la parte simultánea · CR-29"
+              ],
+              [
+                "Tipo",
+                "Positivo y límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Primera compra: MIXTO. Segunda: solo BASICA-BLANCA"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión."
+              ],
+              [
+                "Organización",
+                "Un solo test con dos compras seguidas en el mismo navegador"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-64: Límite (compras simultáneas): en tests/pedidos/pedidos.test.js. Negativo: el número lo genera el servidor, sin entrada que rechazar. RF-52: positivo en CP-P01; negativo en CP-P05."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Comprar MIXTO y anotar el número",
+                "Formato IC-AAAA-NNNNNN, con el año en curso"
+              ],
+              [
+                "2",
+                "Mirar las referencias",
+                "PushAndBear: el número y «-A». Sara: el número y «-B»"
+              ],
+              [
+                "3",
+                "Comprar solo BASICA-BLANCA",
+                "Otro número, distinto del primero y con el mismo formato"
+              ],
+              [
+                "4",
+                "Mirar sus subpedidos",
+                "Exactamente 1, el de Sara, con la referencia terminada en «-A»"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Que la segunda compra sea de una sola marca: cubre además el límite inferior de RF-52."
+            ],
+            "post": "Dos pedidos nuevos; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P04",
+          "requisitos": "RF-55 · RF-53",
+          "tipo": "Positivo",
+          "es": "el pedido y sus subpedidos conservan la relación",
+          "en": "the order and its suborders stay linked",
+          "resultado": "Pasa",
+          "segundos": 4,
+          "ficha": {
+            "titulo": "El pedido y sus subpedidos conservan la relación",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-55 · RF-53"
+              ],
+              [
+                "Criterio",
+                "Decisión 5; sin criterio propio"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Carrito MIXTO; cuentas de marca de PushAndBear y Sara"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión. Las marcas, con sesión en su portal"
+              ],
+              [
+                "Organización",
+                "Un test con tres navegadores: cliente, PushAndBear y Sara"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-55: Negativo y límite: es una relación entre datos, sin entrada que rechazar ni valor límite. RF-53: positivo en CP-P01. Límite: la regla no tiene un valor límite; un artículo es de una sola marca."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Comprar MIXTO y volver a abrir /pedido/{id}",
+                "Título «Pedido» y su número. Lista sus dos subpedidos, «-A» y «-B»"
+              ],
+              [
+                "2",
+                "En el portal de PushAndBear, buscar «-A»",
+                "Una fila con ese subpedido, el mismo número de pedido, 21,40 € y «Pendiente»"
+              ],
+              [
+                "3",
+                "En el portal de Sara, buscar «-B»",
+                "Una fila con ese subpedido, el mismo número de pedido, 17,90 € y «Pendiente»"
+              ],
+              [
+                "4",
+                "En cada portal, buscar el subpedido de la otra marca",
+                "No aparece"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Comprobar los dos portales: con uno solo no se demuestra que los dos subpedidos llevan al mismo pedido."
+            ],
+            "post": "Un pedido nuevo; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P05",
+          "requisitos": "RF-57 · RF-52 · RF-65",
+          "tipo": "Negativo",
+          "es": "todo o nada: si una marca no confirma, no se confirma ninguna",
+          "en": "all or nothing: if one brand does not confirm, none is confirmed",
+          "resultado": "Pasa",
+          "segundos": 2.5,
+          "ficha": {
+            "titulo": "Todo o nada: si una marca no confirma, no se confirma ninguna",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-57 · RF-52 · RF-65"
+              ],
+              [
+                "Criterio",
+                "CA-05 (aprobado) · CA-A4-08 (propuesto) · A4·E-02 · U-05"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Carrito MIXTO; en la revisión, «Forzar que una marca no confirme» = PushAndBear"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión."
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas (rechazo forzado con el control de la demostración)"
+              ],
+              [
+                "Otros tipos",
+                "RF-57: positivo en CP-P01. Límite (una marca que no responde a tiempo): en tests/pedidos/pedidos.test.js. RF-52: positivo en CP-P01; límite en CP-P03. RF-65: positivo en CP-P01. Límite: la confirmación se muestra o no; no hay valor límite."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Pagar con PushAndBear forzada a no confirmar",
+                "«La PushAndBear no ha podido confirmar su parte» y «No se ha confirmado ninguna y tu carrito se conserva. No se ha realizado ningún cargo.»"
+              ],
+              [
+                "2",
+                "Mirar las filas de las marcas",
+                "PushAndBear: «✕ No ha confirmado». Sara: «Sin confirmar (revertido)»"
+              ],
+              [
+                "3",
+                "Mirar el carrito y la base",
+                "«Carrito (2)». Para ese checkout: 0 pedidos, 0 subpedidos y 0 pagos cobrados; el checkout consta como fallido"
+              ],
+              [
+                "4",
+                "Pulsar «Reintentar»",
+                "Se abre la confirmación con un pedido de 39,30 € y dos subpedidos"
+              ],
+              [
+                "5",
+                "Contar en la base",
+                "1 pedido, 2 subpedidos y 1 pago cobrado"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Mantener el reintento en el mismo caso: demuestra que el carrito conservado sirve para comprar."
+            ],
+            "post": "Un pedido nuevo; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P06",
+          "requisitos": "RF-58",
+          "tipo": "Negativo",
+          "es": "con el pago rechazado no se crea ningún pedido",
+          "en": "when payment is declined no order is created",
+          "resultado": "Pasa",
+          "segundos": 1.9,
+          "ficha": {
+            "titulo": "Con el pago rechazado no se crea ningún pedido",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-58"
+              ],
+              [
+                "Criterio",
+                "CA-A4-05 (propuesto) · A4·E-01"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Carrito MIXTO; «Forzar fallo del pago simulado» activado"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión."
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas (rechazo forzado)"
+              ],
+              [
+                "Otros tipos",
+                "RF-58: positivo en CP-P01. Límite: el pago se autoriza o se rechaza; no hay valor intermedio."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Anotar cuántos pedidos y subpedidos hay en la base",
+                "Recuento inicial"
+              ],
+              [
+                "2",
+                "Pagar con el fallo forzado",
+                "«El pago simulado ha sido rechazado. No se ha creado ningún pedido» y sigue en /checkout"
+              ],
+              [
+                "3",
+                "Volver a contar",
+                "Los mismos pedidos y subpedidos que antes"
+              ],
+              [
+                "4",
+                "Mirar el stock de las dos prendas en la base",
+                "Sin cambios: 6 y 23"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Mantenerlo breve. CP-K14 ya comprueba la pantalla y el reintento; aquí se añaden los recuentos totales y el stock."
+            ],
+            "post": "Checkout fallido, sin pedido."
+          }
+        },
+        {
+          "id": "CP-P07",
+          "requisitos": "RF-61 · RF-62",
+          "tipo": "Límite",
+          "es": "el stock baja al comprar y no cambia si la compra se revierte",
+          "en": "stock goes down when buying and does not change if the purchase is reverted",
+          "resultado": "Pasa",
+          "segundos": 2.8,
+          "ficha": {
+            "titulo": "El stock baja al comprar y no cambia si la compra se revierte",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-61 · RF-62"
+              ],
+              [
+                "Criterio",
+                "CA-A4-06 y CA-A4-14 (propuestos) · CA-18 (aprobado)"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "CAMISETA-PB con 1 unidad (stock cambiado de 6 a 1) y 2 BASICA-BLANCA (stock 23)"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión. Stock cambiado antes de añadir"
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-61: Negativo (última unidad comprada a la vez, CA-A4-07): en tests/pedidos/pedidos.test.js. RF-62: positivo en CP-P12."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Pagar con Sara forzada a no confirmar",
+                "No se crea ningún pedido"
+              ],
+              [
+                "2",
+                "Mirar la ficha de la camiseta y la base",
+                "La talla M se puede elegir. Stock: 1 y 23, sin cambios. Ninguna reserva de esas prendas para esta compra"
+              ],
+              [
+                "3",
+                "Pulsar «Reintentar»",
+                "Se crea el pedido"
+              ],
+              [
+                "4",
+                "Mirar la ficha de la camiseta",
+                "La talla M sale «Agotada» (sin distinguir mayúsculas, decisión 10) y no se puede elegir"
+              ],
+              [
+                "5",
+                "Mirar el stock en la base",
+                "Exactamente 0 y 21"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Comprar 2 unidades de una de las prendas: con 1 de cada una no se distingue «baja lo comprado» de «baja siempre 1»."
+            ],
+            "post": "Stock restaurado a 6 y 23."
+          }
+        },
+        {
+          "id": "CP-P08",
+          "requisitos": "RF-51",
+          "tipo": "Límite",
+          "es": "el pedido conserva el precio pagado",
+          "en": "the order keeps the price paid",
+          "resultado": "Pasa",
+          "segundos": 2.4,
+          "ficha": {
+            "titulo": "El pedido conserva el precio pagado",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-51"
+              ],
+              [
+                "Criterio",
+                "CA-A4-03 (propuesto)"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Carrito MIXTO; después de comprar, CAMISETA-PB pasa de 17,95 € a 25,00 €"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión."
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-51: positivo en CP-P01; negativo en CP-P09."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Comprar MIXTO",
+                "Pedido de 39,30 €"
+              ],
+              [
+                "2",
+                "Cambiar el precio en la base y abrir la ficha de la camiseta",
+                "25,00 €: el cambio se ha aplicado"
+              ],
+              [
+                "3",
+                "Volver a abrir el pedido",
+                "La línea sigue en 17,95 €, el subpedido en 21,40 € y el total en 39,30 €"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Incluir el paso 2: sin él, la prueba pasaría también si el cambio de precio no hubiera funcionado."
+            ],
+            "post": "Un pedido nuevo; precio restaurado a 17,95 € y stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P09",
+          "requisitos": "RF-51",
+          "tipo": "Negativo",
+          "es": "el pedido de otra persona no se puede ver",
+          "en": "another person’s order cannot be viewed",
+          "resultado": "Pasa",
+          "segundos": 3.2,
+          "ficha": {
+            "titulo": "El pedido de otra persona no se puede ver",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-51"
+              ],
+              [
+                "Criterio",
+                "CA-A4-10 (propuesto) · E-06"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Pedido de BASICA-BLANCA hecho por un invitado; cliente2"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión."
+              ],
+              [
+                "Organización",
+                "Un test con tres navegadores: quien compra, una ventana sin sesión y cliente2"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-51: positivo en CP-P01; límite en CP-P08."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Comprar y copiar la dirección del pedido",
+                "Quien compró lo ve"
+              ],
+              [
+                "2",
+                "Abrirla en un navegador nuevo, sin sesión",
+                "«No se ha encontrado el recurso.». No aparecen el número ni los importes"
+              ],
+              [
+                "3",
+                "Abrirla con la sesión de cliente2",
+                "«No se ha encontrado el recurso.». No aparecen el número ni los importes"
+              ],
+              [
+                "4",
+                "Volver a abrirla en el navegador de la compra",
+                "Se sigue viendo"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Mantener el último paso: demuestra que el rechazo se debe a quién lo pide y no a que el pedido no exista."
+            ],
+            "post": "Un pedido nuevo; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P10",
+          "requisitos": "RF-59 · RF-60",
+          "tipo": "Positivo y límite",
+          "es": "el estado del pedido se deriva de sus subpedidos",
+          "en": "the order status is derived from its suborders",
+          "resultado": "Pasa",
+          "segundos": 13.8,
+          "ficha": {
+            "titulo": "El estado del pedido se deriva de sus subpedidos",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-59 · RF-60"
+              ],
+              [
+                "Criterio",
+                "CA-A4-11 (propuesto) · CR-39 · CR-43 · CR-56"
+              ],
+              [
+                "Tipo",
+                "Positivo y límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Dos pedidos MIXTO; cuentas de marca de Sara y PushAndBear"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión. Las marcas, con sesión en su portal"
+              ],
+              [
+                "Organización",
+                "Un test con dos recorridos y tres navegadores: cliente, Sara y PushAndBear. Los estados se mueven en el portal (decisión 1)"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-59: límite en CP-P12. Negativo: el estado es de solo lectura; no hay ninguna acción para cambiarlo a mano. RF-60: negativo en CP-P11; límite en CP-P13."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Recorrido 1. Con los dos subpedidos pendientes, mirar el pedido",
+                "«Pendiente»"
+              ],
+              [
+                "2",
+                "Sara marca confirmado, preparado y enviado, mirando el pedido tras cada paso",
+                "Las tres veces «En preparación», porque PushAndBear sigue pendiente. El subpedido de Sara: «Confirmado», «Preparado» y «Enviado», y el gráfico marca ese mismo estado"
+              ],
+              [
+                "3",
+                "En cada paso, mirar la acción que ofrece el portal",
+                "Solo una, la del estado siguiente: «Marcar confirmado», «Marcar preparado», «Marcar enviado» y «Marcar entregado»"
+              ],
+              [
+                "4",
+                "PushAndBear marca confirmado, preparado y enviado",
+                "«En preparación», «En preparación» y «Enviado»"
+              ],
+              [
+                "5",
+                "Sara marca entregado",
+                "El pedido sigue «Enviado»: falta PushAndBear"
+              ],
+              [
+                "6",
+                "PushAndBear marca entregado",
+                "«Entregado». El portal ya no ofrece ninguna acción para esos subpedidos"
+              ],
+              [
+                "7",
+                "Recorrido 2. El cliente cancela el subpedido de PushAndBear",
+                "«En preparación». El subpedido cancelado no muestra el gráfico"
+              ],
+              [
+                "8",
+                "Sara marca confirmado, preparado, enviado y entregado",
+                "«En preparación», «En preparación», «Enviado» y «Entregado»: lo cancelado no cuenta"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Mantener los dos recorridos juntos y nombrar cada paso, para que el informe diga cuál falla."
+            ],
+            "post": "Dos pedidos nuevos; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P11",
+          "requisitos": "RF-60",
+          "tipo": "Negativo",
+          "es": "no se pueden saltar estados ni volver atrás",
+          "en": "statuses cannot be skipped or reversed",
+          "resultado": "Pasa",
+          "segundos": 2.9,
+          "ficha": {
+            "titulo": "No se pueden saltar estados ni volver atrás",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-60"
+              ],
+              [
+                "Criterio",
+                "CA-A4-12 (propuesto) · A6·E-03"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Pedido de BASICA-BLANCA; cuenta de marca de Sara"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión. Sara, con sesión"
+              ],
+              [
+                "Organización",
+                "Un test. El cliente compra en el navegador y la marca cambia el estado por su API (decisión 1)"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-60: positivo en CP-P10; límite en CP-P13."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Con el subpedido «Pendiente», pedir «preparado», «enviado» y «entregado»",
+                "Las tres veces 409 con A6-E-03: «No se puede pasar de «Pendiente» a «Preparado».» (y «Enviado», «Entregado»)"
+              ],
+              [
+                "2",
+                "Mirar el pedido",
+                "Sigue «Pendiente»"
+              ],
+              [
+                "3",
+                "Pasarlo a «confirmado» y a «preparado»",
+                "200 las dos veces"
+              ],
+              [
+                "4",
+                "Pedir «confirmado» y «pendiente»",
+                "409 con A6-E-03 las dos veces"
+              ],
+              [
+                "5",
+                "Mirar el pedido",
+                "El subpedido sigue «Preparado»"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: No repetir aquí toda la tabla de transiciones, que ya está en vitest. Se prueba saltar y volver atrás. El portal, que solo ofrece el estado siguiente, se comprueba en CP-P10."
+            ],
+            "post": "Un pedido nuevo; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P12",
+          "requisitos": "RF-68 · RF-59 · RF-62",
+          "tipo": "Positivo",
+          "es": "cancelar un subpedido pendiente",
+          "en": "cancelling a pending suborder",
+          "resultado": "Pasa",
+          "segundos": 3.9,
+          "ficha": {
+            "titulo": "Cancelar un subpedido pendiente",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-68 · RF-59 · RF-62"
+              ],
+              [
+                "Criterio",
+                "CA-A4-15 (propuesto) · A4·RN-13 · CR-30 · CA-18 (aprobado)"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Carrito MIXTO; CAMISETA-PB con 1 unidad (stock cambiado de 6 a 1)"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión. Stock cambiado antes de añadir"
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-68: negativo en CP-P15; límite en CP-P13. RF-59: positivo en CP-P10; límite en CP-P10. Negativo: el estado es de solo lectura; no hay ninguna acción para cambiarlo a mano. RF-62: negativo en CP-P07; límite en CP-P07."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Comprar y mirar la ficha de la camiseta",
+                "La talla M sale «Agotada» (sin distinguir mayúsculas, decisión 10) y no se puede elegir"
+              ],
+              [
+                "2",
+                "En el pedido, pulsar «Cancelar subpedido» en PushAndBear",
+                "Diálogo «¿Cancelar el subpedido de la PushAndBear?», con «Importe 21,40 €. Solo se puede cancelar antes de que la marca lo prepare. Se liberará el stock reservado.»"
+              ],
+              [
+                "3",
+                "Pulsar «Mantenerlo»",
+                "Se cierra. El subpedido sigue «Pendiente»"
+              ],
+              [
+                "4",
+                "Abrirlo de nuevo y confirmar con «Cancelar subpedido»",
+                "PushAndBear pasa a «Cancelado» y ya no ofrece cancelar. Sara sigue «Pendiente»"
+              ],
+              [
+                "5",
+                "Mirar los importes",
+                "Importe total 39,30 €, sin cambios. Importe vigente 17,90 €"
+              ],
+              [
+                "6",
+                "Mirar la ficha de la camiseta y la base",
+                "La talla M se puede elegir otra vez. Stock exacto: 1"
+              ],
+              [
+                "7",
+                "Cancelar también el subpedido de Sara",
+                "Estado del pedido: «Cancelado». Importe total 39,30 € e importe vigente 0,00 €"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Incluir «Mantenerlo»: comprueba que abrir el diálogo no cancela nada por sí solo."
+            ],
+            "post": "Un pedido cancelado; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P13",
+          "requisitos": "RF-68 · RF-60",
+          "tipo": "Límite",
+          "es": "un subpedido preparado ya no se puede cancelar",
+          "en": "a prepared suborder can no longer be cancelled",
+          "resultado": "Pasa",
+          "segundos": 3.4,
+          "ficha": {
+            "titulo": "Un subpedido preparado ya no se puede cancelar",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-68 · RF-60"
+              ],
+              [
+                "Criterio",
+                "CA-A4-16 (propuesto) · A4·E-06"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Carrito MIXTO; cuenta de marca de Sara"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión. Sara, con sesión"
+              ],
+              [
+                "Organización",
+                "Un test. El cliente en el navegador; la marca, por su API (decisión 1)"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-68: positivo en CP-P12; negativo en CP-P15. RF-60: positivo en CP-P10; negativo en CP-P11."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Comprar. Sara pasa su subpedido a «confirmado»; volver a abrir el pedido",
+                "Sara, «Confirmado», todavía ofrece «Cancelar subpedido»"
+              ],
+              [
+                "2",
+                "Abrir el diálogo de Sara y, sin cerrarlo, pasarlo a «preparado» por la API",
+                "El diálogo sigue abierto"
+              ],
+              [
+                "3",
+                "Confirmar la cancelación",
+                "«Este subpedido ya está en preparación y no se puede cancelar.»"
+              ],
+              [
+                "4",
+                "Mirar el pedido y la base",
+                "Sara, «Preparado» y sin «Cancelar subpedido». Importe total 39,30 €, sin importe vigente. Stock de BASICA-BLANCA: 22, sin devolver"
+              ],
+              [
+                "5",
+                "Volver a abrir el pedido",
+                "Sigue igual"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Comprobar los dos lados del límite: confirmado se puede y preparado no."
+            ],
+            "post": "Un pedido nuevo; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P14",
+          "requisitos": "RF-67",
+          "tipo": "Positivo y límite",
+          "es": "cancelar el pedido entero",
+          "en": "cancelling the whole order",
+          "resultado": "Pasa",
+          "segundos": 7.1,
+          "ficha": {
+            "titulo": "Cancelar el pedido entero",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-67"
+              ],
+              [
+                "Criterio",
+                "CA-A4-17 (propuesto) · CR-30 · CR-36 · A4·E-06"
+              ],
+              [
+                "Tipo",
+                "Positivo y límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Dos pedidos MIXTO; cuentas de marca de Sara y PushAndBear"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión. Las marcas, con sesión"
+              ],
+              [
+                "Organización",
+                "Un test con dos recorridos. El cliente en el navegador; las marcas, por su API (decisión 1)"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-67: negativo en CP-P15."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Recorrido 1. PushAndBear prepara el suyo; pulsar «Cancelar pedido»",
+                "Diálogo «¿Cancelar el pedido?». Solo aparece Sara, con 17,90 €"
+              ],
+              [
+                "2",
+                "Confirmar",
+                "Sara, «Cancelado»; PushAndBear, «Preparado». Pedido «En preparación». Importe total 39,30 € e importe vigente 21,40 €"
+              ],
+              [
+                "3",
+                "Mirar el stock en la base",
+                "BASICA-BLANCA vuelve a 23. CAMISETA-PB sigue en 5"
+              ],
+              [
+                "4",
+                "Recorrido 2. Con los dos pendientes, abrir el diálogo «¿Cancelar el pedido?»",
+                "Aparecen los dos subpedidos, con 39,30 € en total"
+              ],
+              [
+                "5",
+                "Sin cerrarlo, preparar los dos por la API y confirmar",
+                "«Este pedido ya está en preparación y no se puede cancelar.» No cambia ningún estado"
+              ],
+              [
+                "6",
+                "Volver a abrir el pedido",
+                "Los dos «Preparado» y sin el botón «Cancelar pedido»"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Hacer el recorrido 2 con el diálogo ya abierto: si todo está preparado, el botón no aparece y el mensaje no se puede ver de otra forma. No se fija el aviso de éxito (decisión 7)."
+            ],
+            "post": "Dos pedidos nuevos; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P15",
+          "requisitos": "RF-67 · RF-68",
+          "tipo": "Negativo",
+          "es": "no se puede cancelar el pedido de otra persona",
+          "en": "another person’s order cannot be cancelled",
+          "resultado": "Pasa",
+          "segundos": 0.2,
+          "ficha": {
+            "titulo": "No se puede cancelar el pedido de otra persona",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-67 · RF-68"
+              ],
+              [
+                "Criterio",
+                "CA-A4-21 (propuesto), solo el acceso · E-06"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Nivel",
+                "Sistema, sin navegador"
+              ],
+              [
+                "Datos",
+                "Pedido de BASICA-BLANCA hecho con una cookie; otra cookie con su propio carrito"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión."
+              ],
+              [
+                "Organización",
+                "Un test con dos contextos, sin abrir páginas (request)"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación y base indiconnect_e2e · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-67: positivo en CP-P14; límite en CP-P14. RF-68: positivo en CP-P12; límite en CP-P13."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Con la segunda cookie, cancelar el pedido y su subpedido",
+                "404 con E-06 y «No se ha encontrado el recurso.» en las dos"
+              ],
+              [
+                "2",
+                "Con la primera cookie, pedir el pedido",
+                "200: pedido y subpedido siguen «Pendiente», con importe vigente de 17,90 €"
+              ],
+              [
+                "3",
+                "Mirar el stock en la base",
+                "Sigue en 22: no se ha liberado nada"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Mantenerlo como comprobación breve; tests/pedidos/fase2-api.test.js ya cubre el 404. La parte de CA-A4-21 sobre PATCH /estado y /demo/operacion la sustituyó A6."
+            ],
+            "post": "Un pedido nuevo; stock restaurado en indiconnect_e2e."
+          }
+        },
+        {
+          "id": "CP-P16",
+          "requisitos": "RF-63",
+          "tipo": "Positivo",
+          "es": "la comisión se calcula al confirmar y el cliente no la ve",
+          "en": "commission is calculated on confirmation and the customer does not see it",
+          "resultado": "Pasa",
+          "segundos": 4.5,
+          "ficha": {
+            "titulo": "La comisión se calcula al confirmar y el cliente no la ve",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-63"
+              ],
+              [
+                "Criterio",
+                "CA-07 (aprobado, ejemplo ilustrativo) · CR-30 · decisión 3"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Pedido de BASICA-BLANCA: 17,90 €. Comisión de Sara en la semilla: 10 %"
+              ],
+              [
+                "Precondición",
+                "Navegador limpio, sin sesión. Sara y el operador, con sesión"
+              ],
+              [
+                "Organización",
+                "Un test. Cliente y operador en su navegador; Sara, por su API"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-63: Negativo (marca sin porcentaje) y límite (redondeo): en tests/pedidos/fase2-api.test.js y fase2-dominio.test.js."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/pedidos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Anotar la comisión acumulada y las ventas de Sara en el panel del operador",
+                "Valores de partida"
+              ],
+              [
+                "2",
+                "Comprar y volver a mirar el panel",
+                "Los mismos valores: un subpedido pendiente no cuenta"
+              ],
+              [
+                "3",
+                "Sara confirma el subpedido; mirar el panel",
+                "La comisión acumulada sube exactamente 1,79 € y las ventas, 17,90 €"
+              ],
+              [
+                "4",
+                "Mirar el pedido como cliente",
+                "«Confirmado», y no aparece la palabra «comisión»"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Medir la subida y no el total, porque otros casos también confirman subpedidos de Sara."
+            ],
+            "post": "Un pedido nuevo; stock restaurado en indiconnect_e2e."
+          }
+        }
+      ]
     }
   ],
   "runs": [
@@ -7097,6 +8963,40 @@
         "es": "Primera ejecución del checkout (23 casos): 21 pasan y 2 fallan, CP-K05 (defecto D-03) y CP-K12 (defecto D-02). Batería completa: 100 de 103; el otro fallo es CP-09 del carrito (defecto D-01). Las fichas del checkout están aprobadas por Lucía Guerra por delegación del Product Owner.",
         "en": "First run of the checkout (23 cases): 21 pass and 2 fail, CP-K05 (defect D-03) and CP-K12 (defect D-02). The whole battery: 100 of 103; the other failure is cart case CP-09 (defect D-01). The checkout test cases are approved by Lucía Guerra, delegated by the Product Owner."
       }
+    },
+    {
+      "id": "2026-12-27T13:02:52.643Z",
+      "fecha": "2026-12-27",
+      "areas": {
+        "login": {
+          "casos": 12,
+          "pasan": 12
+        },
+        "carrito": {
+          "casos": 31,
+          "pasan": 30
+        },
+        "catalogo": {
+          "casos": 37,
+          "pasan": 37
+        },
+        "checkout": {
+          "casos": 23,
+          "pasan": 21
+        },
+        "pedidos": {
+          "casos": 16,
+          "pasan": 16
+        }
+      },
+      "casos": 119,
+      "pasan": 116,
+      "fallan": 3,
+      "playwright": "1.66.0",
+      "nota": {
+        "es": "Primera ejecución del pedido y sus subpedidos (16 casos): pasan los 16, sin defectos nuevos. Batería completa: 116 de 119; los otros fallos ya se conocían: CP-09 (defecto D-01), CP-K12 (D-02) y CP-K05 (D-03). Las fichas del pedido están aprobadas por Lucía Guerra por delegación del Product Owner.",
+        "en": "First run of the order and its suborders (16 cases): all 16 pass, with no new defects. The whole battery: 116 of 119; the other failures were already known: CP-09 (defect D-01), CP-K12 (D-02) and CP-K05 (D-03). The order test cases are approved by Lucía Guerra, delegated by the Product Owner."
+      }
     }
   ],
   "codigo": [
@@ -7127,6 +9027,13 @@
       "es": "Sistema: los 23 casos del checkout (CP-K01 a CP-K23), con Playwright",
       "en": "System: the 23 checkout cases (CP-K01 to CP-K23), with Playwright",
       "lineas": 815
+    },
+    {
+      "ruta": "tests/e2e/pedidos.spec.ts",
+      "nivel": "e2e",
+      "es": "Sistema: los 16 casos del pedido (CP-P01 a CP-P16), con Playwright",
+      "en": "System: the 16 order cases (CP-P01 to CP-P16), with Playwright",
+      "lineas": 627
     },
     {
       "ruta": "tests/catalogo/api.test.js",
@@ -7240,8 +9147,8 @@
       "en": "What to test next · Lucía"
     },
     "intro": {
-      "es": "Reparto a 26 de diciembre de 2026. Login, carrito y catálogo ya tienen prueba automatizada; estas son las tareas de Lucía (testing), en este orden. A 27 de diciembre están hechas la 1 y la 2.",
-      "en": "Assignment as of 26 December 2026. Sign-in, cart and catalogue already have automated tests; these are Lucía’s (testing) tasks, in this order. As of 27 December, tasks 1 and 2 are done."
+      "es": "Reparto a 26 de diciembre de 2026. Login, carrito y catálogo ya tienen prueba automatizada; estas son las tareas de Lucía (testing), en este orden. A 27 de diciembre están hechas la 1, la 2 y la 3.",
+      "en": "Assignment as of 26 December 2026. Sign-in, cart and catalogue already have automated tests; these are Lucía’s (testing) tasks, in this order. As of 27 December, tasks 1, 2 and 3 are done."
     },
     "cabeceras": {
       "es": [
@@ -7289,15 +9196,15 @@
       {
         "es": [
           "3",
-          "Pedidos y subpedidos",
+          "Hecha · Pedidos y subpedidos",
           "RF-51 a RF-65 · RF-67 · RF-68",
-          "Creación del pedido, un subpedido por marca, referencias, estados y descuento de stock"
+          "Probado: 16 de 16 casos; sin defectos nuevos"
         ],
         "en": [
           "3",
-          "Orders and suborders",
+          "Done · Orders and suborders",
           "RF-51 to RF-65 · RF-67 · RF-68",
-          "Order creation, one suborder per brand, references, statuses and stock decrease"
+          "Tested: 16 of 16 cases pass; no new defects"
         ]
       },
       {
@@ -7359,12 +9266,12 @@
     }
   },
   "vitest": {
-    "fecha": "2026-12-18",
-    "total": 371,
-    "pasan": 371,
+    "fecha": "2026-12-27",
+    "total": 382,
+    "pasan": 382,
     "fallan": 0,
-    "es": "Batería completa de vitest (unitarias e integración) sobre una base de pruebas nueva, creada con las 17 migraciones: 371 de 371 pasan. Sobre la base de pruebas antigua fallaban 57 por un esquema desactualizado (la columna pedido.numero medía 12 caracteres y la migración actual la declara de 30); no era un defecto de la aplicación.",
-    "en": "Full vitest suite (unit and integration) on a fresh test database created with the 17 migrations: 371 of 371 pass. On the old test database 57 failed because of an outdated schema (the pedido.numero column was 12 characters long and the current migration declares 30); it was not an application defect."
+    "es": "Batería completa de vitest (unitarias e integración) sobre una base temporal nueva, creada con las 17 migraciones: 382 de 382 pasan.",
+    "en": "Full vitest suite (unit and integration) on a new temporary database created with the 17 migrations: 382 of 382 pass."
   },
   "coverage": [
     {
@@ -7561,8 +9468,8 @@
       "en": "The test code has not yet been reviewed by another team member."
     },
     {
-      "es": "Se ha comprobado que una prueba falla al alterar la aplicación en CP-L03 y CP-L05 (login) y, sobre una copia aislada, en 15 de los 23 casos del checkout; CP-K05 y CP-K12 fallan por un incumplimiento real. En el carrito, CP-09 falla por un incumplimiento real; el resto de casos no se ha comprobado de esta manera.",
-      "en": "CP-L03 and CP-L05 (login) and, on an isolated copy, 15 of the 23 checkout cases have been checked to fail when the application is altered; CP-K05 and CP-K12 fail because of a real non-compliance. In the cart, CP-09 fails because of a real non-compliance; the other cases have not been checked this way."
+      "es": "Se ha comprobado que una prueba falla al alterar la aplicación en CP-L03 y CP-L05 (login) y, sobre una copia aislada, en 15 de los 23 casos del checkout y en los 16 del pedido; CP-K05 y CP-K12 fallan por un incumplimiento real. En el carrito, CP-09 falla por un incumplimiento real; el resto de casos no se ha comprobado de esta manera.",
+      "en": "CP-L03 and CP-L05 (login) and, on an isolated copy, 15 of the 23 checkout cases and all 16 order cases have been checked to fail when the application is altered; CP-K05 and CP-K12 fail because of a real non-compliance. In the cart, CP-09 fails because of a real non-compliance; the other cases have not been checked this way."
     },
     {
       "es": "Las fichas del carrito se programaron y ejecutaron por encargo del Product Owner el 18 de diciembre de 2026, pero su aprobación sigue pendiente.",

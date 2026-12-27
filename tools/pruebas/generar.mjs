@@ -59,6 +59,15 @@ const AREAS = [
     informe: 'docs/pruebas/h5-checkout-informe.md',
     repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // rama propia de esta área
   },
+  {
+    id: 'pedidos',
+    nombre: { es: 'Pedido y subpedidos', en: 'Order and suborders' },
+    requisitos: 'RF-51 a RF-65 · RF-67 · RF-68',
+    spec: 'tests/e2e/pedidos.spec.ts',
+    fichas: 'docs/pruebas/h5-pedidos-fichas.md',
+    informe: 'docs/pruebas/h5-pedidos-informe.md',
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // misma rama que el checkout
+  },
 ];
 
 // Código de las pruebas que se publica en la documental (copia de texto en codigo/<ruta>.txt).
@@ -68,6 +77,7 @@ const CODIGO = [
   { ruta: 'tests/e2e/carrito.spec.ts', nivel: 'e2e', es: 'Sistema: los 31 casos del carrito (CP-01 a CP-31), con Playwright', en: 'System: the 31 cart cases (CP-01 to CP-31), with Playwright' },
   { ruta: 'tests/e2e/catalogo.spec.ts', nivel: 'e2e', es: 'Sistema: los 37 casos del catálogo (CP-C01 a CP-C37), con Playwright', en: 'System: the 37 catalogue cases (CP-C01 to CP-C37), with Playwright' },
   { ruta: 'tests/e2e/checkout.spec.ts', nivel: 'e2e', es: 'Sistema: los 23 casos del checkout (CP-K01 a CP-K23), con Playwright', en: 'System: the 23 checkout cases (CP-K01 to CP-K23), with Playwright' },
+  { ruta: 'tests/e2e/pedidos.spec.ts', nivel: 'e2e', es: 'Sistema: los 16 casos del pedido (CP-P01 a CP-P16), con Playwright', en: 'System: the 16 order cases (CP-P01 to CP-P16), with Playwright' },
   { ruta: 'tests/catalogo/api.test.js', nivel: 'integ', es: 'Integración · catálogo: listado, ficha y errores', en: 'Integration · catalogue: listing, product page and errors' },
   { ruta: 'tests/catalogo/fase2.test.js', nivel: 'integ', es: 'Integración · catálogo: filtros, búsqueda, orden y relacionados', en: 'Integration · catalogue: filters, search, sorting and related products' },
   { ruta: 'tests/catalogo/agrupacion.test.js', nivel: 'integ', es: 'Integración · catálogo: un modelo en varios colores', en: 'Integration · catalogue: one model in several colours' },
