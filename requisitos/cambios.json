@@ -2016,6 +2016,51 @@
           "en": "The new password meets the same length as at registration: 8 to 64 characters (A5·RN-02)."
         }
       ]
+    },
+    {
+      "id": "CR-64",
+      "date": "2026-12-27",
+      "who": "Lucía Guerra",
+      "batch": "checkout-2026-12-27",
+      "es": {
+        "title": "Checkout: stock insuficiente (CA-A3-03) y tarjeta de prueba (CA-A3-10)",
+        "reqs": "RF-36 · RF-40 · RF-41 · CA-A3-03 · CA-A3-10",
+        "before": "CA-A3-03 decía que, sin stock suficiente, al iniciar el checkout o al pagar se vuelve al carrito con el mensaje A3·E-02. CA-A3-10 decía que ninguna pantalla pide datos de tarjeta, aunque CR-25 y CR-41 ya habían introducido una tarjeta de prueba.",
+        "after": "CA-A3-03: sin stock suficiente, al iniciar el checkout o al pagar, la persona se queda en el checkout, ve «Ya no queda stock suficiente de «{producto}».» y un enlace «Volver al carrito» que lleva al carrito, y no se paga. CA-A3-10 queda sustituido: «Realizar pago» puede pedir una tarjeta de prueba, que se comprueba solo en el navegador y no se envía ni se guarda; ninguna tabla tiene columnas de tarjeta.",
+        "why": "Al preparar las pruebas del checkout del Hito 5, los dos criterios no coincidían con el comportamiento de la aplicación ni con los cambios posteriores, y hacía falta un único resultado esperado.",
+        "note": "Los casos CP-K12 y CP-K17 comprueban estos criterios. Al ejecutarlos, la aplicación cumple CA-A3-03 al iniciar el checkout, pero al pagar muestra el mensaje sin el enlace «Volver al carrito» (defecto D-02, abierto).",
+        "status": "decidido por Lucía Guerra por delegación del Product Owner (Alberto Guerrero) el 27 de diciembre de 2026"
+      },
+      "en": {
+        "title": "Checkout: insufficient stock (CA-A3-03) and test card (CA-A3-10)",
+        "reqs": "RF-36 · RF-40 · RF-41 · CA-A3-03 · CA-A3-10",
+        "before": "CA-A3-03 said that, without enough stock, starting the checkout or paying returns to the cart with message A3·E-02. CA-A3-10 said that no screen asks for card details, although CR-25 and CR-41 had already introduced a test card.",
+        "after": "CA-A3-03: without enough stock, when starting the checkout or paying, the person stays in the checkout, sees «Ya no queda stock suficiente de «{producto}».» and a «Volver al carrito» link that leads to the cart, and nothing is paid. CA-A3-10 is superseded: «Realizar pago» may ask for a test card, which is checked only in the browser and is neither sent nor stored; no table has card columns.",
+        "why": "While preparing the Milestone 5 checkout tests, the two criteria matched neither the behaviour of the application nor the later changes, and a single expected result was needed.",
+        "note": "Cases CP-K12 and CP-K17 check these criteria. When run, the application meets CA-A3-03 on starting the checkout, but on paying it shows the message without the «Volver al carrito» link (defect D-02, open).",
+        "status": "decided by Lucía Guerra, delegated by the Product Owner (Alberto Guerrero), on 27 December 2026"
+      },
+      "edits": [
+        {
+          "req": "RF-36",
+          "section": "errors",
+          "es": "A3·E-02 · sin stock suficiente al iniciar el checkout: se queda en el checkout con «Ya no queda stock suficiente de «{producto}».» y el enlace «Volver al carrito»; no se paga (CR-64).",
+          "en": "A3·E-02 · not enough stock when starting the checkout: the person stays in the checkout with a message naming the product and the «Volver al carrito» link; nothing is paid (CR-64)."
+        },
+        {
+          "req": "RF-40",
+          "section": "errors",
+          "line": 1,
+          "es": "A3·E-02 · sin stock suficiente al revisar o al pagar: se queda en el checkout con «Ya no queda stock suficiente de «{producto}».» y el enlace «Volver al carrito»; no se paga (CR-64).",
+          "en": "A3·E-02 · not enough stock at review or on paying: the person stays in the checkout with a message naming the product and the «Volver al carrito» link; nothing is paid (CR-64)."
+        },
+        {
+          "req": "RF-41",
+          "section": "rules",
+          "es": "La tarjeta de prueba está permitida y sustituye a CA-A3-10; ninguna tabla tiene columnas de tarjeta (CR-64).",
+          "en": "The test card is allowed and supersedes CA-A3-10; no table has card columns (CR-64)."
+        }
+      ]
     }
   ]
 }

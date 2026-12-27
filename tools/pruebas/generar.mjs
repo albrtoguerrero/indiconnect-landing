@@ -50,6 +50,51 @@ const AREAS = [
     fichas: 'docs/pruebas/h5-catalogo-fichas.md', // borrador: la propia ficha indica su estado
     informe: 'docs/pruebas/h5-catalogo-informe.md',
   },
+  {
+    id: 'checkout',
+    nombre: { es: 'Checkout y pago simulado', en: 'Checkout and simulated payment' },
+    requisitos: 'RF-36 a RF-48',
+    spec: 'tests/e2e/checkout.spec.ts',
+    fichas: 'docs/pruebas/h5-checkout-fichas.md',
+    informe: 'docs/pruebas/h5-checkout-informe.md',
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // rama propia de esta área
+  },
+  {
+    id: 'pedidos',
+    nombre: { es: 'Pedido y subpedidos', en: 'Order and suborders' },
+    requisitos: 'RF-51 a RF-65 · RF-67 · RF-68',
+    spec: 'tests/e2e/pedidos.spec.ts',
+    fichas: 'docs/pruebas/h5-pedidos-fichas.md',
+    informe: 'docs/pruebas/h5-pedidos-informe.md',
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // misma rama que el checkout
+  },
+  {
+    id: 'cuenta',
+    nombre: { es: 'Cuenta del cliente', en: 'Customer account' },
+    requisitos: 'RF-71 · RF-72 · RF-75',
+    spec: 'tests/e2e/cuenta.spec.ts',
+    fichas: 'docs/pruebas/h5-cuenta-fichas.md',
+    informe: 'docs/pruebas/h5-cuenta-informe.md',
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // misma rama que el checkout
+  },
+  {
+    id: 'favoritos',
+    nombre: { es: 'Favoritos', en: 'Favourites' },
+    requisitos: 'RF-14',
+    spec: 'tests/e2e/favoritos.spec.ts',
+    fichas: 'docs/pruebas/h5-favoritos-fichas.md',
+    informe: 'docs/pruebas/h5-favoritos-informe.md',
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // misma rama que el checkout
+  },
+  {
+    id: 'marcas-operacion',
+    nombre: { es: 'Marcas y operación del grupo', en: 'Brands and group operation' },
+    requisitos: 'RF-80 a RF-89 · RF-91',
+    spec: 'tests/e2e/marcas-operacion.spec.ts',
+    fichas: 'docs/pruebas/h5-marcas-operacion-fichas.md',
+    informe: 'docs/pruebas/h5-marcas-operacion-informe.md',
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // misma rama que el checkout
+  },
 ];
 
 // Código de las pruebas que se publica en la documental (copia de texto en codigo/<ruta>.txt).
@@ -58,6 +103,11 @@ const CODIGO = [
   { ruta: 'tests/e2e/login.spec.ts', nivel: 'e2e', es: 'Sistema: los 12 casos de login (CP-L01 a CP-L12), con Playwright', en: 'System: the 12 login cases (CP-L01 to CP-L12), with Playwright' },
   { ruta: 'tests/e2e/carrito.spec.ts', nivel: 'e2e', es: 'Sistema: los 31 casos del carrito (CP-01 a CP-31), con Playwright', en: 'System: the 31 cart cases (CP-01 to CP-31), with Playwright' },
   { ruta: 'tests/e2e/catalogo.spec.ts', nivel: 'e2e', es: 'Sistema: los 37 casos del catálogo (CP-C01 a CP-C37), con Playwright', en: 'System: the 37 catalogue cases (CP-C01 to CP-C37), with Playwright' },
+  { ruta: 'tests/e2e/checkout.spec.ts', nivel: 'e2e', es: 'Sistema: los 23 casos del checkout (CP-K01 a CP-K23), con Playwright', en: 'System: the 23 checkout cases (CP-K01 to CP-K23), with Playwright' },
+  { ruta: 'tests/e2e/pedidos.spec.ts', nivel: 'e2e', es: 'Sistema: los 16 casos del pedido (CP-P01 a CP-P16), con Playwright', en: 'System: the 16 order cases (CP-P01 to CP-P16), with Playwright' },
+  { ruta: 'tests/e2e/cuenta.spec.ts', nivel: 'e2e', es: 'Sistema: los 9 casos de la cuenta (CP-A01 a CP-A09), con Playwright', en: 'System: the 9 account cases (CP-A01 to CP-A09), with Playwright' },
+  { ruta: 'tests/e2e/favoritos.spec.ts', nivel: 'e2e', es: 'Sistema: los 7 casos de los favoritos (CP-F01 a CP-F07), con Playwright', en: 'System: the 7 favourites cases (CP-F01 to CP-F07), with Playwright' },
+  { ruta: 'tests/e2e/marcas-operacion.spec.ts', nivel: 'e2e', es: 'Sistema: los 12 casos de marcas y operación (CP-M01 a CP-M05 y CP-O01 a CP-O07), con Playwright', en: 'System: the 12 brands and operation cases (CP-M01 to CP-M05 and CP-O01 to CP-O07), with Playwright' },
   { ruta: 'tests/catalogo/api.test.js', nivel: 'integ', es: 'Integración · catálogo: listado, ficha y errores', en: 'Integration · catalogue: listing, product page and errors' },
   { ruta: 'tests/catalogo/fase2.test.js', nivel: 'integ', es: 'Integración · catálogo: filtros, búsqueda, orden y relacionados', en: 'Integration · catalogue: filters, search, sorting and related products' },
   { ruta: 'tests/catalogo/agrupacion.test.js', nivel: 'integ', es: 'Integración · catálogo: un modelo en varios colores', en: 'Integration · catalogue: one model in several colours' },
@@ -216,7 +266,9 @@ const areas = AREAS.map((def) => {
   // Los casos salen de los títulos que Playwright ejecutó, para incluir también los generados en bucles
   for (const [titulo, res] of porTitulo) {
     if (!res.archivo.replace(/\\/g, '/').endsWith(path.basename(def.spec))) continue;
-    const m = titulo.match(/^(CP-[A-Z]*\d+) · ([^:]*?): (.*)$/);
+    // Dos formatos: «CP-01 · RF-19: título» y «CP-K01 · título [RF-36 · CA-A3-01]»
+    const corchetes = titulo.match(/^(CP-[A-Z]*\d+) · (.*) \[([^\]]*RF-\d+[^\]]*)\]$/);
+    const m = corchetes ? [titulo, corchetes[1], corchetes[3], corchetes[2]] : titulo.match(/^(CP-[A-Z]*\d+) · ([^:]*?): (.*)$/);
     if (!m) continue;
     const [, id, requisitos, descripcion] = m;
     const previo = casoAnterior(def.id, id);
@@ -250,6 +302,7 @@ const areas = AREAS.map((def) => {
   casos.sort((a, b) => a.id.localeCompare(b.id, 'es', { numeric: true }));
   return {
     id: def.id, nombre: def.nombre, requisitos: def.requisitos, spec: def.spec,
+    ...(def.repositorio ? { repositorio: def.repositorio } : {}),
     fichas: def.fichas, informe: def.informe, informeDoc: def.informe ? informeDe(leer(path.join(carpetaApp, def.informe))) : null, comun: fichas ? comunDe(fichas) : null, cases: casos,
   };
 });

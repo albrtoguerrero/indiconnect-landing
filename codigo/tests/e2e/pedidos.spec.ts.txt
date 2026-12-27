@@ -1,0 +1,627 @@
+// Pedido y subpedidos (RF-51 … RF-65, RF-67 y RF-68). Fichas: docs/pruebas/h5-pedidos-fichas.md.
+// El resultado esperado sale de los requisitos, las fichas y la semilla v2, no de lo que hace la pantalla.
+import { readFileSync } from 'node:fs';
+import pg from 'pg';
+import { test, expect, type APIRequestContext, type Browser, type Locator, type Page } from '@playwright/test';
+import { hashContrasena } from '../../src/cuentas/dominio/credenciales.js';
+
+const semilla = (fichero: string) => JSON.parse(readFileSync(new URL(`../../datos/semilla/v2/${fichero}`, import.meta.url), 'utf8'));
+const { contrasena: CONTRASENA } = semilla('credenciales-demo.json');
+
+const variante = (n: string) => `a7400000-0000-4000-8000-000000${n}`;
+const CAMISETA_PB = { ruta: '/producto/a7300000-0000-4000-8000-000000000220', talla: 'M', color: undefined, variante: variante('020202'), precio: '17.95', stock: 6 };
+const CAZADORA_S = { ruta: '/producto/a7300000-0000-4000-8000-000000000215', talla: 'M', color: undefined, variante: variante('020152'), precio: '79.95', stock: 9 };
+const BASICA_BLANCA = { ruta: '/producto/a7300000-0000-4000-8000-000000000011', talla: 'L', color: /blanco/i, variante: variante('000113'), precio: '14.95', stock: 23 };
+
+const CLIENTE2 = 'cliente2@indiconnect.test';
+const MARCA = { Sara: 'marca.sara@indiconnect.test', PushAndBear: 'marca.pushandbear@indiconnect.test' };
+const OPERADOR = 'operador@indiconnect.test';
+const ENTREGA = { nombre: 'Ana Prueba', correo: 'ana.pedidos@indiconnect.test', calle: 'Calle de Prueba 1', ciudad: 'Madrid', codigoPostal: '28001' };
+const NO_ENCONTRADO = 'No se ha encontrado el recurso.';
+
+type Prenda = { ruta: string; talla: string; color?: RegExp };
+type NombreMarca = keyof typeof MARCA;
+
+// Base de datos de pruebas (la misma que arranca servidor.mjs): solo para preparar, comprobar y restaurar datos.
+process.loadEnvFile();
+const urlBd = new URL(process.env.DATABASE_URL!);
+if (!['localhost', '127.0.0.1'].includes(urlBd.hostname)) throw new Error('Solo base de datos local.');
+urlBd.pathname = '/indiconnect_e2e';
+async function sql<T = Record<string, unknown>>(texto: string, valores: unknown[] = []): Promise<T[]> {
+  const cliente = new pg.Client({ connectionString: urlBd.href });
+  await cliente.connect();
+  try {
+    return (await cliente.query(texto, valores)).rows as T[];
+  } finally {
+    await cliente.end();
+  }
+}
+
+// Comprar descuenta stock y algunos casos cambian precio o stock: al terminar, las prendas vuelven a su semilla.
+test.afterEach(async () => {
+  for (const p of [CAMISETA_PB, CAZADORA_S, BASICA_BLANCA]) {
+    await sql('UPDATE variante SET stock = $2, precio = $3 WHERE id = $1', [p.variante, p.stock, p.precio]);
+  }
+});
+
+const ponerStock = (p: { variante: string }, n: number) => sql('UPDATE variante SET stock = $2 WHERE id = $1', [p.variante, n]);
+const stockDe = async (p: { variante: string }) => (await sql<{ stock: number }>('SELECT stock FROM variante WHERE id = $1', [p.variante]))[0].stock;
+const contar = async (tabla: 'pedido' | 'subpedido' | 'reserva_stock') => Number((await sql<{ n: string }>(`SELECT count(*) AS n FROM ${tabla}`))[0].n);
+
+// Lo que consta en la base para un checkout. Un pago cobrado consta como «autorizado» o, con el pedido creado, «capturado».
+async function enBase(checkoutId: string) {
+  const intentos = await sql<{ resultado: string; importe: string }>('SELECT resultado, importe FROM intento_pago WHERE checkout_id = $1', [checkoutId]);
+  const pedidos = await sql<{ id: string; importe_total: string }>('SELECT id, importe_total FROM pedido WHERE checkout_id = $1', [checkoutId]);
+  const subpedidos = await sql('SELECT s.id FROM subpedido s JOIN pedido p ON p.id = s.pedido_id WHERE p.checkout_id = $1', [checkoutId]);
+  const [{ estado }] = await sql<{ estado: string }>('SELECT estado FROM checkout WHERE id = $1', [checkoutId]);
+  return { intentos, pedidos, subpedidos, estado, cobrados: intentos.filter((i) => ['autorizado', 'capturado'].includes(i.resultado)) };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Ayudas de pantalla: compra
+
+const dato = (zona: Page | Locator, etiqueta: string) =>
+  zona.locator('dt').filter({ hasText: new RegExp(`^${etiqueta}$`) }).locator('xpath=following-sibling::dd[1]');
+const contadorCabecera = (page: Page) => page.getByRole('link', { name: /^Carrito/ });
+const totales = (page: Page) => page.getByRole('complementary', { name: 'Total y pago' });
+const alerta = (page: Page, texto: string) => page.getByRole('alert').filter({ hasText: texto });
+
+async function anadirPrenda(page: Page, p: Prenda, veces = 1) {
+  await page.goto(p.ruta);
+  if (p.color) await page.getByRole('radio', { name: p.color }).check();
+  await page.getByRole('radio', { name: new RegExp(`^${p.talla}\\b`) }).check();
+  for (let i = 0; i < veces; i++) {
+    const confirmacion = page.getByRole('status').filter({ hasText: 'Añadido al carrito' });
+    await page.getByRole('button', { name: 'Añadir al carrito' }).click();
+    await expect(confirmacion).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(confirmacion).toBeHidden();
+  }
+}
+
+// Del catálogo a la revisión, con envío estándar, condiciones aceptadas y tarjeta ficticia. Devuelve el checkout.
+async function llegarAPagar(page: Page, prendas: [Prenda, number][]) {
+  for (const [prenda, unidades] of prendas) await anadirPrenda(page, prenda, unidades);
+  const respuesta = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/checkout' && r.request().method() === 'POST');
+  await page.goto('/checkout');
+  const checkoutId: string = (await (await respuesta).json()).id;
+  await page.getByLabel('Nombre', { exact: true }).fill(ENTREGA.nombre);
+  await page.getByLabel('Correo', { exact: true }).fill(ENTREGA.correo);
+  await page.getByLabel('Calle y número').fill(ENTREGA.calle);
+  await page.getByLabel('Ciudad').fill(ENTREGA.ciudad);
+  await page.getByLabel('Código postal').fill(ENTREGA.codigoPostal);
+  const continuar = page.getByRole('button', { name: 'Continuar', exact: true });
+  await continuar.click();
+  await expect(page.locator('#paso-envio')).toBeVisible();
+  await continuar.click();
+  await expect(page.locator('#paso-revision')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'He leído y acepto las condiciones de compra' }).check();
+  await page.getByLabel('Titular').fill('Ana Prueba');
+  await page.getByLabel('Número de tarjeta').fill('4242 4242 4242 4242');
+  await page.getByLabel('Caducidad (MM/AA)').fill('12/30');
+  await page.getByLabel('Código de seguridad').fill('123');
+  await expect(botonPagar(page)).toBeEnabled();
+  return checkoutId;
+}
+
+const MIXTO: [Prenda, number][] = [[CAMISETA_PB, 1], [BASICA_BLANCA, 1]];
+const botonPagar = (page: Page) => page.getByRole('button', { name: 'Realizar pago' });
+const forzarMarca = (page: Page, nombre: NombreMarca) => page.getByLabel('Forzar que una marca no confirme').selectOption({ label: nombre });
+
+async function esperarConfirmacion(page: Page) {
+  await expect(page).toHaveURL(/\/pedido\/[0-9a-f-]{36}/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Pedido confirmado' })).toBeVisible();
+  const numero = await page.locator('#numero').innerText();
+  expect(numero).toMatch(/^IC-\d{4}-\d{6}$/);
+  return { numero, ruta: new URL(page.url()).pathname, id: new URL(page.url()).pathname.split('/').pop()! };
+}
+
+async function comprar(page: Page, prendas = MIXTO) {
+  const checkoutId = await llegarAPagar(page, prendas);
+  await botonPagar(page).click();
+  return { checkoutId, ...(await esperarConfirmacion(page)) };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Ayudas de pantalla: pedido
+
+const bloques = (page: Page) => page.locator('#subpedidos > li');
+const bloque = (page: Page, nombre: NombreMarca) => bloques(page).filter({ has: page.getByRole('heading', { level: 3, name: nombre, exact: true }) });
+const estadoPedido = (page: Page) => dato(page, 'Estado del pedido');
+const estadoSubpedido = (page: Page, nombre: NombreMarca, estado: string) =>
+  expect(bloque(page, nombre).getByText(/^Estado: /)).toHaveText(`Estado: ${estado}`);
+const cancelarSubpedido = (page: Page, nombre: NombreMarca) => bloque(page, nombre).getByRole('button', { name: 'Cancelar subpedido' });
+const cancelarPedido = (page: Page) => page.locator('#pedido').getByRole('button', { name: 'Cancelar pedido' });
+const dialogo = (page: Page) => page.getByRole('dialog');
+
+async function abrirPedido(page: Page, compra: { ruta: string; numero: string }) {
+  await page.goto(compra.ruta);
+  await expect(page.getByRole('heading', { level: 1, name: `Pedido ${compra.numero}`, exact: true })).toBeVisible();
+}
+
+// La talla del producto: agotada y sin poder elegirse, o disponible (decisión 10: sin distinguir mayúsculas)
+async function comprobarTalla(page: Page, p: Prenda, estado: 'agotada' | 'disponible') {
+  await page.goto(p.ruta);
+  const talla = page.getByRole('radio', { name: new RegExp(`^${p.talla}\\b`) });
+  const etiqueta = page.locator('label').filter({ hasText: new RegExp(`^${p.talla}(?![A-Z])`) });
+  if (estado === 'agotada') {
+    await expect(talla).toBeDisabled();
+    await expect(etiqueta.getByText(/^agotada$/i)).toBeVisible();
+  } else {
+    await expect(talla).toBeEnabled();
+    await expect(etiqueta.getByText(/agotada/i)).toHaveCount(0);
+  }
+}
+
+// Navegador limpio e independiente (otra persona u otro recorrido)
+async function conNavegadorPropio(browser: Browser, hacer: (page: Page) => Promise<void>) {
+  const contexto = await browser.newContext({ baseURL: test.info().project.use.baseURL });
+  try {
+    await hacer(await contexto.newPage());
+  } finally {
+    await contexto.close();
+  }
+}
+
+async function iniciarSesion(page: Page, correo: string) {
+  await page.goto('/login');
+  await page.getByLabel('Correo').fill(correo);
+  await page.getByLabel('Contraseña', { exact: true }).fill(CONTRASENA);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+}
+
+// ---------------------------------------------------------------------------------------------
+// La marca: en su portal (CP-P04 y CP-P10) o por su API (CP-P11, CP-P13, CP-P14 y CP-P16)
+
+const filaPortal = (portal: Page, referencia: string) =>
+  portal.getByRole('row').filter({ has: portal.getByRole('cell', { name: referencia, exact: true }) });
+
+async function abrirPortal(portal: Page, nombre: NombreMarca) {
+  await portal.goto('/marca');
+  await expect(portal.locator('#nombre-marca')).toHaveText(nombre);
+  await expect(portal.getByRole('table')).toBeVisible();
+}
+
+async function pedirEstado(marca: Page, subpedidoId: string, estado: string) {
+  const csrf = (await marca.context().cookies()).find((c) => c.name === 'csrf');
+  return marca.request.patch(`/api/subpedidos/${subpedidoId}/estado`, {
+    data: { estado }, headers: { 'X-CSRF-Token': decodeURIComponent(csrf!.value) },
+  });
+}
+
+async function avanzar(marca: Page, subpedidoId: string, ...estados: string[]) {
+  for (const estado of estados) expect((await pedirEstado(marca, subpedidoId, estado)).status(), estado).toBe(200);
+}
+
+async function subpedidoDe(pedidoId: string, nombre: NombreMarca) {
+  const [s] = await sql<{ id: string }>('SELECT s.id FROM subpedido s JOIN marca m ON m.id = s.marca_id WHERE s.pedido_id = $1 AND m.nombre = $2', [pedidoId, nombre]);
+  return s.id;
+}
+
+// --- RF-51 a RF-56 · RF-64 · RF-65: creación, importes y número ---
+
+test('CP-P01 · un pedido y un subpedido por marca [RF-51 · RF-52 · RF-53 · RF-57 · RF-58 · RF-65 · CA-04 · CA-A4-08]', async ({ page }) => {
+  const { checkoutId } = await comprar(page);
+  await expect(page.getByRole('heading', { level: 1, name: 'Pedido confirmado' })).toBeFocused();
+  await expect(page.getByText('Un único pago simulado, dividido en subpedidos.')).toBeVisible();
+  await expect(estadoPedido(page)).toHaveText('Pendiente');
+  await expect(dato(page, 'Importe total')).toHaveText('39,30 €');
+  await expect(dato(page, 'Vendedor')).toHaveText('el grupo');
+
+  await expect(bloques(page).getByRole('heading', { level: 3 })).toHaveText(['PushAndBear', 'Sara']);
+  const productos = {
+    PushAndBear: 'Camiseta oversize negra (M, negro) × 1 · 17,95 €',
+    Sara: 'Camiseta básica de algodón (L, blanco) × 1 · 14,95 €',
+  };
+  for (const [nombre, linea] of Object.entries(productos) as [NombreMarca, string][]) {
+    await estadoSubpedido(page, nombre, 'Pendiente');
+    await bloque(page, nombre).getByText('Ver productos (1)').click();
+    await expect(bloque(page, nombre).locator('details').getByRole('listitem')).toHaveText([linea]);
+  }
+
+  await expect(contadorCabecera(page)).toHaveText('Carrito (0)');
+  const { pedidos, subpedidos } = await enBase(checkoutId);
+  expect(pedidos).toHaveLength(1);
+  expect(subpedidos).toHaveLength(2);
+});
+
+test('CP-P02 · los importes cuadran, también con envío gratis [RF-54 · RF-56 · CA-A4-02 · CR-58]', async ({ page }) => {
+  const checkoutId = await llegarAPagar(page, [[CAZADORA_S, 1], [CAMISETA_PB, 2]]);
+  await expect(dato(totales(page), 'Subtotal de productos')).toHaveText('115,85 €');
+  await expect(dato(totales(page), 'Envío total')).toHaveText('3,45 €');
+  await expect(dato(totales(page), 'Total')).toHaveText('119,30 €');
+
+  await botonPagar(page).click();
+  await esperarConfirmacion(page);
+  await expect(bloques(page)).toHaveCount(2);
+  await expect(bloque(page, 'PushAndBear').getByText('Importe: 39,35 €', { exact: true })).toBeVisible(); // 35,90 + 3,45
+  await expect(bloque(page, 'Sara').getByText('Importe: 79,95 €', { exact: true })).toBeVisible(); // envío gratis
+  await expect(dato(page, 'Importe total')).toHaveText('119,30 €');
+  const { intentos, pedidos } = await enBase(checkoutId);
+  expect(intentos.map((i) => i.importe)).toEqual(['119.30']);
+  expect(pedidos.map((p) => p.importe_total)).toEqual(['119.30']);
+});
+
+test('CP-P03 · número legible y una referencia por subpedido [RF-64 · RF-52 · CA-A4-01]', async ({ page }) => {
+  const formato = new RegExp(`^IC-${new Date().getFullYear()}-\\d{6}$`);
+  const primera = await comprar(page);
+  expect(primera.numero).toMatch(formato);
+  await expect(bloque(page, 'PushAndBear').getByText(/^Subpedido /)).toHaveText(`Subpedido ${primera.numero}-A`);
+  await expect(bloque(page, 'Sara').getByText(/^Subpedido /)).toHaveText(`Subpedido ${primera.numero}-B`);
+
+  const segunda = await comprar(page, [[BASICA_BLANCA, 1]]);
+  expect(segunda.numero).toMatch(formato);
+  expect(segunda.numero).not.toBe(primera.numero);
+  await expect(bloques(page)).toHaveCount(1);
+  await expect(bloque(page, 'Sara').getByText(/^Subpedido /)).toHaveText(`Subpedido ${segunda.numero}-A`);
+});
+
+test('CP-P04 · el pedido y sus subpedidos conservan la relación [RF-55 · RF-53]', async ({ page, browser }) => {
+  const compra = await comprar(page);
+  await abrirPedido(page, compra);
+  await expect(bloques(page).getByText(/^Subpedido /)).toHaveText([`Subpedido ${compra.numero}-A`, `Subpedido ${compra.numero}-B`]);
+
+  const portales = [
+    { nombre: 'PushAndBear', propia: 'A', ajena: 'B', importe: '21,40 €' },
+    { nombre: 'Sara', propia: 'B', ajena: 'A', importe: '17,90 €' },
+  ] as const;
+  for (const { nombre, propia, ajena, importe } of portales) {
+    await test.step(`portal de ${nombre}`, () => conNavegadorPropio(browser, async (portal) => {
+      await iniciarSesion(portal, MARCA[nombre]);
+      await abrirPortal(portal, nombre);
+      const celdas = filaPortal(portal, `${compra.numero}-${propia}`).getByRole('cell');
+      await expect(celdas.nth(1)).toHaveText(compra.numero);
+      await expect(celdas.nth(2)).toHaveText(importe);
+      await expect(celdas.nth(3)).toHaveText('Pendiente');
+      await expect(filaPortal(portal, `${compra.numero}-${ajena}`)).toHaveCount(0);
+    }));
+  }
+});
+
+// --- RF-57 · RF-58 · RF-61 · RF-62: todo o nada, pago rechazado y stock ---
+
+test('CP-P05 · todo o nada: si una marca no confirma, no se confirma ninguna [RF-57 · RF-52 · RF-65 · CA-05 · CA-A4-08]', async ({ page }) => {
+  const checkoutId = await llegarAPagar(page, MIXTO);
+  await forzarMarca(page, 'PushAndBear');
+  await botonPagar(page).click();
+
+  const aviso = alerta(page, 'La PushAndBear no ha podido confirmar su parte');
+  await expect(aviso).toBeVisible();
+  await expect(aviso).toContainText('No se ha confirmado ninguna y tu carrito se conserva. No se ha realizado ningún cargo.');
+  await expect(aviso.getByRole('listitem').filter({ hasText: 'PushAndBear' })).toContainText('✕ No ha confirmado');
+  await expect(aviso.getByRole('listitem').filter({ hasText: 'Sara' })).toContainText('Sin confirmar (revertido)');
+  await expect(contadorCabecera(page)).toHaveText('Carrito (2)');
+  const tras = await enBase(checkoutId);
+  expect(tras.pedidos).toHaveLength(0);
+  expect(tras.subpedidos).toHaveLength(0);
+  expect(tras.cobrados).toHaveLength(0);
+  expect(tras.estado).toBe('fallido');
+
+  await aviso.getByRole('button', { name: 'Reintentar' }).click();
+  await esperarConfirmacion(page);
+  await expect(dato(page, 'Importe total')).toHaveText('39,30 €');
+  await expect(bloques(page)).toHaveCount(2);
+  const final = await enBase(checkoutId);
+  expect(final.pedidos).toHaveLength(1);
+  expect(final.subpedidos).toHaveLength(2);
+  expect(final.cobrados).toHaveLength(1);
+});
+
+test('CP-P06 · con el pago rechazado no se crea ningún pedido [RF-58 · CA-A4-05]', async ({ page }) => {
+  await llegarAPagar(page, MIXTO);
+  const antes = [await contar('pedido'), await contar('subpedido')];
+  await page.getByRole('switch', { name: 'Forzar fallo del pago simulado' }).check();
+  await botonPagar(page).click();
+  await expect(alerta(page, 'El pago simulado ha sido rechazado. No se ha creado ningún pedido')).toBeVisible();
+  await expect(page).toHaveURL('/checkout');
+  expect([await contar('pedido'), await contar('subpedido')]).toEqual(antes);
+  expect([await stockDe(CAMISETA_PB), await stockDe(BASICA_BLANCA)]).toEqual([6, 23]);
+});
+
+test('CP-P07 · el stock baja al comprar y no cambia si la compra se revierte [RF-61 · RF-62 · CA-A4-06 · CA-A4-14]', async ({ page, context }) => {
+  await ponerStock(CAMISETA_PB, 1);
+  const ficha = await context.newPage();
+  await llegarAPagar(page, [[CAMISETA_PB, 1], [BASICA_BLANCA, 2]]);
+  const reservas = await contar('reserva_stock');
+  const pedidos = await contar('pedido');
+  await forzarMarca(page, 'Sara');
+  await botonPagar(page).click();
+  const aviso = alerta(page, 'La Sara no ha podido confirmar su parte');
+  await expect(aviso).toBeVisible();
+  expect(await contar('pedido')).toBe(pedidos);
+  await comprobarTalla(ficha, CAMISETA_PB, 'disponible');
+  expect([await stockDe(CAMISETA_PB), await stockDe(BASICA_BLANCA)]).toEqual([1, 23]);
+  expect(await contar('reserva_stock')).toBe(reservas);
+
+  await aviso.getByRole('button', { name: 'Reintentar' }).click();
+  await esperarConfirmacion(page);
+  await comprobarTalla(ficha, CAMISETA_PB, 'agotada');
+  expect([await stockDe(CAMISETA_PB), await stockDe(BASICA_BLANCA)]).toEqual([0, 21]);
+});
+
+// --- RF-51: precio congelado y acceso ---
+
+test('CP-P08 · el pedido conserva el precio pagado [RF-51 · CA-A4-03]', async ({ page }) => {
+  const compra = await comprar(page);
+  await expect(dato(page, 'Importe total')).toHaveText('39,30 €');
+  await sql('UPDATE variante SET precio = 25.00 WHERE id = $1', [CAMISETA_PB.variante]);
+  await page.goto(CAMISETA_PB.ruta);
+  await page.getByRole('radio', { name: /^M\b/ }).check();
+  await expect(page.locator('.ficha-precio')).toContainText('25,00 €'); // el cambio se ha aplicado
+
+  await abrirPedido(page, compra);
+  await bloque(page, 'PushAndBear').getByText('Ver productos (1)').click();
+  await expect(bloque(page, 'PushAndBear').locator('details').getByRole('listitem')).toHaveText(['Camiseta oversize negra (M, negro) × 1 · 17,95 €']);
+  await expect(bloque(page, 'PushAndBear').getByText('Importe: 21,40 €', { exact: true })).toBeVisible();
+  await expect(dato(page, 'Importe total')).toHaveText('39,30 €');
+});
+
+test('CP-P09 · el pedido de otra persona no se puede ver [RF-51 · CA-A4-10]', async ({ page, browser }) => {
+  const compra = await comprar(page, [[BASICA_BLANCA, 1]]);
+  const noSeVe = async (otra: Page) => {
+    await otra.goto(compra.ruta);
+    await expect(alerta(otra, NO_ENCONTRADO)).toBeVisible();
+    const texto = await otra.getByRole('main').innerText();
+    expect(texto).not.toContain(compra.numero);
+    expect(texto).not.toContain('17,90');
+  };
+  await test.step('sin sesión', () => conNavegadorPropio(browser, noSeVe));
+  // CP-L10 cambia la contraseña de cliente2: vuelve a la de la semilla para no depender del orden
+  await sql('UPDATE cliente SET hash_contrasena = $2 WHERE correo = $1', [CLIENTE2, await hashContrasena(CONTRASENA)]);
+  await test.step('con otra cuenta', () => conNavegadorPropio(browser, async (otra) => {
+    await iniciarSesion(otra, CLIENTE2);
+    await noSeVe(otra);
+  }));
+  await abrirPedido(page, compra);
+  await expect(dato(page, 'Importe total')).toHaveText('17,90 €');
+});
+
+// --- RF-59 · RF-60: estados ---
+
+test('CP-P10 · el estado del pedido se deriva de sus subpedidos [RF-59 · RF-60 · CA-A4-11 · CR-39 · CR-56]', async ({ browser, page: sara }) => {
+  test.setTimeout(60_000); // dos recorridos completos con tres navegadores
+  const ACCION = { Confirmado: 'Marcar confirmado', Preparado: 'Marcar preparado', Enviado: 'Marcar enviado', Entregado: 'Marcar entregado' };
+  const SIGUIENTE = { Confirmado: 'Marcar preparado', Preparado: 'Marcar enviado', Enviado: 'Marcar entregado', Entregado: null };
+  type Estado = keyof typeof ACCION;
+
+  await iniciarSesion(sara, MARCA.Sara);
+  await conNavegadorPropio(browser, async (push) => {
+    await iniciarSesion(push, MARCA.PushAndBear);
+    const portales = { Sara: sara, PushAndBear: push };
+
+    // La marca avanza su subpedido en el portal y se mira el pedido como cliente
+    const mover = (cliente: Page, compra: { ruta: string; numero: string }, nombre: NombreMarca, letra: string, estado: Estado, global: string) =>
+      test.step(`${nombre} → ${estado}: el pedido queda «${global}»`, async () => {
+        const portal = portales[nombre];
+        await abrirPortal(portal, nombre);
+        const fila = filaPortal(portal, `${compra.numero}-${letra}`);
+        await expect(fila.getByRole('button')).toHaveText([ACCION[estado]]); // una sola acción
+        await fila.getByRole('button').click();
+        await expect(fila.getByRole('cell').nth(3)).toHaveText(estado);
+        const siguiente = SIGUIENTE[estado];
+        await expect(fila.getByRole('button')).toHaveText(siguiente ? [siguiente] : []);
+
+        await abrirPedido(cliente, compra);
+        await expect(estadoPedido(cliente)).toHaveText(global);
+        await estadoSubpedido(cliente, nombre, estado);
+        const recorrido = bloque(cliente, nombre).getByRole('list', { name: `Recorrido del subpedido de ${nombre}` });
+        await expect(recorrido.locator('[aria-current="step"]')).toHaveText([estado]);
+      });
+
+    await test.step('recorrido 1: las dos marcas', () => conNavegadorPropio(browser, async (cliente) => {
+      const compra = await comprar(cliente);
+      await expect(estadoPedido(cliente)).toHaveText('Pendiente');
+      await mover(cliente, compra, 'Sara', 'B', 'Confirmado', 'En preparación');
+      await mover(cliente, compra, 'Sara', 'B', 'Preparado', 'En preparación');
+      await mover(cliente, compra, 'Sara', 'B', 'Enviado', 'En preparación');
+      await mover(cliente, compra, 'PushAndBear', 'A', 'Confirmado', 'En preparación');
+      await mover(cliente, compra, 'PushAndBear', 'A', 'Preparado', 'En preparación');
+      await mover(cliente, compra, 'PushAndBear', 'A', 'Enviado', 'Enviado');
+      await mover(cliente, compra, 'Sara', 'B', 'Entregado', 'Enviado');
+      await mover(cliente, compra, 'PushAndBear', 'A', 'Entregado', 'Entregado');
+    }));
+
+    await test.step('recorrido 2: lo cancelado no cuenta', () => conNavegadorPropio(browser, async (cliente) => {
+      const compra = await comprar(cliente);
+      await cancelarSubpedido(cliente, 'PushAndBear').click();
+      await dialogo(cliente).getByRole('button', { name: 'Cancelar subpedido' }).click();
+      await estadoSubpedido(cliente, 'PushAndBear', 'Cancelado');
+      await expect(estadoPedido(cliente)).toHaveText('En preparación');
+      await expect(bloque(cliente, 'PushAndBear').getByRole('list', { name: /^Recorrido/ })).toHaveCount(0);
+      await mover(cliente, compra, 'Sara', 'B', 'Confirmado', 'En preparación');
+      await mover(cliente, compra, 'Sara', 'B', 'Preparado', 'En preparación');
+      await mover(cliente, compra, 'Sara', 'B', 'Enviado', 'Enviado');
+      await mover(cliente, compra, 'Sara', 'B', 'Entregado', 'Entregado');
+    }));
+  });
+});
+
+test('CP-P11 · no se pueden saltar estados ni volver atrás [RF-60 · CA-A4-12]', async ({ page, browser }) => {
+  const compra = await comprar(page, [[BASICA_BLANCA, 1]]);
+  const id = await subpedidoDe(compra.id, 'Sara');
+  await conNavegadorPropio(browser, async (marca) => {
+    await iniciarSesion(marca, MARCA.Sara);
+    const rechaza = async (desde: string, estado: string, hacia: string) => {
+      const r = await pedirEstado(marca, id, estado);
+      expect(r.status(), hacia).toBe(409);
+      expect(await r.json(), hacia).toMatchObject({ codigo: 'A6-E-03', mensaje: `No se puede pasar de «${desde}» a «${hacia}».` });
+    };
+    await rechaza('Pendiente', 'preparado', 'Preparado');
+    await rechaza('Pendiente', 'enviado', 'Enviado');
+    await rechaza('Pendiente', 'entregado', 'Entregado');
+    await abrirPedido(page, compra);
+    await estadoSubpedido(page, 'Sara', 'Pendiente');
+    await expect(estadoPedido(page)).toHaveText('Pendiente');
+
+    await avanzar(marca, id, 'confirmado', 'preparado');
+    await rechaza('Preparado', 'confirmado', 'Confirmado');
+    await rechaza('Preparado', 'pendiente', 'Pendiente');
+    await abrirPedido(page, compra);
+    await estadoSubpedido(page, 'Sara', 'Preparado');
+  });
+});
+
+// --- RF-67 · RF-68: cancelaciones ---
+
+test('CP-P12 · cancelar un subpedido pendiente [RF-68 · RF-59 · RF-62 · CA-A4-15]', async ({ page, context }) => {
+  await ponerStock(CAMISETA_PB, 1);
+  const ficha = await context.newPage();
+  await comprar(page);
+  await comprobarTalla(ficha, CAMISETA_PB, 'agotada');
+
+  await cancelarSubpedido(page, 'PushAndBear').click();
+  await expect(dialogo(page).getByRole('heading')).toContainText('¿Cancelar el subpedido de la PushAndBear?');
+  await expect(dialogo(page)).toContainText('Importe 21,40 €. Solo se puede cancelar antes de que la marca lo prepare. Se liberará el stock reservado.');
+  await dialogo(page).getByRole('button', { name: 'Mantenerlo' }).click();
+  await expect(dialogo(page)).toBeHidden();
+  await estadoSubpedido(page, 'PushAndBear', 'Pendiente');
+  expect(await stockDe(CAMISETA_PB)).toBe(0);
+
+  await cancelarSubpedido(page, 'PushAndBear').click();
+  await dialogo(page).getByRole('button', { name: 'Cancelar subpedido' }).click();
+  await estadoSubpedido(page, 'PushAndBear', 'Cancelado');
+  await expect(cancelarSubpedido(page, 'PushAndBear')).toHaveCount(0);
+  await estadoSubpedido(page, 'Sara', 'Pendiente');
+  await expect(dato(page, 'Importe total')).toHaveText('39,30 €');
+  await expect(dato(page, 'Importe vigente')).toHaveText('17,90 €');
+  await comprobarTalla(ficha, CAMISETA_PB, 'disponible');
+  expect(await stockDe(CAMISETA_PB)).toBe(1);
+
+  await cancelarSubpedido(page, 'Sara').click();
+  await dialogo(page).getByRole('button', { name: 'Cancelar subpedido' }).click();
+  await expect(estadoPedido(page)).toHaveText('Cancelado');
+  await expect(dato(page, 'Importe total')).toHaveText('39,30 €');
+  await expect(dato(page, 'Importe vigente')).toHaveText('0,00 €');
+});
+
+test('CP-P13 · un subpedido preparado ya no se puede cancelar [RF-68 · RF-60 · CA-A4-16]', async ({ page, browser }) => {
+  const compra = await comprar(page);
+  const id = await subpedidoDe(compra.id, 'Sara');
+  await conNavegadorPropio(browser, async (marca) => {
+    await iniciarSesion(marca, MARCA.Sara);
+    await avanzar(marca, id, 'confirmado');
+    await abrirPedido(page, compra);
+    await estadoSubpedido(page, 'Sara', 'Confirmado');
+    await cancelarSubpedido(page, 'Sara').click(); // confirmado: todavía se ofrece
+    await expect(dialogo(page)).toBeVisible();
+
+    await avanzar(marca, id, 'preparado');
+    await expect(dialogo(page)).toBeVisible();
+    await dialogo(page).getByRole('button', { name: 'Cancelar subpedido' }).click();
+    await expect(alerta(page, 'Este subpedido ya está en preparación y no se puede cancelar.')).toBeVisible();
+    const sinCambios = async () => {
+      await estadoSubpedido(page, 'Sara', 'Preparado');
+      await expect(cancelarSubpedido(page, 'Sara')).toHaveCount(0);
+      await expect(dato(page, 'Importe total')).toHaveText('39,30 €');
+      await expect(dato(page, 'Importe vigente')).toBeHidden();
+    };
+    await sinCambios();
+    expect(await stockDe(BASICA_BLANCA)).toBe(22); // no se ha devuelto
+    await abrirPedido(page, compra);
+    await sinCambios();
+  });
+});
+
+test('CP-P14 · cancelar el pedido entero [RF-67 · CA-A4-17 · CR-36]', async ({ browser, page: sara }) => {
+  test.setTimeout(60_000); // dos recorridos con tres navegadores
+  await iniciarSesion(sara, MARCA.Sara);
+  await conNavegadorPropio(browser, async (push) => {
+    await iniciarSesion(push, MARCA.PushAndBear);
+
+    await test.step('uno preparado y otro pendiente', () => conNavegadorPropio(browser, async (page) => {
+      const compra = await comprar(page);
+      await avanzar(push, await subpedidoDe(compra.id, 'PushAndBear'), 'confirmado', 'preparado');
+      await abrirPedido(page, compra);
+      await cancelarPedido(page).click();
+      await expect(dialogo(page).getByRole('heading')).toContainText('¿Cancelar el pedido?');
+      await expect(dialogo(page).getByRole('listitem')).toHaveCount(1);
+      await expect(dialogo(page).getByRole('listitem')).toContainText('Sara · Importe 17,90 €');
+      await dialogo(page).getByRole('button', { name: 'Cancelar pedido' }).click();
+      await estadoSubpedido(page, 'Sara', 'Cancelado');
+      await estadoSubpedido(page, 'PushAndBear', 'Preparado');
+      await expect(estadoPedido(page)).toHaveText('En preparación');
+      await expect(dato(page, 'Importe total')).toHaveText('39,30 €');
+      await expect(dato(page, 'Importe vigente')).toHaveText('21,40 €');
+      expect([await stockDe(BASICA_BLANCA), await stockDe(CAMISETA_PB)]).toEqual([23, 5]);
+    }));
+
+    await test.step('los dos preparados', () => conNavegadorPropio(browser, async (page) => {
+      const compra = await comprar(page);
+      await cancelarPedido(page).click();
+      await expect(dialogo(page).getByRole('listitem')).toHaveCount(2);
+      await expect(dialogo(page)).toContainText('Importe 39,30 €');
+      await avanzar(push, await subpedidoDe(compra.id, 'PushAndBear'), 'confirmado', 'preparado');
+      await avanzar(sara, await subpedidoDe(compra.id, 'Sara'), 'confirmado', 'preparado');
+      await dialogo(page).getByRole('button', { name: 'Cancelar pedido' }).click();
+      await expect(alerta(page, 'Este pedido ya está en preparación y no se puede cancelar.')).toBeVisible();
+      await abrirPedido(page, compra);
+      await estadoSubpedido(page, 'PushAndBear', 'Preparado');
+      await estadoSubpedido(page, 'Sara', 'Preparado');
+      await expect(cancelarPedido(page)).toBeHidden();
+    }));
+  });
+});
+
+test('CP-P15 · no se puede cancelar el pedido de otra persona [RF-67 · RF-68 · CA-A4-21]', async ({ playwright, baseURL }) => {
+  const nuevaPersona = async () => {
+    const api = await playwright.request.newContext({ baseURL });
+    expect((await api.post('/api/carrito/lineas', { data: { varianteId: BASICA_BLANCA.variante, cantidad: 1 } })).status()).toBe(201);
+    return api;
+  };
+  const comprarPorApi = async (api: APIRequestContext) => {
+    const ruta = `/api/checkout/${(await (await api.post('/api/checkout')).json()).id}`;
+    expect((await api.put(`${ruta}/contacto`, { data: ENTREGA })).status()).toBe(200);
+    expect((await api.post(`${ruta}/aceptacion`, { data: { version: 'v1' } })).status()).toBe(200);
+    const { revision } = await (await api.get(`${ruta}/resumen`)).json();
+    const pago = await api.post(`${ruta}/pago`, { data: { revision }, headers: { 'Idempotency-Key': crypto.randomUUID() } });
+    expect(pago.status()).toBe(200);
+    return (await pago.json()).pedido;
+  };
+  const duena = await nuevaPersona();
+  const ajena = await nuevaPersona();
+  try {
+    const pedido = await comprarPorApi(duena);
+    for (const ruta of [`/api/pedidos/${pedido.id}/cancelacion`, `/api/subpedidos/${pedido.subpedidos[0].id}/cancelacion`]) {
+      const r = await ajena.post(ruta);
+      expect(r.status(), ruta).toBe(404);
+      expect(await r.json(), ruta).toEqual({ codigo: 'E-06', mensaje: NO_ENCONTRADO });
+    }
+    const despues = await duena.get(`/api/pedidos/${pedido.id}`);
+    expect(despues.status()).toBe(200);
+    expect(await despues.json()).toMatchObject({ estadoGlobal: 'pendiente', importeVigente: '17.90', subpedidos: [{ estado: 'pendiente' }] });
+    expect(await stockDe(BASICA_BLANCA)).toBe(22);
+  } finally {
+    await duena.dispose();
+    await ajena.dispose();
+  }
+});
+
+// --- RF-63: comisión ---
+
+test('CP-P16 · la comisión se calcula al confirmar y el cliente no la ve [RF-63 · CA-07 · CR-30]', async ({ page, browser }) => {
+  const centimos = (texto: string) => Number(texto.replace(/[^\d]/g, ''));
+  await conNavegadorPropio(browser, (operador) => conNavegadorPropio(browser, async (marca) => {
+    await iniciarSesion(operador, OPERADOR);
+    await iniciarSesion(marca, MARCA.Sara);
+    const acumulado = async () => {
+      await operador.goto('/operador/comision');
+      const celdas = operador.getByRole('table', { name: 'Comisión acumulada por marca' }).getByRole('row')
+        .filter({ has: operador.getByRole('cell', { name: 'Sara', exact: true }) }).getByRole('cell');
+      await expect(celdas).toHaveCount(4);
+      const importes = [await celdas.nth(2).innerText(), await celdas.nth(3).innerText()];
+      for (const importe of importes) expect(importe).toMatch(/^[\d.]+,\d{2}\s€$/);
+      return { ventas: centimos(importes[0]), comision: centimos(importes[1]) };
+    };
+    const antes = await acumulado();
+    const compra = await comprar(page, [[BASICA_BLANCA, 1]]);
+    expect(await acumulado()).toEqual(antes); // pendiente: todavía no cuenta
+
+    await avanzar(marca, await subpedidoDe(compra.id, 'Sara'), 'confirmado');
+    expect(await acumulado()).toEqual({ ventas: antes.ventas + 1790, comision: antes.comision + 179 });
+
+    await abrirPedido(page, compra);
+    await estadoSubpedido(page, 'Sara', 'Confirmado');
+    await expect(page.getByRole('main')).not.toContainText(/comisi[oó]n/i);
+  }));
+});

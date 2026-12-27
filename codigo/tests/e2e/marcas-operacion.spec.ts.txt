@@ -1,0 +1,694 @@
+// Marcas y operación del grupo (RF-80 … RF-89 y RF-91). Fichas: docs/pruebas/h5-marcas-operacion-fichas.md.
+// El resultado esperado sale de los requisitos, las fichas y la semilla v2, no de lo que hace la pantalla.
+// D-06: abrir la tienda con la cuenta de una marca o del operador cierra su sesión; la tienda se mira en otro navegador.
+import { randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import pg from 'pg';
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
+
+const { contrasena: CONTRASENA_DEMO } = JSON.parse(readFileSync(new URL('../../datos/semilla/v2/credenciales-demo.json', import.meta.url), 'utf8'));
+
+const variante = (n: string) => `a7400000-0000-4000-8000-000000${n}`;
+const CAMISETA_PB = { ruta: '/producto/a7300000-0000-4000-8000-000000000220', talla: 'M', color: undefined, variante: variante('020202'), stock: 6 };
+const BASICA_BLANCA = { ruta: '/producto/a7300000-0000-4000-8000-000000000011', talla: 'L', color: /blanco/i, variante: variante('000113'), stock: 23 };
+const VAQUERO = { ruta: '/producto/a7300000-0000-4000-8000-000000000032', talla: 'S', color: undefined, variante: variante('000321'), stock: 13 };
+
+const SARA = { id: 'a7100000-0000-4000-8000-000000000001', correo: 'marca.sara@indiconnect.test', contrasena: CONTRASENA_DEMO };
+const PUSHANDBEAR = { id: 'a7100000-0000-4000-8000-000000000002', correo: 'marca.pushandbear@indiconnect.test', contrasena: CONTRASENA_DEMO };
+const OPERADOR = { correo: 'operador@indiconnect.test', contrasena: CONTRASENA_DEMO };
+const ENTREGA = { nombre: 'Ana Prueba', correo: 'ana.gestion@indiconnect.test', calle: 'Calle de Prueba 1', ciudad: 'Madrid', codigoPostal: '28001' };
+
+const SIN_ACCESO = { codigo: 'A6-E-01', mensaje: 'No tienes acceso a esta sección.' };
+const SIN_DATOS = '! No hay datos para mostrar con estos filtros.';
+const PRECIO_NO_VALIDO = '✕ Escribe un nombre y un precio mayor que 0.';
+const STOCK_NEGATIVO = 'El stock no puede ser negativo.';
+const FUTURO = '2099-01-01';
+
+type Prenda = { ruta: string; talla: string; color?: RegExp };
+type Cuenta = { correo: string; contrasena: string };
+
+// Base de datos de pruebas (la misma que arranca servidor.mjs): solo para preparar, comprobar y restaurar datos.
+process.loadEnvFile();
+const urlBd = new URL(process.env.DATABASE_URL!);
+if (!['localhost', '127.0.0.1'].includes(urlBd.hostname)) throw new Error('Solo base de datos local.');
+urlBd.pathname = '/indiconnect_e2e';
+async function sql<T = Record<string, unknown>>(texto: string, valores: unknown[] = []): Promise<T[]> {
+  const cliente = new pg.Client({ connectionString: urlBd.href });
+  await cliente.connect();
+  try {
+    return (await cliente.query(texto, valores)).rows as T[];
+  } finally {
+    await cliente.end();
+  }
+}
+
+// Cada rol usa su propio navegador, limpio; se cierran solos al terminar el caso. «page» es siempre la tienda, sin sesión.
+const test = base.extend<{ navegador: () => Promise<Page> }>({
+  navegador: async ({ browser, baseURL }, usar) => {
+    const abiertos: { close: () => Promise<void> }[] = [];
+    await usar(async () => {
+      const contexto = await browser.newContext({ baseURL });
+      abiertos.push(contexto);
+      return contexto.newPage();
+    });
+    for (const c of abiertos) await c.close();
+  },
+});
+
+// Al terminar, pase lo que pase: stock de la semilla, marcas nuevas de baja y productos nuevos de Sara retirados.
+const PREFIJO = 'Prueba';
+const nombreUnico = () => `${PREFIJO} ${randomBytes(4).toString('hex')}`;
+test.afterEach(async () => {
+  for (const p of [CAMISETA_PB, BASICA_BLANCA, VAQUERO]) await sql('UPDATE variante SET stock = $2 WHERE id = $1', [p.variante, p.stock]);
+  await sql('UPDATE marca SET activa = false, baja_en = COALESCE(baja_en, now()) WHERE nombre LIKE $1 AND activa', [`${PREFIJO} %`]);
+  await sql('UPDATE producto SET activo = false WHERE marca_id = $1 AND nombre LIKE $2', [SARA.id, `${PREFIJO} %`]);
+});
+
+// ---------------------------------------------------------------------------------------------
+// Sesión y API con el token CSRF
+
+async function entrar(page: Page, { correo, contrasena }: Cuenta, destino: string) {
+  await page.goto('/login');
+  await page.getByLabel('Correo').fill(correo);
+  await page.getByLabel('Contraseña', { exact: true }).fill(contrasena);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await page.waitForURL((u) => u.pathname === destino);
+  return page;
+}
+
+async function api(page: Page, metodo: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', ruta: string, data?: unknown) {
+  const csrf = (await page.context().cookies()).find((c) => c.name === 'csrf');
+  const r = await page.request.fetch(ruta, { method: metodo, data, headers: { 'X-CSRF-Token': decodeURIComponent(csrf!.value) } });
+  return { estado: r.status(), datos: await r.json() };
+}
+const pedirEstado = (page: Page, subpedidoId: string, estado: string) => api(page, 'PATCH', `/api/subpedidos/${subpedidoId}/estado`, { estado });
+async function avanzar(marca: Page, subpedidoId: string, ...estados: string[]) {
+  for (const estado of estados) expect((await pedirEstado(marca, subpedidoId, estado)).estado, estado).toBe(200);
+}
+
+// Marca nueva creada por API (decisión 3), con su portal abierto en otro navegador
+type Marca = { id: string; nombre: string; portal: Page };
+async function crearMarca(operador: Page, navegador: () => Promise<Page>): Promise<Marca> {
+  const nombre = nombreUnico();
+  const { estado, datos } = await api(operador, 'POST', '/api/operador/marcas', {
+    nombre, descripcion: 'Marca sintética de prueba.', costeEnvio: '0', plazoMin: 2, plazoMax: 5,
+    politicaDevolucion: 'Devolución en 20 días (ejemplo).', porcentaje: '10', correo: `marca.${randomBytes(6).toString('hex')}@indiconnect.test`,
+  });
+  expect(estado).toBe(201);
+  return { id: datos.id, nombre, portal: await entrar(await navegador(), datos.usuario, '/marca') };
+}
+async function crearProducto(portal: Page, nombre: string, precio: string) {
+  const { categorias } = (await api(portal, 'GET', '/api/marca/productos')).datos;
+  const r = await api(portal, 'POST', '/api/marca/productos', {
+    nombre, descripcion: 'Producto sintético de prueba.', categoriaId: categorias[0].id, variantes: [{ talla: 'M', color: 'negro', precio, stock: 10 }],
+  });
+  expect(r.estado).toBe(201);
+  return { id: r.datos.id as string, nombre, ruta: `/producto/${r.datos.id}`, talla: 'M' };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Compra (ayudas copiadas de pedidos.spec.ts)
+
+const alerta = (page: Page, texto: string) => page.getByRole('alert').filter({ hasText: texto });
+const botonPagar = (page: Page) => page.getByRole('button', { name: 'Realizar pago' });
+
+async function anadirPrenda(page: Page, p: Prenda) {
+  await page.goto(p.ruta);
+  if (p.color) await page.getByRole('radio', { name: p.color }).check();
+  await page.getByRole('radio', { name: new RegExp(`^${p.talla}\\b`) }).check();
+  const confirmacion = page.getByRole('status').filter({ hasText: 'Añadido al carrito' });
+  await page.getByRole('button', { name: 'Añadir al carrito' }).click();
+  await expect(confirmacion).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(confirmacion).toBeHidden();
+}
+
+async function llegarAPagar(page: Page, ...prendas: Prenda[]) {
+  for (const prenda of prendas) await anadirPrenda(page, prenda);
+  const respuesta = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/checkout' && r.request().method() === 'POST');
+  await page.goto('/checkout');
+  const checkoutId: string = (await (await respuesta).json()).id;
+  await page.getByLabel('Nombre', { exact: true }).fill(ENTREGA.nombre);
+  await page.getByLabel('Correo', { exact: true }).fill(ENTREGA.correo);
+  await page.getByLabel('Calle y número').fill(ENTREGA.calle);
+  await page.getByLabel('Ciudad').fill(ENTREGA.ciudad);
+  await page.getByLabel('Código postal').fill(ENTREGA.codigoPostal);
+  const continuar = page.getByRole('button', { name: 'Continuar', exact: true });
+  await continuar.click();
+  await expect(page.locator('#paso-envio')).toBeVisible();
+  await continuar.click();
+  await expect(page.locator('#paso-revision')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'He leído y acepto las condiciones de compra' }).check();
+  await page.getByLabel('Titular').fill('Ana Prueba');
+  await page.getByLabel('Número de tarjeta').fill('4242 4242 4242 4242');
+  await page.getByLabel('Caducidad (MM/AA)').fill('12/30');
+  await page.getByLabel('Código de seguridad').fill('123');
+  await expect(botonPagar(page)).toBeEnabled();
+  return checkoutId;
+}
+
+type Subpedido = { id: string; referencia: string; marca: string };
+async function comprar(page: Page, ...prendas: Prenda[]) {
+  await llegarAPagar(page, ...prendas);
+  await botonPagar(page).click();
+  await expect(page).toHaveURL(/\/pedido\/[0-9a-f-]{36}/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Pedido confirmado' })).toBeVisible();
+  const id = new URL(page.url()).pathname.split('/').pop()!;
+  const subpedidos = await sql<Subpedido>(
+    'SELECT s.id, s.referencia, m.nombre AS marca FROM subpedido s JOIN marca m ON m.id = s.marca_id WHERE s.pedido_id = $1 ORDER BY s.referencia', [id]);
+  return { numero: await page.locator('#numero').innerText(), subpedidos, de: (marca: string) => subpedidos.find((s) => s.marca === marca)! };
+}
+
+const enBase = async (subpedidoId: string) => (await sql<{ estado: string; importe: string }>('SELECT estado, importe::text FROM subpedido WHERE id = $1', [subpedidoId]))[0];
+type Cambio = { estado_anterior: string | null; estado_nuevo: string; correo: string | null; instante: Date };
+const historialEnBase = (subpedidoId: string) => sql<Cambio>(
+  'SELECT h.estado_anterior, h.estado_nuevo, u.correo, h.instante FROM historial_estado h LEFT JOIN usuario u ON u.id = h.usuario_id WHERE h.subpedido_id = $1 ORDER BY h.instante, h.id', [subpedidoId]);
+
+// ---------------------------------------------------------------------------------------------
+// Tienda
+
+async function comprobarFicha(tienda: Page, id: string, { nombre, marca, precio }: { nombre: string; marca: string; precio: string }) {
+  await tienda.goto(`/producto/${id}`);
+  await expect(tienda.getByRole('heading', { level: 1 })).toHaveText(nombre);
+  await expect(tienda.getByRole('main').getByRole('link', { name: marca, exact: true })).toBeVisible();
+  await expect(tienda.getByText(`Desde ${precio}`, { exact: true })).toBeVisible();
+}
+async function fichaNoEncontrada(tienda: Page, id: string) {
+  await tienda.goto(`/producto/${id}`);
+  await expect(tienda.getByText('No hemos encontrado este producto.')).toBeVisible();
+}
+// Lo que devuelve el buscador del catálogo para ese nombre, que es único
+async function comprobarCatalogo(tienda: Page, nombre: string, marca: string | null) {
+  await tienda.goto('/catalogo');
+  await expect(tienda.locator('#contador')).toHaveText(/resultado/);
+  await tienda.locator('#q').fill(nombre);
+  await tienda.getByRole('button', { name: 'Buscar' }).click();
+  await expect(tienda.locator('#contador')).toHaveText(marca ? '1 resultado' : '0 resultados');
+  if (marca) await expect(tienda.locator('#rejilla > li')).toContainText([marca]);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Portal de la marca y panel del operador
+
+const fila = (page: Page, texto: string) => page.getByRole('row').filter({ has: page.getByRole('cell', { name: texto, exact: true }) });
+const celdas = (f: Locator) => f.getByRole('cell');
+const estado = (page: Page) => page.locator('#estado');
+const dialogo = (page: Page) => page.getByRole('dialog');
+const campo = (page: Page, etiqueta: string) => page.getByLabel(etiqueta, { exact: true });
+
+async function abrirPortal(portal: Page) {
+  await portal.goto('/marca');
+  await expect(portal.locator('#nombre-marca')).not.toHaveText('');
+  await expect(portal.getByRole('table')).toBeVisible();
+}
+async function filtrarDesdeElFuturo(page: Page) {
+  await campo(page, 'Desde').fill(FUTURO);
+  await page.getByRole('button', { name: 'Filtrar', exact: true }).click();
+}
+const quitarFiltros = (page: Page) => page.getByRole('button', { name: 'Quitar filtros' }).click();
+
+async function abrirMarcas(operador: Page, nombre: string) {
+  await operador.goto('/operador');
+  await expect(fila(operador, nombre)).toBeVisible();
+}
+async function abrirPedidos(operador: Page) {
+  await operador.goto('/operador/pedidos');
+  await expect(operador.getByRole('table', { name: 'Pedidos' })).toBeVisible();
+}
+const letra = (operador: Page, s: Subpedido) => operador.getByRole('button', { name: `Historial del subpedido ${s.referencia} (${s.marca})`, exact: true });
+
+// Historial en pantalla: filas exactas [de, a, por] y sus instantes
+async function comprobarHistorial(operador: Page, s: Subpedido, esperado: string[][]) {
+  await letra(operador, s).click();
+  const zona = operador.getByRole('region', { name: `Historial del subpedido ${s.referencia}`, exact: true });
+  await expect(zona).toBeVisible();
+  const filas = zona.getByRole('row').filter({ has: operador.getByRole('cell') });
+  await expect(filas).toHaveCount(esperado.length);
+  const instantes: string[] = [];
+  for (const [i, [de, a, por]] of esperado.entries()) {
+    await expect(celdas(filas.nth(i))).toHaveText([/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/, de, a, por]);
+    instantes.push(await celdas(filas.nth(i)).first().innerText());
+  }
+  return instantes;
+}
+
+const ventas = (operador: Page, marca: string) => fila(operador, marca);
+async function comprobarVentas(operador: Page, marca: string, subpedidos: number, importe: string, comision: string, { recargar = true } = {}) {
+  if (recargar) await operador.goto('/operador/comision');
+  await expect(celdas(ventas(operador, marca))).toHaveText([marca, String(subpedidos), importe, comision]);
+}
+
+const minuto = (d: Date) => {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+
+// --- Portal de la marca ---
+
+test('CP-M01 · cada marca solo ve sus subpedidos [RF-80 · RF-90 · CA-08]', async ({ page, navegador }) => {
+  const compra = await comprar(page, CAMISETA_PB, BASICA_BLANCA);
+  const [suyo, ajeno] = [compra.de('Sara'), compra.de('PushAndBear')];
+  const sara = await entrar(await navegador(), SARA, '/marca');
+
+  await abrirPortal(sara);
+  await expect(celdas(fila(sara, suyo.referencia))).toHaveText([suyo.referencia, compra.numero, '17,90 €', 'Pendiente', 'Marcar confirmado']);
+  await expect(sara.getByText(ajeno.referencia)).toHaveCount(0);
+  const vistas = await sara.locator('#filas tr td:first-child').allInnerTexts();
+  const suyos = await sql<{ referencia: string }>('SELECT referencia FROM subpedido WHERE marca_id = $1', [SARA.id]);
+  expect(vistas.sort()).toEqual(suyos.map((s) => s.referencia).sort());
+
+  await filtrarDesdeElFuturo(sara);
+  await expect(sara.getByText(SIN_DATOS)).toBeVisible();
+  await expect(sara.locator('#filas tr')).toHaveCount(0);
+  await quitarFiltros(sara);
+  await expect(fila(sara, suyo.referencia)).toBeVisible();
+
+  expect(await pedirEstado(sara, ajeno.id, 'confirmado')).toEqual({ estado: 404, datos: { codigo: 'A6-E-04', mensaje: 'No hemos encontrado ese subpedido.' } });
+  expect((await enBase(ajeno.id)).estado).toBe('pendiente');
+
+  await sara.goto('/operador/pedidos');
+  await expect(sara.getByRole('heading', { level: 1 })).toContainText('Acceso denegado');
+  await expect(sara.getByText('Tu rol (marca) no permite abrir el panel del operador. No se muestra información de otras marcas.')).toBeVisible();
+});
+
+test('CP-M02 · preparar un subpedido y su historial [RF-81 · RF-91 · CA-09]', async ({ page, navegador }) => {
+  const inicio = minuto(new Date());
+  const suyo = (await comprar(page, BASICA_BLANCA)).de('Sara');
+  const sara = await entrar(await navegador(), SARA, '/marca');
+  await avanzar(sara, suyo.id, 'confirmado');
+
+  await abrirPortal(sara);
+  await expect(fila(sara, suyo.referencia)).toContainText('Confirmado');
+  await fila(sara, suyo.referencia).getByRole('button', { name: 'Marcar preparado' }).click();
+  await expect(estado(sara)).toHaveText(`✓ Subpedido ${suyo.referencia} actualizado.`);
+  await expect(celdas(fila(sara, suyo.referencia)).nth(3)).toHaveText('Preparado');
+  await expect(celdas(fila(sara, suyo.referencia)).nth(2)).toHaveText('17,90 €');
+  expect(await enBase(suyo.id)).toEqual({ estado: 'preparado', importe: '17.90' });
+
+  const operador = await entrar(await navegador(), OPERADOR, '/operador');
+  await abrirPedidos(operador);
+  const instantes = await comprobarHistorial(operador, suyo, [
+    ['—', 'Pendiente', 'sistema'], ['Pendiente', 'Confirmado', 'Sara'], ['Confirmado', 'Preparado', 'Sara'],
+  ]);
+  const fin = minuto(new Date());
+  expect([...instantes].sort()).toEqual(instantes);
+  expect(instantes[0] >= inicio && instantes[2] <= fin, `${instantes} entre ${inicio} y ${fin}`).toBe(true);
+
+  const historial = await historialEnBase(suyo.id);
+  expect(historial).toHaveLength(3);
+  expect(historial[2]).toMatchObject({ estado_anterior: 'confirmado', estado_nuevo: 'preparado', correo: SARA.correo });
+});
+
+test('CP-M03 · un subpedido enviado no vuelve a «preparado» [RF-81 · CA-10]', async ({ page, navegador }) => {
+  const suyo = (await comprar(page, BASICA_BLANCA)).de('Sara');
+  const sara = await entrar(await navegador(), SARA, '/marca');
+  await avanzar(sara, suyo.id, 'confirmado', 'preparado');
+  const otraPestana = await sara.context().newPage();
+  await abrirPortal(sara);
+  await abrirPortal(otraPestana);
+  const enviar = (p: Page) => fila(p, suyo.referencia).getByRole('button', { name: 'Marcar enviado' });
+  await expect(enviar(otraPestana)).toBeVisible();
+
+  await enviar(sara).click();
+  await expect(celdas(fila(sara, suyo.referencia)).nth(3)).toHaveText('Enviado');
+  await expect(fila(sara, suyo.referencia).getByRole('button')).toHaveText(['Marcar entregado']);
+
+  await enviar(otraPestana).click(); // esa pestaña no se ha recargado y aún ofrece la acción
+  await expect(alerta(otraPestana, 'No se puede pasar')).toHaveText(
+    '! No se puede pasar de «Enviado» a «Enviado». Las transiciones solo avanzan. El estado anterior se mantiene.');
+
+  expect(await pedirEstado(sara, suyo.id, 'preparado')).toEqual({ estado: 409, datos: { codigo: 'A6-E-03', mensaje: 'No se puede pasar de «Enviado» a «Preparado».' } });
+  await abrirPortal(sara);
+  await expect(celdas(fila(sara, suyo.referencia)).nth(3)).toHaveText('Enviado');
+  expect((await historialEnBase(suyo.id)).map((h) => h.estado_nuevo)).toEqual(['pendiente', 'confirmado', 'preparado', 'enviado']);
+});
+
+test('CP-M04 · la marca gestiona su catálogo [RF-82 · CA-A6-04]', async ({ page: tienda, navegador }) => {
+  const nombre = nombreUnico();
+  const sara = await entrar(await navegador(), SARA, '/marca');
+  await sara.goto('/marca/catalogo');
+  await sara.getByRole('button', { name: 'Añadir producto sintético' }).click();
+  await campo(sara, 'Nombre').fill(nombre);
+  await campo(sara, 'Descripción').fill('Chaqueta sintética de prueba.');
+  await campo(sara, 'Talla').fill('M');
+  await campo(sara, 'Color').fill('negro');
+  await campo(sara, 'Precio (€)').first().fill('89,90');
+  await campo(sara, 'Stock').first().fill('6');
+  await sara.getByRole('button', { name: 'Guardar producto' }).click();
+  await expect(estado(sara)).toHaveText('✓ Producto añadido al catálogo.');
+  await expect(celdas(fila(sara, nombre)).nth(2)).toHaveText('89,90 €');
+  const [{ id }] = await sql<{ id: string }>('SELECT id FROM producto WHERE nombre = $1', [nombre]);
+  await comprobarFicha(tienda, id, { nombre, marca: 'Sara', precio: '89,90 €' });
+
+  const formulario = sara.getByRole('form', { name: 'Editar variante' });
+  await fila(sara, nombre).getByRole('button', { name: 'Editar variante' }).click();
+  for (const precio of ['0', '9,999']) {
+    await formulario.getByLabel('Precio (€)').fill(precio);
+    await formulario.getByRole('button', { name: 'Guardar' }).click();
+    await expect(formulario.getByLabel('Precio (€)'), precio).toHaveAccessibleDescription(PRECIO_NO_VALIDO);
+    await comprobarFicha(tienda, id, { nombre, marca: 'Sara', precio: '89,90 €' });
+  }
+  await formulario.getByLabel('Precio (€)').fill('79,95');
+  await formulario.getByRole('button', { name: 'Guardar' }).click();
+  await expect(estado(sara)).toHaveText('✓ Variante guardada.');
+  await comprobarFicha(tienda, id, { nombre, marca: 'Sara', precio: '79,95 €' });
+
+  const { productos } = (await api(sara, 'GET', '/api/marca/productos')).datos;
+  const p = productos.find((x: { id: string }) => x.id === id);
+  const editado = { nombre: `${nombre} renovada`, descripcion: 'Descripción nueva de la chaqueta.', categoriaId: p.categoria_id, variantes: [] };
+  expect((await api(sara, 'PUT', `/api/marca/productos/${id}`, editado)).estado).toBe(200);
+  const comprobarEditada = async () => {
+    await comprobarFicha(tienda, id, { nombre: editado.nombre, marca: 'Sara', precio: '79,95 €' });
+    await tienda.getByText('Descripción', { exact: true }).click();
+    await expect(tienda.getByText(editado.descripcion, { exact: true })).toBeVisible();
+  };
+  await comprobarEditada();
+
+  const otra = await entrar(await navegador(), PUSHANDBEAR, '/marca');
+  const noEncontrado = { estado: 404, datos: { codigo: 'A6-NO-ENCONTRADO', mensaje: 'No hemos encontrado ese recurso.' } };
+  expect(await api(otra, 'PUT', `/api/marca/productos/${id}`, { ...editado, nombre: `${nombre} ajena` })).toEqual(noEncontrado);
+  expect(await api(otra, 'DELETE', `/api/marca/productos/${id}`)).toEqual(noEncontrado);
+  await comprobarEditada();
+
+  await sara.reload();
+  await fila(sara, editado.nombre).getByRole('button', { name: 'Retirar' }).click();
+  await expect(dialogo(sara).getByRole('heading')).toHaveText(`! ¿Retirar «${editado.nombre}»?`);
+  await dialogo(sara).getByRole('button', { name: 'Retirar' }).click();
+  await expect(estado(sara)).toHaveText(`✓ «${editado.nombre}» retirado del catálogo.`);
+  await expect(celdas(fila(sara, `${editado.nombre} Retirado`)).first()).toBeVisible();
+  await fichaNoEncontrada(tienda, id);
+  expect(await sql('SELECT activo FROM producto WHERE id = $1', [id])).toEqual([{ activo: false }]);
+});
+
+test('CP-M05 · el stock no puede ser negativo [RF-83 · CA-15]', async ({ page: tienda, navegador }) => {
+  await sql('UPDATE variante SET stock = 5 WHERE id = $1', [BASICA_BLANCA.variante]);
+  const stock = async () => (await sql<{ stock: number }>('SELECT stock FROM variante WHERE id = $1', [BASICA_BLANCA.variante]))[0].stock;
+  const sara = await entrar(await navegador(), SARA, '/marca');
+  await sara.goto('/marca/catalogo');
+  const variantes = sara.getByRole('row').filter({ has: sara.getByRole('cell', { name: 'L · blanco', exact: true }) });
+  const formulario = sara.getByRole('form', { name: 'Editar variante' });
+  const guardar = async (n: string) => {
+    await formulario.getByLabel('Stock').fill(n);
+    await formulario.getByRole('button', { name: 'Guardar' }).click();
+  };
+  const talla = tienda.getByRole('radio', { name: /^L\b/ });
+  const etiqueta = tienda.locator('label').filter({ hasText: /^L(?![A-Z])/ });
+  const abrirFicha = async () => {
+    await tienda.goto(BASICA_BLANCA.ruta);
+    await tienda.getByRole('radio', { name: BASICA_BLANCA.color }).check();
+  };
+
+  await variantes.getByRole('button', { name: 'Editar variante' }).click();
+  await guardar('-3');
+  await expect(formulario.getByLabel('Stock')).toHaveAccessibleDescription(`✕ ${STOCK_NEGATIVO}`);
+  expect(await api(sara, 'PUT', `/api/marca/variantes/${BASICA_BLANCA.variante}/stock`, { stock: -3 }))
+    .toEqual({ estado: 400, datos: { codigo: 'A6-E-06', mensaje: STOCK_NEGATIVO, campo: 'stock' } });
+  await sara.reload();
+  await expect(celdas(variantes).nth(3)).toHaveText('5');
+  expect(await stock()).toBe(5);
+
+  await variantes.getByRole('button', { name: 'Editar variante' }).click();
+  await guardar('0');
+  await expect(estado(sara)).toHaveText('✓ Variante guardada.');
+  await expect(celdas(variantes).nth(3)).toHaveText('0');
+  await abrirFicha();
+  await expect(talla).toBeDisabled();
+  await expect(etiqueta.getByText(/^agotada$/i)).toBeVisible();
+
+  await variantes.getByRole('button', { name: 'Editar variante' }).click();
+  await guardar('1');
+  await expect(celdas(variantes).nth(3)).toHaveText('1');
+  await expect(estado(sara)).toHaveText('✓ Variante guardada.');
+  expect(await stock()).toBe(1);
+  await abrirFicha();
+  await expect(talla).toBeEnabled();
+  await expect(etiqueta.getByText(/agotada/i)).toHaveCount(0);
+});
+
+// --- Panel del operador ---
+
+test('CP-O01 · dar de baja una marca con un subpedido en curso [RF-84 · CA-13]', async ({ page: tienda, navegador }) => {
+  const operador = await entrar(await navegador(), OPERADOR, '/operador');
+  const marca = await crearMarca(operador, navegador);
+  const producto = await crearProducto(marca.portal, `${marca.nombre} abrigo`, '50.00');
+  const suyo = (await comprar(tienda, producto)).de(marca.nombre);
+  await avanzar(marca.portal, suyo.id, 'confirmado', 'preparado');
+  const enTienda = () => comprobarFicha(tienda, producto.id, { nombre: producto.nombre, marca: marca.nombre, precio: '50,00 €' });
+  const accion = (nombre: string) => fila(operador, marca.nombre).getByRole('button', { name: nombre });
+  const estadoMarca = celdas(fila(operador, marca.nombre)).nth(1);
+
+  await abrirMarcas(operador, marca.nombre);
+  await accion('Dar de baja').click();
+  await expect(dialogo(operador).getByRole('heading')).toHaveText(`! La ${marca.nombre} tiene 1 subpedidos pendientes.`);
+  await expect(dialogo(operador)).toContainText('Si la das de baja, desaparecen de la tienda, pero los subpedidos pendientes se mantienen. ¿Continuar?');
+  await dialogo(operador).getByRole('button', { name: 'Cancelar' }).click();
+  await expect(dialogo(operador)).toBeHidden();
+  await abrirMarcas(operador, marca.nombre);
+  await expect(estadoMarca).toHaveText('Activa');
+  await enTienda();
+
+  await accion('Dar de baja').click();
+  await dialogo(operador).getByRole('button', { name: 'Dar de baja' }).click();
+  await expect(estado(operador)).toHaveText(`✓ ${marca.nombre} dada de baja.`);
+  await expect(estadoMarca).toHaveText('Baja');
+  await comprobarCatalogo(tienda, producto.nombre, null);
+  await fichaNoEncontrada(tienda, producto.id);
+  await tienda.goto(`/marcas/${marca.id}`);
+  await expect(tienda.getByText('No hemos encontrado esta marca.')).toBeVisible();
+  expect(await sql('SELECT m.activa, m.baja_en IS NOT NULL AS con_fecha, count(p.id)::int AS productos FROM marca m LEFT JOIN producto p ON p.marca_id = m.id WHERE m.id = $1 GROUP BY m.id', [marca.id]))
+    .toEqual([{ activa: false, con_fecha: true, productos: 1 }]);
+
+  await abrirPortal(marca.portal);
+  const suFila = fila(marca.portal, suyo.referencia);
+  await expect(celdas(suFila).nth(2)).toHaveText('50,00 €');
+  await expect(celdas(suFila).nth(3)).toHaveText('Preparado');
+  await suFila.getByRole('button', { name: 'Marcar enviado' }).click();
+  await expect(celdas(suFila).nth(3)).toHaveText('Enviado');
+
+  await accion('Dar de alta').click();
+  await expect(estado(operador)).toHaveText(`✓ ${marca.nombre} vuelve a estar activa.`);
+  await comprobarCatalogo(tienda, producto.nombre, marca.nombre);
+  await enTienda();
+
+  await accion('Dar de baja').click();
+  await expect(estado(operador)).toHaveText(`✓ ${marca.nombre} dada de baja.`);
+  await expect(dialogo(operador)).toBeHidden();
+  await expect(estadoMarca).toHaveText('Baja');
+});
+
+test('CP-O02 · dar de alta una marca [RF-84 · CA-A6-05 · CR-45]', async ({ page: tienda, navegador }) => {
+  const nombre = nombreUnico();
+  const operador = await entrar(await navegador(), OPERADOR, '/operador');
+  const alta = operador.getByRole('form', { name: 'Dar de alta una marca' });
+  const enviarAlta = async (datos: { nombre: string; correo: string }) => {
+    const valores = {
+      Nombre: datos.nombre, Descripción: 'Marca sintética de prueba.', 'Coste de envío (€)': '3,50', 'Plazo mínimo (días)': '2', 'Plazo máximo (días)': '5',
+      'Política de devolución': 'Devolución en 20 días (ejemplo).', 'Comisión (%)': '9,50', 'Correo del usuario de la marca': datos.correo,
+    };
+    for (const [etiqueta, valor] of Object.entries(valores)) await alta.getByLabel(etiqueta, { exact: true }).fill(valor);
+    await alta.getByRole('button', { name: 'Dar de alta' }).click();
+  };
+  const correo = `marca.${randomBytes(6).toString('hex')}@indiconnect.test`;
+  await enviarAlta({ nombre, correo });
+  const aviso = operador.getByRole('status').filter({ hasText: 'dada de alta' });
+  await expect(aviso).toContainText(`Marca «${nombre}» dada de alta.`);
+  await expect(aviso).toContainText(`Usuario: ${correo} · Contraseña: `);
+  await expect(aviso).toContainText('Guarda esta contraseña: solo se muestra una vez.');
+  const contrasena = (await aviso.locator('.secreto').innerText()).trim();
+  expect(contrasena.length).toBeGreaterThanOrEqual(8);
+  await expect(celdas(fila(operador, nombre))).toHaveText([nombre, 'Activa', '9,50 %', 'Dar de baja']);
+
+  await abrirMarcas(operador, nombre); // página recargada
+  expect((await operador.locator('body').innerText()).includes(contrasena), 'la contraseña sigue a la vista').toBe(false);
+
+  const portal = await entrar(await navegador(), { correo, contrasena }, '/marca');
+  await expect(portal.locator('#nombre-marca')).toHaveText(nombre);
+  const producto = await crearProducto(portal, `${nombre} bolso`, '20.00');
+  await comprobarCatalogo(tienda, producto.nombre, nombre);
+  await comprobarFicha(tienda, producto.id, { nombre: producto.nombre, marca: nombre, precio: '20,00 €' });
+  await expect(tienda.getByText('Envío 3,50 € · Llega en 2–5 días.').first()).toBeVisible();
+  await expect(tienda.getByText('Devolución en 20 días (ejemplo).').first()).toBeVisible();
+
+  const marcas = () => operador.locator('#filas tr td:first-child').allInnerTexts();
+  const antes = await marcas();
+  await enviarAlta({ nombre: nombre.toUpperCase(), correo: `marca.${randomBytes(6).toString('hex')}@indiconnect.test` });
+  await expect(alta.getByLabel('Nombre', { exact: true })).toHaveAccessibleDescription('✕ Ya existe una marca con ese nombre.');
+  await abrirMarcas(operador, nombre);
+  expect(await marcas()).toEqual(antes);
+});
+
+test('CP-O03 · límites de la comisión y a quién afecta [RF-85 · CA-11]', async ({ page: tienda, navegador }) => {
+  const operador = await entrar(await navegador(), OPERADOR, '/operador');
+  const marca = await crearMarca(operador, navegador);
+  const producto = await crearProducto(marca.portal, `${marca.nombre} abrigo`, '100.00');
+  const formulario = operador.locator('#form-comision');
+  const comision = celdas(fila(operador, marca.nombre)).nth(2);
+  const guardar = async (porcentaje: string) => {
+    await formulario.getByLabel('Marca').selectOption({ label: marca.nombre });
+    await formulario.getByLabel('Porcentaje').fill(porcentaje);
+    await formulario.getByRole('button', { name: 'Guardar' }).click();
+  };
+  const guardarBien = async (porcentaje: string, visible: string) => {
+    await guardar(porcentaje);
+    await expect(estado(operador)).toHaveText(`✓ Comisión guardada: ${visible}.`);
+    await expect(comision).toHaveText(visible);
+  };
+
+  await abrirMarcas(operador, marca.nombre);
+  for (const [valor, mensaje] of [
+    ['120', 'La comisión debe estar entre 0 y 100.'], ['100,01', 'La comisión debe estar entre 0 y 100.'],
+    ['-1', 'La comisión debe estar entre 0 y 100.'], ['12,345', 'La comisión admite como máximo dos decimales.'],
+  ]) {
+    await guardar(valor);
+    await expect(formulario.getByLabel('Porcentaje'), valor).toHaveAccessibleDescription(`✕ ${mensaje}`);
+    await abrirMarcas(operador, marca.nombre); // recargada: lo que de verdad consta, y sin el mensaje anterior
+    await expect(comision).toHaveText('10,00 %');
+  }
+  await guardarBien('0', '0,00 %');
+  await guardarBien('100', '100,00 %');
+  await guardarBien('12,34', '12,34 %');
+
+  await guardarBien('10', '10,00 %');
+  const antes = (await comprar(tienda, producto)).de(marca.nombre);
+  await guardarBien('20', '20,00 %');
+  const despues = (await comprar(tienda, producto)).de(marca.nombre);
+  await avanzar(marca.portal, despues.id, 'confirmado');
+  await comprobarVentas(operador, marca.nombre, 1, '100,00 €', '20,00 €');
+  await avanzar(marca.portal, antes.id, 'confirmado'); // creado al 10 % y confirmado ya al 20 %
+  await comprobarVentas(operador, marca.nombre, 2, '200,00 €', '30,00 €');
+});
+
+test('CP-O04 · el operador ve los pedidos de todas las marcas [RF-86]', async ({ page, navegador }) => {
+  const dia = minuto(new Date()).slice(0, 10);
+  const compra = await comprar(page, CAMISETA_PB, BASICA_BLANCA);
+  const operador = await entrar(await navegador(), OPERADOR, '/operador');
+  await abrirPedidos(operador);
+  const suya = fila(operador, compra.numero);
+  await expect(celdas(suya)).toHaveText([compra.numero, dia, '39,30 €', 'Pendiente', /^A\s*B$/]);
+  expect(compra.subpedidos.map((s) => s.marca).sort()).toEqual(['PushAndBear', 'Sara']);
+  for (const s of compra.subpedidos) {
+    await expect(letra(operador, s)).toHaveText(s.referencia.split('-').pop()!);
+    await comprobarHistorial(operador, s, [['—', 'Pendiente', 'sistema']]);
+  }
+
+  const sara = await entrar(await navegador(), SARA, '/marca');
+  await avanzar(sara, compra.de('Sara').id, 'confirmado');
+  await abrirPedidos(operador);
+  await expect(celdas(suya).nth(3)).toHaveText('En preparación');
+  const { pedidos } = (await api(operador, 'GET', '/api/operador/pedidos')).datos;
+  const enApi = pedidos.find((p: { numero: string }) => p.numero === compra.numero);
+  expect(Object.fromEntries(enApi.subpedidos.map((s: { marca: string; estado: string }) => [s.marca, s.estado]))).toEqual({ Sara: 'confirmado', PushAndBear: 'pendiente' });
+
+  const filtrar = async (nombre: string) => {
+    await campo(operador, 'Estado').selectOption({ label: nombre });
+    const respuesta = operador.waitForResponse((r) => new URL(r.url()).pathname === '/api/operador/pedidos');
+    await operador.getByRole('button', { name: 'Filtrar', exact: true }).click();
+    await (await respuesta).finished();
+  };
+  await filtrar('Cancelado');
+  await expect(suya).toHaveCount(0);
+  await filtrar('En preparación');
+  await expect(suya).toBeVisible();
+  await quitarFiltros(operador);
+  await filtrarDesdeElFuturo(operador);
+  await expect(operador.getByText(SIN_DATOS)).toBeVisible();
+  await expect(operador.locator('#filas tr')).toHaveCount(0);
+  await quitarFiltros(operador);
+  await expect(suya).toBeVisible();
+});
+
+test('CP-O05 · ventas y comisión acumulada [RF-87 · RF-88 · CA-12]', async ({ page: tienda, navegador }) => {
+  const operador = await entrar(await navegador(), OPERADOR, '/operador');
+  const marca = await crearMarca(operador, navegador);
+  const compras: Subpedido[] = [];
+  for (const precio of ['100.00', '50.00', '30.00']) { // la de 30 €, la última: se cancela desde su pedido, que queda abierto
+    compras.push((await comprar(tienda, await crearProducto(marca.portal, `${marca.nombre} prenda ${precio}`, precio))).de(marca.nombre));
+  }
+  const [s100, s50, s30] = compras;
+  await comprobarVentas(operador, marca.nombre, 0, '0,00 €', '0,00 €');
+
+  await avanzar(marca.portal, s100.id, 'confirmado', 'preparado', 'enviado');
+  await avanzar(marca.portal, s50.id, 'confirmado', 'preparado');
+  await avanzar(marca.portal, s30.id, 'confirmado');
+  await comprobarVentas(operador, marca.nombre, 3, '180,00 €', '18,00 €');
+
+  await tienda.reload();
+  await tienda.getByRole('button', { name: 'Cancelar subpedido' }).click();
+  await dialogo(tienda).getByRole('button', { name: 'Cancelar subpedido' }).click();
+  await expect(tienda.getByText('Estado: Cancelado')).toBeVisible();
+  await comprobarVentas(operador, marca.nombre, 2, '150,00 €', '15,00 €');
+
+  await filtrarDesdeElFuturo(operador);
+  await comprobarVentas(operador, marca.nombre, 0, '0,00 €', '0,00 €', { recargar: false });
+  await quitarFiltros(operador);
+  await comprobarVentas(operador, marca.nombre, 2, '150,00 €', '15,00 €', { recargar: false });
+});
+
+test('CP-O06 · el operador ve los fallos de confirmación [RF-89 · CA-14]', async ({ page, navegador }) => {
+  const operador = await entrar(await navegador(), OPERADOR, '/operador');
+  const fallos = async () => (await api(operador, 'GET', '/api/operador/fallos')).datos.fallos.length as number;
+  const numeros = async () => {
+    await abrirPedidos(operador);
+    return operador.locator('#filas tr td:first-child').allInnerTexts();
+  };
+  await comprar(await navegador(), BASICA_BLANCA); // al menos un pedido, para que la tabla se vea
+  const [antes, pedidosAntes] = [await fallos(), await numeros()];
+
+  const checkoutId = await llegarAPagar(page, BASICA_BLANCA, VAQUERO);
+  await page.getByLabel('Forzar que una marca no confirme').selectOption({ label: 'Tradivarus' });
+  const inicio = minuto(new Date());
+  await botonPagar(page).click();
+  await expect(alerta(page, 'La Tradivarus no ha podido confirmar su parte')).toBeVisible();
+  const fin = minuto(new Date());
+  expect(await sql('SELECT p.id FROM pedido p WHERE p.checkout_id = $1', [checkoutId])).toEqual([]);
+  expect(await sql('SELECT s.id FROM subpedido s JOIN pedido p ON p.id = s.pedido_id WHERE p.checkout_id = $1', [checkoutId])).toEqual([]);
+
+  await operador.goto('/operador/fallos');
+  const filas = operador.locator('#filas tr');
+  await expect(filas).toHaveCount(antes + 1);
+  const intento = celdas(filas.first());
+  await expect(intento).toHaveText([/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/, '(no creado)', 'Tradivarus', 'La marca no confirmó', '↺ Revertido']);
+  const instante = await intento.first().innerText();
+  expect(instante >= inicio && instante <= fin, `${instante} entre ${inicio} y ${fin}`).toBe(true);
+  expect(await numeros()).toEqual(pedidosAntes);
+});
+
+test('CP-O07 · quién puede usar el panel del operador [RF-84 a RF-89 · RF-81 · RF-90]', async ({ page, navegador }) => {
+  const suyo = (await comprar(page, BASICA_BLANCA)).de('Sara');
+  const cliente = await navegador();
+  const cuenta = { nombre: 'Ana Prueba', correo: `cliente.${randomBytes(6).toString('hex')}@indiconnect.test`, contrasena: `Qa7-${randomBytes(8).toString('hex')}` };
+  expect((await cliente.request.post('/api/cuentas', { data: cuenta })).status()).toBe(201);
+  await entrar(cliente, cuenta, '/mis-pedidos');
+  const sara = await entrar(await navegador(), SARA, '/marca');
+  const operador = await entrar(await navegador(), OPERADOR, '/operador');
+
+  await test.step('el cliente no abre ninguna pantalla del panel', async () => {
+    for (const ruta of ['/operador', '/operador/pedidos', '/operador/comision', '/operador/fallos']) {
+      expect((await cliente.goto(ruta))?.status(), ruta).toBe(403);
+      await expect(cliente.getByRole('heading', { level: 1 })).toContainText('Acceso denegado');
+      await expect(cliente.getByText('Tu rol (cliente) no permite abrir esta sección.')).toBeVisible();
+    }
+  });
+  await test.step('el cliente no consulta nada por API', async () => {
+    for (const recurso of ['marcas', 'pedidos', 'comision', 'ventas', 'fallos']) {
+      expect(await api(cliente, 'GET', `/api/operador/${recurso}`), recurso).toEqual({ estado: 403, datos: SIN_ACCESO });
+    }
+  });
+  await test.step('ni el cliente ni la marca cambian marcas o comisiones', async () => {
+    const marcas = () => sql('SELECT m.nombre, m.activa, c.porcentaje::text FROM marca m LEFT JOIN comision_config c ON c.marca_id = m.id ORDER BY m.nombre');
+    const antes = await marcas();
+    for (const quien of [cliente, sara]) {
+      const alta = { nombre: nombreUnico(), descripcion: '', costeEnvio: '0', plazoMin: 1, plazoMax: 2, politicaDevolucion: 'Ejemplo.', porcentaje: '1', correo: `marca.${randomBytes(6).toString('hex')}@indiconnect.test` };
+      expect(await api(quien, 'POST', '/api/operador/marcas', alta)).toEqual({ estado: 403, datos: SIN_ACCESO });
+      expect(await api(quien, 'DELETE', `/api/operador/marcas/${PUSHANDBEAR.id}`, { confirmar: true })).toEqual({ estado: 403, datos: SIN_ACCESO });
+      expect(await api(quien, 'PUT', `/api/operador/marcas/${SARA.id}/comision`, { porcentaje: '1' })).toEqual({ estado: 403, datos: SIN_ACCESO });
+    }
+    expect(await marcas()).toEqual(antes);
+    expect(antes).toContainEqual({ nombre: 'PushAndBear', activa: true, porcentaje: '12.00' });
+    expect(antes).toContainEqual({ nombre: 'Sara', activa: true, porcentaje: '10.00' });
+  });
+  await test.step('el operador no cambia estados', async () => {
+    expect(await pedirEstado(operador, suyo.id, 'confirmado')).toEqual({ estado: 403, datos: SIN_ACCESO });
+    expect((await enBase(suyo.id)).estado).toBe('pendiente');
+  });
+});
