@@ -10200,7 +10200,7 @@
             "titulo": "Defectos de la aplicación",
             "bloques": [
               {
-                "p": "La severidad y la prioridad de D-06 son una propuesta, pendiente de que Lucía Guerra las confirme."
+                "p": "Severidad y prioridad confirmadas por Lucía Guerra (testing) el 27/12/2026."
               },
               {
                 "tabla": {
@@ -10217,8 +10217,8 @@
                       "D-06 · Abrir la tienda cierra la sesión de la marca y del operador, y el botón de favoritos sigue visible",
                       "CP-F06, paso 1",
                       "RF-14 · CR-41 · RF-74 · CR-63",
-                      "Media (propuesta)",
-                      "Media (propuesta)",
+                      "Media",
+                      "Media",
                       "Abierto"
                     ]
                   ]
@@ -11601,8 +11601,8 @@
       "id": "D-06",
       "caso": "CP-F06",
       "estado": "Abierto",
-      "es": "RF-14 (CR-41) y RF-74 (CR-63): al abrir la tienda con la cuenta de una marca o del operador, se cierra su sesión (comprobado en la portada, el catálogo, la ficha, el carrito y «Favoritos»). Por eso la ficha del producto les muestra el botón «Añadir a favoritos», que no deberían ver, y su portal vuelve a pedir que inicien sesión. No pueden guardar favoritos: el servidor lo impide. Severidad media, prioridad media (propuestas, pendientes de confirmar). La aplicación no se ha modificado.",
-      "en": "RF-14 (CR-41) and RF-74 (CR-63): opening the store with a brand or operator account closes its session (checked on the home page, catalogue, product page, cart and favourites). As a result, the product page shows them the “Añadir a favoritos” (add to favourites) button, which they should not see, and their portal asks them to sign in again. They cannot save favourites: the server prevents it. Medium severity, medium priority (proposed, pending confirmation). The application has not been modified."
+      "es": "RF-14 (CR-41) y RF-74 (CR-63): al abrir la tienda con la cuenta de una marca o del operador, se cierra su sesión (comprobado en la portada, el catálogo, la ficha, el carrito y «Favoritos»). Por eso la ficha del producto les muestra el botón «Añadir a favoritos», que no deberían ver, y su portal vuelve a pedir que inicien sesión. No pueden guardar favoritos: el servidor lo impide. Severidad media, prioridad media. La aplicación no se ha modificado.",
+      "en": "RF-14 (CR-41) and RF-74 (CR-63): opening the store with a brand or operator account closes its session (checked on the home page, catalogue, product page, cart and favourites). As a result, the product page shows them the “Añadir a favoritos” (add to favourites) button, which they should not see, and their portal asks them to sign in again. They cannot save favourites: the server prevents it. Medium severity, medium priority. The application has not been modified."
     }
   ],
   "limits": [
