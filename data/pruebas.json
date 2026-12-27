@@ -7279,7 +7279,7 @@
               },
               {
                 "lista": [
-                  "CA-18, «Agotada». CA-18, aprobado, dice «Agotada» y la aplicación muestra «agotada». Es del bloque del catálogo y Lucía Guerra se lo comunica al Product Owner. CP-P07 y CP-P12 no distinguen mayúsculas (decisión 10).",
+                  "CA-18, «Agotada». CA-18, aprobado, dice «Agotada» y la aplicación muestra «agotada». Es del bloque del catálogo y, después de esta ejecución, Lucía Guerra lo registró como defecto D-04 (severidad baja, prioridad baja, abierto). CP-P07 y CP-P12 no distinguen mayúsculas (decisión 10).",
                   "Aviso al cancelar el pedido. Dice «Pedido cancelado…» aunque quede un subpedido en marcha (decisión 7). La prueba no comprueba ese texto."
                 ]
               }
@@ -9448,6 +9448,13 @@
       "estado": "Abierto",
       "es": "RF-37 (CR-15): al cerrar sesión con un pago sin terminar y volver a entrar con la misma cuenta, el checkout muestra otra vez el nombre, el correo y la dirección, que deberían haberse olvidado. Sin sesión no se ven; con otra cuenta no se ha probado. Severidad media, prioridad media. La aplicación no se ha modificado.",
       "en": "RF-37 (CR-15): after signing out with an unfinished payment and signing in again with the same account, the checkout shows the name, email and address again, although they should have been forgotten. They are not visible without a session; another account has not been tested. Medium severity, medium priority. The application has not been modified."
+    },
+    {
+      "id": "D-04",
+      "caso": "CP-C27",
+      "estado": "Abierto",
+      "es": "RF-11 (CA-18, aprobado): una talla sin stock debe aparecer como «Agotada», con mayúscula y también para lectores de pantalla (decisión de Lucía Guerra, por delegación del Product Owner, 27/12/2026). La ficha de producto muestra «agotada», oculta para lectores de pantalla, que reciben «Talla agotada.». Bloque del catálogo. CP-C27 pasa porque acepta la minúscula: conviene revisarlo. Severidad baja, prioridad baja. La aplicación no se ha modificado.",
+      "en": "RF-11 (CA-18, approved): a size without stock must be shown as “Agotada” (sold out), capitalised and also available to screen readers (decision by Lucía Guerra, delegated by the Product Owner, 27/12/2026). The product page shows “agotada”, hidden from screen readers, which receive “Talla agotada.” (size sold out). Catalogue block. CP-C27 passes because it accepts the lower case: it should be reviewed. Low severity, low priority. The application has not been modified."
     }
   ],
   "limits": [
