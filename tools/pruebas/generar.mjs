@@ -50,6 +50,15 @@ const AREAS = [
     fichas: 'docs/pruebas/h5-catalogo-fichas.md', // borrador: la propia ficha indica su estado
     informe: 'docs/pruebas/h5-catalogo-informe.md',
   },
+  {
+    id: 'checkout',
+    nombre: { es: 'Checkout y pago simulado', en: 'Checkout and simulated payment' },
+    requisitos: 'RF-36 a RF-48',
+    spec: 'tests/e2e/checkout.spec.ts',
+    fichas: 'docs/pruebas/h5-checkout-fichas.md',
+    informe: 'docs/pruebas/h5-checkout-informe.md',
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // rama propia de esta área
+  },
 ];
 
 // Código de las pruebas que se publica en la documental (copia de texto en codigo/<ruta>.txt).
@@ -58,6 +67,7 @@ const CODIGO = [
   { ruta: 'tests/e2e/login.spec.ts', nivel: 'e2e', es: 'Sistema: los 12 casos de login (CP-L01 a CP-L12), con Playwright', en: 'System: the 12 login cases (CP-L01 to CP-L12), with Playwright' },
   { ruta: 'tests/e2e/carrito.spec.ts', nivel: 'e2e', es: 'Sistema: los 31 casos del carrito (CP-01 a CP-31), con Playwright', en: 'System: the 31 cart cases (CP-01 to CP-31), with Playwright' },
   { ruta: 'tests/e2e/catalogo.spec.ts', nivel: 'e2e', es: 'Sistema: los 37 casos del catálogo (CP-C01 a CP-C37), con Playwright', en: 'System: the 37 catalogue cases (CP-C01 to CP-C37), with Playwright' },
+  { ruta: 'tests/e2e/checkout.spec.ts', nivel: 'e2e', es: 'Sistema: los 23 casos del checkout (CP-K01 a CP-K23), con Playwright', en: 'System: the 23 checkout cases (CP-K01 to CP-K23), with Playwright' },
   { ruta: 'tests/catalogo/api.test.js', nivel: 'integ', es: 'Integración · catálogo: listado, ficha y errores', en: 'Integration · catalogue: listing, product page and errors' },
   { ruta: 'tests/catalogo/fase2.test.js', nivel: 'integ', es: 'Integración · catálogo: filtros, búsqueda, orden y relacionados', en: 'Integration · catalogue: filters, search, sorting and related products' },
   { ruta: 'tests/catalogo/agrupacion.test.js', nivel: 'integ', es: 'Integración · catálogo: un modelo en varios colores', en: 'Integration · catalogue: one model in several colours' },
@@ -216,7 +226,9 @@ const areas = AREAS.map((def) => {
   // Los casos salen de los títulos que Playwright ejecutó, para incluir también los generados en bucles
   for (const [titulo, res] of porTitulo) {
     if (!res.archivo.replace(/\\/g, '/').endsWith(path.basename(def.spec))) continue;
-    const m = titulo.match(/^(CP-[A-Z]*\d+) · ([^:]*?): (.*)$/);
+    // Dos formatos: «CP-01 · RF-19: título» y «CP-K01 · título [RF-36 · CA-A3-01]»
+    const corchetes = titulo.match(/^(CP-[A-Z]*\d+) · (.*) \[([^\]]*RF-\d+[^\]]*)\]$/);
+    const m = corchetes ? [titulo, corchetes[1], corchetes[3], corchetes[2]] : titulo.match(/^(CP-[A-Z]*\d+) · ([^:]*?): (.*)$/);
     if (!m) continue;
     const [, id, requisitos, descripcion] = m;
     const previo = casoAnterior(def.id, id);
@@ -250,6 +262,7 @@ const areas = AREAS.map((def) => {
   casos.sort((a, b) => a.id.localeCompare(b.id, 'es', { numeric: true }));
   return {
     id: def.id, nombre: def.nombre, requisitos: def.requisitos, spec: def.spec,
+    ...(def.repositorio ? { repositorio: def.repositorio } : {}),
     fichas: def.fichas, informe: def.informe, informeDoc: def.informe ? informeDe(leer(path.join(carpetaApp, def.informe))) : null, comun: fichas ? comunDe(fichas) : null, cases: casos,
   };
 });

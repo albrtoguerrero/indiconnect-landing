@@ -1,0 +1,815 @@
+// Checkout y pago simulado (RF-36 … RF-48). Fichas: docs/pruebas/h5-checkout-fichas.md.
+// El resultado esperado sale de los requisitos, las fichas y la semilla v2, no de lo que hace la pantalla.
+import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import pg from 'pg';
+import { test, expect, type Browser, type Locator, type Page } from '@playwright/test';
+
+const semilla = (fichero: string) => JSON.parse(readFileSync(new URL(`../../datos/semilla/v2/${fichero}`, import.meta.url), 'utf8'));
+const { contrasena: CONTRASENA } = semilla('credenciales-demo.json');
+const TEXTO_CONDICIONES: string = semilla('condiciones-compra.json').find((c: { vigente: boolean }) => c.vigente).texto;
+
+const variante = (n: string) => `a7400000-0000-4000-8000-000000${n}`;
+const CAMISETA_PB = { ruta: '/producto/a7300000-0000-4000-8000-000000000220', talla: 'M', color: undefined, variante: variante('020202'), precio: '17.95', stock: 6 };
+const CAZADORA_S = { ruta: '/producto/a7300000-0000-4000-8000-000000000215', talla: 'M', color: undefined, variante: variante('020152'), precio: '79.95', stock: 9 };
+const BASICA_AZUL = { ruta: '/producto/a7300000-0000-4000-8000-000000000011', talla: 'M', color: /azul marino/i, variante: variante('000114'), precio: '14.95', stock: 3 };
+const BASICA_BLANCA = { ruta: '/producto/a7300000-0000-4000-8000-000000000011', talla: 'L', color: /blanco/i, variante: variante('000113'), precio: '14.95', stock: 23 };
+const MARCA_PB = 'a7100000-0000-4000-8000-000000000002';
+const MARCA_TRADIVARUS = 'a7100000-0000-4000-8000-000000000003';
+
+const CLIENTE1 = 'cliente1@indiconnect.test';
+const CLIENTE2 = 'cliente2@indiconnect.test';
+const ENTREGA = { nombre: 'Ana Prueba', correo: 'ana.checkout@indiconnect.test', calle: 'Calle de Prueba 1', ciudad: 'Madrid', codigoPostal: '28001' };
+const SIN_STOCK = 'Ya no queda stock suficiente de «Camiseta básica de algodón».';
+const SIN_ACEPTAR = 'Acepta las condiciones de compra para poder pagar.';
+
+type Prenda = { ruta: string; talla: string; color?: RegExp };
+
+// Base de datos de pruebas (la misma que arranca servidor.mjs): solo para preparar, comprobar y restaurar datos.
+process.loadEnvFile();
+const urlBd = new URL(process.env.DATABASE_URL!);
+if (!['localhost', '127.0.0.1'].includes(urlBd.hostname)) throw new Error('Solo base de datos local.');
+urlBd.pathname = '/indiconnect_e2e';
+async function sql<T = Record<string, unknown>>(texto: string, valores: unknown[] = []): Promise<T[]> {
+  const cliente = new pg.Client({ connectionString: urlBd.href });
+  await cliente.connect();
+  try {
+    return (await cliente.query(texto, valores)).rows as T[];
+  } finally {
+    await cliente.end();
+  }
+}
+
+// Pagar descuenta stock y algunos casos cambian precios: al terminar, las prendas usadas vuelven a su semilla.
+test.afterEach(async () => {
+  for (const p of [CAMISETA_PB, CAZADORA_S, BASICA_AZUL, BASICA_BLANCA]) {
+    await sql('UPDATE variante SET stock = $2, precio = $3 WHERE id = $1', [p.variante, p.stock, p.precio]);
+  }
+});
+
+// La cuenta empieza y termina sin carrito activo ni direcciones guardadas.
+async function limpiarCuenta(correo: string) {
+  await sql("UPDATE carrito SET estado = 'caducado' WHERE estado = 'activo' AND cliente_id = (SELECT id FROM cliente WHERE correo = $1)", [correo]);
+  await sql('DELETE FROM direccion WHERE cliente_id = (SELECT id FROM cliente WHERE correo = $1)', [correo]);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Ayudas de pantalla
+
+const titulo = (page: Page, texto: string) => page.getByRole('heading', { level: 1, name: texto, exact: true });
+const marca = (zona: Page, nombre: string) => zona.getByRole('region', { name: nombre, exact: true });
+const totales = (page: Page) => page.getByRole('complementary', { name: 'Total y pago' });
+const dato = (zona: Page | Locator, etiqueta: string) =>
+  zona.locator('dt').filter({ hasText: new RegExp(`^${etiqueta}$`) }).locator('xpath=following-sibling::dd[1]');
+const contadorCabecera = (page: Page) => page.getByRole('link', { name: /^Carrito/ });
+const botonPagar = (page: Page) => page.getByRole('button', { name: 'Realizar pago' });
+const casillaCondiciones = (page: Page) => page.getByRole('checkbox', { name: 'He leído y acepto las condiciones de compra' });
+const continuar = (page: Page) => page.getByRole('button', { name: 'Continuar', exact: true }).click();
+const alerta = (page: Page, texto: string) => page.getByRole('alert').filter({ hasText: texto });
+
+async function anadirPrenda(page: Page, p: Prenda, veces = 1) {
+  await page.goto(p.ruta);
+  if (p.color) await page.getByRole('radio', { name: p.color }).check();
+  await page.getByRole('radio', { name: new RegExp(`^${p.talla}\\b`) }).check();
+  for (let i = 0; i < veces; i++) {
+    const confirmacion = page.getByRole('status').filter({ hasText: 'Añadido al carrito' });
+    await page.getByRole('button', { name: 'Añadir al carrito' }).click();
+    await expect(confirmacion).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(confirmacion).toBeHidden();
+  }
+}
+
+async function anadirMixto(page: Page) {
+  await anadirPrenda(page, CAMISETA_PB);
+  await anadirPrenda(page, BASICA_BLANCA);
+}
+
+// Abre el checkout y devuelve su identificador, el que responde el servidor.
+async function abrirCheckout(page: Page, abrir: () => Promise<unknown> = () => page.goto('/checkout')): Promise<string> {
+  const respuesta = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/checkout' && r.request().method() === 'POST');
+  await abrir();
+  const r = await respuesta;
+  expect(r.status()).toBe(200);
+  return (await r.json()).id;
+}
+
+async function rellenarEntrega(page: Page, datos = ENTREGA) {
+  await page.getByLabel('Nombre', { exact: true }).fill(datos.nombre);
+  await page.getByLabel('Correo', { exact: true }).fill(datos.correo);
+  await page.getByLabel('Calle y número').fill(datos.calle);
+  await page.getByLabel('Ciudad').fill(datos.ciudad);
+  await page.getByLabel('Código postal').fill(datos.codigoPostal);
+}
+
+const enPasoEnvio = (page: Page) => expect(page.locator('#paso-envio')).toBeVisible();
+const enPasoContacto = (page: Page) => expect(page.locator('#paso-contacto')).toBeVisible();
+const enRevision = (page: Page) => expect(page.locator('#paso-revision')).toBeVisible();
+
+// Del paso 1 a la revisión, con el envío estándar que viene elegido.
+async function llegarARevision(page: Page) {
+  const id = await abrirCheckout(page);
+  await rellenarEntrega(page);
+  await continuar(page);
+  await enPasoEnvio(page);
+  await continuar(page);
+  await enRevision(page);
+  return id;
+}
+
+async function rellenarTarjeta(page: Page, t = { titular: 'Ana Prueba', numero: '4242 4242 4242 4242', caducidad: '12/30', cvc: '123' }) {
+  await page.getByLabel('Titular').fill(t.titular);
+  await page.getByLabel('Número de tarjeta').fill(t.numero);
+  await page.getByLabel('Caducidad (MM/AA)').fill(t.caducidad);
+  await page.getByLabel('Código de seguridad').fill(t.cvc);
+}
+
+async function aceptarCondiciones(page: Page) {
+  await casillaCondiciones(page).check();
+  await expect(botonPagar(page)).toBeEnabled();
+}
+
+async function esperarConfirmacion(page: Page) {
+  await expect(page).toHaveURL(/\/pedido\/[0-9a-f-]{36}/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Pedido confirmado' })).toBeVisible();
+  const numero = page.locator('#numero');
+  await expect(numero).toHaveText(/^IC-\d{4}-\d{6}$/);
+  return numero.innerText();
+}
+
+async function aceptarYPagar(page: Page) {
+  await aceptarCondiciones(page);
+  await rellenarTarjeta(page);
+  await botonPagar(page).click();
+  return esperarConfirmacion(page);
+}
+
+async function iniciarSesion(page: Page, correo: string) {
+  await page.goto('/login');
+  await page.getByLabel('Correo').fill(correo);
+  await page.getByLabel('Contraseña', { exact: true }).fill(CONTRASENA);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+}
+
+// Navegador limpio e independiente (otra persona u otro recorrido)
+async function conNavegadorPropio(browser: Browser, hacer: (page: Page) => Promise<void>) {
+  const contexto = await browser.newContext({ baseURL: test.info().project.use.baseURL });
+  try {
+    await hacer(await contexto.newPage());
+  } finally {
+    await contexto.close();
+  }
+}
+
+// Lo que consta en la base para un checkout. Al crear el pedido, un intento autorizado pasa a «capturado» (A4).
+async function pagosDe(checkoutId: string) {
+  const intentos = await sql<{ resultado: string; importe: string; referencia: string }>(
+    'SELECT resultado, importe, referencia FROM intento_pago WHERE checkout_id = $1 ORDER BY creado_en', [checkoutId]);
+  const pedidos = await sql<{ numero: string; importe_total: string; cliente_id: string | null }>(
+    'SELECT numero, importe_total, cliente_id FROM pedido WHERE checkout_id = $1', [checkoutId]);
+  return {
+    intentos, pedidos,
+    cobrados: intentos.filter((i) => ['autorizado', 'capturado'].includes(i.resultado)),
+    rechazados: intentos.filter((i) => i.resultado === 'rechazado'),
+  };
+}
+
+// --- RF-36 · RF-37 · RF-38 · RF-46: inicio, contacto y entrega ---
+
+test('CP-K01 · un único checkout para todo el carrito [RF-36 · CA-A3-01]', async ({ page }) => {
+  await anadirMixto(page);
+  const tramitar = async () => {
+    await page.goto('/carrito');
+    return abrirCheckout(page, () => page.getByRole('link', { name: 'Tramitar pedido' }).click());
+  };
+  const primero = await tramitar();
+  await expect(page).toHaveURL('/checkout');
+  await expect(titulo(page, 'Tramitar pedido · paso 1 de 3')).toBeVisible();
+
+  const segundo = await tramitar();
+  expect(segundo).toBe(primero);
+  await expect(titulo(page, 'Tramitar pedido · paso 1 de 3')).toBeVisible();
+
+  const checkouts = await sql<{ estado: string }>(
+    'SELECT estado FROM checkout WHERE carrito_id = (SELECT carrito_id FROM checkout WHERE id = $1)', [primero]);
+  expect(checkouts).toEqual([{ estado: 'abierto' }]);
+});
+
+test('CP-K02 · con el carrito vacío no hay checkout [RF-36 · CA-A3-02]', async ({ page }) => {
+  const contar = async () => (await sql<{ n: string }>('SELECT count(*) AS n FROM checkout'))[0].n;
+  const antes = await contar();
+  await page.goto('/checkout');
+  await expect(alerta(page, 'Tu carrito está vacío.')).toBeVisible();
+  await expect(page.locator('#form-contacto')).toBeHidden();
+  expect(await contar()).toBe(antes);
+  await page.getByRole('link', { name: 'Ir al catálogo' }).click();
+  await expect(page).toHaveURL('/catalogo');
+});
+
+test('CP-K03 · errores del formulario: correo sin formato y ciudad vacía [RF-37 · RF-38 · RF-46 · CA-A3-05]', async ({ page }) => {
+  await anadirMixto(page);
+  await abrirCheckout(page);
+  await rellenarEntrega(page, { ...ENTREGA, correo: 'ejemplo.correo', ciudad: '' });
+  await continuar(page);
+
+  const resumen = alerta(page, 'Revisa 2 campos');
+  await expect(resumen).toBeVisible();
+  await expect(resumen).toContainText('El correo no tiene formato válido y falta la ciudad.');
+  await enPasoContacto(page);
+  const correo = page.getByLabel('Correo', { exact: true });
+  const ciudad = page.getByLabel('Ciudad');
+  await expect(correo).toHaveAccessibleDescription(/Escribe un correo electrónico válido\.$/);
+  await expect(ciudad).toHaveAccessibleDescription(/Escribe la ciudad\.$/);
+  await expect(page.locator('#form-contacto [aria-invalid="true"]')).toHaveCount(2); // ningún otro campo
+
+  await expect(correo).toBeFocused();
+  await expect(correo).toHaveValue('ejemplo.correo');
+  await expect(page.getByLabel('Nombre', { exact: true })).toHaveValue(ENTREGA.nombre);
+  await expect(page.getByLabel('Calle y número')).toHaveValue(ENTREGA.calle);
+  await expect(page.getByLabel('Código postal')).toHaveValue(ENTREGA.codigoPostal);
+
+  await correo.fill(ENTREGA.correo);
+  await ciudad.fill(ENTREGA.ciudad);
+  await continuar(page);
+  await enPasoEnvio(page);
+  await expect(resumen).toBeHidden();
+  await expect(page.locator('#form-contacto [aria-invalid="true"]')).toHaveCount(0);
+});
+
+test('CP-K04 · límites del código postal [RF-38 · RF-46 · A3·RN-03]', async ({ page }) => {
+  await anadirMixto(page);
+  await abrirCheckout(page);
+  await rellenarEntrega(page);
+  const codigo = page.getByLabel('Código postal');
+  const enviar = async (valor: string) => {
+    await codigo.fill(valor);
+    const respuesta = page.waitForResponse((r) => r.url().endsWith('/contacto') && r.request().method() === 'PUT');
+    await continuar(page);
+    return (await respuesta).status();
+  };
+  for (const valor of ['00999', '53000', '99999']) {
+    expect(await enviar(valor), valor).toBe(400);
+    await expect(codigo).toHaveAccessibleDescription(/Escribe un código postal válido\.$/);
+    await enPasoContacto(page);
+  }
+  for (const valor of ['01000', '52999']) {
+    expect(await enviar(valor), valor).toBe(200);
+    await enPasoEnvio(page);
+    await page.getByRole('button', { name: 'Volver', exact: true }).click();
+    await enPasoContacto(page);
+  }
+});
+
+test('CP-K05 · los datos de entrega no quedan a la vista al cerrar sesión [RF-37 · CR-15]', async ({ page }) => {
+  await limpiarCuenta(CLIENTE1);
+  try {
+    await iniciarSesion(page, CLIENTE1);
+    await anadirPrenda(page, BASICA_BLANCA);
+    await abrirCheckout(page);
+    await rellenarEntrega(page, { ...ENTREGA, nombre: 'Persona Distinta' });
+    await continuar(page);
+    await enPasoEnvio(page);
+
+    await page.goto('/mis-pedidos');
+    await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+    await expect(page).toHaveURL(/\/login/);
+
+    const visibles = [ENTREGA.calle, ENTREGA.correo, 'Persona Distinta'];
+    const nadaALaVista = async () => {
+      await expect(page.locator('#cargando')).toBeHidden(); // el checkout ya ha terminado de cargar
+      const valores = await page.locator('main input:not([type=radio]):not([type=checkbox])').evaluateAll(
+        (campos) => campos.map((c) => (c as HTMLInputElement).value));
+      const texto = await page.getByRole('main').innerText();
+      for (const v of visibles) {
+        expect(valores).not.toContain(v);
+        expect(texto).not.toContain(v);
+      }
+    };
+    await page.goto('/checkout');
+    await nadaALaVista();
+
+    await iniciarSesion(page, CLIENTE1);
+    await page.goto('/carrito');
+    await expect(marca(page, 'Sara')).toContainText('Camiseta básica de algodón'); // el carrito se conserva
+    await abrirCheckout(page);
+    await nadaALaVista();
+    for (const etiqueta of ['Calle y número', 'Ciudad', 'Código postal']) {
+      await expect(page.getByLabel(etiqueta)).toHaveValue('');
+    }
+  } finally {
+    await limpiarCuenta(CLIENTE1);
+  }
+});
+
+// --- RF-39: envío por marca ---
+
+test('CP-K06 · elegir envío exprés en una marca [RF-39 · CA-A3-12]', async ({ page }) => {
+  await anadirMixto(page);
+  const id = await abrirCheckout(page);
+  await rellenarEntrega(page);
+  await continuar(page);
+  await enPasoEnvio(page);
+  const sara = page.getByRole('group', { name: 'Sara' });
+  const envioTotal = dato(page.locator('#paso-envio'), 'Envío total');
+  await expect(sara.getByRole('radio', { name: /^Envío estándar/ })).toBeChecked();
+  await expect(envioTotal).toHaveText('6,40 €');
+
+  await sara.getByRole('radio', { name: /^Envío exprés/ }).check();
+  await expect(envioTotal).toHaveText('9,40 €'); // 5,95 + 3,45
+  await continuar(page);
+  await enRevision(page);
+  await expect(dato(totales(page), 'Subtotal de productos')).toHaveText('32,90 €');
+  await expect(dato(totales(page), 'Envío total')).toHaveText('9,40 €');
+  await expect(dato(totales(page), 'Total')).toHaveText('42,30 €');
+
+  await aceptarYPagar(page);
+  await expect(dato(page, 'Importe total')).toHaveText('42,30 €');
+  expect((await pagosDe(id)).pedidos.map((p) => p.importe_total)).toEqual(['42.30']);
+});
+
+test('CP-K07 · envío gratis por marca: 40,00 € y 40,01 € [RF-39 · CR-58]', async ({ browser }) => {
+  const hastaEnvio = async (page: Page, precio: string) => {
+    await sql('UPDATE variante SET precio = $2 WHERE id = $1', [CAZADORA_S.variante, precio]);
+    await anadirPrenda(page, CAZADORA_S);
+    await abrirCheckout(page);
+    await rellenarEntrega(page);
+    await continuar(page);
+    await enPasoEnvio(page);
+  };
+  const esperarTotales = async (page: Page, envio: string, total: string) => {
+    await continuar(page);
+    await enRevision(page);
+    await expect(dato(totales(page), 'Envío total')).toHaveText(envio);
+    await expect(dato(totales(page), 'Total')).toHaveText(total);
+  };
+  await test.step('79,95 €: estándar gratis y exprés de pago', () => conNavegadorPropio(browser, async (page) => {
+    await hastaEnvio(page, '79.95');
+    const estandar = page.getByRole('radio', { name: /^Envío estándar/ });
+    await expect(estandar).toBeChecked();
+    await expect(estandar).toHaveAccessibleName(/gratis.*2,95\s€/);
+    await expect(dato(page.locator('#paso-envio'), 'Envío total')).toHaveText('0,00 €');
+    await page.getByRole('radio', { name: /^Envío exprés/ }).check();
+    await expect(dato(page.locator('#paso-envio'), 'Envío total')).toHaveText('5,95 €');
+    await esperarTotales(page, '5,95 €', '85,90 €');
+  }));
+  await test.step('40,00 €: se paga', () => conNavegadorPropio(browser, async (page) => {
+    await hastaEnvio(page, '40.00');
+    await esperarTotales(page, '2,95 €', '42,95 €');
+  }));
+  await test.step('40,01 €: gratis', () => conNavegadorPropio(browser, async (page) => {
+    await hastaEnvio(page, '40.01');
+    await esperarTotales(page, '0,00 €', '40,01 €');
+  }));
+});
+
+test('CP-K08 · una marca sin métodos de envío bloquea el pago [RF-39 · CA-A3-13]', async ({ page }) => {
+  await anadirMixto(page);
+  // Se mueve a otra marca en vez de borrarlo: otros checkouts lo referencian
+  const retirados = await sql<{ id: string; nombre: string }>('SELECT id, nombre FROM metodo_envio WHERE marca_id = $1', [MARCA_PB]);
+  expect(retirados).toHaveLength(1);
+  try {
+    await sql("UPDATE metodo_envio SET marca_id = $2, nombre = 'Retirado (prueba)' WHERE id = $1", [retirados[0].id, MARCA_TRADIVARUS]);
+    const id = await abrirCheckout(page);
+    await rellenarEntrega(page);
+    await continuar(page);
+    await enPasoEnvio(page);
+    await expect(alerta(page, 'La PushAndBear no tiene envío disponible. Quita sus artículos o inténtalo más tarde.')).toBeVisible();
+    await expect(dato(page.locator('#paso-envio'), 'Envío total')).toHaveText('No disponible');
+    await expect(page.getByRole('button', { name: 'Continuar', exact: true })).toBeDisabled();
+    expect((await pagosDe(id)).intentos).toHaveLength(0);
+  } finally {
+    await sql('UPDATE metodo_envio SET marca_id = $2, nombre = $3 WHERE id = $1', [retirados[0].id, MARCA_PB, retirados[0].nombre]);
+  }
+});
+
+// --- RF-40 · RF-45: revisión y desglose ---
+
+test('CP-K09 · la revisión muestra todo y coincide con el carrito [RF-40 · RF-45 · RF-37 · RF-38 · CA-A3-06]', async ({ page }) => {
+  const esperados = { 'Subtotal de productos': '32,90 €', 'Envío total': '6,40 €', Total: '39,30 €' };
+  await anadirMixto(page);
+  await page.goto('/carrito');
+  const resumenCarrito = page.getByRole('complementary', { name: 'Resumen del carrito' });
+  for (const [etiqueta, importe] of Object.entries(esperados)) await expect(dato(resumenCarrito, etiqueta)).toHaveText(importe);
+
+  await llegarARevision(page);
+  await expect(page.locator('#bloques').getByRole('region')).toHaveCount(2);
+  const bloques = [
+    { nombre: 'PushAndBear', linea: 'Camiseta oversize negra (M, negro) × 1', envio: 'Envío 3,45 € · Entrega 3 a 5 días', subtotal: 'Subtotal 17,95 €' },
+    { nombre: 'Sara', linea: 'Camiseta básica de algodón (L, blanco) × 1', envio: 'Envío 2,95 € · Entrega 2 a 4 días', subtotal: 'Subtotal 14,95 €' },
+  ];
+  for (const b of bloques) {
+    await expect(marca(page, b.nombre).getByRole('listitem')).toHaveCount(1);
+    for (const texto of [b.linea, b.envio, b.subtotal]) await expect(marca(page, b.nombre)).toContainText(texto);
+  }
+  const revision = page.locator('#paso-revision');
+  await expect(revision).toContainText('Entrega en: Calle de Prueba 1, 28001 Madrid');
+  await expect(revision).toContainText('Contacto: Ana Prueba · ana.checkout@indiconnect.test');
+  for (const [etiqueta, importe] of Object.entries(esperados)) await expect(dato(totales(page), etiqueta)).toHaveText(importe);
+
+  await page.getByRole('button', { name: 'editar', exact: true }).click();
+  await enPasoContacto(page);
+  await expect(page.getByLabel('Nombre', { exact: true })).toHaveValue(ENTREGA.nombre);
+  await expect(page.getByLabel('Correo', { exact: true })).toHaveValue(ENTREGA.correo);
+  await expect(page.getByLabel('Calle y número')).toHaveValue(ENTREGA.calle);
+  await expect(page.getByLabel('Ciudad')).toHaveValue(ENTREGA.ciudad);
+  await expect(page.getByLabel('Código postal')).toHaveValue(ENTREGA.codigoPostal);
+});
+
+test('CP-K10 · no se paga si el carrito cambia después de revisarlo [RF-40 · CR-14]', async ({ page, context }) => {
+  await anadirMixto(page);
+  const id = await llegarARevision(page);
+  await aceptarCondiciones(page);
+  await rellenarTarjeta(page);
+  await expect(dato(totales(page), 'Total')).toHaveText('39,30 €');
+
+  const otra = await context.newPage();
+  await otra.goto('/carrito');
+  await marca(otra, 'Sara').getByRole('button', { name: /^Añadir una unidad de/ }).click();
+  await expect(dato(otra.getByRole('complementary', { name: 'Resumen del carrito' }), 'Total')).toHaveText('54,25 €');
+
+  await botonPagar(page).click();
+  await expect(alerta(page, 'Tu carrito ha cambiado. Revisa el total antes de pagar.')).toBeVisible();
+  await expect(dato(totales(page), 'Total')).toHaveText('54,25 €');
+  const { intentos, pedidos } = await pagosDe(id);
+  expect(intentos).toHaveLength(0);
+  expect(pedidos).toHaveLength(0);
+});
+
+test('CP-K11 · un cambio de precio hay que confirmarlo [RF-40 · CA-A3-04]', async ({ page }) => {
+  await anadirMixto(page);
+  await sql('UPDATE variante SET precio = 19.95 WHERE id = $1', [CAMISETA_PB.variante]);
+  const id = await abrirCheckout(page);
+  const aviso = alerta(page, 'El precio de «Camiseta oversize negra» ha cambiado. Revisa el total antes de pagar.');
+  await expect(aviso).toBeVisible();
+  await expect(aviso).toContainText('17,95 €');
+  await expect(aviso).toContainText('19,95 €');
+
+  // Con la entrega y las condiciones completas, lo único que impide pagar es el precio sin confirmar
+  expect((await page.request.put(`/api/checkout/${id}/contacto`, { data: ENTREGA })).status()).toBe(200);
+  expect((await page.request.post(`/api/checkout/${id}/aceptacion`, { data: { version: 'v1' } })).status()).toBe(200);
+  expect((await (await page.request.get(`/api/checkout/${id}/resumen`)).json()).puedePagar).toBe(false);
+
+  await page.getByRole('button', { name: 'Confirmar y continuar' }).click();
+  await enRevision(page);
+  await expect(dato(totales(page), 'Subtotal de productos')).toHaveText('34,90 €');
+  await expect(dato(totales(page), 'Envío total')).toHaveText('6,40 €');
+  await expect(dato(totales(page), 'Total')).toHaveText('41,30 €');
+  await expect(casillaCondiciones(page)).toBeChecked();
+  await expect(botonPagar(page)).toBeEnabled();
+});
+
+test('CP-K12 · sin stock suficiente no se paga [RF-36 · RF-40 · CA-A3-03]', async ({ browser }) => {
+  const ponerStock = (n: number) => sql('UPDATE variante SET stock = $2 WHERE id = $1', [BASICA_AZUL.variante, n]);
+  const avisoYEnlace = async (page: Page) => {
+    await expect(alerta(page, SIN_STOCK)).toBeVisible();
+    await expect(page).toHaveURL('/checkout');
+    const enlace = page.getByRole('main').getByRole('link', { name: 'Volver al carrito' });
+    await expect(enlace).toBeVisible();
+    await enlace.click();
+    await expect(page).toHaveURL('/carrito');
+  };
+  await test.step('al iniciar', () => conNavegadorPropio(browser, async (page) => {
+    await anadirPrenda(page, BASICA_AZUL, 3);
+    await ponerStock(2);
+    const contar = async () => (await sql<{ n: string }>('SELECT count(*) AS n FROM intento_pago'))[0].n;
+    const antes = await contar();
+    await page.goto('/checkout');
+    await avisoYEnlace(page);
+    expect(await contar()).toBe(antes);
+  }));
+  await ponerStock(3);
+  await test.step('al pagar', () => conNavegadorPropio(browser, async (page) => {
+    await anadirPrenda(page, BASICA_AZUL, 3);
+    const id = await llegarARevision(page);
+    await aceptarCondiciones(page);
+    await rellenarTarjeta(page);
+    await ponerStock(2);
+    await botonPagar(page).click();
+    await expect(alerta(page, SIN_STOCK)).toBeVisible();
+    const { cobrados, pedidos } = await pagosDe(id);
+    expect(cobrados).toHaveLength(0);
+    expect(pedidos).toHaveLength(0);
+    await avisoYEnlace(page);
+  }));
+});
+
+// --- RF-41 · RF-42: pago simulado ---
+
+test('CP-K13 · pago con éxito: un único pedido [RF-41 · RF-36 · CA-03]', async ({ page }) => {
+  await anadirMixto(page);
+  const id = await llegarARevision(page);
+  await aceptarCondiciones(page);
+  await rellenarTarjeta(page);
+  await expect(botonPagar(page)).toHaveCount(1); // un solo pago para las dos marcas
+  await botonPagar(page).click();
+  const numero = await esperarConfirmacion(page);
+  await expect(dato(page, 'Importe total')).toHaveText('39,30 €');
+
+  await expect(contadorCabecera(page)).toHaveText('Carrito (0)');
+  await page.goto('/carrito');
+  await expect(page.getByText('Tu carrito está vacío.')).toBeVisible();
+
+  const { intentos, cobrados, pedidos } = await pagosDe(id);
+  expect(intentos).toHaveLength(1);
+  expect(cobrados.map((i) => i.importe)).toEqual(['39.30']);
+  expect(pedidos.map((p) => [p.numero, p.importe_total])).toEqual([[numero, '39.30']]);
+});
+
+test('CP-K14 · fallo forzado: rechazo, carrito conservado y reintento [RF-41 · RF-42 · CA-A3-08]', async ({ page }) => {
+  await anadirMixto(page);
+  const id = await llegarARevision(page);
+  await aceptarCondiciones(page);
+  await rellenarTarjeta(page);
+  const forzar = page.getByRole('switch', { name: 'Forzar fallo del pago simulado' });
+  await forzar.check();
+  await expect(forzar).toBeChecked();
+  await botonPagar(page).click();
+
+  const rechazo = alerta(page, 'El pago simulado ha sido rechazado. No se ha creado ningún pedido');
+  await expect(rechazo).toBeVisible();
+  await expect(rechazo).toContainText('no se ha realizado ningún cargo');
+  await expect(rechazo).toContainText('Prueba de fallo: el pago simulado se ha rechazado a propósito.');
+  await expect(contadorCabecera(page)).toHaveText('Carrito (2)');
+  const tras = await pagosDe(id);
+  expect(tras.intentos.map((i) => i.resultado)).toEqual(['rechazado']);
+  expect(tras.pedidos).toHaveLength(0);
+  expect(await sql('SELECT estado FROM checkout WHERE id = $1', [id])).toEqual([{ estado: 'fallido' }]);
+
+  await rechazo.getByRole('button', { name: 'Reintentar' }).click(); // sin tocar el interruptor
+  await esperarConfirmacion(page);
+  const final = await pagosDe(id);
+  expect(final.intentos).toHaveLength(2);
+  expect(final.rechazados).toHaveLength(1);
+  expect(final.cobrados).toHaveLength(1);
+  expect(final.pedidos).toHaveLength(1);
+});
+
+test('CP-K15 · doble clic en «Realizar pago» [RF-41 · CA-A3-07]', async ({ page }) => {
+  await anadirPrenda(page, BASICA_BLANCA);
+  const id = await llegarARevision(page);
+  await aceptarCondiciones(page);
+  await rellenarTarjeta(page);
+  await botonPagar(page).dblclick();
+  await esperarConfirmacion(page);
+  await expect(dato(page, 'Importe total')).toHaveText('17,90 €');
+  const { intentos, pedidos } = await pagosDe(id);
+  expect(intentos).toHaveLength(1);
+  expect(intentos[0].referencia).toMatch(/^SIM-/);
+  expect(pedidos).toHaveLength(1);
+});
+
+test('CP-K16 · después de pagar: reabrir, volver a comprar y otra pestaña [RF-41 · RF-36 · CR-13 · CR-17]', async ({ page, context }) => {
+  await anadirPrenda(page, CAMISETA_PB);
+  const id = await llegarARevision(page);
+  await aceptarCondiciones(page);
+  await expect(dato(totales(page), 'Total')).toHaveText('21,40 €');
+  const otra = await context.newPage(); // la misma revisión, abierta en otra pestaña
+  expect(await abrirCheckout(otra)).toBe(id);
+  await enRevision(otra);
+  await expect(botonPagar(otra)).toBeEnabled();
+
+  await rellenarTarjeta(page); // 1
+  await botonPagar(page).click();
+  await esperarConfirmacion(page);
+  const [{ referencia }] = (await pagosDe(id)).cobrados;
+
+  await rellenarTarjeta(otra); // 2 · pagar en la otra pestaña no cobra otra vez
+  await botonPagar(otra).click();
+  await expect(otra.getByRole('main')).toContainText(`Pago simulado autorizado. Referencia ${referencia}.`);
+  await expect(otra.getByRole('button', { name: 'Reintentar' })).toHaveCount(0);
+  const tras = await pagosDe(id);
+  expect(tras.intentos).toHaveLength(1);
+  expect(tras.pedidos).toHaveLength(1);
+
+  await page.goto('/checkout'); // 3 · se ve el mismo pago
+  await expect(page.getByRole('main')).toContainText(`Pago simulado autorizado. Referencia ${referencia}.`);
+  await expect(page.locator('#form-contacto')).toBeHidden();
+
+  await anadirPrenda(page, BASICA_BLANCA); // 4 · otra compra
+  const nuevo = await abrirCheckout(page);
+  expect(nuevo).not.toBe(id);
+  await enPasoContacto(page);
+  await rellenarEntrega(page); // 5
+  await continuar(page);
+  await enPasoEnvio(page);
+  await continuar(page);
+  await enRevision(page);
+  await aceptarYPagar(page);
+  await expect(dato(page, 'Importe total')).toHaveText('17,90 €');
+  const segunda = await pagosDe(nuevo);
+  expect(segunda.pedidos).toHaveLength(1);
+  expect(segunda.cobrados).toHaveLength(1);
+  expect(segunda.cobrados[0].referencia).not.toBe(referencia);
+});
+
+test('CP-K17 · métodos de pago y validación de la tarjeta [RF-41 · CR-41 · CR-25]', async ({ page }) => {
+  const peticiones: Record<string, unknown>[] = [];
+  page.on('request', (r) => { if (r.method() === 'POST' && r.url().endsWith('/pago')) peticiones.push(r.postDataJSON()); });
+  await anadirMixto(page);
+  const id = await llegarARevision(page);
+  await aceptarCondiciones(page);
+  const campos = {
+    titular: page.getByLabel('Titular'), numero: page.getByLabel('Número de tarjeta'),
+    caducidad: page.getByLabel('Caducidad (MM/AA)'), cvc: page.getByLabel('Código de seguridad'),
+  };
+  const conError = async (campo: Locator) => {
+    await expect(campo).toHaveAttribute('aria-invalid', 'true');
+    await expect(campo).toHaveAccessibleDescription(/\S/); // el texto está pendiente de confirmar (CR-25)
+  };
+
+  await expect(page.getByRole('radio', { name: 'Tarjeta' })).toBeChecked();
+  await botonPagar(page).click(); // 1 · vacía
+  for (const campo of Object.values(campos)) await conError(campo);
+  await expect(campos.titular).toBeFocused();
+
+  await rellenarTarjeta(page, { titular: 'Ana Prueba', numero: '4242 4242 4242 1111', caducidad: '01/20', cvc: '12' }); // 2
+  await botonPagar(page).click();
+  for (const campo of [campos.numero, campos.caducidad, campos.cvc]) await conError(campo);
+  await expect(campos.titular).not.toHaveAttribute('aria-invalid', 'true');
+  expect(peticiones).toHaveLength(0); // 3
+  expect((await pagosDe(id)).intentos).toHaveLength(0);
+
+  for (const metodo of ['Bizum', 'PayPal']) { // 4
+    await page.getByRole('radio', { name: metodo }).check();
+    for (const campo of Object.values(campos)) await expect(campo).toBeHidden();
+    await expect(totales(page).getByRole('textbox')).toHaveCount(0);
+  }
+  await botonPagar(page).click(); // 5
+  await esperarConfirmacion(page);
+  expect(peticiones).toHaveLength(1);
+  expect(Object.keys(peticiones[0])).toEqual(['revision']); // ni método ni tarjeta
+});
+
+// --- RF-43 · RF-44: condiciones y vendedor ---
+
+test('CP-K18 · sin aceptar las condiciones no se puede pagar [RF-43 · CA-A3-14 · CR-60]', async ({ page }) => {
+  await anadirPrenda(page, BASICA_BLANCA);
+  const id = await llegarARevision(page);
+  const casilla = casillaCondiciones(page);
+  await expect(casilla).not.toBeChecked(); // 1
+  await expect(botonPagar(page)).toBeDisabled();
+  await expect(totales(page).getByText(SIN_ACEPTAR)).toBeVisible();
+
+  // 2 · método de pago → casilla → texto → enlace → botón
+  const texto = page.getByText('Leer las condiciones de compra');
+  const orden = [page.getByRole('radio', { name: 'PayPal' }), casilla, texto, page.getByRole('link', { name: /^Condiciones de compra/ }), botonPagar(page)];
+  for (let i = 1; i < orden.length; i++) {
+    const siguiente = await orden[i].elementHandle();
+    const vaDespues = await orden[i - 1].evaluate(
+      (antes, despues) => Boolean(antes.compareDocumentPosition(despues as Node) & Node.DOCUMENT_POSITION_FOLLOWING), siguiente);
+    expect(vaDespues, `elemento ${i + 1}`).toBe(true);
+  }
+
+  await texto.click(); // 3
+  await expect(totales(page).getByText(TEXTO_CONDICIONES)).toBeVisible();
+  await expect(totales(page).getByText(/^Versión v1\./)).toBeVisible();
+  await expect(page).toHaveURL('/checkout');
+
+  await casilla.check(); // 4
+  await expect(botonPagar(page)).toBeEnabled();
+  await expect(totales(page).getByText(SIN_ACEPTAR)).toHaveCount(0);
+  const [aceptacion] = await sql<{ version: string; reciente: boolean }>(
+    `SELECT v.version, c.aceptado_en > now() - interval '1 minute' AS reciente
+       FROM checkout c JOIN condicion_compra v ON v.id = c.condicion_compra_id WHERE c.id = $1`, [id]);
+  expect(aceptacion).toEqual({ version: 'v1', reciente: true });
+
+  await casilla.uncheck(); // 5
+  await expect(botonPagar(page)).toBeDisabled();
+  await expect(totales(page).getByText(SIN_ACEPTAR)).toBeVisible();
+
+  await aceptarYPagar(page); // 6
+});
+
+test('CP-K19 · el vendedor es el grupo [RF-44 · CA-06]', async ({ page, context }) => {
+  await anadirMixto(page);
+  await llegarARevision(page);
+  const vendedor = page.locator('#paso-revision').getByText(/vendedor/i);
+  await expect(vendedor).toHaveCount(1); // ninguna marca figura como vendedor
+  await expect(vendedor).toHaveText('Vendedor: el grupo');
+
+  const pestana = context.waitForEvent('page');
+  await page.getByRole('link', { name: /^Condiciones de compra/ }).click();
+  const condiciones = await pestana;
+  await expect(titulo(condiciones, 'Condiciones de compra (versión v1)')).toBeVisible();
+  await expect(condiciones.getByText(TEXTO_CONDICIONES)).toBeVisible();
+});
+
+// --- RF-47 · RF-48: invitado y direcciones guardadas ---
+
+test('CP-K20 · comprar como invitado [RF-47 · CA-A3-15]', async ({ page }) => {
+  await anadirPrenda(page, BASICA_BLANCA);
+  const id = await abrirCheckout(page);
+  await page.getByRole('button', { name: 'Compra como invitado' }).click();
+  await rellenarEntrega(page);
+  await continuar(page);
+  await enPasoEnvio(page);
+  await continuar(page);
+  await enRevision(page);
+  const numero = await aceptarYPagar(page);
+  expect((await pagosDe(id)).pedidos).toEqual([{ numero, importe_total: '17.90', cliente_id: null }]);
+
+  await iniciarSesion(page, CLIENTE2);
+  const lista = page.waitForResponse((r) => r.url().endsWith('/api/mis-pedidos'));
+  await page.goto('/mis-pedidos');
+  expect((await lista).status()).toBe(200);
+  await expect(page.locator('#contenido')).toHaveAttribute('aria-busy', 'false');
+  await expect(page.locator('#contenido')).toContainText(/IC-|Aún no tienes pedidos\./); // la lista ya se ve
+  await expect(page.locator('#contenido')).not.toContainText(numero);
+});
+
+test('CP-K21 · guardar la dirección para la siguiente compra [RF-48 · RF-47 · CA-A3-16]', async ({ browser, page }) => {
+  const guardar = (p: Page) => p.getByRole('switch', { name: 'Guardar esta dirección para próximas compras (requiere cuenta)' });
+  const guardadas = (p: Page) => p.getByLabel('Con cuenta: elegir una dirección guardada');
+  await test.step('el invitado no ve la opción', () => conNavegadorPropio(browser, async (invitado) => {
+    await anadirPrenda(invitado, BASICA_BLANCA);
+    await abrirCheckout(invitado);
+    await expect(invitado.getByRole('button', { name: 'Compra como invitado' })).toBeVisible();
+    await expect(guardar(invitado)).toBeHidden();
+  }));
+
+  await limpiarCuenta(CLIENTE1);
+  try {
+    await iniciarSesion(page, CLIENTE1);
+    const empezar = async () => {
+      const direcciones = page.waitForResponse((r) => r.url().endsWith('/api/direcciones'));
+      await anadirPrenda(page, BASICA_BLANCA);
+      await abrirCheckout(page);
+      expect((await direcciones).status()).toBe(200);
+      await enPasoContacto(page);
+      await expect(guardar(page)).toBeVisible();
+      await expect(guardar(page)).not.toBeChecked();
+    };
+    const terminar = async () => {
+      await rellenarEntrega(page);
+      await continuar(page);
+      await enPasoEnvio(page);
+      await continuar(page);
+      await enRevision(page);
+      await aceptarYPagar(page);
+    };
+    await empezar(); // 2
+    await expect(page.getByRole('button', { name: 'Compra como invitado' })).toBeHidden();
+    await expect(guardadas(page)).toBeHidden();
+    await terminar(); // 3 · sin marcarla
+    await empezar();
+    await expect(guardadas(page)).toBeHidden();
+
+    await guardar(page).check(); // 4
+    await terminar();
+    await empezar();
+    await expect(guardadas(page)).toBeVisible();
+    await expect(guardadas(page).getByRole('option').filter({ hasText: ENTREGA.calle })).toHaveCount(1);
+
+    await guardadas(page).selectOption({ label: 'Calle de Prueba 1, Madrid (28001)' }); // 5
+    await expect(page.getByLabel('Calle y número')).toHaveValue(ENTREGA.calle);
+    await expect(page.getByLabel('Ciudad')).toHaveValue(ENTREGA.ciudad);
+    await expect(page.getByLabel('Código postal')).toHaveValue(ENTREGA.codigoPostal);
+  } finally {
+    await limpiarCuenta(CLIENTE1);
+  }
+});
+
+test('CP-K22 · guardar una dirección sin sesión [RF-48 · CA-A3-16]', async ({ request }) => {
+  const contar = async () => (await sql<{ n: string }>('SELECT count(*) AS n FROM direccion WHERE cliente_id IS NOT NULL'))[0].n;
+  const antes = await contar();
+  const { nombre: destinatario, calle, ciudad, codigoPostal } = ENTREGA;
+  const r = await request.post('/api/direcciones', { data: { destinatario, calle, ciudad, codigoPostal, pais: 'España' } });
+  expect(r.status()).toBe(401);
+  expect(await contar()).toBe(antes);
+});
+
+test('CP-K23 · el checkout de otra persona no se encuentra [RF-36 · CA-A3-11]', async ({ playwright, baseURL }) => {
+  const nuevaPersona = async () => {
+    const api = await playwright.request.newContext({ baseURL });
+    expect((await api.post('/api/carrito/lineas', { data: { varianteId: BASICA_BLANCA.variante, cantidad: 1 } })).status()).toBe(201);
+    return api;
+  };
+  const duena = await nuevaPersona();
+  const ajena = await nuevaPersona();
+  try {
+    const { id } = await (await duena.post('/api/checkout')).json();
+    const ruta = `/api/checkout/${id}`;
+    const { envio, resumen } = { envio: await (await duena.get(`${ruta}/envio`)).json(), resumen: await (await duena.get(`${ruta}/resumen`)).json() };
+    const selecciones = envio.marcas.map((m: { marca: { id: string }; elegido: string }) => ({ marcaId: m.marca.id, metodoEnvioId: m.elegido }));
+    const respuestas = {
+      resumen: await ajena.get(`${ruta}/resumen`),
+      envio: await ajena.get(`${ruta}/envio`),
+      contacto: await ajena.put(`${ruta}/contacto`, { data: ENTREGA }),
+      'cambiar envío': await ajena.put(`${ruta}/envio`, { data: { selecciones } }),
+      'confirmar precios': await ajena.post(`${ruta}/confirmar-precios`),
+      aceptación: await ajena.post(`${ruta}/aceptacion`, { data: { version: 'v1' } }),
+      pago: await ajena.post(`${ruta}/pago`, { data: { revision: resumen.revision }, headers: { 'Idempotency-Key': randomUUID() } }),
+    };
+    for (const [nombre, r] of Object.entries(respuestas)) {
+      expect(r.status(), nombre).toBe(404);
+      expect(await r.json(), nombre).toEqual({ codigo: 'E-06', mensaje: 'No se ha encontrado el recurso.' });
+    }
+    const despues = await duena.get(`${ruta}/resumen`);
+    expect(despues.status()).toBe(200);
+    expect(await despues.json()).toEqual(resumen); // sigue abierto y sin cambios
+  } finally {
+    await duena.dispose();
+    await ajena.dispose();
+  }
+});
