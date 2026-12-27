@@ -86,6 +86,15 @@ const AREAS = [
     informe: 'docs/pruebas/h5-favoritos-informe.md',
     repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // misma rama que el checkout
   },
+  {
+    id: 'marcas-operacion',
+    nombre: { es: 'Marcas y operación del grupo', en: 'Brands and group operation' },
+    requisitos: 'RF-80 a RF-89 · RF-91',
+    spec: 'tests/e2e/marcas-operacion.spec.ts',
+    fichas: 'docs/pruebas/h5-marcas-operacion-fichas.md',
+    informe: 'docs/pruebas/h5-marcas-operacion-informe.md',
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // misma rama que el checkout
+  },
 ];
 
 // Código de las pruebas que se publica en la documental (copia de texto en codigo/<ruta>.txt).
@@ -98,6 +107,7 @@ const CODIGO = [
   { ruta: 'tests/e2e/pedidos.spec.ts', nivel: 'e2e', es: 'Sistema: los 16 casos del pedido (CP-P01 a CP-P16), con Playwright', en: 'System: the 16 order cases (CP-P01 to CP-P16), with Playwright' },
   { ruta: 'tests/e2e/cuenta.spec.ts', nivel: 'e2e', es: 'Sistema: los 9 casos de la cuenta (CP-A01 a CP-A09), con Playwright', en: 'System: the 9 account cases (CP-A01 to CP-A09), with Playwright' },
   { ruta: 'tests/e2e/favoritos.spec.ts', nivel: 'e2e', es: 'Sistema: los 7 casos de los favoritos (CP-F01 a CP-F07), con Playwright', en: 'System: the 7 favourites cases (CP-F01 to CP-F07), with Playwright' },
+  { ruta: 'tests/e2e/marcas-operacion.spec.ts', nivel: 'e2e', es: 'Sistema: los 12 casos de marcas y operación (CP-M01 a CP-M05 y CP-O01 a CP-O07), con Playwright', en: 'System: the 12 brands and operation cases (CP-M01 to CP-M05 and CP-O01 to CP-O07), with Playwright' },
   { ruta: 'tests/catalogo/api.test.js', nivel: 'integ', es: 'Integración · catálogo: listado, ficha y errores', en: 'Integration · catalogue: listing, product page and errors' },
   { ruta: 'tests/catalogo/fase2.test.js', nivel: 'integ', es: 'Integración · catálogo: filtros, búsqueda, orden y relacionados', en: 'Integration · catalogue: filters, search, sorting and related products' },
   { ruta: 'tests/catalogo/agrupacion.test.js', nivel: 'integ', es: 'Integración · catálogo: un modelo en varios colores', en: 'Integration · catalogue: one model in several colours' },
