@@ -7240,8 +7240,8 @@
       "en": "What to test next · Lucía"
     },
     "intro": {
-      "es": "Reparto a 26 de diciembre de 2026. Login, carrito y catálogo ya tienen prueba automatizada; estas son las tareas de Lucía (testing), en este orden.",
-      "en": "Assignment as of 26 December 2026. Sign-in, cart and catalogue already have automated tests; these are Lucía’s (testing) tasks, in this order."
+      "es": "Reparto a 26 de diciembre de 2026. Login, carrito y catálogo ya tienen prueba automatizada; estas son las tareas de Lucía (testing), en este orden. A 27 de diciembre están hechas la 1 y la 2.",
+      "en": "Assignment as of 26 December 2026. Sign-in, cart and catalogue already have automated tests; these are Lucía’s (testing) tasks, in this order. As of 27 December, tasks 1 and 2 are done."
     },
     "cabeceras": {
       "es": [
@@ -7261,29 +7261,29 @@
       {
         "es": [
           "1",
-          "Revisar las pruebas ya hechas (PR 37 de la aplicación) y ejecutarlas en su equipo",
+          "Hecha · Revisar las pruebas ya hechas (PR 37 de la aplicación) y ejecutarlas en su equipo",
           "Login, RF-01 a RF-33",
-          "Que salen 79 de 80 casos y que el único fallo es CP-09 (defecto D-01); que el código comprueba lo que dice cada ficha"
+          "Revisadas y ejecutadas: 79 de 80 casos; el único fallo es CP-09 (defecto D-01)"
         ],
         "en": [
           "1",
-          "Review the existing tests (application PR 37) and run them on her computer",
+          "Done · Review the existing tests (application PR 37) and run them on her computer",
           "Sign-in, RF-01 to RF-33",
-          "That 79 of 80 cases pass and the only failure is CP-09 (defect D-01); that the code checks what each test case says"
+          "Reviewed and run: 79 of 80 cases pass; the only failure is CP-09 (defect D-01)"
         ]
       },
       {
         "es": [
           "2",
-          "Pago y checkout",
+          "Hecha · Pago y checkout",
           "RF-36 a RF-48",
-          "Envío y dirección, resumen por marca, aceptación de condiciones, pago simulado autorizado y rechazado"
+          "Probado: 21 de 23 casos; fallan CP-K12 (defecto D-02) y CP-K05 (defecto D-03)"
         ],
         "en": [
           "2",
-          "Checkout and payment",
+          "Done · Checkout and payment",
           "RF-36 to RF-48",
-          "Shipping and address, summary per brand, terms acceptance, simulated payment approved and declined"
+          "Tested: 21 of 23 cases pass; CP-K12 (defect D-02) and CP-K05 (defect D-03) fail"
         ]
       },
       {

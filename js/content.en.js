@@ -40,6 +40,7 @@ window.CONTENT_EN = {
       "Pasa": "Passes",
       "Falla": "Fails",
       "Sin ejecutar": "Not run",
+      "Abierto": "Open",
       "Descartado": "Discarded",
       "Pendiente": "Pending",
       "En curso": "In progress",

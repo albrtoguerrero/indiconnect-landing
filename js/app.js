@@ -986,6 +986,8 @@
 
   function paintTesting(statsBox, folds, t, d, isEn) {
     var pick = function (o) { return (isEn && o.en) ? o.en : o.es; };
+    // «RF-36 a RF-48» se guarda una sola vez, en español
+    var reqs = function (s) { return isEn ? s.replace(/(RF-\d+) a (RF-\d+)/g, "$1 to $2") : s; };
     var cases = [];
     d.areas.forEach(function (a) { cases = cases.concat(a.cases); });
     var passing = cases.filter(function (x) { return x.resultado === "Pasa"; }).length;
@@ -1048,7 +1050,7 @@
         ]));
       }
       return el("details", { "class": "subnote" }, [
-        el("summary", { text: name + " · " + a.requisitos + " · " + t.casesCount.replace("{n}", a.cases.length) }),
+        el("summary", { text: name + " · " + reqs(a.requisitos) + " · " + t.casesCount.replace("{n}", a.cases.length) }),
         el("div", { "class": "subnote-body" }, parts)
       ]);
     });
@@ -1059,7 +1061,7 @@
     if (d.coverage && d.coverage.length) {
       var cov = [textTable({
         caption: t.coverageCaption, headers: t.coverageHeaders,
-        rows: d.coverage.map(function (c) { return [c.req + " · " + c.titulo[isEn ? "en" : "es"], pick(c.unit), pick(c.integ), pick(c.e2e)]; })
+        rows: d.coverage.map(function (c) { return [reqs(c.req) + " · " + c.titulo[isEn ? "en" : "es"], pick(c.unit), pick(c.integ), pick(c.e2e)]; })
       })];
       if (d.vitest) {
         cov.push(el("p", { "class": "note" }, [el("strong", { text: t.vitestLabel + " (" + formatDate(d.vitest.fecha) + "): " }), document.createTextNode(d.vitest.pasan + " / " + d.vitest.total + ". " + pick(d.vitest))]));
@@ -1112,7 +1114,7 @@
       d.defects.length
         ? textTable({
           caption: t.defectCaption, headers: t.defectHeaders,
-          rows: d.defects.map(function (x) { return [pick(x), x.caso || "", x.estado || ""]; })
+          rows: d.defects.map(function (x) { return [pick(x), x.caso || "", (C.ui.statusLabels && C.ui.statusLabels[x.estado]) || x.estado || ""]; })
         })
         : el("p", { "class": "note", text: t.defectsNone })
     ]));
