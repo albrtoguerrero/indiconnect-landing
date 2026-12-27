@@ -732,6 +732,18 @@
     "why": "El Product Owner fijó los valores al definir las pruebas del inicio de sesión del Hito 5, que los toman como resultado esperado. Cierra los pendientes PEN-01 y PEN-02. La aplicación ya aplica estos valores.",
     "note": "Las pruebas automáticas de login (CP-L01 a CP-L12) los comprueban. Pendiente de aprobación formal del cambio en el documento.",
     "status": "valores confirmados por el Product Owner el 15 de diciembre de 2026; ya son los que aplica la aplicación y los comprueban las pruebas CP-L03, CP-L05, CP-L09 y CP-L12"
+   },
+   {
+    "id": "CR-64",
+    "date": "2026-12-27",
+    "who": "Lucía Guerra",
+    "title": "Checkout: stock insuficiente (CA-A3-03) y tarjeta de prueba (CA-A3-10)",
+    "reqs": "RF-36 · RF-40 · RF-41 · CA-A3-03 · CA-A3-10",
+    "before": "CA-A3-03 decía que, sin stock suficiente, al iniciar el checkout o al pagar se vuelve al carrito con el mensaje A3·E-02. CA-A3-10 decía que ninguna pantalla pide datos de tarjeta, aunque CR-25 y CR-41 ya habían introducido una tarjeta de prueba.",
+    "after": "CA-A3-03: sin stock suficiente, al iniciar el checkout o al pagar, la persona se queda en el checkout, ve «Ya no queda stock suficiente de «{producto}».» y un enlace «Volver al carrito» que lleva al carrito, y no se paga. CA-A3-10 queda sustituido: «Realizar pago» puede pedir una tarjeta de prueba, que se comprueba solo en el navegador y no se envía ni se guarda; ninguna tabla tiene columnas de tarjeta.",
+    "why": "Al preparar las pruebas del checkout del Hito 5, los dos criterios no coincidían con el comportamiento de la aplicación ni con los cambios posteriores, y hacía falta un único resultado esperado.",
+    "note": "Los casos CP-K12 y CP-K17 comprueban estos criterios. Al ejecutarlos, la aplicación cumple CA-A3-03 al iniciar el checkout, pero al pagar muestra el mensaje sin el enlace «Volver al carrito» (defecto D-02, abierto).",
+    "status": "decidido por Lucía Guerra por delegación del Product Owner (Alberto Guerrero) el 27 de diciembre de 2026"
    }
   ],
   "requirements": [
@@ -974,6 +986,18 @@
         "text": "El botón del carrito que inicia el checkout se llama «Tramitar pedido»."
        }
       ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-27",
+      "file": "docs/requisitos/RF-36_v4.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-64",
+        "text": "A3·E-02 · sin stock suficiente al iniciar el checkout: se queda en el checkout con «Ya no queda stock suficiente de «{producto}».» y el enlace «Volver al carrito»; no se paga (CR-64)."
+       }
+      ]
      }
     ]
    },
@@ -1097,6 +1121,19 @@
         "text": "Antes de pagar se ven la dirección completa (calle, código postal y ciudad) y el contacto (nombre y correo), con la opción de editarlos."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-27",
+      "file": "docs/requisitos/RF-40_v3.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-64",
+        "text": "A3·E-02 · sin stock suficiente al revisar o al pagar: se queda en el checkout con «Ya no queda stock suficiente de «{producto}».» y el enlace «Volver al carrito»; no se paga (CR-64).",
+        "line": 1
+       }
+      ]
      }
     ]
    },
@@ -1153,6 +1190,18 @@
         "cr": "CR-43",
         "text": "El segundo paso, «Realizar pago», permite elegir tarjeta, Bizum o PayPal. La tarjeta de prueba (titular, número, caducidad y código) se comprueba solo en el navegador; Bizum y PayPal no piden ningún dato. Nada de ello se envía ni se guarda, y el resultado del pago sigue siendo simulado.",
         "line": 3
+       }
+      ]
+     },
+     {
+      "v": 5,
+      "date": "2026-12-27",
+      "file": "docs/requisitos/RF-41_v5.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-64",
+        "text": "La tarjeta de prueba está permitida y sustituye a CA-A3-10; ninguna tabla tiene columnas de tarjeta (CR-64)."
        }
       ]
      }
@@ -2767,6 +2816,18 @@
     "why": "The Product Owner set the values when defining the Milestone 5 sign-in tests, which take them as the expected result. It closes the pending items PEN-01 and PEN-02. The application already applies these values.",
     "note": "The automated login tests (CP-L01 to CP-L12) check them. Formal approval of the change in the document is pending.",
     "status": "valores confirmados por el Product Owner el 15 de diciembre de 2026; ya son los que aplica la aplicación y los comprueban las pruebas CP-L03, CP-L05, CP-L09 y CP-L12"
+   },
+   {
+    "id": "CR-64",
+    "date": "2026-12-27",
+    "who": "Lucía Guerra",
+    "title": "Checkout: insufficient stock (CA-A3-03) and test card (CA-A3-10)",
+    "reqs": "RF-36 · RF-40 · RF-41 · CA-A3-03 · CA-A3-10",
+    "before": "CA-A3-03 said that, without enough stock, starting the checkout or paying returns to the cart with message A3·E-02. CA-A3-10 said that no screen asks for card details, although CR-25 and CR-41 had already introduced a test card.",
+    "after": "CA-A3-03: without enough stock, when starting the checkout or paying, the person stays in the checkout, sees «Ya no queda stock suficiente de «{producto}».» and a «Volver al carrito» link that leads to the cart, and nothing is paid. CA-A3-10 is superseded: «Realizar pago» may ask for a test card, which is checked only in the browser and is neither sent nor stored; no table has card columns.",
+    "why": "While preparing the Milestone 5 checkout tests, the two criteria matched neither the behaviour of the application nor the later changes, and a single expected result was needed.",
+    "note": "Cases CP-K12 and CP-K17 check these criteria. When run, the application meets CA-A3-03 on starting the checkout, but on paying it shows the message without the «Volver al carrito» link (defect D-02, open).",
+    "status": "decided by Lucía Guerra, delegated by the Product Owner (Alberto Guerrero), on 27 December 2026"
    }
   ],
   "requirements": [
@@ -3009,6 +3070,18 @@
         "text": "The cart button that starts the checkout is called «Tramitar pedido» (process the order)."
        }
       ]
+     },
+     {
+      "v": 4,
+      "date": "2026-12-27",
+      "file": "docs/requisitos/RF-36_v4.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-64",
+        "text": "A3·E-02 · not enough stock when starting the checkout: the person stays in the checkout with a message naming the product and the «Volver al carrito» link; nothing is paid (CR-64)."
+       }
+      ]
      }
     ]
    },
@@ -3132,6 +3205,19 @@
         "text": "Before paying, the full address (street, postcode and city) and the contact (name and email) are shown, with an option to edit them."
        }
       ]
+     },
+     {
+      "v": 3,
+      "date": "2026-12-27",
+      "file": "docs/requisitos/RF-40_v3.docx",
+      "edits": [
+       {
+        "section": "errors",
+        "cr": "CR-64",
+        "text": "A3·E-02 · not enough stock at review or on paying: the person stays in the checkout with a message naming the product and the «Volver al carrito» link; nothing is paid (CR-64).",
+        "line": 1
+       }
+      ]
      }
     ]
    },
@@ -3188,6 +3274,18 @@
         "cr": "CR-43",
         "text": "The second step, «Realizar pago» (make the payment), offers card, Bizum or PayPal. The test card (holder, number, expiry and code) is checked only in the browser; Bizum and PayPal ask for no data. None of it is sent or stored, and the payment result is still simulated.",
         "line": 3
+       }
+      ]
+     },
+     {
+      "v": 5,
+      "date": "2026-12-27",
+      "file": "docs/requisitos/RF-41_v5.docx",
+      "edits": [
+       {
+        "section": "rules",
+        "cr": "CR-64",
+        "text": "The test card is allowed and supersedes CA-A3-10; no table has card columns (CR-64)."
        }
       ]
      }
@@ -4072,7 +4170,7 @@
   ]
  }
 };
-  var ultimo = "2026-12-15";
+  var ultimo = "2026-12-27";
   [[window.CONTENT, datos.es], [window.CONTENT_EN, datos.en]].forEach(function (par) {
     if (!par[0]) { return; }
     par[0].changes.items = par[1].items;
