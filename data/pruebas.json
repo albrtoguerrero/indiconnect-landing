@@ -239,7 +239,7 @@
           "es": "cada rol entra, llega a su zona y la sesión sigue abierta al recargar",
           "en": "each role signs in, reaches its zone and the session stays open on reload",
           "resultado": "Pasa",
-          "segundos": 2.9,
+          "segundos": 3.2,
           "ficha": {
             "titulo": "Cada rol entra y llega a su zona",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, la sesión sigue abierta al recargar).",
@@ -417,7 +417,7 @@
           "es": "al cerrar sesión, lo privado vuelve a pedir acceso",
           "en": "after signing out, private pages ask for access again",
           "resultado": "Pasa",
-          "segundos": 5.2,
+          "segundos": 5.8,
           "ficha": {
             "titulo": "Al cerrar sesión, lo privado vuelve a pedir acceso",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, «Atrás» no muestra la página privada y la sesión anterior no sirve en el servidor).",
@@ -480,7 +480,7 @@
           "es": "la sesión caducada obliga a entrar de nuevo y la actividad la renueva",
           "en": "an expired session forces a new sign-in and activity renews it",
           "resultado": "Pasa",
-          "segundos": 3.3,
+          "segundos": 3.6,
           "ficha": {
             "titulo": "La sesión caducada obliga a entrar de nuevo y la actividad la renueva",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la actividad renueva los 30 minutos).",
@@ -547,7 +547,7 @@
           "es": "cada rol solo entra en su zona",
           "en": "each role only enters its own zone",
           "resultado": "Pasa",
-          "segundos": 3.4,
+          "segundos": 3.9,
           "ficha": {
             "titulo": "Cada rol solo entra en su zona",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API de la zona ajena responde 403 sin datos).",
@@ -612,7 +612,7 @@
           "es": "una persona nueva crea su cuenta y entra",
           "en": "a new person creates an account and signs in",
           "resultado": "Pasa",
-          "segundos": 1.6,
+          "segundos": 1.7,
           "ficha": {
             "titulo": "Una persona nueva crea su cuenta y entra",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, inicia sesión con la cuenta nueva y comprueba el hash).",
@@ -731,7 +731,7 @@
           "es": "los límites de la contraseña, 7, 8, 64 y 65 caracteres",
           "en": "password limits: 7, 8, 64 and 65 characters",
           "resultado": "Pasa",
-          "segundos": 3.3,
+          "segundos": 3.4,
           "ficha": {
             "titulo": "Los límites de la contraseña: 7, 8, 64 y 65 caracteres",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API rechaza 7 y 65 y se inicia sesión con las contraseñas de 8 y 64).",
@@ -802,7 +802,7 @@
           "es": "recuperar la contraseña con el enlace",
           "en": "recover the password with the link",
           "resultado": "Pasa",
-          "segundos": 3.5,
+          "segundos": 3.6,
           "ficha": {
             "titulo": "Recuperar la contraseña con el enlace",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la sesión abierta deja de servir y la contraseña antigua ya no entra).",
@@ -864,7 +864,7 @@
           "es": "la recuperación no revela si un correo tiene cuenta",
           "en": "recovery does not reveal whether an email has an account",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "La recuperación no revela si un correo tiene cuenta",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API responde igual y el enlace del correo sin cuenta no sirve).",
@@ -926,7 +926,7 @@
           "es": "el enlace de recuperación sirve una sola vez y caduca",
           "en": "the recovery link works once and expires",
           "resultado": "Pasa",
-          "segundos": 2.7,
+          "segundos": 2.9,
           "ficha": {
             "titulo": "El enlace de recuperación sirve una sola vez y caduca",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API responde E-06 y E-02 y los demás enlaces pendientes se anulan).",
@@ -1486,7 +1486,7 @@
           "es": "cada artículo está solo en el bloque de su marca",
           "en": "each item is only in the block of its brand",
           "resultado": "Pasa",
-          "segundos": 1.3,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "El carrito agrupa los artículos por marca",
             "estado": "borrador pendiente de aprobación",
@@ -1570,7 +1570,7 @@
           "es": "subir la cantidad recalcula importe y contador",
           "en": "raising the quantity recalculates the amount and the counter",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1700,7 +1700,7 @@
           "es": "quitar un artículo deja los demás",
           "en": "removing an item leaves the others",
           "resultado": "Pasa",
-          "segundos": 1.4,
+          "segundos": 1.5,
           "ficha": {
             "titulo": "Eliminar un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1784,7 +1784,7 @@
           "es": "subtotal por marca y total general",
           "en": "subtotal per brand and overall total",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "Subtotal por marca y total general",
             "estado": "borrador pendiente de aprobación",
@@ -1910,7 +1910,7 @@
           "es": "lo añadido sin sesión sigue en el carrito al iniciar sesión",
           "en": "what was added without a session stays in the cart after signing in",
           "resultado": "Pasa",
-          "segundos": 1.5,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "El carrito conserva su contenido tras iniciar sesión",
             "estado": "borrador pendiente de aprobación",
@@ -1952,7 +1952,7 @@
           "es": "al unir carritos no se pasa del stock y se avisa",
           "en": "when carts are merged the stock is not exceeded and a notice is shown",
           "resultado": "Pasa",
-          "segundos": 3.2,
+          "segundos": 2.6,
           "ficha": {
             "titulo": "El carrito conserva su contenido tras iniciar sesión",
             "estado": "borrador pendiente de aprobación",
@@ -1994,7 +1994,7 @@
           "es": "un artículo que se agota se señala y no deja tramitar",
           "en": "an item that sells out is flagged and checkout is blocked",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Avisa si un artículo deja de estar disponible",
             "estado": "borrador pendiente de aprobación",
@@ -2036,7 +2036,7 @@
           "es": "si queda menos stock que en el carrito se ofrece ajustar",
           "en": "if less stock is left than in the cart, adjusting is offered",
           "resultado": "Pasa",
-          "segundos": 1.2,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Avisa si un artículo deja de estar disponible",
             "estado": "borrador pendiente de aprobación",
@@ -2078,7 +2078,7 @@
           "es": "un cambio de precio se avisa y el total usa el actual",
           "en": "a price change is flagged and the total uses the current price",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Avisa de cambios de precio",
             "estado": "borrador · sube",
@@ -2120,7 +2120,7 @@
           "es": "un cambio de precio se avisa y el total usa el actual",
           "en": "a price change is flagged and the total uses the current price",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Avisa de cambios de precio",
             "estado": "borrador · baja",
@@ -2162,7 +2162,7 @@
           "es": "cada marca muestra su plazo de entrega en su bloque",
           "en": "each brand shows its delivery time in its block",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Plazos de entrega de cada marca",
             "estado": "borrador pendiente de aprobación",
@@ -2204,7 +2204,7 @@
           "es": "sin condiciones de una marca no se inventan plazo ni total",
           "en": "without a brand's conditions, no delivery time or total is made up",
           "resultado": "Pasa",
-          "segundos": 1.2,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "Plazos de entrega de cada marca",
             "estado": "borrador pendiente de aprobación",
@@ -2246,7 +2246,7 @@
           "es": "con más de 40 € de una marca su envío es gratis",
           "en": "with more than 40 € from one brand, its shipping is free",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 1,
           "ficha": {
             "titulo": "Costes de envío por marca y total (con CR-58)",
             "estado": "borrador pendiente de aprobación",
@@ -2288,7 +2288,7 @@
           "es": "con 40,00 € de una marca el envío se cobra",
           "en": "with 40,00 € from one brand the shipping is charged",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Costes de envío por marca y total (con CR-58)",
             "estado": "borrador pendiente de aprobación",
@@ -2582,7 +2582,7 @@
           "es": "sin cuenta no se mueve a favoritos y el artículo sigue en el carrito",
           "en": "without an account nothing is moved to favourites and the item stays in the cart",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "Mover un artículo del carrito a favoritos",
             "estado": "borrador pendiente de aprobación",
@@ -2985,7 +2985,7 @@
           "es": "21 modelos, 12 en la primera página y el resto con «Cargar más»",
           "en": "21 models, 12 on the first page and the rest with “Load more”",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -3069,7 +3069,7 @@
           "es": "un modelo en tres colores sale una sola vez, con un círculo por color",
           "en": "a model in three colours appears once, with one dot per colour",
           "resultado": "Pasa",
-          "segundos": 1.2,
+          "segundos": 1.1,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -3279,7 +3279,7 @@
           "es": "filtros distintos se combinan (Y)",
           "en": "different filters are combined (AND)",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Se puede filtrar el catálogo por marca",
             "estado": "borrador · ejecutado",
@@ -3321,7 +3321,7 @@
           "es": "filtrar por talla",
           "en": "filter by size",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Se puede filtrar por talla",
             "estado": "borrador · ejecutado",
@@ -3405,7 +3405,7 @@
           "es": "talla y color deben cumplirse en la misma variante con stock",
           "en": "size and colour must be met by the same variant with stock",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Se puede filtrar por talla",
             "estado": "borrador · ejecutado",
@@ -3489,7 +3489,7 @@
           "es": "solo «Desde» o solo «Hasta»",
           "en": "only “From” or only “To”",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Se puede filtrar por rango de precio",
             "estado": "borrador · ejecutado",
@@ -3573,7 +3573,7 @@
           "es": "un importe no numérico no se aplica",
           "en": "a non-numeric amount is not applied",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Se puede filtrar por rango de precio",
             "estado": "borrador · ejecutado",
@@ -3741,7 +3741,7 @@
           "es": "el campo de búsqueda no admite más de 80 caracteres",
           "en": "the search box takes no more than 80 characters",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Se puede buscar por texto",
             "estado": "borrador · ejecutado",
@@ -3783,7 +3783,7 @@
           "es": "ordenar por precio ascendente",
           "en": "sort by price, low to high",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
             "estado": "borrador · ejecutado",
@@ -3867,7 +3867,7 @@
           "es": "ordenar por nombre (A–Z)",
           "en": "sort by name (A–Z)",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
             "estado": "borrador · ejecutado",
@@ -3951,7 +3951,7 @@
           "es": "volver de la ficha conserva el filtro",
           "en": "going back from a product keeps the filter",
           "resultado": "Pasa",
-          "segundos": 1.9,
+          "segundos": 2,
           "ficha": {
             "titulo": "Se puede filtrar el catálogo por marca",
             "estado": "borrador · ejecutado",
@@ -4245,7 +4245,7 @@
           "es": "si una imagen no carga se muestra un marcador con su texto",
           "en": "if an image fails to load a placeholder with its text is shown",
           "resultado": "Pasa",
-          "segundos": 0.5,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
             "estado": "borrador · ejecutado",
@@ -4287,7 +4287,7 @@
           "es": "los relacionados son de la misma categoría y de otra marca",
           "en": "related products are from the same category and another brand",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Se muestran productos relacionados de otras marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -4329,7 +4329,7 @@
           "es": "sin relacionados de otras marcas no se muestra el apartado",
           "en": "with no related products from other brands the section is hidden",
           "resultado": "Pasa",
-          "segundos": 0.5,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Se muestran productos relacionados de otras marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -4455,7 +4455,7 @@
           "es": "una marca dada de baja no se encuentra y sus productos desaparecen",
           "en": "a deactivated brand is not found and its products disappear",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Existe una página por marca con su identidad sintética y su catálogo",
             "estado": "borrador · ejecutado",
@@ -5207,7 +5207,7 @@
           "es": "con el carrito vacío no hay checkout",
           "en": "with an empty cart there is no checkout",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Con el carrito vacío no hay checkout",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5284,7 +5284,7 @@
           "es": "errores del formulario: correo sin formato y ciudad vacía",
           "en": "form errors: badly formatted email and empty city",
           "resultado": "Pasa",
-          "segundos": 1.8,
+          "segundos": 1.6,
           "ficha": {
             "titulo": "Errores del formulario: correo sin formato y ciudad vacía",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5366,7 +5366,7 @@
           "es": "límites del código postal",
           "en": "postal code boundaries",
           "resultado": "Pasa",
-          "segundos": 2.2,
+          "segundos": 2.1,
           "ficha": {
             "titulo": "Límites del código postal",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5443,7 +5443,7 @@
           "es": "los datos de entrega no quedan a la vista al cerrar sesión",
           "en": "delivery details are not left visible after signing out",
           "resultado": "Falla",
-          "segundos": 3.1,
+          "segundos": 3,
           "ficha": {
             "titulo": "Los datos de entrega no quedan a la vista al cerrar sesión",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5525,7 +5525,7 @@
           "es": "elegir envío exprés en una marca",
           "en": "choosing express shipping for one brand",
           "resultado": "Pasa",
-          "segundos": 3.5,
+          "segundos": 2.6,
           "ficha": {
             "titulo": "Elegir envío exprés en una marca",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5607,7 +5607,7 @@
           "es": "envío gratis por marca: 40,00 € y 40,01 €",
           "en": "free shipping per brand: €40.00 and €40.01",
           "resultado": "Pasa",
-          "segundos": 4.3,
+          "segundos": 4.1,
           "ficha": {
             "titulo": "Envío gratis por marca: 40,00 € y 40,01 €",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5689,7 +5689,7 @@
           "es": "una marca sin métodos de envío bloquea el pago",
           "en": "a brand with no shipping methods blocks payment",
           "resultado": "Pasa",
-          "segundos": 1.6,
+          "segundos": 1.5,
           "ficha": {
             "titulo": "Una marca sin métodos de envío bloquea el pago",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5766,7 +5766,7 @@
           "es": "la revisión muestra todo y coincide con el carrito",
           "en": "the review shows everything and matches the cart",
           "resultado": "Pasa",
-          "segundos": 2,
+          "segundos": 2.1,
           "ficha": {
             "titulo": "La revisión muestra todo y coincide con el carrito",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5853,7 +5853,7 @@
           "es": "no se paga si el carrito cambia después de revisarlo",
           "en": "no payment is taken if the cart changes after the review",
           "resultado": "Pasa",
-          "segundos": 2.4,
+          "segundos": 2.3,
           "ficha": {
             "titulo": "No se paga si el carrito cambia después de revisarlo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5935,7 +5935,7 @@
           "es": "un cambio de precio hay que confirmarlo",
           "en": "a price change has to be confirmed",
           "resultado": "Pasa",
-          "segundos": 1.6,
+          "segundos": 1.5,
           "ficha": {
             "titulo": "Un cambio de precio hay que confirmarlo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6017,7 +6017,7 @@
           "es": "sin stock suficiente no se paga",
           "en": "without enough stock nothing is paid",
           "resultado": "Falla",
-          "segundos": 8.5,
+          "segundos": 8.7,
           "ficha": {
             "titulo": "Sin stock suficiente no se paga",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6104,7 +6104,7 @@
           "es": "pago con éxito: un único pedido",
           "en": "successful payment: a single order",
           "resultado": "Pasa",
-          "segundos": 2.4,
+          "segundos": 2.7,
           "ficha": {
             "titulo": "Pago con éxito: un único pedido",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6186,7 +6186,7 @@
           "es": "fallo forzado: rechazo, carrito conservado y reintento",
           "en": "forced failure: payment declined, cart kept and retry",
           "resultado": "Pasa",
-          "segundos": 2.3,
+          "segundos": 2.6,
           "ficha": {
             "titulo": "Fallo forzado: rechazo, carrito conservado y reintento",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6273,7 +6273,7 @@
           "es": "doble clic en «Realizar pago»",
           "en": "double click on “Realizar pago” (pay)",
           "resultado": "Pasa",
-          "segundos": 1.7,
+          "segundos": 1.8,
           "ficha": {
             "titulo": "Doble clic en «Realizar pago»",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6345,7 +6345,7 @@
           "es": "después de pagar: reabrir, volver a comprar y otra pestaña",
           "en": "after paying: reopening, buying again and another tab",
           "resultado": "Pasa",
-          "segundos": 3.6,
+          "segundos": 4.2,
           "ficha": {
             "titulo": "Después de pagar: reabrir, volver a comprar y otra pestaña",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6432,7 +6432,7 @@
           "es": "métodos de pago y validación de la tarjeta",
           "en": "payment methods and card validation",
           "resultado": "Pasa",
-          "segundos": 2.4,
+          "segundos": 2.6,
           "ficha": {
             "titulo": "Métodos de pago y validación de la tarjeta",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6611,7 +6611,7 @@
           "es": "el vendedor es el grupo",
           "en": "the seller is the group",
           "resultado": "Pasa",
-          "segundos": 1.9,
+          "segundos": 2.2,
           "ficha": {
             "titulo": "El vendedor es el grupo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6683,7 +6683,7 @@
           "es": "comprar como invitado",
           "en": "buying as a guest",
           "resultado": "Pasa",
-          "segundos": 2.1,
+          "segundos": 2.7,
           "ficha": {
             "titulo": "Comprar como invitado",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6765,7 +6765,7 @@
           "es": "guardar la dirección para la siguiente compra",
           "en": "saving the address for the next purchase",
           "resultado": "Pasa",
-          "segundos": 5,
+          "segundos": 5.9,
           "ficha": {
             "titulo": "Guardar la dirección para la siguiente compra",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7495,7 +7495,7 @@
           "es": "un pedido y un subpedido por marca",
           "en": "one order and one suborder per brand",
           "resultado": "Pasa",
-          "segundos": 2.2,
+          "segundos": 2.4,
           "ficha": {
             "titulo": "Un pedido y un subpedido por marca",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7582,7 +7582,7 @@
           "es": "los importes cuadran, también con envío gratis",
           "en": "the amounts add up, also with free shipping",
           "resultado": "Pasa",
-          "segundos": 2.1,
+          "segundos": 2.2,
           "ficha": {
             "titulo": "Los importes cuadran, también con envío gratis",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7664,7 +7664,7 @@
           "es": "número legible y una referencia por subpedido",
           "en": "readable number and one reference per suborder",
           "resultado": "Pasa",
-          "segundos": 3.2,
+          "segundos": 3.3,
           "ficha": {
             "titulo": "Número legible y una referencia por subpedido",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7746,7 +7746,7 @@
           "es": "el pedido y sus subpedidos conservan la relación",
           "en": "the order and its suborders stay linked",
           "resultado": "Pasa",
-          "segundos": 4,
+          "segundos": 4.2,
           "ficha": {
             "titulo": "El pedido y sus subpedidos conservan la relación",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7828,7 +7828,7 @@
           "es": "todo o nada: si una marca no confirma, no se confirma ninguna",
           "en": "all or nothing: if one brand does not confirm, none is confirmed",
           "resultado": "Pasa",
-          "segundos": 2.5,
+          "segundos": 2.3,
           "ficha": {
             "titulo": "Todo o nada: si una marca no confirma, no se confirma ninguna",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7915,7 +7915,7 @@
           "es": "con el pago rechazado no se crea ningún pedido",
           "en": "when payment is declined no order is created",
           "resultado": "Pasa",
-          "segundos": 1.9,
+          "segundos": 2,
           "ficha": {
             "titulo": "Con el pago rechazado no se crea ningún pedido",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7997,7 +7997,7 @@
           "es": "el stock baja al comprar y no cambia si la compra se revierte",
           "en": "stock goes down when buying and does not change if the purchase is reverted",
           "resultado": "Pasa",
-          "segundos": 2.8,
+          "segundos": 3.1,
           "ficha": {
             "titulo": "El stock baja al comprar y no cambia si la compra se revierte",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8084,7 +8084,7 @@
           "es": "el pedido conserva el precio pagado",
           "en": "the order keeps the price paid",
           "resultado": "Pasa",
-          "segundos": 2.4,
+          "segundos": 2.5,
           "ficha": {
             "titulo": "El pedido conserva el precio pagado",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8161,7 +8161,7 @@
           "es": "el pedido de otra persona no se puede ver",
           "en": "another person’s order cannot be viewed",
           "resultado": "Pasa",
-          "segundos": 3.2,
+          "segundos": 3.3,
           "ficha": {
             "titulo": "El pedido de otra persona no se puede ver",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8243,7 +8243,7 @@
           "es": "el estado del pedido se deriva de sus subpedidos",
           "en": "the order status is derived from its suborders",
           "resultado": "Pasa",
-          "segundos": 13.8,
+          "segundos": 14.9,
           "ficha": {
             "titulo": "El estado del pedido se deriva de sus subpedidos",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8345,7 +8345,7 @@
           "es": "no se pueden saltar estados ni volver atrás",
           "en": "statuses cannot be skipped or reversed",
           "resultado": "Pasa",
-          "segundos": 2.9,
+          "segundos": 3.3,
           "ficha": {
             "titulo": "No se pueden saltar estados ni volver atrás",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8529,7 +8529,7 @@
           "es": "un subpedido preparado ya no se puede cancelar",
           "en": "a prepared suborder can no longer be cancelled",
           "resultado": "Pasa",
-          "segundos": 3.4,
+          "segundos": 3.7,
           "ficha": {
             "titulo": "Un subpedido preparado ya no se puede cancelar",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8616,7 +8616,7 @@
           "es": "cancelar el pedido entero",
           "en": "cancelling the whole order",
           "resultado": "Pasa",
-          "segundos": 7.1,
+          "segundos": 7.6,
           "ficha": {
             "titulo": "Cancelar el pedido entero",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8861,6 +8861,2084 @@
           }
         }
       ]
+    },
+    {
+      "id": "cuenta",
+      "nombre": {
+        "es": "Cuenta del cliente",
+        "en": "Customer account"
+      },
+      "requisitos": "RF-71 · RF-72 · RF-75",
+      "spec": "tests/e2e/cuenta.spec.ts",
+      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/",
+      "fichas": "docs/pruebas/h5-cuenta-fichas.md",
+      "informe": "docs/pruebas/h5-cuenta-informe.md",
+      "informeDoc": {
+        "titulo": "Hito 5 · Informe de ejecución de las pruebas de la cuenta del cliente",
+        "cabecera": [
+          [
+            "Fecha",
+            "27 de diciembre de 2026."
+          ],
+          [
+            "Alcance",
+            "RF-71, RF-72 y RF-75. Nueve casos, CP-A01 a CP-A09, definidos en docs/pruebas/h5-cuenta-fichas.md."
+          ],
+          [
+            "Prueba",
+            "tests/e2e/cuenta.spec.ts, Playwright 1.66.0 sobre Microsoft Edge 159 (motor Chromium), Node 26.13.1, PostgreSQL 16 en Docker, Windows 11."
+          ],
+          [
+            "Comandos",
+            "npx playwright test cuenta.spec.ts favoritos.spec.ts y después npm run test:e2e dos veces, con un solo proceso y sin reintentos."
+          ],
+          [
+            "Estado del código",
+            "rama test/e2e-checkout, commit 5a26a15, más las pruebas y las fichas de cuenta y favoritos, que en ese momento aún no tenían commit. La aplicación no se modificó."
+          ],
+          [
+            "Estado de las fichas",
+            "aprobadas por Lucía Guerra por delegación del Product Owner, 27/12/2026."
+          ]
+        ],
+        "secciones": [
+          {
+            "titulo": "Resultado",
+            "bloques": [
+              {
+                "p": "8 de 9 casos pasan y 1 falla: CP-A09 (D-05). El fallo es de la aplicación."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Ejecución",
+                    "Casos",
+                    "Pasan",
+                    "Fallan",
+                    "Casos que fallan"
+                  ],
+                  "rows": [
+                    [
+                      "Primera ejecución, solo esta área",
+                      "9",
+                      "8",
+                      "1",
+                      "CP-A09"
+                    ],
+                    [
+                      "Batería completa, 1.ª vez",
+                      "135",
+                      "130",
+                      "5",
+                      "CP-09, CP-K05, CP-K12, CP-A09, CP-F06"
+                    ],
+                    [
+                      "Batería completa, 2.ª vez",
+                      "135",
+                      "130",
+                      "5",
+                      "CP-09, CP-K05, CP-K12, CP-A09, CP-F06"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Las dos baterías completas dieron el mismo resultado: no se observó ningún caso inestable. CP-09 (D-01), CP-K05 (D-03) y CP-K12 (D-02) son defectos ya conocidos de otros bloques. CP-A09 (D-05) es de la cuenta y CP-F06 (D-06), de los favoritos."
+              },
+              {
+                "p": "Duraciones de la segunda batería completa:"
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Requisito",
+                    "Criterio",
+                    "Nivel",
+                    "Tipo",
+                    "Resultado",
+                    "Duración"
+                  ],
+                  "rows": [
+                    [
+                      "CP-A01",
+                      "RF-71",
+                      "CA-19 (aprobado) · CR-26 · CR-29",
+                      "Sistema",
+                      "Positivo",
+                      "Pasa",
+                      "4,2 s"
+                    ],
+                    [
+                      "CP-A02",
+                      "RF-71",
+                      "CA-A5-10 (propuesto) · A5·E-08",
+                      "Sistema",
+                      "Límite",
+                      "Pasa",
+                      "1,3 s"
+                    ],
+                    [
+                      "CP-A03",
+                      "RF-71",
+                      "CA-A5-05 (propuesto) · docs/api/login.md 1.4",
+                      "Sistema",
+                      "Negativo",
+                      "Pasa",
+                      "3,6 s"
+                    ],
+                    [
+                      "CP-A04",
+                      "RF-72",
+                      "CA-19 (aprobado) · A5·RN-09 · CR-16 · CR-26 · CR-43 · CR-58",
+                      "Sistema",
+                      "Positivo",
+                      "Pasa",
+                      "5,1 s"
+                    ],
+                    [
+                      "CP-A05",
+                      "RF-71 · RF-72",
+                      "CA-19 (aprobado) · CA-A5-09 (propuesto) · A5·E-07",
+                      "Sistema",
+                      "Negativo y límite",
+                      "Pasa",
+                      "6,6 s"
+                    ],
+                    [
+                      "CP-A06",
+                      "RF-75",
+                      "Enunciado de RF-75 · docs/api/login.md 2.7",
+                      "Sistema",
+                      "Positivo",
+                      "Pasa",
+                      "3,0 s"
+                    ],
+                    [
+                      "CP-A07",
+                      "RF-75",
+                      "Enunciado de RF-75 · CR-08 · A5·E-02 · A5·RN-01 · docs/api/login.md 2.7",
+                      "Sistema",
+                      "Negativo y límite",
+                      "Pasa",
+                      "2,3 s"
+                    ],
+                    [
+                      "CP-A08",
+                      "RF-75",
+                      "CA-A5-08 (propuesto) · CR-01 · A5·RN-10",
+                      "Sistema",
+                      "Positivo, negativo y límite",
+                      "Pasa",
+                      "9,8 s"
+                    ],
+                    [
+                      "CP-A09",
+                      "RF-71",
+                      "CR-26 (RF-71 y RF-72) · decisión 3",
+                      "Sistema",
+                      "Negativo",
+                      "Falla (D-05)",
+                      "22,4 s"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Resultado esperado y observado",
+            "bloques": [
+              {
+                "p": "En los 8 casos que pasan, lo observado coincide con lo esperado en su ficha. En el que falla:"
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Esperado",
+                    "Observado"
+                  ],
+                  "rows": [
+                    [
+                      "CP-A09",
+                      "«Aún no tienes pedidos.» y ningún número IC-DEMO- en las dos cuentas",
+                      "cliente.demo@indiconnect.test ve 3 pedidos IC-DEMO- y otro.demo@indiconnect.test, 1"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "No se cambió ningún resultado esperado."
+              }
+            ]
+          },
+          {
+            "titulo": "Defectos de la aplicación",
+            "bloques": [
+              {
+                "p": "Severidad y prioridad decididas por Lucía Guerra (testing), por delegación del Product Owner, el 27/12/2026."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Defecto",
+                    "Caso",
+                    "Requisito",
+                    "Severidad",
+                    "Prioridad",
+                    "Estado"
+                  ],
+                  "rows": [
+                    [
+                      "D-05 · Dos cuentas ven pedidos de ejemplo en «Mis pedidos»",
+                      "CP-A09",
+                      "RF-71 · CR-26",
+                      "Baja",
+                      "Baja",
+                      "Abierto"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "D-05. Para reproducirlo: registrar una cuenta con cliente.demo@indiconnect.test, entrar y abrir «Mis pedidos». CR-26 dice que los pedidos de ejemplo «dejan de usarse en la aplicación». Causa: repositorioPedidosCombinado.js sigue sumando los de pedidosDemo.json, que se asocian por correo. Alcance: solo esos dos correos, que la semilla v2 no trae."
+              }
+            ]
+          },
+          {
+            "titulo": "Fallos de la propia prueba durante la puesta a punto",
+            "bloques": [
+              {
+                "p": "Ninguno. CP-A01 a CP-A08 pasaron a la primera, y CP-A09 falla por la aplicación."
+              }
+            ]
+          },
+          {
+            "titulo": "Comprobación de que las pruebas pueden fallar",
+            "bloques": [
+              {
+                "p": "Se estropeó a propósito una copia aislada de la aplicación, con otra base de datos y otro puerto. La aplicación del repositorio no se tocó."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Qué se estropeó en la copia",
+                    "¿Falla?"
+                  ],
+                  "rows": [
+                    [
+                      "CP-A01",
+                      "La lista sale del pedido más antiguo al más reciente",
+                      "Sí"
+                    ],
+                    [
+                      "CP-A02",
+                      "El enlace «Ir al catálogo» lleva a la portada",
+                      "Sí"
+                    ],
+                    [
+                      "CP-A03",
+                      "Al iniciar sesión se va siempre a «Mis pedidos»",
+                      "Sí"
+                    ],
+                    [
+                      "CP-A04",
+                      "Todos los subpedidos se muestran «Pendiente»",
+                      "Sí"
+                    ],
+                    [
+                      "CP-A05",
+                      "El detalle no comprueba de quién es el pedido",
+                      "Sí"
+                    ],
+                    [
+                      "CP-A06",
+                      "El correo nuevo no se guarda",
+                      "Sí"
+                    ],
+                    [
+                      "CP-A07",
+                      "La pantalla rechaza un nombre de 100 caracteres",
+                      "Sí"
+                    ],
+                    [
+                      "CP-A08",
+                      "El servidor no comprueba la contraseña actual",
+                      "Sí"
+                    ]
+                  ]
+                }
+              },
+              {
+                "lista": [
+                  "CP-A09 falla con la aplicación real. En una copia sin los pedidos de ejemplo pasa, así que detectará el arreglo.",
+                  "Cada caso se probó con una sola avería. Que falle con ella no demuestra que detecte cualquier otro error."
+                ]
+              }
+            ]
+          },
+          {
+            "titulo": "Métricas",
+            "bloques": [
+              {
+                "tabla": {
+                  "headers": [
+                    "Métrica",
+                    "Valor"
+                  ],
+                  "rows": [
+                    [
+                      "Cobertura diseñada: requisitos con al menos un caso",
+                      "3 de 3 (RF-71, RF-72 y RF-75)"
+                    ],
+                    [
+                      "Cobertura ejecutada: requisitos con evidencia vigente",
+                      "3 de 3"
+                    ],
+                    [
+                      "Casos ejecutados",
+                      "9 de 9"
+                    ],
+                    [
+                      "Casos que pasan",
+                      "8 de 9 (89 %)"
+                    ],
+                    [
+                      "Pasan a la primera",
+                      "8 de 9 (89 %)"
+                    ],
+                    [
+                      "Comprobado que pueden fallar",
+                      "9 de 9 (100 %)"
+                    ],
+                    [
+                      "Defectos nuevos",
+                      "1 (D-05)"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Dependencias reales y simuladas",
+            "bloques": [
+              {
+                "lista": [
+                  "Reales: aplicación, base de datos PostgreSQL indiconnect_e2e y navegador.",
+                  "Simuladas por la propia aplicación: la pasarela de pago y la confirmación de las marcas. No se cobra nada.",
+                  "Todos los datos son ficticios. Cada caso crea su cuenta con una contraseña generada; las de la marca y el operador se leen del fichero de la semilla."
+                ]
+              }
+            ]
+          },
+          {
+            "titulo": "Límites de esta ejecución",
+            "bloques": [
+              {
+                "lista": [
+                  "Solo un navegador (Edge, motor Chromium) y una resolución de escritorio.",
+                  "Los casos comparten la base de datos y se ejecutan en orden, con un solo proceso. Las cuentas y los pedidos creados quedan en la base de pruebas, que se recrea en cada ejecución.",
+                  "No se comprueban los textos provisionales: el aviso de guardado, el error del nombre y la frase secundaria de la lista vacía.",
+                  "En CP-A04 la marca cambia el estado por su API; su portal se recorre en CP-P10.",
+                  "El fallo al guardar el perfil (A5·E-09) y la protección CSRF no se prueban en el navegador; están en tests/api/perfil.test.js.",
+                  "Las pruebas de vitest que citan las fichas no se repitieron con esta ejecución. La última vez, ese mismo día y con la misma aplicación, pasaron 382 de 382.",
+                  "La revisión del código de la prueba por el equipo está pendiente."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "comun": {
+        "estado": "las 9 fichas, CP-A01 a CP-A09, aprobadas por Lucía Guerra por delegación del Product Owner, 27/12/2026. Redactadas el mismo día.",
+        "precondicion": "aplicación arrancada sobre indiconnect_e2e recién cargada con la semilla v2. Cada caso empieza con el navegador limpio y no depende de los demás.",
+        "preguntas": []
+      },
+      "cases": [
+        {
+          "id": "CP-A01",
+          "requisitos": "RF-71",
+          "tipo": "Positivo",
+          "es": "«Mis pedidos» lista las compras de la cuenta",
+          "en": "“Mis pedidos” (my orders) lists the account’s purchases",
+          "resultado": "Pasa",
+          "segundos": 4.2,
+          "ficha": {
+            "titulo": "«Mis pedidos» lista las compras de la cuenta",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-71"
+              ],
+              [
+                "Criterio",
+                "CA-19 (aprobado) · CR-26 · CR-29"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Primera compra: MIXTO, 39,30 €. Segunda: 1 BASICA-BLANCA, 17,90 €"
+              ],
+              [
+                "Precondición",
+                "Cuenta nueva, creada en el propio caso, con la sesión iniciada."
+              ],
+              [
+                "Organización",
+                "Un solo test con dos compras seguidas"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-71: positivo, CP-A01; negativo, CP-A03, CP-A05, CP-A09; límite, CP-A02."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/cuenta.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Hacer las dos compras y anotar sus números",
+                "Dos números distintos con formato IC-AAAA-NNNNNN"
+              ],
+              [
+                "2",
+                "Abrir «Mis pedidos»",
+                "Exactamente 2 pedidos. Primero el de la segunda compra y después el de la primera"
+              ],
+              [
+                "3",
+                "Mirar cada fila",
+                "Su número, la fecha de hoy, el estado «Pendiente» y el importe: 17,90 € y 39,30 €"
+              ],
+              [
+                "4",
+                "Pulsar el número del primero",
+                "Se abre el detalle con el título «Pedido» y ese mismo número"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Usar dos importes distintos: así se detecta que la lista cruce los datos de una fila con los de otra."
+            ],
+            "post": "Una cuenta y dos pedidos nuevos; stock restaurado."
+          }
+        },
+        {
+          "id": "CP-A02",
+          "requisitos": "RF-71",
+          "tipo": "Límite",
+          "es": "cuenta sin pedidos",
+          "en": "account with no orders",
+          "resultado": "Pasa",
+          "segundos": 1.3,
+          "ficha": {
+            "titulo": "Cuenta sin pedidos",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-71"
+              ],
+              [
+                "Criterio",
+                "CA-A5-10 (propuesto) · A5·E-08"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Ninguno"
+              ],
+              [
+                "Precondición",
+                "Cuenta nueva, creada en el propio caso, sin compras."
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-71: positivo, CP-A01; negativo, CP-A03, CP-A05, CP-A09; límite, CP-A02."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/cuenta.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Abrir «Mis pedidos»",
+                "«Aún no tienes pedidos.» y ninguna fila de pedido"
+              ],
+              [
+                "2",
+                "Pulsar «Ir al catálogo»",
+                "Se abre /catalogo"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Seguir el enlace, no solo comprobar que está. La frase secundaria del aviso es provisional y no se comprueba."
+            ],
+            "post": "Una cuenta nueva."
+          }
+        },
+        {
+          "id": "CP-A03",
+          "requisitos": "RF-71",
+          "tipo": "Negativo",
+          "es": "sin sesión, «Mis pedidos» pide iniciarla y vuelve",
+          "en": "without a session, “Mis pedidos” asks to sign in and returns",
+          "resultado": "Pasa",
+          "segundos": 3.6,
+          "ficha": {
+            "titulo": "Sin sesión, «Mis pedidos» pide iniciarla y vuelve",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-71"
+              ],
+              [
+                "Criterio",
+                "CA-A5-05 (propuesto) · docs/api/login.md 1.4"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "1 BASICA-BLANCA, 17,90 €"
+              ],
+              [
+                "Precondición",
+                "Cuenta nueva, creada en el propio caso, con un pedido y la sesión cerrada."
+              ],
+              [
+                "Organización",
+                "Un solo test: el mismo navegador tras cerrar la sesión"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-71: positivo, CP-A01; negativo, CP-A03, CP-A05, CP-A09; límite, CP-A02."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/cuenta.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Con la sesión iniciada y un pedido, pulsar «Cerrar sesión»",
+                "Se abre la pantalla de iniciar sesión"
+              ],
+              [
+                "2",
+                "Abrir /mis-pedidos",
+                "Se pide iniciar sesión. El número del pedido no aparece"
+              ],
+              [
+                "3",
+                "Iniciar sesión",
+                "Vuelve a /mis-pedidos y aparece el pedido"
+              ],
+              [
+                "4",
+                "Cerrar sesión y abrir la dirección del detalle, /pedido?id=…",
+                "Se pide iniciar sesión"
+              ],
+              [
+                "5",
+                "Iniciar sesión",
+                "Vuelve al detalle de ese mismo pedido"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: CP-L04 (login) ya prueba que se pide iniciar sesión. Aquí se añade la vuelta. El detalle se incluye porque «Mis pedidos» es también el destino por defecto: volver allí no demuestra por sí solo que se recuerde el destino."
+            ],
+            "post": "Una cuenta y un pedido nuevos; stock restaurado."
+          }
+        },
+        {
+          "id": "CP-A04",
+          "requisitos": "RF-72",
+          "tipo": "Positivo",
+          "es": "detalle de un pedido, por marca",
+          "en": "order detail, by brand",
+          "resultado": "Pasa",
+          "segundos": 5.1,
+          "ficha": {
+            "titulo": "Detalle de un pedido, por marca",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-72"
+              ],
+              [
+                "Criterio",
+                "CA-19 (aprobado) · A5·RN-09 · CR-16 · CR-26 · CR-43 · CR-58"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "1 CAZADORA-S (79,95 €, envío gratis) y 2 CAMISETA-PB (35,90 €, envío 3,45 €); total 119,30 €"
+              ],
+              [
+                "Precondición",
+                "Cuenta nueva, creada en el propio caso, con la sesión iniciada."
+              ],
+              [
+                "Organización",
+                "Un test con dos navegadores: quien compra y la marca Sara, que cambia el estado por su API"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-72: positivo, CP-A04; negativo, CP-A05; límite, CP-A05 (id mal formado)."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/cuenta.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Comprar y anotar lo que muestra la confirmación",
+                "PushAndBear 39,35 €, Sara 79,95 € y total 119,30 €"
+              ],
+              [
+                "2",
+                "Abrir el pedido desde «Mis pedidos»",
+                "El mismo número, estado «Pendiente», 2 marcas y total 119,30 €"
+              ],
+              [
+                "3",
+                "Mirar el subpedido de PushAndBear",
+                "«Pendiente». Una línea: Camiseta oversize negra, talla M, negro, cantidad 2, 17,95 € por unidad. Envío 3,45 € e importe 39,35 €"
+              ],
+              [
+                "4",
+                "Mirar el subpedido de Sara",
+                "«Pendiente». Una línea: Cazadora de polipiel con cuello de pelo, talla M, cantidad 1, 79,95 € por unidad. Envío 0,00 € e importe 79,95 €"
+              ],
+              [
+                "5",
+                "Sara confirma su subpedido; volver a abrir el detalle",
+                "Sara «Confirmado», PushAndBear «Pendiente» y pedido «En preparación»"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Usar dos unidades y un envío gratis: distingue el precio por unidad del importe. Cambiar el estado de una sola marca demuestra que cada subpedido muestra el suyo."
+            ],
+            "post": "Una cuenta y un pedido nuevos; stock restaurado."
+          }
+        },
+        {
+          "id": "CP-A05",
+          "requisitos": "RF-71 · RF-72",
+          "tipo": "Negativo y límite",
+          "es": "el pedido de otra cuenta no se ve",
+          "en": "another account’s order cannot be seen",
+          "resultado": "Pasa",
+          "segundos": 6.6,
+          "ficha": {
+            "titulo": "El pedido de otra cuenta no se ve",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-71 · RF-72"
+              ],
+              [
+                "Criterio",
+                "CA-19 (aprobado) · CA-A5-09 (propuesto) · A5·E-07"
+              ],
+              [
+                "Tipo",
+                "Negativo y límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Cuenta A: MIXTO. Cuenta B: 1 BASICA-BLANCA. Un id con formato válido que no existe y otro mal formado (no-es-un-id)"
+              ],
+              [
+                "Precondición",
+                "Dos cuentas nuevas, cada una en su navegador, con un pedido cada una."
+              ],
+              [
+                "Organización",
+                "Un test con dos navegadores"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: pasarela de pago y confirmación de las marcas"
+              ],
+              [
+                "Otros tipos",
+                "RF-71: positivo, CP-A01; negativo, CP-A03, CP-A05, CP-A09; límite, CP-A02. RF-72: positivo, CP-A04; negativo, CP-A05; límite, CP-A05 (id mal formado)."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/cuenta.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Con B, abrir «Mis pedidos»",
+                "Exactamente 1 pedido, el suyo. El número de A no aparece"
+              ],
+              [
+                "2",
+                "Con B, abrir la dirección del pedido de A",
+                "«No hemos encontrado ese pedido.» No aparecen su número, sus productos ni sus importes"
+              ],
+              [
+                "3",
+                "Con B, abrir el id inexistente y el mal formado",
+                "«No hemos encontrado ese pedido.» en los dos: el mismo mensaje que con el pedido de A"
+              ],
+              [
+                "4",
+                "Con B, pedir los tres al servidor (GET /api/mis-pedidos/{id})",
+                "404 las tres veces, con la misma respuesta"
+              ],
+              [
+                "5",
+                "Con A, abrir su pedido",
+                "Lo sigue viendo: 39,30 €"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Dar también un pedido a B: una lista vacía no demostraría que se filtra por cuenta. La otra dirección, /pedido/{id}, ya está en CP-P09."
+            ],
+            "post": "Dos cuentas y dos pedidos nuevos; stock restaurado."
+          }
+        },
+        {
+          "id": "CP-A06",
+          "requisitos": "RF-75",
+          "tipo": "Positivo",
+          "es": "cambiar el nombre y el correo",
+          "en": "changing the name and the email",
+          "resultado": "Pasa",
+          "segundos": 3,
+          "ficha": {
+            "titulo": "Cambiar el nombre y el correo",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-75"
+              ],
+              [
+                "Criterio",
+                "Enunciado de RF-75 · docs/api/login.md 2.7"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Nombre y correo nuevos, sintéticos"
+              ],
+              [
+                "Precondición",
+                "Cuenta nueva, creada en el propio caso, con la sesión iniciada."
+              ],
+              [
+                "Organización",
+                "Un test: la cuenta en su navegador y otro limpio para entrar"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-75: positivo, CP-A06, CP-A08; negativo, CP-A07, CP-A08; límite, CP-A07, CP-A08."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/cuenta.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Abrir «Perfil»",
+                "Aparecen el nombre y el correo de la cuenta"
+              ],
+              [
+                "2",
+                "Cambiar los dos y pulsar «Guardar cambios»",
+                "La aplicación confirma que se han guardado"
+              ],
+              [
+                "3",
+                "Recargar la página",
+                "Aparecen el nombre y el correo nuevos"
+              ],
+              [
+                "4",
+                "En otro navegador, entrar con el correo nuevo y la misma contraseña",
+                "Entra"
+              ],
+              [
+                "5",
+                "Intentar entrar con el correo anterior",
+                "«Correo o contraseña incorrectos.»"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Comprobarlo tras recargar y al iniciar sesión: el aviso de guardado, cuyo texto es provisional, no demuestra que se haya guardado."
+            ],
+            "post": "Una cuenta nueva, con el nombre y el correo cambiados."
+          }
+        },
+        {
+          "id": "CP-A07",
+          "requisitos": "RF-75",
+          "tipo": "Negativo y límite",
+          "es": "datos no válidos en el perfil",
+          "en": "invalid data in the profile",
+          "resultado": "Pasa",
+          "segundos": 2.3,
+          "ficha": {
+            "titulo": "Datos no válidos en el perfil",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-75"
+              ],
+              [
+                "Criterio",
+                "Enunciado de RF-75 · CR-08 · A5·E-02 · A5·RN-01 · docs/api/login.md 2.7"
+              ],
+              [
+                "Tipo",
+                "Negativo y límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Nombre vacío, de 100 y de 101 caracteres; correo ana@sin-extension; correo de otra cuenta, en mayúsculas"
+              ],
+              [
+                "Precondición",
+                "Dos cuentas nuevas; la primera, con la sesión iniciada."
+              ],
+              [
+                "Organización",
+                "Un solo test. Tras cada intento se recarga la página"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-75: positivo, CP-A06, CP-A08; negativo, CP-A07, CP-A08; límite, CP-A07, CP-A08."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/cuenta.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Dejar el nombre vacío y guardar",
+                "Error junto al nombre. Al recargar, sigue el anterior"
+              ],
+              [
+                "2",
+                "Escribir un nombre de 101 caracteres y guardar",
+                "Error junto al nombre. Al recargar, sigue el anterior"
+              ],
+              [
+                "3",
+                "Escribir el correo sin extensión y guardar",
+                "Junto al correo: «Escribe un correo electrónico válido.». Al recargar, sigue el anterior"
+              ],
+              [
+                "4",
+                "Escribir el correo de la otra cuenta en mayúsculas, con un nombre nuevo válido, y guardar",
+                "Junto al correo: «Ese correo ya está en uso por otra cuenta.». Al recargar, siguen el nombre y el correo anteriores"
+              ],
+              [
+                "5",
+                "Escribir un nombre de 100 caracteres y guardar",
+                "Al recargar, aparece el nombre de 100 caracteres"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: En el paso 4, cambiar también el nombre: demuestra que no se guarda una parte. El texto del error del nombre no lo fija ninguna fuente, así que solo se exige que haya un error en ese campo."
+            ],
+            "post": "Dos cuentas nuevas; la primera, con el nombre de 100 caracteres."
+          }
+        },
+        {
+          "id": "CP-A08",
+          "requisitos": "RF-75",
+          "tipo": "Positivo, negativo y límite",
+          "es": "cambiar la contraseña",
+          "en": "changing the password",
+          "resultado": "Pasa",
+          "segundos": 9.8,
+          "ficha": {
+            "titulo": "Cambiar la contraseña",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-75"
+              ],
+              [
+                "Criterio",
+                "CA-A5-08 (propuesto) · CR-01 · A5·RN-10"
+              ],
+              [
+                "Tipo",
+                "Positivo, negativo y límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "Contraseñas generadas en el código, de 7, 8, 64 y 65 caracteres"
+              ],
+              [
+                "Precondición",
+                "Cuenta nueva, creada en el propio caso, con la sesión iniciada."
+              ],
+              [
+                "Organización",
+                "Un test: la cuenta en su navegador y otro limpio para entrar"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-75: positivo, CP-A06, CP-A08; negativo, CP-A07, CP-A08; límite, CP-A07, CP-A08."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/cuenta.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Escribir mal la contraseña actual y una nueva válida; guardar",
+                "Junto a la actual: «La contraseña actual no es correcta.». La contraseña de siempre sigue sirviendo y la nueva no"
+              ],
+              [
+                "2",
+                "Escribir bien la actual y una nueva de 7 caracteres; repetir con una de 65",
+                "Las dos veces, junto a la nueva: «La contraseña debe tener entre 8 y 64 caracteres.». La de siempre sigue sirviendo"
+              ],
+              [
+                "3",
+                "Cambiarla por una de 8 caracteres",
+                "Con la nueva se entra. Con la anterior: «Correo o contraseña incorrectos.»"
+              ],
+              [
+                "4",
+                "Cambiarla por una de 64 caracteres",
+                "Con la nueva se entra. Con la de 8, no"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Comprobar cada resultado iniciando sesión en un navegador limpio. Se intercalan entradas correctas para no llegar al bloqueo por cinco fallos, que es de CP-L03."
+            ],
+            "post": "Una cuenta nueva, con la contraseña cambiada."
+          }
+        },
+        {
+          "id": "CP-A09",
+          "requisitos": "RF-71",
+          "tipo": "Negativo",
+          "es": "los pedidos de ejemplo no aparecen en ninguna cuenta",
+          "en": "sample orders do not appear in any account",
+          "resultado": "Falla",
+          "segundos": 22.4,
+          "ficha": {
+            "titulo": "Los pedidos de ejemplo no aparecen en ninguna cuenta",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-71"
+              ],
+              [
+                "Criterio",
+                "CR-26 (RF-71 y RF-72) · decisión 3"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "cliente.demo@indiconnect.test y otro.demo@indiconnect.test, sin compras"
+              ],
+              [
+                "Precondición",
+                "Las dos cuentas se crean en el caso: la semilla v2 no las trae."
+              ],
+              [
+                "Organización",
+                "Un test con un navegador por cuenta"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-71: positivo, CP-A01; negativo, CP-A03, CP-A05, CP-A09; límite, CP-A02."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/cuenta.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Crear cliente.demo@…, entrar y abrir «Mis pedidos»",
+                "«Aún no tienes pedidos.» y ningún número que empiece por IC-DEMO-"
+              ],
+              [
+                "2",
+                "Hacer lo mismo con otro.demo@…",
+                "El mismo resultado"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: falla (D-05).",
+              "Recomendación: Se espera que falle (D-05), según el código: esas dos cuentas aún reciben los pedidos de un fichero. El resultado esperado sale de CR-26 y no se adapta a lo que hace la aplicación."
+            ],
+            "post": "Las dos cuentas se borran de indiconnect_e2e al terminar."
+          }
+        }
+      ]
+    },
+    {
+      "id": "favoritos",
+      "nombre": {
+        "es": "Favoritos",
+        "en": "Favourites"
+      },
+      "requisitos": "RF-14",
+      "spec": "tests/e2e/favoritos.spec.ts",
+      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/",
+      "fichas": "docs/pruebas/h5-favoritos-fichas.md",
+      "informe": "docs/pruebas/h5-favoritos-informe.md",
+      "informeDoc": {
+        "titulo": "Hito 5 · Informe de ejecución de las pruebas de los favoritos",
+        "cabecera": [
+          [
+            "Fecha",
+            "27 de diciembre de 2026."
+          ],
+          [
+            "Alcance",
+            "RF-14. Siete casos, CP-F01 a CP-F07, definidos en docs/pruebas/h5-favoritos-fichas.md."
+          ],
+          [
+            "Prueba",
+            "tests/e2e/favoritos.spec.ts, Playwright 1.66.0 sobre Microsoft Edge 159 (motor Chromium), Node 26.13.1, PostgreSQL 16 en Docker, Windows 11."
+          ],
+          [
+            "Comandos",
+            "npx playwright test cuenta.spec.ts favoritos.spec.ts y después npm run test:e2e dos veces, con un solo proceso y sin reintentos."
+          ],
+          [
+            "Estado del código",
+            "rama test/e2e-checkout, commit 5a26a15, más las pruebas y las fichas de cuenta y favoritos, que en ese momento aún no tenían commit. La aplicación no se modificó."
+          ],
+          [
+            "Estado de las fichas",
+            "aprobadas por Lucía Guerra por delegación del Product Owner, 27/12/2026."
+          ]
+        ],
+        "secciones": [
+          {
+            "titulo": "Resultado",
+            "bloques": [
+              {
+                "p": "6 de 7 casos pasan y 1 falla: CP-F06 (D-06). El fallo es de la aplicación."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Ejecución",
+                    "Casos",
+                    "Pasan",
+                    "Fallan",
+                    "Casos que fallan"
+                  ],
+                  "rows": [
+                    [
+                      "Primera ejecución, solo esta área",
+                      "7",
+                      "6",
+                      "1",
+                      "CP-F06"
+                    ],
+                    [
+                      "Batería completa, 1.ª vez",
+                      "135",
+                      "130",
+                      "5",
+                      "CP-09, CP-K05, CP-K12, CP-A09, CP-F06"
+                    ],
+                    [
+                      "Batería completa, 2.ª vez",
+                      "135",
+                      "130",
+                      "5",
+                      "CP-09, CP-K05, CP-K12, CP-A09, CP-F06"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Las dos baterías completas dieron el mismo resultado: no se observó ningún caso inestable. CP-09 (D-01), CP-K05 (D-03) y CP-K12 (D-02) son defectos ya conocidos de otros bloques. CP-A09 (D-05) es de la cuenta y CP-F06 (D-06), de los favoritos."
+              },
+              {
+                "p": "Duraciones de la segunda batería completa:"
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Requisito",
+                    "Criterio",
+                    "Nivel",
+                    "Tipo",
+                    "Resultado",
+                    "Duración"
+                  ],
+                  "rows": [
+                    [
+                      "CP-F01",
+                      "RF-14",
+                      "CR-41 · CR-37 · CR-62 (texto del botón)",
+                      "Sistema",
+                      "Positivo",
+                      "Pasa",
+                      "1,8 s"
+                    ],
+                    [
+                      "CP-F02",
+                      "RF-14",
+                      "CR-41 · CR-62 (texto del botón)",
+                      "Sistema",
+                      "Positivo",
+                      "Pasa",
+                      "3,3 s"
+                    ],
+                    [
+                      "CP-F03",
+                      "RF-14",
+                      "CR-41 · CA-A1-18 (propuesto), en lo que CR-41 mantiene",
+                      "Sistema",
+                      "Negativo",
+                      "Pasa",
+                      "1,4 s"
+                    ],
+                    [
+                      "CP-F04",
+                      "RF-14",
+                      "CA-A1-18 (propuesto) · RF-14, estado vacío (diseño, provisional)",
+                      "Sistema",
+                      "Límite",
+                      "Pasa",
+                      "2,2 s"
+                    ],
+                    [
+                      "CP-F05",
+                      "RF-14",
+                      "CR-41 (producto retirado) · CA-16 (aprobado, marca de baja)",
+                      "Sistema",
+                      "Límite",
+                      "Pasa",
+                      "2,4 s"
+                    ],
+                    [
+                      "CP-F06",
+                      "RF-14",
+                      "CR-41 · docs/api/favoritos.md · decisión 3",
+                      "Sistema",
+                      "Negativo",
+                      "Falla (D-06)",
+                      "14,1 s"
+                    ],
+                    [
+                      "CP-F07",
+                      "RF-14",
+                      "docs/api/favoritos.md · RNF-24",
+                      "Sistema, sin navegador",
+                      "Negativo",
+                      "Pasa",
+                      "0,1 s"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Resultado esperado y observado",
+            "bloques": [
+              {
+                "p": "En los 6 casos que pasan, lo observado coincide con lo esperado en su ficha. En el que falla:"
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Esperado",
+                    "Observado"
+                  ],
+                  "rows": [
+                    [
+                      "CP-F06",
+                      "Con la marca y con el operador, la ficha del producto no muestra el botón de favoritos",
+                      "El botón «Añadir a favoritos» está visible con las dos cuentas. Los otros dos pasos son conformes: «No tienes acceso a esta sección.» y 403"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "No se cambió ningún resultado esperado."
+              }
+            ]
+          },
+          {
+            "titulo": "Defectos de la aplicación",
+            "bloques": [
+              {
+                "p": "La severidad y la prioridad de D-06 son una propuesta, pendiente de que Lucía Guerra las confirme."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Defecto",
+                    "Caso",
+                    "Requisito",
+                    "Severidad",
+                    "Prioridad",
+                    "Estado"
+                  ],
+                  "rows": [
+                    [
+                      "D-06 · Abrir la tienda cierra la sesión de la marca y del operador, y el botón de favoritos sigue visible",
+                      "CP-F06, paso 1",
+                      "RF-14 · CR-41 · RF-74 · CR-63",
+                      "Media (propuesta)",
+                      "Media (propuesta)",
+                      "Abierto"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "D-06. Para reproducirlo: entrar como marca.sara@indiconnect.test y abrir la ficha de un producto. El botón aparece; si después se abre /marca, se pide iniciar sesión otra vez. Causa: la cabecera de la tienda pide /api/perfil, que solo admite clientes; con la marca o el operador responde 401 y borra las cookies de su sesión en dos sitios: sesionRequerida, en src/cuentas/api/rutas.js, y el manejador de errores de src/app.js. Después, la ficha pregunta por los favoritos ya sin sesión y no recibe el 403 que oculta el botón."
+              },
+              {
+                "p": "Alcance observado con las dos cuentas: ocurre en la portada, el catálogo, la ficha, el carrito y «Favoritos». CR-63 dice que la sesión caduca a los 30 minutos sin actividad, no al abrir la tienda. No se pueden guardar favoritos con esas cuentas: el servidor lo impide."
+              }
+            ]
+          },
+          {
+            "titulo": "Fallos de la propia prueba durante la puesta a punto",
+            "bloques": [
+              {
+                "p": "Ninguno. CP-F06 falló a la primera por la aplicación. Después se cambió su código, sin tocar ningún resultado esperado: el fallo del paso 1 ya no detiene la prueba y cada paso inicia sesión de nuevo. Así se comprueban los tres pasos con las dos cuentas."
+              }
+            ]
+          },
+          {
+            "titulo": "Comprobación de que las pruebas pueden fallar",
+            "bloques": [
+              {
+                "p": "Se estropeó a propósito una copia aislada de la aplicación, con otra base de datos y otro puerto. La aplicación del repositorio no se tocó."
+              },
+              {
+                "tabla": {
+                  "headers": [
+                    "Caso",
+                    "Qué se estropeó en la copia",
+                    "¿Falla?"
+                  ],
+                  "rows": [
+                    [
+                      "CP-F01",
+                      "Al abrir la ficha no se marca lo ya guardado",
+                      "Sí"
+                    ],
+                    [
+                      "CP-F02",
+                      "Lo último guardado sale al final",
+                      "Sí"
+                    ],
+                    [
+                      "CP-F03",
+                      "Al iniciar sesión se va siempre a «Mis pedidos»",
+                      "Sí"
+                    ],
+                    [
+                      "CP-F04",
+                      "Guardar algo ya guardado da error",
+                      "Sí"
+                    ],
+                    [
+                      "CP-F05",
+                      "Los favoritos no miran si la marca está activa",
+                      "Sí"
+                    ],
+                    [
+                      "CP-F07",
+                      "Sin sesión se responde 403 en vez de 401",
+                      "Sí"
+                    ]
+                  ]
+                }
+              },
+              {
+                "lista": [
+                  "CP-F06 falla con la aplicación real. En una copia que no borra la sesión en ninguno de los dos sitios pasa; si se arregla solo el primero, sigue fallando. Confirma la causa y detectará el arreglo.",
+                  "Cada caso se probó con una sola avería. Que falle con ella no demuestra que detecte cualquier otro error."
+                ]
+              }
+            ]
+          },
+          {
+            "titulo": "Métricas",
+            "bloques": [
+              {
+                "tabla": {
+                  "headers": [
+                    "Métrica",
+                    "Valor"
+                  ],
+                  "rows": [
+                    [
+                      "Cobertura diseñada: requisitos con al menos un caso",
+                      "1 de 1 (RF-14)"
+                    ],
+                    [
+                      "Cobertura ejecutada: requisitos con evidencia vigente",
+                      "1 de 1"
+                    ],
+                    [
+                      "Casos ejecutados",
+                      "7 de 7"
+                    ],
+                    [
+                      "Casos que pasan",
+                      "6 de 7 (86 %)"
+                    ],
+                    [
+                      "Pasan a la primera",
+                      "6 de 7 (86 %)"
+                    ],
+                    [
+                      "Comprobado que pueden fallar",
+                      "7 de 7 (100 %)"
+                    ],
+                    [
+                      "Defectos nuevos",
+                      "1 (D-06)"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "titulo": "Dependencias reales y simuladas",
+            "bloques": [
+              {
+                "lista": [
+                  "Reales: aplicación, base de datos PostgreSQL indiconnect_e2e y navegador.",
+                  "Simuladas: ninguna.",
+                  "Todos los datos son ficticios. Cada caso crea su cuenta con una contraseña generada; las de la marca y el operador se leen del fichero de la semilla."
+                ]
+              }
+            ]
+          },
+          {
+            "titulo": "Límites de esta ejecución",
+            "bloques": [
+              {
+                "lista": [
+                  "Solo un navegador (Edge, motor Chromium) y una resolución de escritorio.",
+                  "Los casos comparten la base de datos y se ejecutan en orden, con un solo proceso. Las cuentas y los pedidos creados quedan en la base de pruebas, que se recrea en cada ejecución.",
+                  "No se comprueba la animación de CR-62.",
+                  "En CP-F05, el producto y la marca se desactivan directamente en la base de pruebas, no desde el panel del operador.",
+                  "CP-F03 admite que el producto se guarde solo al volver o que haya que pulsar de nuevo (decisión 4).",
+                  "Las pruebas de vitest que citan las fichas no se repitieron con esta ejecución. La última vez, ese mismo día y con la misma aplicación, pasaron 382 de 382.",
+                  "La revisión del código de la prueba por el equipo está pendiente."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "comun": {
+        "estado": "las 7 fichas, CP-F01 a CP-F07, aprobadas por Lucía Guerra por delegación del Product Owner, 27/12/2026. Redactadas el mismo día.",
+        "precondicion": "aplicación arrancada sobre indiconnect_e2e recién cargada con la semilla v2. Cada caso empieza con el navegador limpio y no depende de los demás.",
+        "preguntas": []
+      },
+      "cases": [
+        {
+          "id": "CP-F01",
+          "requisitos": "RF-14",
+          "tipo": "Positivo",
+          "es": "guardar un producto desde su ficha",
+          "en": "saving a product from its page",
+          "resultado": "Pasa",
+          "segundos": 1.8,
+          "ficha": {
+            "titulo": "Guardar un producto desde su ficha",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-14"
+              ],
+              [
+                "Criterio",
+                "CR-41 · CR-37 · CR-62 (texto del botón)"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "BASICA"
+              ],
+              [
+                "Precondición",
+                "Cuenta nueva, creada en el propio caso, con la sesión iniciada y sin favoritos."
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-14: positivo, CP-F01, CP-F02; negativo, CP-F03, CP-F06, CP-F07; límite, CP-F04, CP-F05."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/favoritos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Abrir la ficha del producto",
+                "Botón «Añadir a favoritos», sin marcar"
+              ],
+              [
+                "2",
+                "Pulsarlo",
+                "Pasa a «Quitar de favoritos», marcado"
+              ],
+              [
+                "3",
+                "Recargar la ficha",
+                "Sigue «Quitar de favoritos», marcado"
+              ],
+              [
+                "4",
+                "Abrir «Favoritos» desde el menú de la cuenta",
+                "Exactamente 1 producto: Camiseta básica de algodón, de Sara"
+              ],
+              [
+                "5",
+                "Mirar en la base el stock de sus tallas",
+                "Igual que antes: guardar no reserva stock"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Recargar la ficha: demuestra que el estado se ha guardado y no es solo un cambio en pantalla. La animación de CR-62 no se comprueba."
+            ],
+            "post": "Una cuenta nueva con un favorito."
+          }
+        },
+        {
+          "id": "CP-F02",
+          "requisitos": "RF-14",
+          "tipo": "Positivo",
+          "es": "orden de la lista y quitar",
+          "en": "order of the list and removing",
+          "resultado": "Pasa",
+          "segundos": 3.3,
+          "ficha": {
+            "titulo": "Orden de la lista y quitar",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-14"
+              ],
+              [
+                "Criterio",
+                "CR-41 · CR-62 (texto del botón)"
+              ],
+              [
+                "Tipo",
+                "Positivo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "BASICA y, después, OVERSIZE"
+              ],
+              [
+                "Precondición",
+                "Cuenta nueva, creada en el propio caso, con la sesión iniciada y sin favoritos."
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-14: positivo, CP-F01, CP-F02; negativo, CP-F03, CP-F06, CP-F07; límite, CP-F04, CP-F05."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/favoritos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Guardar BASICA y después OVERSIZE; abrir «Favoritos»",
+                "Exactamente 2, en este orden: Camiseta oversize negra y Camiseta básica de algodón"
+              ],
+              [
+                "2",
+                "Pulsar «Quitar» en la camiseta oversize",
+                "Queda solo la básica, también al recargar"
+              ],
+              [
+                "3",
+                "Abrir la ficha de la oversize",
+                "«Añadir a favoritos», sin marcar"
+              ],
+              [
+                "4",
+                "En la ficha de la básica, pulsar «Quitar de favoritos»",
+                "Vuelve a «Añadir a favoritos». En «Favoritos» ya no hay ningún producto"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Quitar por los dos caminos, la lista y la ficha. El orden de guardado no coincide con el alfabético ni con el de la semilla, así que no puede salir bien por casualidad."
+            ],
+            "post": "Una cuenta nueva, sin favoritos."
+          }
+        },
+        {
+          "id": "CP-F03",
+          "requisitos": "RF-14",
+          "tipo": "Negativo",
+          "es": "sin sesión, lleva a iniciarla y vuelve al producto",
+          "en": "without a session, it leads to sign-in and returns to the product",
+          "resultado": "Pasa",
+          "segundos": 1.4,
+          "ficha": {
+            "titulo": "Sin sesión, lleva a iniciarla y vuelve al producto",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-14"
+              ],
+              [
+                "Criterio",
+                "CR-41 · CA-A1-18 (propuesto), en lo que CR-41 mantiene"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "BASICA"
+              ],
+              [
+                "Precondición",
+                "Una cuenta nueva sin favoritos; navegador limpio, sin sesión."
+              ],
+              [
+                "Organización",
+                "Un solo test"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-14: positivo, CP-F01, CP-F02; negativo, CP-F03, CP-F06, CP-F07; límite, CP-F04, CP-F05."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/favoritos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Sin sesión, pulsar «Añadir a favoritos» en la ficha",
+                "Se abre la pantalla de iniciar sesión. La base no tiene ningún favorito nuevo"
+              ],
+              [
+                "2",
+                "Iniciar sesión",
+                "Vuelve a la ficha de ese mismo producto"
+              ],
+              [
+                "3",
+                "Si el botón no está marcado, pulsar «Añadir a favoritos»",
+                "Queda «Quitar de favoritos», marcado, y el producto aparece en «Favoritos»"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: No exigir ni prohibir que se guarde solo al volver (decisión 4): CR-41 únicamente pide volver al producto."
+            ],
+            "post": "Una cuenta nueva con un favorito."
+          }
+        },
+        {
+          "id": "CP-F04",
+          "requisitos": "RF-14",
+          "tipo": "Límite",
+          "es": "guardar dos veces no duplica, y lista vacía",
+          "en": "saving twice does not duplicate, and empty list",
+          "resultado": "Pasa",
+          "segundos": 2.2,
+          "ficha": {
+            "titulo": "Guardar dos veces no duplica, y lista vacía",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-14"
+              ],
+              [
+                "Criterio",
+                "CA-A1-18 (propuesto) · RF-14, estado vacío (diseño, provisional)"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "BASICA"
+              ],
+              [
+                "Precondición",
+                "Cuenta nueva, creada en el propio caso, con la sesión iniciada y sin favoritos."
+              ],
+              [
+                "Organización",
+                "Un test con dos pestañas del mismo navegador"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-14: positivo, CP-F01, CP-F02; negativo, CP-F03, CP-F06, CP-F07; límite, CP-F04, CP-F05."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/favoritos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Abrir «Favoritos» sin haber guardado nada",
+                "Ningún producto: «Todavía no has guardado ningún favorito.»"
+              ],
+              [
+                "2",
+                "Pulsar «Ir al catálogo»",
+                "Se abre /catalogo"
+              ],
+              [
+                "3",
+                "Abrir la ficha en dos pestañas y pulsar «Añadir a favoritos» en las dos",
+                "Las dos quedan en «Quitar de favoritos», sin ningún error"
+              ],
+              [
+                "4",
+                "Mirar «Favoritos» y la base",
+                "Exactamente 1 producto y 1 registro"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Usar dos pestañas: el botón alterna entre guardar y quitar, así que en una sola no se puede guardar dos veces."
+            ],
+            "post": "Una cuenta nueva con un favorito."
+          }
+        },
+        {
+          "id": "CP-F05",
+          "requisitos": "RF-14",
+          "tipo": "Límite",
+          "es": "un producto que deja de verse sale de la lista y vuelve",
+          "en": "a product that is no longer visible leaves the list and comes back",
+          "resultado": "Pasa",
+          "segundos": 2.4,
+          "ficha": {
+            "titulo": "Un producto que deja de verse sale de la lista y vuelve",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-14"
+              ],
+              [
+                "Criterio",
+                "CR-41 (producto retirado) · CA-16 (aprobado, marca de baja)"
+              ],
+              [
+                "Tipo",
+                "Límite"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "BASICA, de Sara, y OVERSIZE, de PushAndBear"
+              ],
+              [
+                "Precondición",
+                "Cuenta nueva, creada en el propio caso, con los dos productos guardados."
+              ],
+              [
+                "Organización",
+                "Un solo test. Los cambios se hacen en indiconnect_e2e y se restauran siempre, también si el caso falla"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-14: positivo, CP-F01, CP-F02; negativo, CP-F03, CP-F06, CP-F07; límite, CP-F04, CP-F05."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/favoritos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Retirar el producto BASICA y abrir «Favoritos»",
+                "Solo la Camiseta oversize negra"
+              ],
+              [
+                "2",
+                "Volver a activarlo y recargar",
+                "Los dos, en el mismo orden que al principio"
+              ],
+              [
+                "3",
+                "Dar de baja la marca PushAndBear y recargar",
+                "Solo la Camiseta básica de algodón"
+              ],
+              [
+                "4",
+                "Volver a activar la marca y recargar",
+                "Los dos, en el mismo orden que al principio"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Tener siempre un segundo favorito que no cambia: así se distingue «sale solo el retirado» de «la lista falla y queda vacía»."
+            ],
+            "post": "Una cuenta nueva con dos favoritos; producto y marca activos, como en la semilla."
+          }
+        },
+        {
+          "id": "CP-F06",
+          "requisitos": "RF-14",
+          "tipo": "Negativo",
+          "es": "las cuentas de marca y de operador no tienen favoritos",
+          "en": "brand and operator accounts have no favourites",
+          "resultado": "Falla",
+          "segundos": 14.1,
+          "ficha": {
+            "titulo": "Las cuentas de marca y de operador no tienen favoritos",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-14"
+              ],
+              [
+                "Criterio",
+                "CR-41 · docs/api/favoritos.md · decisión 3"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Nivel",
+                "Sistema"
+              ],
+              [
+                "Datos",
+                "BASICA; marca.sara y operador"
+              ],
+              [
+                "Precondición",
+                "Un navegador limpio por cuenta, con la sesión iniciada."
+              ],
+              [
+                "Organización",
+                "Un test con un paso por cuenta"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación, base indiconnect_e2e y navegador · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-14: positivo, CP-F01, CP-F02; negativo, CP-F03, CP-F06, CP-F07; límite, CP-F04, CP-F05."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/favoritos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "Abrir la ficha del producto",
+                "Se ve el producto, sin el botón de favoritos"
+              ],
+              [
+                "2",
+                "Abrir /favoritos",
+                "«No tienes acceso a esta sección.» y ningún producto"
+              ],
+              [
+                "3",
+                "Pedir al servidor que guarde el producto (PUT /api/favoritos/{id})",
+                "403 con A6-E-01. La base no tiene ningún favorito nuevo"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: falla (D-06).",
+              "Recomendación: Comprobar también el servidor: ocultar el botón no impide guardar."
+            ],
+            "post": "Sin cambios."
+          }
+        },
+        {
+          "id": "CP-F07",
+          "requisitos": "RF-14",
+          "tipo": "Negativo",
+          "es": "el servidor no admite favoritos sin sesión",
+          "en": "the server does not accept favourites without a session",
+          "resultado": "Pasa",
+          "segundos": 0.1,
+          "ficha": {
+            "titulo": "El servidor no admite favoritos sin sesión",
+            "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
+            "campos": [
+              [
+                "Requisito",
+                "RF-14"
+              ],
+              [
+                "Criterio",
+                "docs/api/favoritos.md · RNF-24"
+              ],
+              [
+                "Tipo",
+                "Negativo"
+              ],
+              [
+                "Nivel",
+                "Sistema, sin navegador"
+              ],
+              [
+                "Datos",
+                "BASICA"
+              ],
+              [
+                "Precondición",
+                "Peticiones sin ninguna cookie."
+              ],
+              [
+                "Organización",
+                "Un solo test, solo peticiones"
+              ],
+              [
+                "Dependencias",
+                "Reales: aplicación y base indiconnect_e2e · Simuladas: ninguna"
+              ],
+              [
+                "Otros tipos",
+                "RF-14: positivo, CP-F01, CP-F02; negativo, CP-F03, CP-F06, CP-F07; límite, CP-F04, CP-F05."
+              ],
+              [
+                "Archivo de código",
+                "tests/e2e/favoritos.spec.ts"
+              ]
+            ],
+            "pasos": [
+              [
+                "1",
+                "PUT /api/favoritos/{id}",
+                "401 con A3-SESION"
+              ],
+              [
+                "2",
+                "GET /api/favoritos y DELETE /api/favoritos/{id}",
+                "401 con A3-SESION las dos veces"
+              ],
+              [
+                "3",
+                "Contar los favoritos en la base",
+                "Los mismos que antes"
+              ]
+            ],
+            "texto": [
+              "Resultado 27/12/2026: pasa.",
+              "Recomendación: Mantenerlo como comprobación breve: tests/favoritos/api.test.js ya cubre el 401."
+            ],
+            "post": "Sin cambios."
+          }
+        }
+      ]
     }
   ],
   "runs": [
@@ -8997,6 +11075,48 @@
         "es": "Primera ejecución del pedido y sus subpedidos (16 casos): pasan los 16, sin defectos nuevos. Batería completa: 116 de 119; los otros fallos ya se conocían: CP-09 (defecto D-01), CP-K12 (D-02) y CP-K05 (D-03). Las fichas del pedido están aprobadas por Lucía Guerra por delegación del Product Owner.",
         "en": "First run of the order and its suborders (16 cases): all 16 pass, with no new defects. The whole battery: 116 of 119; the other failures were already known: CP-09 (defect D-01), CP-K12 (D-02) and CP-K05 (D-03). The order test cases are approved by Lucía Guerra, delegated by the Product Owner."
       }
+    },
+    {
+      "id": "2026-12-27T18:03:02.364Z",
+      "fecha": "2026-12-27",
+      "areas": {
+        "login": {
+          "casos": 12,
+          "pasan": 12
+        },
+        "carrito": {
+          "casos": 31,
+          "pasan": 30
+        },
+        "catalogo": {
+          "casos": 37,
+          "pasan": 37
+        },
+        "checkout": {
+          "casos": 23,
+          "pasan": 21
+        },
+        "pedidos": {
+          "casos": 16,
+          "pasan": 16
+        },
+        "cuenta": {
+          "casos": 9,
+          "pasan": 8
+        },
+        "favoritos": {
+          "casos": 7,
+          "pasan": 6
+        }
+      },
+      "casos": 135,
+      "pasan": 130,
+      "fallan": 5,
+      "playwright": "1.66.0",
+      "nota": {
+        "es": "Primera ejecución de la cuenta del cliente (9 casos) y los favoritos (7 casos): pasan 14 de 16; fallan CP-A09 (defecto D-05) y CP-F06 (defecto D-06). Batería completa: 130 de 135; los otros fallos ya se conocían: CP-09 (defecto D-01), CP-K12 (D-02) y CP-K05 (D-03). Las fichas están aprobadas por Lucía Guerra por delegación del Product Owner.",
+        "en": "First run of the customer account (9 cases) and favourites (7 cases): 14 of 16 pass; CP-A09 (defect D-05) and CP-F06 (defect D-06) fail. The whole battery: 130 of 135; the other failures were already known: CP-09 (defect D-01), CP-K12 (D-02) and CP-K05 (D-03). The test cases are approved by Lucía Guerra, delegated by the Product Owner."
+      }
     }
   ],
   "codigo": [
@@ -9034,6 +11154,20 @@
       "es": "Sistema: los 16 casos del pedido (CP-P01 a CP-P16), con Playwright",
       "en": "System: the 16 order cases (CP-P01 to CP-P16), with Playwright",
       "lineas": 627
+    },
+    {
+      "ruta": "tests/e2e/cuenta.spec.ts",
+      "nivel": "e2e",
+      "es": "Sistema: los 9 casos de la cuenta (CP-A01 a CP-A09), con Playwright",
+      "en": "System: the 9 account cases (CP-A01 to CP-A09), with Playwright",
+      "lineas": 420
+    },
+    {
+      "ruta": "tests/e2e/favoritos.spec.ts",
+      "nivel": "e2e",
+      "es": "Sistema: los 7 casos de los favoritos (CP-F01 a CP-F07), con Playwright",
+      "en": "System: the 7 favourites cases (CP-F01 to CP-F07), with Playwright",
+      "lineas": 237
     },
     {
       "ruta": "tests/catalogo/api.test.js",
@@ -9147,8 +11281,8 @@
       "en": "What to test next · Lucía"
     },
     "intro": {
-      "es": "Reparto a 26 de diciembre de 2026. Login, carrito y catálogo ya tienen prueba automatizada; estas son las tareas de Lucía (testing), en este orden. A 27 de diciembre están hechas la 1, la 2 y la 3.",
-      "en": "Assignment as of 26 December 2026. Sign-in, cart and catalogue already have automated tests; these are Lucía’s (testing) tasks, in this order. As of 27 December, tasks 1, 2 and 3 are done."
+      "es": "Reparto a 26 de diciembre de 2026. Login, carrito y catálogo ya tienen prueba automatizada; estas son las tareas de Lucía (testing), en este orden. A 27 de diciembre están hechas de la 1 a la 5.",
+      "en": "Assignment as of 26 December 2026. Sign-in, cart and catalogue already have automated tests; these are Lucía’s (testing) tasks, in this order. As of 27 December, tasks 1 to 5 are done."
     },
     "cabeceras": {
       "es": [
@@ -9210,29 +11344,29 @@
       {
         "es": [
           "4",
-          "Seguimiento y cuenta del cliente",
+          "Hecha · Seguimiento y cuenta del cliente",
           "RF-71 · RF-72 · RF-75",
-          "Mis pedidos, detalle del pedido y perfil (RF-73, 74 y 76 ya están en login)"
+          "Probado: 8 de 9 casos; falla CP-A09 (defecto D-05)"
         ],
         "en": [
           "4",
-          "Tracking and customer account",
+          "Done · Tracking and customer account",
           "RF-71 · RF-72 · RF-75",
-          "My orders, order detail and profile (RF-73, 74 and 76 are already covered by sign-in)"
+          "Tested: 8 of 9 cases pass; CP-A09 (defect D-05) fails"
         ]
       },
       {
         "es": [
           "5",
-          "Favoritos",
+          "Hecha · Favoritos",
           "RF-14",
-          "Guardar, quitar y ver favoritos, con y sin sesión"
+          "Probado: 6 de 7 casos; falla CP-F06 (defecto D-06)"
         ],
         "en": [
           "5",
-          "Favourites",
+          "Done · Favourites",
           "RF-14",
-          "Save, remove and view favourites, signed in or not"
+          "Tested: 6 of 7 cases pass; CP-F06 (defect D-06) fails"
         ]
       },
       {
@@ -9455,6 +11589,20 @@
       "estado": "Abierto",
       "es": "RF-11 (CA-18, aprobado): una talla sin stock debe aparecer como «Agotada», con mayúscula y también para lectores de pantalla (decisión de Lucía Guerra, por delegación del Product Owner, 27/12/2026). La ficha de producto muestra «agotada», oculta para lectores de pantalla, que reciben «Talla agotada.». Bloque del catálogo. CP-C27 pasa porque acepta la minúscula: conviene revisarlo. Severidad baja, prioridad baja. La aplicación no se ha modificado.",
       "en": "RF-11 (CA-18, approved): a size without stock must be shown as “Agotada” (sold out), capitalised and also available to screen readers (decision by Lucía Guerra, delegated by the Product Owner, 27/12/2026). The product page shows “agotada”, hidden from screen readers, which receive “Talla agotada.” (size sold out). Catalogue block. CP-C27 passes because it accepts the lower case: it should be reviewed. Low severity, low priority. The application has not been modified."
+    },
+    {
+      "id": "D-05",
+      "caso": "CP-A09",
+      "estado": "Abierto",
+      "es": "RF-71 (CR-26): los pedidos de ejemplo deberían haber dejado de usarse, pero dos cuentas todavía los ven en «Mis pedidos»: cliente.demo@indiconnect.test, tres, y otro.demo@indiconnect.test, uno. Las demás cuentas no los ven. Severidad baja, prioridad baja. La aplicación no se ha modificado.",
+      "en": "RF-71 (CR-26): sample orders should no longer be used, but two accounts still see them in “Mis pedidos” (my orders): cliente.demo@indiconnect.test, three, and otro.demo@indiconnect.test, one. Other accounts do not see them. Low severity, low priority. The application has not been modified."
+    },
+    {
+      "id": "D-06",
+      "caso": "CP-F06",
+      "estado": "Abierto",
+      "es": "RF-14 (CR-41) y RF-74 (CR-63): al abrir la tienda con la cuenta de una marca o del operador, se cierra su sesión (comprobado en la portada, el catálogo, la ficha, el carrito y «Favoritos»). Por eso la ficha del producto les muestra el botón «Añadir a favoritos», que no deberían ver, y su portal vuelve a pedir que inicien sesión. No pueden guardar favoritos: el servidor lo impide. Severidad media, prioridad media (propuestas, pendientes de confirmar). La aplicación no se ha modificado.",
+      "en": "RF-14 (CR-41) and RF-74 (CR-63): opening the store with a brand or operator account closes its session (checked on the home page, catalogue, product page, cart and favourites). As a result, the product page shows them the “Añadir a favoritos” (add to favourites) button, which they should not see, and their portal asks them to sign in again. They cannot save favourites: the server prevents it. Medium severity, medium priority (proposed, pending confirmation). The application has not been modified."
     }
   ],
   "limits": [
@@ -9475,8 +11623,8 @@
       "en": "The test code has not yet been reviewed by another team member."
     },
     {
-      "es": "Se ha comprobado que una prueba falla al alterar la aplicación en CP-L03 y CP-L05 (login) y, sobre una copia aislada, en 15 de los 23 casos del checkout y en los 16 del pedido; CP-K05 y CP-K12 fallan por un incumplimiento real. En el carrito, CP-09 falla por un incumplimiento real; el resto de casos no se ha comprobado de esta manera.",
-      "en": "CP-L03 and CP-L05 (login) and, on an isolated copy, 15 of the 23 checkout cases and all 16 order cases have been checked to fail when the application is altered; CP-K05 and CP-K12 fail because of a real non-compliance. In the cart, CP-09 fails because of a real non-compliance; the other cases have not been checked this way."
+      "es": "Se ha comprobado que una prueba falla al alterar la aplicación en CP-L03 y CP-L05 (login) y, sobre una copia aislada, en 15 de los 23 casos del checkout, en los 16 del pedido, en 8 de los 9 de la cuenta y en 6 de los 7 de los favoritos; CP-K05, CP-K12, CP-A09 y CP-F06 fallan por un incumplimiento real. En el carrito, CP-09 falla por un incumplimiento real; el resto de casos no se ha comprobado de esta manera.",
+      "en": "CP-L03 and CP-L05 (login) and, on an isolated copy, 15 of the 23 checkout cases, all 16 order cases, 8 of the 9 account cases and 6 of the 7 favourites cases have been checked to fail when the application is altered; CP-K05, CP-K12, CP-A09 and CP-F06 fail because of a real non-compliance. In the cart, CP-09 fails because of a real non-compliance; the other cases have not been checked this way."
     },
     {
       "es": "Las fichas del carrito se programaron y ejecutaron por encargo del Product Owner el 18 de diciembre de 2026, pero su aprobación sigue pendiente.",

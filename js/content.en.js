@@ -1956,7 +1956,7 @@ window.CONTENT_EN = {
     caseHeaders: ["Case", "Requirement", "Type", "What it checks", "Result", "Duration"],
     caseCaption: "Test cases of {area}",
     types: { "Positivo": "Positive", "Negativo": "Negative", "Límite": "Boundary",
-      "Límite y negativo": "Boundary and negative", "Positivo, negativo y límite": "Positive, negative and boundary",
+      "Límite y negativo": "Boundary and negative", "Negativo y límite": "Negative and boundary", "Positivo, negativo y límite": "Positive, negative and boundary",
       "Positivo, con sus pasos negativos": "Positive, with its negative steps",
       "Positivo y límite": "Positive and boundary",
       "Negativo (RF-41); positivo y límite (RF-42)": "Negative (RF-41); positive and boundary (RF-42)" },

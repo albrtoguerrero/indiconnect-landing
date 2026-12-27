@@ -1,0 +1,237 @@
+// Favoritos de la cuenta (RF-14). Fichas: docs/pruebas/h5-favoritos-fichas.md.
+// El resultado esperado sale de CR-41, el contrato y las fichas, no de lo que hace la pantalla.
+import { randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import pg from 'pg';
+import { test, expect, type Browser, type Page } from '@playwright/test';
+
+const { contrasena: CONTRASENA_DEMO } = JSON.parse(readFileSync(new URL('../../datos/semilla/v2/credenciales-demo.json', import.meta.url), 'utf8'));
+
+const BASICA = { id: 'a7300000-0000-4000-8000-000000000011', nombre: 'Camiseta básica de algodón', marca: 'Sara' };
+const OVERSIZE = { id: 'a7300000-0000-4000-8000-000000000220', nombre: 'Camiseta oversize negra', marca: 'PushAndBear' };
+type Producto = typeof BASICA;
+const NINGUNO = 'Todavía no has guardado ningún favorito.';
+const INTERNAS = [
+  { nombre: 'Marca', correo: 'marca.sara@indiconnect.test' },
+  { nombre: 'Operador', correo: 'operador@indiconnect.test' },
+];
+
+// Base de datos de pruebas (la misma que arranca servidor.mjs): solo para preparar, comprobar y restaurar datos.
+process.loadEnvFile();
+const urlBd = new URL(process.env.DATABASE_URL!);
+if (!['localhost', '127.0.0.1'].includes(urlBd.hostname)) throw new Error('Solo base de datos local.');
+urlBd.pathname = '/indiconnect_e2e';
+async function sql<T = Record<string, unknown>>(texto: string, valores: unknown[] = []): Promise<T[]> {
+  const cliente = new pg.Client({ connectionString: urlBd.href });
+  await cliente.connect();
+  try {
+    return (await cliente.query(texto, valores)).rows as T[];
+  } finally {
+    await cliente.end();
+  }
+}
+
+const guardados = async (correo?: string) => Number((await sql<{ n: string }>(
+  'SELECT count(*) AS n FROM favorito f JOIN cliente c ON c.id = f.cliente_id WHERE $1::text IS NULL OR c.correo = $1', [correo ?? null]))[0].n);
+const activarProducto = (p: Producto, activo: boolean) => sql('UPDATE producto SET activo = $2 WHERE id = $1', [p.id, activo]);
+const activarMarca = (nombre: string, activa: boolean) =>
+  sql('UPDATE marca SET activa = $2, baja_en = CASE WHEN $2 THEN NULL ELSE now() END WHERE nombre = $1', [nombre, activa]);
+
+// Cada caso crea su cuenta, con correo único y contraseña generada (decisión 1): nadie más la usa.
+const contrasenaDe = (longitud: number) => `Qa7-${randomBytes(48).toString('hex')}`.slice(0, longitud);
+type Cuenta = { nombre: string; correo: string; contrasena: string };
+async function crearCuenta(page: Page, nombre = 'Ana Prueba', correo = `favoritos.${randomBytes(6).toString('hex')}@indiconnect.test`): Promise<Cuenta> {
+  const cuenta = { nombre, correo, contrasena: contrasenaDe(16) };
+  expect((await page.request.post('/api/cuentas', { data: cuenta })).status()).toBe(201);
+  return cuenta;
+}
+
+async function enviarLogin(page: Page, correo: string, contrasena: string) {
+  await page.getByLabel('Correo').fill(correo);
+  await page.getByLabel('Contraseña', { exact: true }).fill(contrasena);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+}
+
+async function iniciarSesion(page: Page, { correo, contrasena }: Pick<Cuenta, 'correo' | 'contrasena'>) {
+  await page.goto('/login');
+  await enviarLogin(page, correo, contrasena);
+  await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+}
+
+// Navegador limpio e independiente (otra persona u otro recorrido)
+async function conNavegadorPropio(browser: Browser, hacer: (page: Page) => Promise<void>) {
+  const contexto = await browser.newContext({ baseURL: test.info().project.use.baseURL });
+  try {
+    await hacer(await contexto.newPage());
+  } finally {
+    await contexto.close();
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Ayudas de pantalla
+
+const boton = (page: Page) => page.getByRole('button', { name: /^(Añadir a|Quitar de) favoritos$/ });
+// Abre la ficha y espera a que sepa si el producto ya está guardado
+async function abrirFicha(page: Page, p: Producto) {
+  const respuesta = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/favoritos');
+  await page.goto(`/producto/${p.id}`);
+  await expect(page.getByRole('heading', { level: 1, name: p.nombre })).toBeVisible();
+  await (await respuesta).finished();
+}
+async function esperarBoton(page: Page, estado: 'sin guardar' | 'guardado') {
+  await expect(boton(page)).toHaveAccessibleName(estado === 'guardado' ? 'Quitar de favoritos' : 'Añadir a favoritos');
+  await expect(boton(page)).toHaveAttribute('aria-pressed', String(estado === 'guardado'));
+}
+async function guardar(page: Page, p: Producto) {
+  await abrirFicha(page, p);
+  await esperarBoton(page, 'sin guardar');
+  await boton(page).click();
+  await esperarBoton(page, 'guardado');
+}
+// La lista tiene exactamente estos productos, en este orden
+async function comprobarLista(page: Page, productos: Producto[]) {
+  await expect(page.locator('#contenido')).toHaveAttribute('aria-busy', 'false');
+  const tarjetas = page.getByRole('main').getByRole('listitem');
+  await expect(tarjetas).toHaveCount(productos.length);
+  for (const [i, p] of productos.entries()) {
+    await expect(tarjetas.nth(i).getByText(p.nombre, { exact: true })).toBeVisible();
+    await expect(tarjetas.nth(i).getByText(p.marca, { exact: true })).toBeVisible();
+  }
+  if (!productos.length) await expect(page.getByText(NINGUNO, { exact: true })).toBeVisible();
+}
+async function comprobarFavoritos(page: Page, productos: Producto[]) {
+  await page.goto('/favoritos');
+  await comprobarLista(page, productos);
+}
+
+// --- RF-14 ---
+
+test('CP-F01 · guardar un producto desde su ficha [RF-14 · CR-41 · CR-37 · CR-62]', async ({ page }) => {
+  await iniciarSesion(page, await crearCuenta(page));
+  const stock = () => sql('SELECT id, stock FROM variante WHERE producto_id = $1 ORDER BY id', [BASICA.id]);
+  const antes = await stock();
+  expect(antes.length).toBeGreaterThan(0);
+
+  await guardar(page, BASICA);
+  await abrirFicha(page, BASICA); // al recargar sigue guardado
+  await esperarBoton(page, 'guardado');
+
+  await page.goto('/mis-pedidos');
+  await page.getByRole('navigation', { name: 'Menú de cuenta' }).getByRole('link', { name: 'Favoritos' }).click();
+  await expect(page).toHaveURL('/favoritos');
+  await comprobarLista(page, [BASICA]);
+  expect(await stock()).toEqual(antes);
+});
+
+test('CP-F02 · orden de la lista y quitar [RF-14 · CR-41]', async ({ page }) => {
+  await iniciarSesion(page, await crearCuenta(page));
+  await guardar(page, BASICA);
+  await guardar(page, OVERSIZE);
+  await comprobarFavoritos(page, [OVERSIZE, BASICA]); // lo último guardado, primero
+
+  await page.getByRole('listitem').filter({ hasText: OVERSIZE.nombre }).getByRole('button', { name: /^Quitar/ }).click();
+  await comprobarLista(page, [BASICA]);
+  await comprobarFavoritos(page, [BASICA]);
+  await abrirFicha(page, OVERSIZE);
+  await esperarBoton(page, 'sin guardar');
+
+  await abrirFicha(page, BASICA);
+  await esperarBoton(page, 'guardado');
+  await boton(page).click();
+  await esperarBoton(page, 'sin guardar');
+  await comprobarFavoritos(page, []);
+});
+
+test('CP-F03 · sin sesión, lleva a iniciarla y vuelve al producto [RF-14 · CR-41]', async ({ page }) => {
+  const cuenta = await crearCuenta(page);
+  const antes = await guardados();
+  await abrirFicha(page, BASICA);
+  await esperarBoton(page, 'sin guardar');
+  await boton(page).click();
+  await expect(page).toHaveURL(/\/login\?/);
+  expect(await guardados()).toBe(antes);
+
+  const respuesta = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/favoritos');
+  await enviarLogin(page, cuenta.correo, cuenta.contrasena);
+  await expect(page).toHaveURL(`/producto/${BASICA.id}`);
+  await (await respuesta).finished();
+  // CR-41 no dice si se guarda solo al volver: se admite cualquiera de las dos cosas (decisión 4)
+  if ((await guardados(cuenta.correo)) === 0) await boton(page).click();
+  await esperarBoton(page, 'guardado');
+  await comprobarFavoritos(page, [BASICA]);
+});
+
+test('CP-F04 · guardar dos veces no duplica, y lista vacía [RF-14 · CA-A1-18]', async ({ page, context }) => {
+  const cuenta = await crearCuenta(page);
+  await iniciarSesion(page, cuenta);
+  await comprobarFavoritos(page, []);
+  await page.getByRole('main').getByRole('link', { name: 'Ir al catálogo' }).click();
+  await expect(page).toHaveURL('/catalogo');
+
+  const pestanas = [page, await context.newPage()];
+  for (const p of pestanas) await abrirFicha(p, BASICA);
+  for (const p of pestanas) await esperarBoton(p, 'sin guardar'); // las dos, antes de guardar en ninguna
+  for (const p of pestanas) {
+    await boton(p).click();
+    await esperarBoton(p, 'guardado');
+    await expect(p.getByText('No hemos podido actualizar tus favoritos')).toHaveCount(0);
+  }
+  await comprobarFavoritos(page, [BASICA]);
+  expect(await guardados(cuenta.correo)).toBe(1);
+});
+
+test('CP-F05 · un producto que deja de verse sale de la lista y vuelve [RF-14 · CR-41 · CA-16]', async ({ page }) => {
+  await iniciarSesion(page, await crearCuenta(page));
+  await guardar(page, BASICA);
+  await guardar(page, OVERSIZE);
+  await comprobarFavoritos(page, [OVERSIZE, BASICA]);
+  try {
+    await activarProducto(BASICA, false); // producto retirado
+    await comprobarFavoritos(page, [OVERSIZE]);
+    await activarProducto(BASICA, true);
+    await comprobarFavoritos(page, [OVERSIZE, BASICA]);
+    await activarMarca(OVERSIZE.marca, false); // marca de baja
+    await comprobarFavoritos(page, [BASICA]);
+    await activarMarca(OVERSIZE.marca, true);
+    await comprobarFavoritos(page, [OVERSIZE, BASICA]);
+  } finally {
+    await activarProducto(BASICA, true);
+    await activarMarca(OVERSIZE.marca, true);
+  }
+});
+
+test('CP-F06 · las cuentas de marca y de operador no tienen favoritos [RF-14 · CR-41]', async ({ browser }) => {
+  for (const { nombre, correo } of INTERNAS) {
+    await test.step(nombre, () => conNavegadorPropio(browser, async (page) => {
+      const entrar = () => iniciarSesion(page, { correo, contrasena: CONTRASENA_DEMO });
+      await entrar();
+      await abrirFicha(page, BASICA);
+      // «soft» y sesión nueva en cada paso: un fallo aquí no impide comprobar los demás ni la otra cuenta
+      await expect.soft(boton(page)).toBeHidden();
+
+      await entrar();
+      await page.goto('/favoritos');
+      await expect(page.getByText('No tienes acceso a esta sección.', { exact: true })).toBeVisible();
+      await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(0);
+
+      await entrar();
+      const antes = await guardados();
+      const csrf = (await page.context().cookies()).find((c) => c.name === 'csrf');
+      const r = await page.request.put(`/api/favoritos/${BASICA.id}`, { headers: { 'X-CSRF-Token': decodeURIComponent(csrf!.value) } });
+      expect(r.status()).toBe(403);
+      expect(await r.json()).toMatchObject({ codigo: 'A6-E-01' });
+      expect(await guardados()).toBe(antes);
+    }));
+  }
+});
+
+test('CP-F07 · el servidor no admite favoritos sin sesión [RF-14 · RNF-24]', async ({ request }) => {
+  const antes = await guardados();
+  for (const [metodo, ruta] of [['PUT', `/api/favoritos/${BASICA.id}`], ['GET', '/api/favoritos'], ['DELETE', `/api/favoritos/${BASICA.id}`]]) {
+    const r = await request.fetch(ruta, { method: metodo });
+    expect(r.status(), metodo).toBe(401);
+    expect(await r.json(), metodo).toMatchObject({ codigo: 'A3-SESION' });
+  }
+  expect(await guardados()).toBe(antes);
+});

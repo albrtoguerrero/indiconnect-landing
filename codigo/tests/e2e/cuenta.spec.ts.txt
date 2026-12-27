@@ -1,0 +1,420 @@
+// Cuenta del cliente: «Mis pedidos», su detalle y el perfil (RF-71, RF-72 y RF-75). Fichas: docs/pruebas/h5-cuenta-fichas.md.
+// El resultado esperado sale de los requisitos, las fichas y la semilla v2, no de lo que hace la pantalla.
+import { randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import pg from 'pg';
+import { test, expect, type Browser, type Locator, type Page } from '@playwright/test';
+
+const { contrasena: CONTRASENA_DEMO } = JSON.parse(readFileSync(new URL('../../datos/semilla/v2/credenciales-demo.json', import.meta.url), 'utf8'));
+
+const variante = (n: string) => `a7400000-0000-4000-8000-000000${n}`;
+const CAMISETA_PB = { ruta: '/producto/a7300000-0000-4000-8000-000000000220', talla: 'M', color: undefined, variante: variante('020202'), precio: '17.95', stock: 6 };
+const CAZADORA_S = { ruta: '/producto/a7300000-0000-4000-8000-000000000215', talla: 'M', color: undefined, variante: variante('020152'), precio: '79.95', stock: 9 };
+const BASICA_BLANCA = { ruta: '/producto/a7300000-0000-4000-8000-000000000011', talla: 'L', color: /blanco/i, variante: variante('000113'), precio: '14.95', stock: 23 };
+
+const SARA = { correo: 'marca.sara@indiconnect.test', contrasena: CONTRASENA_DEMO };
+const ENTREGA = { nombre: 'Ana Prueba', correo: 'ana.cuenta@indiconnect.test', calle: 'Calle de Prueba 1', ciudad: 'Madrid', codigoPostal: '28001' };
+const NO_ENCONTRADO = 'No hemos encontrado ese pedido.';
+const SIN_PEDIDOS = 'Aún no tienes pedidos.';
+const LOGIN_INCORRECTO = 'Correo o contraseña incorrectos.';
+
+type Prenda = { ruta: string; talla: string; color?: RegExp };
+type NombreMarca = 'Sara' | 'PushAndBear';
+
+// Base de datos de pruebas (la misma que arranca servidor.mjs): solo para restaurar datos y buscar identificadores.
+process.loadEnvFile();
+const urlBd = new URL(process.env.DATABASE_URL!);
+if (!['localhost', '127.0.0.1'].includes(urlBd.hostname)) throw new Error('Solo base de datos local.');
+urlBd.pathname = '/indiconnect_e2e';
+async function sql<T = Record<string, unknown>>(texto: string, valores: unknown[] = []): Promise<T[]> {
+  const cliente = new pg.Client({ connectionString: urlBd.href });
+  await cliente.connect();
+  try {
+    return (await cliente.query(texto, valores)).rows as T[];
+  } finally {
+    await cliente.end();
+  }
+}
+
+// Comprar descuenta stock: al terminar, las prendas vuelven al de su semilla.
+test.afterEach(async () => {
+  for (const p of [CAMISETA_PB, CAZADORA_S, BASICA_BLANCA]) await sql('UPDATE variante SET stock = $2 WHERE id = $1', [p.variante, p.stock]);
+});
+
+// Cada caso crea su cuenta, con correo único y contraseña generada (decisión 2): nadie más la usa.
+const contrasenaDe = (longitud: number) => `Qa7-${randomBytes(48).toString('hex')}`.slice(0, longitud);
+type Cuenta = { nombre: string; correo: string; contrasena: string };
+async function crearCuenta(page: Page, nombre = 'Ana Prueba', correo = `cuenta.${randomBytes(6).toString('hex')}@indiconnect.test`): Promise<Cuenta> {
+  const cuenta = { nombre, correo, contrasena: contrasenaDe(16) };
+  expect((await page.request.post('/api/cuentas', { data: cuenta })).status()).toBe(201);
+  return cuenta;
+}
+
+async function enviarLogin(page: Page, correo: string, contrasena: string) {
+  await page.getByLabel('Correo').fill(correo);
+  await page.getByLabel('Contraseña', { exact: true }).fill(contrasena);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+}
+
+async function iniciarSesion(page: Page, { correo, contrasena }: Pick<Cuenta, 'correo' | 'contrasena'>) {
+  await page.goto('/login');
+  await enviarLogin(page, correo, contrasena);
+  await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+}
+
+// Navegador limpio e independiente (otra persona u otro recorrido)
+async function conNavegadorPropio(browser: Browser, hacer: (page: Page) => Promise<void>) {
+  const contexto = await browser.newContext({ baseURL: test.info().project.use.baseURL });
+  try {
+    await hacer(await contexto.newPage());
+  } finally {
+    await contexto.close();
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Ayudas de pantalla: compra (copiadas de pedidos.spec.ts, decisión 1)
+
+const dato = (zona: Page | Locator, etiqueta: string) =>
+  zona.locator('dt').filter({ hasText: new RegExp(`^${etiqueta}$`) }).locator('xpath=following-sibling::dd[1]');
+const alerta = (page: Page, texto: string) => page.getByRole('alert').filter({ hasText: texto });
+
+async function anadirPrenda(page: Page, p: Prenda, veces = 1) {
+  await page.goto(p.ruta);
+  if (p.color) await page.getByRole('radio', { name: p.color }).check();
+  await page.getByRole('radio', { name: new RegExp(`^${p.talla}\\b`) }).check();
+  for (let i = 0; i < veces; i++) {
+    const confirmacion = page.getByRole('status').filter({ hasText: 'Añadido al carrito' });
+    await page.getByRole('button', { name: 'Añadir al carrito' }).click();
+    await expect(confirmacion).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(confirmacion).toBeHidden();
+  }
+}
+
+// Del catálogo a la revisión, con envío estándar, condiciones aceptadas y tarjeta ficticia.
+async function llegarAPagar(page: Page, prendas: [Prenda, number][]) {
+  for (const [prenda, unidades] of prendas) await anadirPrenda(page, prenda, unidades);
+  await page.goto('/checkout');
+  await page.getByLabel('Nombre', { exact: true }).fill(ENTREGA.nombre);
+  await page.getByLabel('Correo', { exact: true }).fill(ENTREGA.correo);
+  await page.getByLabel('Calle y número').fill(ENTREGA.calle);
+  await page.getByLabel('Ciudad').fill(ENTREGA.ciudad);
+  await page.getByLabel('Código postal').fill(ENTREGA.codigoPostal);
+  const continuar = page.getByRole('button', { name: 'Continuar', exact: true });
+  await continuar.click();
+  await expect(page.locator('#paso-envio')).toBeVisible();
+  await continuar.click();
+  await expect(page.locator('#paso-revision')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'He leído y acepto las condiciones de compra' }).check();
+  await page.getByLabel('Titular').fill('Ana Prueba');
+  await page.getByLabel('Número de tarjeta').fill('4242 4242 4242 4242');
+  await page.getByLabel('Caducidad (MM/AA)').fill('12/30');
+  await page.getByLabel('Código de seguridad').fill('123');
+  await expect(botonPagar(page)).toBeEnabled();
+}
+
+const MIXTO: [Prenda, number][] = [[CAMISETA_PB, 1], [BASICA_BLANCA, 1]];
+const botonPagar = (page: Page) => page.getByRole('button', { name: 'Realizar pago' });
+
+async function esperarConfirmacion(page: Page) {
+  await expect(page).toHaveURL(/\/pedido\/[0-9a-f-]{36}/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Pedido confirmado' })).toBeVisible();
+  const numero = await page.locator('#numero').innerText();
+  expect(numero).toMatch(/^IC-\d{4}-\d{6}$/);
+  return { numero, ruta: new URL(page.url()).pathname, id: new URL(page.url()).pathname.split('/').pop()! };
+}
+
+async function comprar(page: Page, prendas = MIXTO) {
+  await llegarAPagar(page, prendas);
+  await botonPagar(page).click();
+  return esperarConfirmacion(page);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Ayudas de pantalla: «Mis pedidos», detalle y perfil
+
+const cargada = (page: Page) => expect(page.locator('#contenido')).toHaveAttribute('aria-busy', 'false');
+const filas = (page: Page) => page.getByRole('main').getByRole('row').filter({ has: page.getByRole('cell') });
+async function abrirMisPedidos(page: Page) {
+  await page.goto('/mis-pedidos');
+  await expect(page.getByRole('heading', { level: 1, name: 'Mis pedidos' })).toBeVisible();
+  await cargada(page);
+}
+const pideIniciarSesion = async (page: Page) => {
+  await expect(page).toHaveURL(/\/login\?/);
+  await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible();
+};
+async function cerrarSesion(page: Page) {
+  await page.getByRole('button', { name: 'Cerrar sesión' }).first().click();
+  await pideIniciarSesion(page);
+}
+const detalle = (id: string) => `/pedido?id=${id}`;
+const tituloPedido = (page: Page, numero: string) => page.getByRole('heading', { level: 1, name: `Pedido ${numero}`, exact: true });
+const tarjeta = (page: Page, nombre: NombreMarca) => page.getByRole('article').filter({ has: page.getByRole('heading', { level: 2, name: nombre, exact: true }) });
+const resumen = (page: Page) => page.getByRole('complementary', { name: 'Resumen del pedido' });
+
+async function abrirPerfil(page: Page) {
+  await page.goto('/perfil');
+  await expect(page.locator('#formulario')).toHaveAttribute('aria-busy', 'false');
+}
+const campo = (page: Page, etiqueta: string) => page.getByLabel(etiqueta, { exact: true });
+const guardar = (page: Page) => page.getByRole('button', { name: 'Guardar cambios' }).click();
+// Guarda y espera a que la aplicación lo confirme. El texto del aviso es provisional: solo se exige que salga.
+async function guardarBien(page: Page) {
+  await guardar(page);
+  await expect(page.locator('#estado')).toBeVisible();
+}
+// Tras recargar, el perfil tiene exactamente estos datos: lo que de verdad se ha guardado
+async function perfilGuardado(page: Page, nombre: string, correo: string) {
+  await abrirPerfil(page);
+  await expect(campo(page, 'Nombre')).toHaveValue(nombre);
+  await expect(campo(page, 'Correo')).toHaveValue(correo);
+}
+
+const entra = (browser: Browser, correo: string, contrasena: string) =>
+  conNavegadorPropio(browser, (otra) => iniciarSesion(otra, { correo, contrasena }));
+const noEntra = (browser: Browser, correo: string, contrasena: string) => conNavegadorPropio(browser, async (otra) => {
+  await otra.goto('/login');
+  await enviarLogin(otra, correo, contrasena);
+  await expect(alerta(otra, LOGIN_INCORRECTO)).toBeVisible();
+});
+
+// La marca cambia el estado por su API, como en pedidos.spec.ts
+async function pedirEstado(marca: Page, subpedidoId: string, estado: string) {
+  const csrf = (await marca.context().cookies()).find((c) => c.name === 'csrf');
+  return marca.request.patch(`/api/subpedidos/${subpedidoId}/estado`, {
+    data: { estado }, headers: { 'X-CSRF-Token': decodeURIComponent(csrf!.value) },
+  });
+}
+
+async function subpedidoDe(pedidoId: string, nombre: NombreMarca) {
+  const [s] = await sql<{ id: string }>('SELECT s.id FROM subpedido s JOIN marca m ON m.id = s.marca_id WHERE s.pedido_id = $1 AND m.nombre = $2', [pedidoId, nombre]);
+  return s.id;
+}
+
+// --- RF-71 · RF-72: pedidos de la cuenta ---
+
+test('CP-A01 · «Mis pedidos» lista las compras de la cuenta [RF-71 · CA-19 · CR-26 · CR-29]', async ({ page }) => {
+  await iniciarSesion(page, await crearCuenta(page));
+  const primera = await comprar(page, MIXTO);
+  const segunda = await comprar(page, [[BASICA_BLANCA, 1]]);
+  expect(segunda.numero).not.toBe(primera.numero);
+
+  await abrirMisPedidos(page);
+  await expect(filas(page)).toHaveCount(2);
+  const hoy = new Date();
+  const mes = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'][hoy.getMonth()];
+  const fecha = `${hoy.getDate()} ${mes} ${hoy.getFullYear()}`;
+  for (const [i, numero, importe] of [[0, segunda.numero, '17,90 €'], [1, primera.numero, '39,30 €']] as const) { // la última, primero
+    await expect(filas(page).nth(i).getByRole('cell')).toHaveText([numero, fecha, importe, 'Pendiente', 'Ver detalle']);
+  }
+
+  await filas(page).first().getByRole('link', { name: segunda.numero, exact: true }).click();
+  await expect(tituloPedido(page, segunda.numero)).toBeVisible();
+});
+
+test('CP-A02 · cuenta sin pedidos [RF-71 · CA-A5-10]', async ({ page }) => {
+  await iniciarSesion(page, await crearCuenta(page));
+  await abrirMisPedidos(page);
+  await expect(page.getByRole('main').getByText(SIN_PEDIDOS, { exact: true })).toBeVisible();
+  await expect(filas(page)).toHaveCount(0);
+  await page.getByRole('main').getByRole('link', { name: 'Ir al catálogo' }).click();
+  await expect(page).toHaveURL('/catalogo');
+});
+
+test('CP-A03 · sin sesión, «Mis pedidos» pide iniciarla y vuelve [RF-71 · CA-A5-05]', async ({ page }) => {
+  const cuenta = await crearCuenta(page);
+  await iniciarSesion(page, cuenta);
+  const compra = await comprar(page, [[BASICA_BLANCA, 1]]);
+  await abrirMisPedidos(page);
+  await cerrarSesion(page);
+
+  await page.goto('/mis-pedidos');
+  await pideIniciarSesion(page);
+  await expect(page.getByText(compra.numero)).toHaveCount(0);
+  await enviarLogin(page, cuenta.correo, cuenta.contrasena);
+  await expect(page).toHaveURL('/mis-pedidos');
+  await expect(filas(page)).toHaveCount(1);
+  await expect(filas(page)).toContainText(compra.numero);
+
+  await cerrarSesion(page);
+  await page.goto(detalle(compra.id));
+  await pideIniciarSesion(page);
+  await enviarLogin(page, cuenta.correo, cuenta.contrasena);
+  await expect(page).toHaveURL(detalle(compra.id));
+  await expect(tituloPedido(page, compra.numero)).toBeVisible();
+});
+
+test('CP-A04 · detalle de un pedido, por marca [RF-72 · CA-19 · CR-16 · CR-26 · CR-43]', async ({ page, browser }) => {
+  await iniciarSesion(page, await crearCuenta(page));
+  const compra = await comprar(page, [[CAZADORA_S, 1], [CAMISETA_PB, 2]]);
+  const confirmado = (nombre: NombreMarca) => page.locator('#subpedidos > li').filter({ has: page.getByRole('heading', { level: 3, name: nombre, exact: true }) });
+  await expect(confirmado('PushAndBear').getByText('Importe: 39,35 €', { exact: true })).toBeVisible();
+  await expect(confirmado('Sara').getByText('Importe: 79,95 €', { exact: true })).toBeVisible();
+  await expect(dato(page, 'Importe total')).toHaveText('119,30 €');
+
+  await abrirMisPedidos(page);
+  await page.getByRole('link', { name: `Ver detalle del pedido ${compra.numero}` }).click();
+  await expect(tituloPedido(page, compra.numero)).toBeVisible();
+  await expect(resumen(page).getByText('Pendiente', { exact: true })).toBeVisible();
+  await expect(dato(resumen(page), 'Marcas')).toHaveText('2');
+  await expect(dato(resumen(page), 'Total')).toHaveText('119,30 €');
+  await expect(page.getByRole('article')).toHaveCount(2);
+
+  const estadoDe = (nombre: NombreMarca) => tarjeta(page, nombre).locator('header');
+  for (const { nombre, linea, precio, importe } of [
+    { nombre: 'PushAndBear', linea: ['Camiseta oversize negra', 'Talla M · negro · Cantidad: 2'], precio: '17,95 €', importe: 'Envío 3,45 € · Importe 39,35 €' },
+    { nombre: 'Sara', linea: ['Cazadora de polipiel con cuello de pelo', /Talla M · .+ · Cantidad: 1(?!\d{2})/], precio: '79,95 €', importe: 'Envío 0,00 € · Importe 79,95 €' },
+  ] as const) {
+    await expect(estadoDe(nombre)).toContainText('Pendiente');
+    const lineas = tarjeta(page, nombre).getByRole('list', { name: `Líneas de ${nombre}` }).getByRole('listitem');
+    await expect(lineas).toHaveCount(1);
+    for (const texto of linea) await expect(lineas.getByText(texto, typeof texto === 'string' ? { exact: true } : {}).first()).toBeVisible();
+    await expect(lineas).toContainText(new RegExp(`${precio.replace(' ', '\\s')}\\s*por unidad`));
+    await expect(tarjeta(page, nombre).getByText(importe)).toBeVisible();
+  }
+
+  const id = await subpedidoDe(compra.id, 'Sara');
+  await conNavegadorPropio(browser, async (marca) => {
+    await iniciarSesion(marca, SARA);
+    expect((await pedirEstado(marca, id, 'confirmado')).status()).toBe(200);
+  });
+  await page.reload();
+  await expect(estadoDe('Sara')).toContainText('Confirmado');
+  await expect(estadoDe('PushAndBear')).toContainText('Pendiente');
+  await expect(resumen(page).getByText('En preparación', { exact: true })).toBeVisible();
+});
+
+test('CP-A05 · el pedido de otra cuenta no se ve [RF-71 · RF-72 · CA-19 · CA-A5-09]', async ({ page: a, browser }) => {
+  await iniciarSesion(a, await crearCuenta(a));
+  const deA = await comprar(a, MIXTO);
+  await conNavegadorPropio(browser, async (b) => {
+    await iniciarSesion(b, await crearCuenta(b, 'Berta Prueba'));
+    const deB = await comprar(b, [[BASICA_BLANCA, 1]]);
+    await abrirMisPedidos(b);
+    await expect(filas(b)).toHaveCount(1);
+    await expect(filas(b)).toContainText(deB.numero);
+    await expect(b.getByText(deA.numero)).toHaveCount(0);
+
+    for (const id of [deA.id, crypto.randomUUID(), 'no-es-un-id']) {
+      await test.step(`con ${id === deA.id ? 'el pedido de A' : id}`, async () => {
+        await b.goto(detalle(id));
+        await expect(alerta(b, NO_ENCONTRADO)).toBeVisible();
+        const texto = await b.getByRole('main').innerText();
+        for (const ajeno of [deA.numero, 'Camiseta', '39,30', '21,40', '17,90']) expect(texto).not.toContain(ajeno);
+        const r = await b.request.get(`/api/mis-pedidos/${id}`);
+        expect(r.status()).toBe(404);
+        expect(await r.json()).toEqual({ error: { codigo: 'E-07', mensaje: NO_ENCONTRADO } });
+      });
+    }
+  });
+  await a.goto(detalle(deA.id));
+  await expect(tituloPedido(a, deA.numero)).toBeVisible();
+  await expect(dato(resumen(a), 'Total')).toHaveText('39,30 €');
+});
+
+// --- RF-75: perfil ---
+
+test('CP-A06 · cambiar el nombre y el correo [RF-75]', async ({ page, browser }) => {
+  const cuenta = await crearCuenta(page);
+  const nuevo = { nombre: 'Ana María Prueba', correo: `nuevo.${cuenta.correo}` };
+  await iniciarSesion(page, cuenta);
+  await perfilGuardado(page, cuenta.nombre, cuenta.correo);
+
+  await campo(page, 'Nombre').fill(nuevo.nombre);
+  await campo(page, 'Correo').fill(nuevo.correo);
+  await guardarBien(page);
+  await perfilGuardado(page, nuevo.nombre, nuevo.correo);
+  await entra(browser, nuevo.correo, cuenta.contrasena);
+  await noEntra(browser, cuenta.correo, cuenta.contrasena);
+});
+
+test('CP-A07 · datos no válidos en el perfil [RF-75 · CR-08]', async ({ page }) => {
+  const cuenta = await crearCuenta(page);
+  const otra = await crearCuenta(page, 'Berta Prueba');
+  await iniciarSesion(page, cuenta);
+
+  for (const nombre of ['', 'N'.repeat(101)]) {
+    await test.step(`nombre de ${nombre.length} caracteres`, async () => {
+      await perfilGuardado(page, cuenta.nombre, cuenta.correo);
+      await campo(page, 'Nombre').fill(nombre);
+      await guardar(page);
+      await expect(page.locator('#error-nombre')).toBeVisible();
+      await expect(page.locator('#error-nombre')).not.toBeEmpty();
+      await perfilGuardado(page, cuenta.nombre, cuenta.correo);
+    });
+  }
+  await test.step('correo sin extensión', async () => {
+    await campo(page, 'Correo').fill('ana@sin-extension');
+    await guardar(page);
+    await expect(page.locator('#error-correo')).toHaveText('Escribe un correo electrónico válido.');
+    await perfilGuardado(page, cuenta.nombre, cuenta.correo);
+  });
+  await test.step('correo de otra cuenta, con un nombre nuevo válido', async () => {
+    await campo(page, 'Nombre').fill('Nombre Nuevo');
+    await campo(page, 'Correo').fill(otra.correo.toUpperCase());
+    await guardar(page);
+    await expect(page.locator('#error-correo')).toHaveText('Ese correo ya está en uso por otra cuenta.');
+    await perfilGuardado(page, cuenta.nombre, cuenta.correo);
+  });
+  await test.step('nombre de 100 caracteres', async () => {
+    await campo(page, 'Nombre').fill('N'.repeat(100));
+    await guardarBien(page);
+    await perfilGuardado(page, 'N'.repeat(100), cuenta.correo);
+  });
+});
+
+test('CP-A08 · cambiar la contraseña [RF-75 · CA-A5-08 · CR-01]', async ({ page, browser }) => {
+  const { correo, contrasena, ...resto } = await crearCuenta(page);
+  await iniciarSesion(page, { correo, contrasena, ...resto });
+  const cambiar = async (actual: string, nueva: string) => {
+    await abrirPerfil(page);
+    await campo(page, 'Contraseña actual').fill(actual);
+    await campo(page, 'Contraseña nueva').fill(nueva);
+  };
+  const [de8, de64] = [contrasenaDe(8), contrasenaDe(64)];
+
+  await test.step('actual mal escrita', async () => {
+    const nueva = contrasenaDe(12);
+    await cambiar(`${contrasena}x`, nueva);
+    await guardar(page);
+    await expect(page.locator('#error-contrasenaActual')).toHaveText('La contraseña actual no es correcta.');
+    await noEntra(browser, correo, nueva);
+    await entra(browser, correo, contrasena);
+  });
+  for (const longitud of [7, 65]) {
+    await test.step(`nueva de ${longitud}`, async () => {
+      await cambiar(contrasena, contrasenaDe(longitud));
+      await guardar(page);
+      await expect(page.locator('#error-contrasenaNueva')).toHaveText('La contraseña debe tener entre 8 y 64 caracteres.');
+      await entra(browser, correo, contrasena);
+    });
+  }
+  for (const [anterior, nueva] of [[contrasena, de8], [de8, de64]]) {
+    await test.step(`nueva de ${nueva.length}`, async () => {
+      await cambiar(anterior, nueva);
+      await guardarBien(page);
+      await entra(browser, correo, nueva);
+      await noEntra(browser, correo, anterior);
+    });
+  }
+});
+
+test('CP-A09 · los pedidos de ejemplo no aparecen en ninguna cuenta [RF-71 · CR-26]', async ({ browser }) => {
+  const correos = ['cliente.demo@indiconnect.test', 'otro.demo@indiconnect.test'];
+  try {
+    for (const correo of correos) {
+      await test.step(correo, () => conNavegadorPropio(browser, async (page) => {
+        await iniciarSesion(page, await crearCuenta(page, 'Cuenta Demo', correo));
+        await abrirMisPedidos(page);
+        // «soft»: se miran las dos cuentas aunque falle la primera
+        await expect.soft(page.getByRole('link', { name: /^IC-DEMO-/ })).toHaveCount(0);
+        await expect.soft(page.getByRole('main').getByText(SIN_PEDIDOS, { exact: true })).toBeVisible();
+      }));
+    }
+  } finally {
+    for (const tabla of ['sesion', 'token_recuperacion']) await sql(`DELETE FROM ${tabla} WHERE cliente_id IN (SELECT id FROM cliente WHERE correo = ANY($1))`, [correos]);
+    await sql('DELETE FROM cliente WHERE correo = ANY($1)', [correos]);
+  }
+});
