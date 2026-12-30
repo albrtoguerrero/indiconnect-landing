@@ -2971,7 +2971,7 @@
         ]
       },
       "comun": {
-        "estado": "fichas en borrador: la aprobación del Product Owner sigue pendiente. Redactadas el 26 de diciembre de 2026, a la vez que la prueba; el Product Owner pidió hacer la siguiente prueba con Playwright, sin revisar antes cada ficha.",
+        "estado": "fichas aprobadas por el Product Owner (Alberto Guerrero) el 30 de diciembre de 2026, después de programadas y ejecutadas. Redactadas el 26 de diciembre de 2026, a la vez que la prueba.",
         "precondicion": "aplicación arrancada sobre indiconnect_e2e recién cargada (semilla v2), navegador limpio y sin sesión.",
         "preguntas": [
           "RF-15: el cambio CR-24 dice «misma categoría o misma marca» y CR-47 «misma categoría y otra marca». La aplicación hace lo segundo y la prueba también; falta confirmar cuál es la regla y dejar una sola en la documental."
@@ -2988,7 +2988,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3034,7 +3034,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Cada producto indica a qué marca pertenece",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3076,7 +3076,7 @@
           "segundos": 1.1,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3118,7 +3118,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3160,7 +3160,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar el catálogo por marca",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3202,7 +3202,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar el catálogo por marca",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3244,7 +3244,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar por categoría",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3286,7 +3286,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar el catálogo por marca",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3328,7 +3328,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar por talla",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3370,7 +3370,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar por color",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3412,7 +3412,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar por talla",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3454,7 +3454,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar por rango de precio",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3496,7 +3496,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar por rango de precio",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3538,7 +3538,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar por rango de precio",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3580,7 +3580,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar por rango de precio",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3622,7 +3622,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede buscar por texto",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3664,7 +3664,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede buscar por texto",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3706,7 +3706,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede buscar por texto",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3748,7 +3748,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede buscar por texto",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3790,7 +3790,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3832,7 +3832,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3874,7 +3874,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3916,7 +3916,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3958,7 +3958,7 @@
           "segundos": 1.1,
           "ficha": {
             "titulo": "Se puede filtrar el catálogo por marca",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4000,7 +4000,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4042,7 +4042,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4084,7 +4084,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "La ficha muestra la disponibilidad por talla",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4126,7 +4126,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "La ficha muestra la disponibilidad por talla",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4168,7 +4168,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "La ficha muestra el plazo de entrega estimado de la marca",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4210,7 +4210,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4252,7 +4252,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4294,7 +4294,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se muestran productos relacionados de otras marcas del grupo",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4336,7 +4336,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Se muestran productos relacionados de otras marcas del grupo",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4378,7 +4378,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Existe una página de inicio con marcas y destacados",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4420,7 +4420,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una página por marca con su identidad sintética y su catálogo",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4462,7 +4462,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una página por marca con su identidad sintética y su catálogo",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -4504,7 +4504,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
