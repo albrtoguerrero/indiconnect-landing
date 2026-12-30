@@ -239,7 +239,7 @@
           "es": "cada rol entra, llega a su zona y la sesión sigue abierta al recargar",
           "en": "each role signs in, reaches its zone and the session stays open on reload",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1,
           "ficha": {
             "titulo": "Cada rol entra y llega a su zona",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, la sesión sigue abierta al recargar).",
@@ -1304,7 +1304,7 @@
         ]
       },
       "comun": {
-        "estado": "fichas en borrador: la aprobación del Product Owner sigue pendiente. Redactadas el 14 de diciembre de 2026. El 18 de diciembre de 2026 el Product Owner encargó programarlas y ejecutarlas sin esperar a revisarlas una a una; eso no es su aprobación, y las fichas se aprobarán o corregirán después con el resultado a la vista.",
+        "estado": "fichas aprobadas por el Product Owner (Alberto Guerrero) el 30 de diciembre de 2026, después de programadas y ejecutadas. Redactadas el 14 de diciembre de 2026.",
         "precondicion": "aplicación arrancada sobre indiconnect_e2e recién cargada (semilla v2), navegador limpio (sin sesión y con el carrito vacío). Las fichas que cambian precio, stock o condiciones lo hacen solo en esa base y lo restauran al terminar.",
         "preguntas": [
           "RF-31: la aplicación pide confirmación antes de vaciar y el requisito no lo menciona. CP-27 confirma, pero no exige que se pida."
@@ -1321,7 +1321,7 @@
           "segundos": 0.9,
           "ficha": {
             "titulo": "Añadir productos de varias marcas a un único carrito",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1363,7 +1363,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Añadir productos de varias marcas a un único carrito",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1405,7 +1405,7 @@
           "segundos": 0.4,
           "ficha": {
             "titulo": "Añadir productos de varias marcas a un único carrito",
-            "estado": "borrador · ejecutado",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1447,7 +1447,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Añadir productos de varias marcas a un único carrito",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1489,7 +1489,7 @@
           "segundos": 0.5,
           "ficha": {
             "titulo": "El carrito agrupa los artículos por marca",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1531,7 +1531,7 @@
           "segundos": 0.5,
           "ficha": {
             "titulo": "El carrito agrupa los artículos por marca",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1573,7 +1573,7 @@
           "segundos": 0.4,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1615,7 +1615,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1653,11 +1653,11 @@
           "tipo": "Límite",
           "es": "el máximo por línea es el stock disponible",
           "en": "the maximum per line is the available stock",
-          "resultado": "Falla",
-          "segundos": 5.5,
+          "resultado": "Pasa",
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1700,10 +1700,10 @@
           "es": "quitar un artículo deja los demás",
           "en": "removing an item leaves the others",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Eliminar un artículo",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1742,10 +1742,10 @@
           "es": "quitar el último artículo deja el carrito vacío",
           "en": "removing the last item leaves the cart empty",
           "resultado": "Pasa",
-          "segundos": 0.3,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Eliminar un artículo",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1787,7 +1787,7 @@
           "segundos": 0.5,
           "ficha": {
             "titulo": "Subtotal por marca y total general",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1829,7 +1829,7 @@
           "segundos": 0.4,
           "ficha": {
             "titulo": "El carrito conserva su contenido entre visitas",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1871,7 +1871,7 @@
           "segundos": 0.5,
           "ficha": {
             "titulo": "El carrito conserva su contenido entre visitas",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1913,7 +1913,7 @@
           "segundos": 0.6,
           "ficha": {
             "titulo": "El carrito conserva su contenido tras iniciar sesión",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1955,7 +1955,7 @@
           "segundos": 1.2,
           "ficha": {
             "titulo": "El carrito conserva su contenido tras iniciar sesión",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -1994,10 +1994,10 @@
           "es": "un artículo que se agota se señala y no deja tramitar",
           "en": "an item that sells out is flagged and checkout is blocked",
           "resultado": "Pasa",
-          "segundos": 0.3,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Avisa si un artículo deja de estar disponible",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2036,10 +2036,10 @@
           "es": "si queda menos stock que en el carrito se ofrece ajustar",
           "en": "if less stock is left than in the cart, adjusting is offered",
           "resultado": "Pasa",
-          "segundos": 0.5,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Avisa si un artículo deja de estar disponible",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2081,7 +2081,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Avisa de cambios de precio",
-            "estado": "borrador · sube",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2120,10 +2120,10 @@
           "es": "un cambio de precio se avisa y el total usa el actual",
           "en": "a price change is flagged and the total uses the current price",
           "resultado": "Pasa",
-          "segundos": 0.3,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Avisa de cambios de precio",
-            "estado": "borrador · baja",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2165,7 +2165,7 @@
           "segundos": 0.5,
           "ficha": {
             "titulo": "Plazos de entrega de cada marca",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2207,7 +2207,7 @@
           "segundos": 0.5,
           "ficha": {
             "titulo": "Plazos de entrega de cada marca",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2246,10 +2246,10 @@
           "es": "con más de 40 € de una marca su envío es gratis",
           "en": "with more than 40 € from one brand, its shipping is free",
           "resultado": "Pasa",
-          "segundos": 0.3,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Costes de envío por marca y total (con CR-58)",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2291,7 +2291,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Costes de envío por marca y total (con CR-58)",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2333,7 +2333,7 @@
           "segundos": 0.3,
           "ficha": {
             "titulo": "Costes de envío por marca y total (con CR-58)",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2375,7 +2375,7 @@
           "segundos": 0.5,
           "ficha": {
             "titulo": "Condiciones de todas las marcas, de forma conjunta",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2414,10 +2414,10 @@
           "es": "vaciar el carrito deja todo vacío, también tras recargar",
           "en": "emptying the cart leaves everything empty, also after reloading",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Vaciar el carrito",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2459,7 +2459,7 @@
           "segundos": 0.6,
           "ficha": {
             "titulo": "Número de artículos en la cabecera",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2501,7 +2501,7 @@
           "segundos": 0.2,
           "ficha": {
             "titulo": "Número de artículos en la cabecera",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2540,10 +2540,10 @@
           "es": "mover a favoritos retira el artículo del carrito",
           "en": "moving to favourites removes the item from the cart",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Mover un artículo del carrito a favoritos",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -2585,7 +2585,7 @@
           "segundos": 0.4,
           "ficha": {
             "titulo": "Mover un artículo del carrito a favoritos",
-            "estado": "borrador pendiente de aprobación",
+            "estado": "aprobada por el Product Owner el 30 de diciembre de 2026",
             "campos": [
               [
                 "Requisito",
@@ -3367,7 +3367,7 @@
           "es": "con filtro de color la tarjeta enseña ese color y mantiene todos los círculos",
           "en": "with a colour filter the card shows that colour and keeps every dot",
           "resultado": "Pasa",
-          "segundos": 0.2,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar por color",
             "estado": "borrador · ejecutado",
@@ -3451,7 +3451,7 @@
           "es": "el rango de precio incluye sus extremos",
           "en": "the price range includes both ends",
           "resultado": "Pasa",
-          "segundos": 0.2,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar por rango de precio",
             "estado": "borrador · ejecutado",
@@ -3661,7 +3661,7 @@
           "es": "busca también por nombre de marca",
           "en": "search also matches the brand name",
           "resultado": "Pasa",
-          "segundos": 0.3,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede buscar por texto",
             "estado": "borrador · ejecutado",
@@ -4459,7 +4459,7 @@
           "es": "una marca dada de baja no se encuentra y sus productos desaparecen",
           "en": "a deactivated brand is not found and its products disappear",
           "resultado": "Pasa",
-          "segundos": 0.3,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una página por marca con su identidad sintética y su catálogo",
             "estado": "borrador · ejecutado",
@@ -5446,8 +5446,8 @@
           "tipo": "Límite",
           "es": "los datos de entrega no quedan a la vista al cerrar sesión",
           "en": "delivery details are not left visible after signing out",
-          "resultado": "Falla",
-          "segundos": 1.2,
+          "resultado": "Pasa",
+          "segundos": 1.1,
           "ficha": {
             "titulo": "Los datos de entrega no quedan a la vista al cerrar sesión",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5529,7 +5529,7 @@
           "es": "elegir envío exprés en una marca",
           "en": "choosing express shipping for one brand",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1,
           "ficha": {
             "titulo": "Elegir envío exprés en una marca",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6020,8 +6020,8 @@
           "tipo": "Negativo",
           "es": "sin stock suficiente no se paga",
           "en": "without enough stock nothing is paid",
-          "resultado": "Falla",
-          "segundos": 6.5,
+          "resultado": "Pasa",
+          "segundos": 1.4,
           "ficha": {
             "titulo": "Sin stock suficiente no se paga",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6108,7 +6108,7 @@
           "es": "pago con éxito: un único pedido",
           "en": "successful payment: a single order",
           "resultado": "Pasa",
-          "segundos": 1,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Pago con éxito: un único pedido",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6190,7 +6190,7 @@
           "es": "fallo forzado: rechazo, carrito conservado y reintento",
           "en": "forced failure: payment declined, cart kept and retry",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 1,
           "ficha": {
             "titulo": "Fallo forzado: rechazo, carrito conservado y reintento",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6436,7 +6436,7 @@
           "es": "métodos de pago y validación de la tarjeta",
           "en": "payment methods and card validation",
           "resultado": "Pasa",
-          "segundos": 1,
+          "segundos": 1.1,
           "ficha": {
             "titulo": "Métodos de pago y validación de la tarjeta",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6523,7 +6523,7 @@
           "es": "sin aceptar las condiciones no se puede pagar",
           "en": "payment is not possible without accepting the terms",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Sin aceptar las condiciones no se puede pagar",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6769,7 +6769,7 @@
           "es": "guardar la dirección para la siguiente compra",
           "en": "saving the address for the next purchase",
           "resultado": "Pasa",
-          "segundos": 2.2,
+          "segundos": 2.1,
           "ficha": {
             "titulo": "Guardar la dirección para la siguiente compra",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7499,7 +7499,7 @@
           "es": "un pedido y un subpedido por marca",
           "en": "one order and one suborder per brand",
           "resultado": "Pasa",
-          "segundos": 1,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Un pedido y un subpedido por marca",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7668,7 +7668,7 @@
           "es": "número legible y una referencia por subpedido",
           "en": "readable number and one reference per suborder",
           "resultado": "Pasa",
-          "segundos": 1.4,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "Número legible y una referencia por subpedido",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7750,7 +7750,7 @@
           "es": "el pedido y sus subpedidos conservan la relación",
           "en": "the order and its suborders stay linked",
           "resultado": "Pasa",
-          "segundos": 1.7,
+          "segundos": 1.6,
           "ficha": {
             "titulo": "El pedido y sus subpedidos conservan la relación",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7832,7 +7832,7 @@
           "es": "todo o nada: si una marca no confirma, no se confirma ninguna",
           "en": "all or nothing: if one brand does not confirm, none is confirmed",
           "resultado": "Pasa",
-          "segundos": 1,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Todo o nada: si una marca no confirma, no se confirma ninguna",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8001,7 +8001,7 @@
           "es": "el stock baja al comprar y no cambia si la compra se revierte",
           "en": "stock goes down when buying and does not change if the purchase is reverted",
           "resultado": "Pasa",
-          "segundos": 1.2,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "El stock baja al comprar y no cambia si la compra se revierte",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8349,7 +8349,7 @@
           "es": "no se pueden saltar estados ni volver atrás",
           "en": "statuses cannot be skipped or reversed",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "No se pueden saltar estados ni volver atrás",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8436,7 +8436,7 @@
           "es": "cancelar un subpedido pendiente",
           "en": "cancelling a pending suborder",
           "resultado": "Pasa",
-          "segundos": 1.3,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "Cancelar un subpedido pendiente",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -9269,7 +9269,7 @@
           "es": "«Mis pedidos» lista las compras de la cuenta",
           "en": "“Mis pedidos” (my orders) lists the account’s purchases",
           "resultado": "Pasa",
-          "segundos": 1.7,
+          "segundos": 1.6,
           "ficha": {
             "titulo": "«Mis pedidos» lista las compras de la cuenta",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -9939,8 +9939,8 @@
           "tipo": "Negativo",
           "es": "los pedidos de ejemplo no aparecen en ninguna cuenta",
           "en": "sample orders do not appear in any account",
-          "resultado": "Falla",
-          "segundos": 20.9,
+          "resultado": "Pasa",
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Los pedidos de ejemplo no aparecen en ninguna cuenta",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10385,7 +10385,7 @@
           "es": "guardar un producto desde su ficha",
           "en": "saving a product from its page",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Guardar un producto desde su ficha",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10472,7 +10472,7 @@
           "es": "orden de la lista y quitar",
           "en": "order of the list and removing",
           "resultado": "Pasa",
-          "segundos": 1.7,
+          "segundos": 1.6,
           "ficha": {
             "titulo": "Orden de la lista y quitar",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10554,7 +10554,7 @@
           "es": "sin sesión, lleva a iniciarla y vuelve al producto",
           "en": "without a session, it leads to sign-in and returns to the product",
           "resultado": "Pasa",
-          "segundos": 0.5,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Sin sesión, lleva a iniciarla y vuelve al producto",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10713,7 +10713,7 @@
           "es": "un producto que deja de verse sale de la lista y vuelve",
           "en": "a product that is no longer visible leaves the list and comes back",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Un producto que deja de verse sale de la lista y vuelve",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10794,8 +10794,8 @@
           "tipo": "Negativo",
           "es": "las cuentas de marca y de operador no tienen favoritos",
           "en": "brand and operator accounts have no favourites",
-          "resultado": "Falla",
-          "segundos": 11.6,
+          "resultado": "Pasa",
+          "segundos": 1.4,
           "ficha": {
             "titulo": "Las cuentas de marca y de operador no tienen favoritos",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10872,7 +10872,7 @@
           "es": "el servidor no admite favoritos sin sesión",
           "en": "the server does not accept favourites without a session",
           "resultado": "Pasa",
-          "segundos": 0.1,
+          "segundos": 0,
           "ficha": {
             "titulo": "El servidor no admite favoritos sin sesión",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -11576,7 +11576,7 @@
           "es": "un subpedido enviado no vuelve a «preparado»",
           "en": "a shipped suborder does not go back to “Preparado” (prepared)",
           "resultado": "Pasa",
-          "segundos": 1.3,
+          "segundos": 1.4,
           "ficha": {
             "titulo": "Un subpedido enviado no vuelve a «preparado»",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -11658,7 +11658,7 @@
           "es": "la marca gestiona su catálogo",
           "en": "the brand manages its catalogue",
           "resultado": "Pasa",
-          "segundos": 1.7,
+          "segundos": 1.8,
           "ficha": {
             "titulo": "La marca gestiona su catálogo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -11944,7 +11944,7 @@
           "es": "dar de alta una marca",
           "en": "adding a new brand",
           "resultado": "Pasa",
-          "segundos": 1.6,
+          "segundos": 1.5,
           "ficha": {
             "titulo": "Dar de alta una marca",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -12036,7 +12036,7 @@
           "es": "límites de la comisión y a quién afecta",
           "en": "commission limits and what a change affects",
           "resultado": "Pasa",
-          "segundos": 2.8,
+          "segundos": 2.6,
           "ficha": {
             "titulo": "Límites de la comisión y a quién afecta",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -12133,7 +12133,7 @@
           "es": "el operador ve los pedidos de todas las marcas",
           "en": "the operator sees the orders of every brand",
           "resultado": "Pasa",
-          "segundos": 2,
+          "segundos": 1.8,
           "ficha": {
             "titulo": "El operador ve los pedidos de todas las marcas",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -12230,7 +12230,7 @@
           "es": "ventas y comisión acumulada",
           "en": "sales and accumulated commission",
           "resultado": "Pasa",
-          "segundos": 2.8,
+          "segundos": 2.7,
           "ficha": {
             "titulo": "Ventas y comisión acumulada",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -12745,6 +12745,52 @@
         "es": "Batería completa sobre main tras reforzar las comprobaciones que señaló la revisión (CP-02, CP-04, CP-22, CP-26, CP-31, CP-C25, CP-C31, CP-L03, CP-L08 y CP-L09): 142 de 147 pasan; los 5 fallos son los defectos ya registrados.",
         "en": "Full suite on main after tightening the checks flagged in review (CP-02, CP-04, CP-22, CP-26, CP-31, CP-C25, CP-C31, CP-L03, CP-L08 and CP-L09): 142 of 147 pass; the 5 failures are the defects already recorded."
       }
+    },
+    {
+      "id": "2026-12-30T09:44:39.791Z",
+      "fecha": "2026-12-30",
+      "areas": {
+        "login": {
+          "casos": 12,
+          "pasan": 12
+        },
+        "carrito": {
+          "casos": 31,
+          "pasan": 31
+        },
+        "catalogo": {
+          "casos": 37,
+          "pasan": 37
+        },
+        "checkout": {
+          "casos": 23,
+          "pasan": 23
+        },
+        "pedidos": {
+          "casos": 16,
+          "pasan": 16
+        },
+        "cuenta": {
+          "casos": 9,
+          "pasan": 9
+        },
+        "favoritos": {
+          "casos": 7,
+          "pasan": 7
+        },
+        "marcas-operacion": {
+          "casos": 12,
+          "pasan": 12
+        }
+      },
+      "casos": 147,
+      "pasan": 147,
+      "fallan": 0,
+      "playwright": "1.66.0",
+      "nota": {
+        "es": "Ejecución completa tras corregir los defectos D-01 a D-06.",
+        "en": "Full run after fixing defects D-01 to D-06."
+      }
     }
   ],
   "codigo": [
@@ -12767,7 +12813,7 @@
       "nivel": "e2e",
       "es": "Sistema: los 37 casos del catálogo (CP-C01 a CP-C37), con Playwright",
       "en": "System: the 37 catalogue cases (CP-C01 to CP-C37), with Playwright",
-      "lineas": 389
+      "lineas": 390
     },
     {
       "ruta": "tests/e2e/checkout.spec.ts",
@@ -13200,44 +13246,44 @@
     {
       "id": "D-01",
       "caso": "CP-09",
-      "estado": "Abierto",
-      "es": "RF-21: la aplicación limita cada línea del carrito a 10 unidades, pero el Product Owner decidió que el máximo por línea sea el stock disponible. Con stock 23 no deja poner 23. Severidad media, prioridad media. La aplicación no se ha modificado.",
-      "en": "RF-21: the application limits each cart line to 10 units, but the Product Owner decided that the maximum per line is the available stock. With a stock of 23 it does not allow 23. Medium severity, medium priority. The application has not been modified."
+      "estado": "Corregido",
+      "es": "RF-21: la aplicación limita cada línea del carrito a 10 unidades, pero el Product Owner decidió que el máximo por línea sea el stock disponible. Con stock 23 no deja poner 23. Severidad media, prioridad media. Corregido y verificado el 30 de diciembre de 2026.",
+      "en": "RF-21: the application limits each cart line to 10 units, but the Product Owner decided that the maximum per line is the available stock. With a stock of 23 it does not allow 23. Medium severity, medium priority. Fixed and verified on 30 December 2026."
     },
     {
       "id": "D-02",
       "caso": "CP-K12",
-      "estado": "Abierto",
-      "es": "RF-40 (CA-A3-03, ajustado en CR-64): si al pagar ya no queda stock suficiente, la aplicación muestra el mensaje correcto y no cobra, pero falta el enlace «Volver al carrito», que sí aparece al iniciar el checkout. Severidad baja, prioridad media. La aplicación no se ha modificado.",
-      "en": "RF-40 (CA-A3-03, adjusted in CR-64): if there is no longer enough stock when paying, the application shows the correct message and takes no payment, but the “Volver al carrito” (back to cart) link is missing; it does appear when starting the checkout. Low severity, medium priority. The application has not been modified."
+      "estado": "Corregido",
+      "es": "RF-40 (CA-A3-03, ajustado en CR-64): si al pagar ya no queda stock suficiente, la aplicación muestra el mensaje correcto y no cobra, pero falta el enlace «Volver al carrito», que sí aparece al iniciar el checkout. Severidad baja, prioridad media. Corregido y verificado el 30 de diciembre de 2026.",
+      "en": "RF-40 (CA-A3-03, adjusted in CR-64): if there is no longer enough stock when paying, the application shows the correct message and takes no payment, but the “Volver al carrito” (back to cart) link is missing; it does appear when starting the checkout. Low severity, medium priority. Fixed and verified on 30 December 2026."
     },
     {
       "id": "D-03",
       "caso": "CP-K05",
-      "estado": "Abierto",
-      "es": "RF-37 (CR-15): al cerrar sesión con un pago sin terminar y volver a entrar con la misma cuenta, el checkout muestra otra vez el nombre, el correo y la dirección, que deberían haberse olvidado. Sin sesión no se ven; con otra cuenta no se ha probado. Severidad media, prioridad media. La aplicación no se ha modificado.",
-      "en": "RF-37 (CR-15): after signing out with an unfinished payment and signing in again with the same account, the checkout shows the name, email and address again, although they should have been forgotten. They are not visible without a session; another account has not been tested. Medium severity, medium priority. The application has not been modified."
+      "estado": "Corregido",
+      "es": "RF-37 (CR-15): al cerrar sesión con un pago sin terminar y volver a entrar con la misma cuenta, el checkout muestra otra vez el nombre, el correo y la dirección, que deberían haberse olvidado. Sin sesión no se ven; con otra cuenta no se ha probado. Severidad media, prioridad media. Corregido y verificado el 30 de diciembre de 2026.",
+      "en": "RF-37 (CR-15): after signing out with an unfinished payment and signing in again with the same account, the checkout shows the name, email and address again, although they should have been forgotten. They are not visible without a session; another account has not been tested. Medium severity, medium priority. Fixed and verified on 30 December 2026."
     },
     {
       "id": "D-04",
       "caso": "CP-C27",
-      "estado": "Abierto",
-      "es": "RF-11 (CA-18, aprobado): una talla sin stock debe aparecer como «Agotada», con mayúscula y también para lectores de pantalla (decisión de Lucía Guerra, por delegación del Product Owner, 27/12/2026). La ficha de producto muestra «agotada», oculta para lectores de pantalla, que reciben «Talla agotada.». Bloque del catálogo. CP-C27 pasa porque acepta la minúscula: conviene revisarlo. Severidad baja, prioridad baja. La aplicación no se ha modificado.",
-      "en": "RF-11 (CA-18, approved): a size without stock must be shown as “Agotada” (sold out), capitalised and also available to screen readers (decision by Lucía Guerra, delegated by the Product Owner, 27/12/2026). The product page shows “agotada”, hidden from screen readers, which receive “Talla agotada.” (size sold out). Catalogue block. CP-C27 passes because it accepts the lower case: it should be reviewed. Low severity, low priority. The application has not been modified."
+      "estado": "Corregido",
+      "es": "RF-11 (CA-18, aprobado): una talla sin stock debe aparecer como «Agotada», con mayúscula y también para lectores de pantalla (decisión de Lucía Guerra, por delegación del Product Owner, 27/12/2026). La ficha de producto muestra «agotada», oculta para lectores de pantalla, que reciben «Talla agotada.». Bloque del catálogo. CP-C27 pasa porque acepta la minúscula: conviene revisarlo. Severidad baja, prioridad baja. Corregido y verificado el 30 de diciembre de 2026.",
+      "en": "RF-11 (CA-18, approved): a size without stock must be shown as “Agotada” (sold out), capitalised and also available to screen readers (decision by Lucía Guerra, delegated by the Product Owner, 27/12/2026). The product page shows “agotada”, hidden from screen readers, which receive “Talla agotada.” (size sold out). Catalogue block. CP-C27 passes because it accepts the lower case: it should be reviewed. Low severity, low priority. Fixed and verified on 30 December 2026."
     },
     {
       "id": "D-05",
       "caso": "CP-A09",
-      "estado": "Abierto",
-      "es": "RF-71 (CR-26): los pedidos de ejemplo deberían haber dejado de usarse, pero dos cuentas todavía los ven en «Mis pedidos»: cliente.demo@indiconnect.test, tres, y otro.demo@indiconnect.test, uno. Las demás cuentas no los ven. Severidad baja, prioridad baja. La aplicación no se ha modificado.",
-      "en": "RF-71 (CR-26): sample orders should no longer be used, but two accounts still see them in “Mis pedidos” (my orders): cliente.demo@indiconnect.test, three, and otro.demo@indiconnect.test, one. Other accounts do not see them. Low severity, low priority. The application has not been modified."
+      "estado": "Corregido",
+      "es": "RF-71 (CR-26): los pedidos de ejemplo deberían haber dejado de usarse, pero dos cuentas todavía los ven en «Mis pedidos»: cliente.demo@indiconnect.test, tres, y otro.demo@indiconnect.test, uno. Las demás cuentas no los ven. Severidad baja, prioridad baja. Corregido y verificado el 30 de diciembre de 2026.",
+      "en": "RF-71 (CR-26): sample orders should no longer be used, but two accounts still see them in “Mis pedidos” (my orders): cliente.demo@indiconnect.test, three, and otro.demo@indiconnect.test, one. Other accounts do not see them. Low severity, low priority. Fixed and verified on 30 December 2026."
     },
     {
       "id": "D-06",
       "caso": "CP-F06",
-      "estado": "Abierto",
-      "es": "RF-14 (CR-41) y RF-74 (CR-63): al abrir la tienda con la cuenta de una marca o del operador, se cierra su sesión (comprobado en la portada, el catálogo, la ficha, el carrito y «Favoritos»). Por eso la ficha del producto les muestra el botón «Añadir a favoritos», que no deberían ver, y su portal vuelve a pedir que inicien sesión. No pueden guardar favoritos: el servidor lo impide. Severidad media, prioridad media. La aplicación no se ha modificado.",
-      "en": "RF-14 (CR-41) and RF-74 (CR-63): opening the store with a brand or operator account closes its session (checked on the home page, catalogue, product page, cart and favourites). As a result, the product page shows them the “Añadir a favoritos” (add to favourites) button, which they should not see, and their portal asks them to sign in again. They cannot save favourites: the server prevents it. Medium severity, medium priority. The application has not been modified."
+      "estado": "Corregido",
+      "es": "RF-14 (CR-41) y RF-74 (CR-63): al abrir la tienda con la cuenta de una marca o del operador, se cierra su sesión (comprobado en la portada, el catálogo, la ficha, el carrito y «Favoritos»). Por eso la ficha del producto les muestra el botón «Añadir a favoritos», que no deberían ver, y su portal vuelve a pedir que inicien sesión. No pueden guardar favoritos: el servidor lo impide. Severidad media, prioridad media. Corregido y verificado el 30 de diciembre de 2026.",
+      "en": "RF-14 (CR-41) and RF-74 (CR-63): opening the store with a brand or operator account closes its session (checked on the home page, catalogue, product page, cart and favourites). As a result, the product page shows them the “Añadir a favoritos” (add to favourites) button, which they should not see, and their portal asks them to sign in again. They cannot save favourites: the server prevents it. Medium severity, medium priority. Fixed and verified on 30 December 2026."
     }
   ],
   "limits": [
@@ -13258,12 +13304,12 @@
       "en": "Lucía Guerra reviewed the login, cart and catalogue tests and the findings were fixed on 30 December 2026; there is no record of a second person reviewing the other areas."
     },
     {
-      "es": "Se ha comprobado que una prueba falla al alterar la aplicación en CP-L03 y CP-L05 (login) y, sobre una copia aislada, en 15 de los 23 casos del checkout, en los 16 del pedido, en 8 de los 9 de la cuenta, en 6 de los 7 de los favoritos y en los 12 de marcas y operación; CP-K05, CP-K12, CP-A09 y CP-F06 fallan por un incumplimiento real. En el carrito, CP-09 falla por un incumplimiento real; el resto de casos no se ha comprobado de esta manera.",
-      "en": "CP-L03 and CP-L05 (login) and, on an isolated copy, 15 of the 23 checkout cases, all 16 order cases, 8 of the 9 account cases, 6 of the 7 favourites cases and all 12 brands and operation cases have been checked to fail when the application is altered; CP-K05, CP-K12, CP-A09 and CP-F06 fail because of a real non-compliance. In the cart, CP-09 fails because of a real non-compliance; the other cases have not been checked this way."
+      "es": "Se ha comprobado que una prueba falla al alterar la aplicación en CP-L03 y CP-L05 (login) y, sobre una copia aislada, en 15 de los 23 casos del checkout, en los 16 del pedido, en 8 de los 9 de la cuenta, en 6 de los 7 de los favoritos y en los 12 de marcas y operación; CP-K05, CP-K12, CP-A09 y CP-F06 fallaron por un incumplimiento real, ya corregido. En el carrito, CP-09 falló por un incumplimiento real, ya corregido; el resto de casos no se ha comprobado de esta manera.",
+      "en": "CP-L03 and CP-L05 (login) and, on an isolated copy, 15 of the 23 checkout cases, all 16 order cases, 8 of the 9 account cases, 6 of the 7 favourites cases and all 12 brands and operation cases have been checked to fail when the application is altered; CP-K05, CP-K12, CP-A09 and CP-F06 failed because of a real, now fixed, non-compliance. In the cart, CP-09 failed because of a real, now fixed, non-compliance; the other cases have not been checked this way."
     },
     {
-      "es": "Las fichas del carrito se programaron y ejecutaron por encargo del Product Owner el 18 de diciembre de 2026, pero su aprobación sigue pendiente.",
-      "en": "The cart cards were programmed and run at the Product Owner's request on 18 December 2026, but their approval is still pending."
+      "es": "Las fichas del carrito se programaron el 18 de diciembre de 2026 y el Product Owner las aprobó el 30, después de ejecutadas.",
+      "en": "The cart test sheets were programmed on 18 December 2026 and approved by the Product Owner on the 30th, after being run."
     },
     {
       "es": "Catálogo: no se prueban el panel de filtros del móvil, el carrusel, las animaciones ni la guía de tallas; el fallo del servidor y el de las imágenes se simulan.",

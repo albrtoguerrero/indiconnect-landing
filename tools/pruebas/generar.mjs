@@ -208,7 +208,7 @@ function fichasConVinetas(md) {
     const h3 = bloque.match(/^### (CP-[A-Z]*\d+) · (.+)$/m);
     if (!h3 || !rf) continue;
     const [, tipo, nota] = limpio(h3[2]).match(/^([^(]+?)\s*(?:\((.*)\))?$/);
-    const ficha = { titulo: rf.titulo, estado: nota ? 'borrador · ' + nota : 'borrador pendiente de aprobación', campos: [['Requisito', rf.id + ' · ' + rf.titulo], ['Tipo', tipo]], pasos: [], texto: [], post: '' };
+    const ficha = { titulo: rf.titulo, estado: /\*\*Estado:\*\* fichas \*\*aprobadas/.test(md) ? 'aprobada por el Product Owner el 30 de diciembre de 2026' : (nota ? 'borrador · ' + nota : 'borrador pendiente de aprobación'), campos: [['Requisito', rf.id + ' · ' + rf.titulo], ['Tipo', tipo]], pasos: [], texto: [], post: '' };
     if (rf.criterio) ficha.campos.push(['Criterio', rf.criterio.replace(/^Criterio\s*/, '').replace(/^:\s*/, '')]);
     for (const linea of bloque.split('\n').slice(1)) {
       const m = linea.trim().match(/^- \*\*([^:]+):\*\*\s*(.*)$/);

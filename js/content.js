@@ -622,6 +622,19 @@ window.CONTENT = {
   },
 
   design: {
+    h5: {
+      title: "Hito 5 · Integración, calidad y dossier final",
+      intro: "Entregables finales del proyecto.",
+      status: "Publicados el 30 de diciembre de 2026.",
+      caption: "Entregables del Hito 5",
+      headers: ["Entregable", "Contenido", "Fichero"],
+      fileLabel: "Descargar",
+      files: [
+        { name: "Dossier final", text: "Los cinco hitos integrados, coherencia entre ellos y lecciones aprendidas", file: "IndiConnect_Dossier_final.pdf" },
+        { name: "Matriz de trazabilidad", text: "Necesidad, requisito, criterio, diseño, implementación, prueba y resultado", file: "IndiConnect_Hito5_Matriz_trazabilidad.pdf" },
+        { name: "Plan de calidad", text: "Niveles de prueba, métricas, defectos, revisiones y riesgos", file: "IndiConnect_Hito5_Plan_de_calidad.docx" }
+      ]
+    },
     h4: {
       title: "Hito 4 · Modelo de dominio y diseño detallado",
       intro: "Diseño del flujo catálogo → carrito → pago → pedido, contrastado con el código de la rama principal (commit 0666920).",
@@ -1915,6 +1928,12 @@ window.CONTENT = {
         title: "Valores definitivos del inicio de sesión y pruebas automáticas de login",
         what: "Quedan fijados 5 intentos fallidos, 15 minutos de bloqueo, 30 minutos de sesión sin actividad, 30 minutos del enlace de recuperación y contraseña de 8 a 64 caracteres, y se retira «Recordarme». Las doce pruebas automáticas del inicio de sesión (CP-L01 a CP-L12) se ejecutaron el 15 de diciembre con 12 de 12 superadas y ningún defecto de la aplicación. Están en la rama test/e2e-playwright, pendientes de revisión.",
         why: "Cierra los pendientes PEN-01 y PEN-02 y da a las pruebas del Hito 5 un resultado esperado definitivo. Consta en CR-63."
+      },
+      {
+        date: "2026-12-30", who: "Alberto Guerrero",
+        title: "Cierre del Hito 5: defectos corregidos y entregables finales",
+        what: "Se corrigen los defectos D-01 a D-06, se aprueban las fichas del carrito y se publican la matriz de trazabilidad, el plan de calidad y el dossier final.",
+        why: "Para entregar el proyecto con la aplicación y los documentos de acuerdo entre sí."
       }
     ]
   },

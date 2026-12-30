@@ -290,6 +290,7 @@ test('CP-C27 · RF-11 (A1·E-04): una talla agotada no se puede elegir y sin tal
   const agotada = page.getByRole('radio', { name: /^M/ }); // blanco M: stock 0
   await expect(agotada).toBeDisabled();
   await expect(agotada).toHaveAccessibleName(/Talla agotada/);
+  await expect(agotada).toHaveAccessibleName(/Agotada/); // CA-18: «Agotada», con mayúscula (D-04)
   await page.getByRole('radio', { name: 'L', exact: true }).check();
   await expect(anadir).toBeEnabled();
 });

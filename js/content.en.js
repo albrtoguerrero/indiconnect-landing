@@ -41,6 +41,7 @@ window.CONTENT_EN = {
       "Falla": "Fails",
       "Sin ejecutar": "Not run",
       "Abierto": "Open",
+      "Corregido": "Fixed",
       "Descartado": "Discarded",
       "Pendiente": "Pending",
       "En curso": "In progress",
@@ -631,6 +632,19 @@ window.CONTENT_EN = {
   },
 
   design: {
+    h5: {
+      title: "Hito 5 · Integration, quality and final dossier",
+      intro: "Final project deliverables (documents in Spanish).",
+      status: "Published on 30 December 2026.",
+      caption: "Hito 5 deliverables",
+      headers: ["Deliverable", "Content", "File"],
+      fileLabel: "Download",
+      files: [
+        { name: "Final dossier", text: "The five milestones together, consistency between them and lessons learned", file: "IndiConnect_Dossier_final.pdf" },
+        { name: "Traceability matrix", text: "Need, requirement, criterion, design, implementation, test and result", file: "IndiConnect_Hito5_Matriz_trazabilidad.pdf" },
+        { name: "Quality plan", text: "Test levels, metrics, defects, reviews and risks", file: "IndiConnect_Hito5_Plan_de_calidad.docx" }
+      ]
+    },
     h4: {
       title: "Milestone 4 · Domain model and detailed design",
       intro: "Design of the catalogue → cart → payment → order flow, checked against the code on the main branch (commit 0666920). Documents are in Spanish.",
@@ -1924,6 +1938,12 @@ window.CONTENT_EN = {
         title: "Final sign-in values and automated login tests",
         what: "Fixed: 5 failed attempts, 15 minutes of lock, 30 minutes of session without activity, 30 minutes for the recovery link and a password of 8 to 64 characters; «Remember me» is removed. The twelve automated sign-in tests (CP-L01 to CP-L12) ran on 15 December with 12 of 12 passing and no application defects. They are on the test/e2e-playwright branch, pending review.",
         why: "Closes the pending items PEN-01 and PEN-02 and gives the Milestone 5 tests a final expected result. Recorded in CR-63."
+      },
+      {
+        date: "2026-12-30", who: "Alberto Guerrero",
+        title: "Hito 5 closure: defects fixed and final deliverables",
+        what: "Defects D-01 to D-06 are fixed, the cart test sheets are approved and the traceability matrix, quality plan and final dossier are published.",
+        why: "So the project is delivered with the application and the documents in agreement."
       }
     ]
   },
