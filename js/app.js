@@ -864,6 +864,23 @@
           ]);
         }))
       ])));
+      var h5 = d.h5;
+      c.appendChild(subTitle(h5.title));
+      c.appendChild(el("p", { text: h5.intro }));
+      c.appendChild(el("p", { "class": "note", text: h5.status }));
+      c.appendChild(tableWrap(h5.caption, el("table", { "class": "table--text" }, [
+        el("caption", { text: h5.caption }),
+        el("thead", {}, [el("tr", {}, h5.headers.map(function (x) {
+          return el("th", { scope: "col", text: x });
+        }))]),
+        el("tbody", {}, h5.files.map(function (f) {
+          return el("tr", {}, [
+            el("th", { scope: "row", text: f.name }),
+            el("td", { text: f.text }),
+            el("td", {}, [el("a", { href: "docs/hito5/" + f.file, download: "", text: h5.fileLabel })])
+          ]);
+        }))
+      ])));
     });
   }
 
@@ -994,7 +1011,7 @@
     var failing = cases.filter(function (x) { return x.resultado === "Falla"; }).length;
     var stats = [
       [t.summary.cases, cases.length], [t.summary.pass, passing], [t.summary.fail, failing],
-      [t.summary.runs, d.runs.length], [t.summary.defects, d.defects.length]
+      [t.summary.runs, d.runs.length], [t.summary.defects, d.defects.filter(function (x) { return x.estado === "Abierto"; }).length]
     ];
     statsBox.appendChild(el("dl", { "class": "test-stats" }, stats.map(function (s) {
       return el("div", {}, [el("dt", { text: s[0] }), el("dd", { text: String(s[1]) })]);

@@ -744,6 +744,17 @@
     "why": "Al preparar las pruebas del checkout del Hito 5, los dos criterios no coincidían con el comportamiento de la aplicación ni con los cambios posteriores, y hacía falta un único resultado esperado.",
     "note": "Los casos CP-K12 y CP-K17 comprueban estos criterios. Al ejecutarlos, la aplicación cumple CA-A3-03 al iniciar el checkout, pero al pagar muestra el mensaje sin el enlace «Volver al carrito» (defecto D-02, abierto).",
     "status": "decidido por Lucía Guerra por delegación del Product Owner (Alberto Guerrero) el 27 de diciembre de 2026"
+   },
+   {
+    "id": "CR-65",
+    "date": "2026-12-30",
+    "who": "Alberto Guerrero",
+    "title": "Criterios de aceptación nuevos y necesidades asignadas",
+    "reqs": "RF-09 · RF-13 · RF-15 · RF-16 · RF-17 · RF-20 · RF-21 · RF-22 · RF-24 · RF-25 · RF-26 · RF-27 · RF-31 · RF-32 · RF-33 · RF-55 · RF-86",
+    "before": "17 requisitos funcionales no tenían criterio de aceptación y 54 no tenían asignada ninguna necesidad.",
+    "after": "Se añaden los criterios CAP-01 a CAP-17 y cada requisito funcional queda asignado a una necesidad N-01 a N-09 o marcado como «Conveniencia» o «Soporte». CAP-01 (RF-09): dado el catálogo con productos, cuando el cliente ordena por precio, novedad o nombre, entonces la lista sigue ese orden y, por defecto, salen primero las novedades. CAP-02 (RF-13): dado un catálogo con más modelos que un bloque, cuando el cliente pulsa «Cargar más», entonces se añade el resto sin repetir ninguno. CAP-03 (RF-15): dado la ficha de un producto, cuando hay productos de la misma categoría en otras marcas, entonces se muestran como relacionados; si no hay, el apartado no aparece. CAP-04 (RF-16): dado un visitante, cuando entra en la página de inicio, entonces ve las marcas activas y los productos destacados. CAP-05 (RF-17): dado una marca activa, cuando el cliente abre su página, entonces ve su identidad y solo su catálogo; una marca dada de baja no se encuentra. CAP-06 (RF-20): dado un carrito con artículos de varias marcas, cuando el cliente lo abre, entonces cada artículo aparece solo en el bloque de su marca. CAP-07 (RF-21): dado un artículo en el carrito, cuando el cliente cambia la cantidad, entonces se recalculan importe y contador, sin superar el stock disponible. CAP-08 (RF-22): dado un carrito con artículos, cuando el cliente quita uno, entonces los demás se conservan y, si era el último, el carrito queda vacío. CAP-09 (RF-24): dado un carrito con artículos, cuando el cliente cierra la pestaña y vuelve, entonces el carrito conserva su contenido y otro navegador no lo ve. CAP-10 (RF-25): dado un carrito creado sin sesión, cuando el cliente inicia sesión, entonces los artículos siguen en el carrito sin superar el stock. CAP-11 (RF-26): dado un artículo del carrito que deja de tener stock suficiente, cuando el cliente abre el carrito, entonces ve el aviso y no tramita hasta corregirlo. CAP-12 (RF-27): dado un artículo cuyo precio ha cambiado, cuando el cliente abre el carrito, entonces ve el aviso y el total usa el precio actual. CAP-13 (RF-31): dado un carrito con artículos, cuando el cliente lo vacía, entonces queda vacío, también tras recargar. CAP-14 (RF-32): dado un carrito, cuando el cliente navega por la tienda, entonces la cabecera muestra la suma de las cantidades. CAP-15 (RF-33): dado un cliente con sesión y un artículo en el carrito, cuando lo mueve a favoritos, entonces sale del carrito y queda en favoritos; sin sesión, permanece en el carrito. CAP-16 (RF-55): dado un pedido confirmado, cuando se consulta el pedido o un subpedido, entonces ambos conservan la relación entre sí. CAP-17 (RF-86): dado pedidos de varias marcas, cuando el operador abre la gestión, entonces ve los pedidos y subpedidos de todas las marcas.",
+    "why": "La matriz de trazabilidad del Hito 5 necesitaba la cadena completa de necesidad a prueba.",
+    "status": "aprobado por el Product Owner (Alberto Guerrero) el 30 de diciembre de 2026"
    }
   ],
   "requirements": [
@@ -2828,6 +2839,17 @@
     "why": "While preparing the Milestone 5 checkout tests, the two criteria matched neither the behaviour of the application nor the later changes, and a single expected result was needed.",
     "note": "Cases CP-K12 and CP-K17 check these criteria. When run, the application meets CA-A3-03 on starting the checkout, but on paying it shows the message without the «Volver al carrito» link (defect D-02, open).",
     "status": "decided by Lucía Guerra, delegated by the Product Owner (Alberto Guerrero), on 27 December 2026"
+   },
+   {
+    "id": "CR-65",
+    "date": "2026-12-30",
+    "who": "Alberto Guerrero",
+    "title": "New acceptance criteria and assigned needs",
+    "reqs": "RF-09 · RF-13 · RF-15 · RF-16 · RF-17 · RF-20 · RF-21 · RF-22 · RF-24 · RF-25 · RF-26 · RF-27 · RF-31 · RF-32 · RF-33 · RF-55 · RF-86",
+    "before": "17 functional requirements had no acceptance criterion and 54 had no need assigned.",
+    "after": "Criteria CAP-01 to CAP-17 are added (CAP-01 (RF-09), CAP-02 (RF-13), CAP-03 (RF-15), CAP-04 (RF-16), CAP-05 (RF-17), CAP-06 (RF-20), CAP-07 (RF-21), CAP-08 (RF-22), CAP-09 (RF-24), CAP-10 (RF-25), CAP-11 (RF-26), CAP-12 (RF-27), CAP-13 (RF-31), CAP-14 (RF-32), CAP-15 (RF-33), CAP-16 (RF-55), CAP-17 (RF-86)), and every functional requirement is linked to a need N-01 to N-09 or marked as convenience or support. The full wording is in the Spanish version and in the traceability matrix.",
+    "why": "The Hito 5 traceability matrix needed the complete chain from need to test.",
+    "status": "approved by the Product Owner (Alberto Guerrero) on 30 December 2026"
    }
   ],
   "requirements": [
@@ -4170,7 +4192,7 @@
   ]
  }
 };
-  var ultimo = "2026-12-27";
+  var ultimo = "2026-12-30";
   [[window.CONTENT, datos.es], [window.CONTENT_EN, datos.en]].forEach(function (par) {
     if (!par[0]) { return; }
     par[0].changes.items = par[1].items;
