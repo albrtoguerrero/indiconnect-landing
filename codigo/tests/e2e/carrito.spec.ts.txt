@@ -45,6 +45,7 @@ test('CP-02 · RF-19: el panel de confirmación se cierra con Escape', async ({ 
   await expect(confirmacion).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(confirmacion).toBeHidden();
+  await expect(page.getByRole('link', { name: /^Carrito/ })).toHaveText('Carrito (1)'); // la prenda sigue
 });
 
 test('CP-03 · RF-19 (A2·E-02): no se puede pasar del stock disponible', async ({ page }) => {
@@ -144,6 +145,7 @@ test('CP-04 · RF-19 (A1·E-04): una talla agotada no se puede añadir al carrit
   await page.goto(CAMISETA_PUSHANDBEAR);
   const xl = page.getByRole('radio', { name: /^XL\b/ });
   await expect(xl).toBeDisabled();
+  await expect(page.locator('label').filter({ hasText: /^XL/ })).toContainText('agotada');
   await expect(page.getByRole('button', { name: 'Añadir al carrito' })).toBeVisible();
   await expect(contadorCabecera(page)).toHaveText('Carrito (0)');
   await page.goto('/carrito');
@@ -345,6 +347,7 @@ test('CP-22 · RF-28 (A2·E-08): sin condiciones de una marca no se inventan pla
     await page.goto('/carrito');
     await expect(marca(page, 'Sara')).toContainText('Las condiciones de esta marca no están disponibles ahora.');
     await expect(dato(marca(page, 'Sara'), 'Entrega')).not.toContainText('Llega en');
+    await expect(dato(marca(page, 'Sara'), 'Envío')).toHaveText('No disponible');
     await expect(dato(resumenCarrito(page), 'Total')).toHaveText('No disponible');
   } finally {
     await sql(
@@ -395,6 +398,8 @@ test('CP-26 · RF-30 (CA-02): las condiciones de todas las marcas, juntas', asyn
   await expect(panel).toContainText('Sara');
   await expect(panel).toContainText('Llega en 2–4 días');
   await expect(panel).toContainText('30 días para devolver');
+  await expect(panel).toContainText('Envío 3,45 €'); // PushAndBear: 17,95 € no llega a los 40 € (CR-58)
+  await expect(panel).toContainText('Envío gratis'); // Sara: 79,95 € supera los 40 €
 });
 
 test('CP-27 · RF-31: vaciar el carrito deja todo vacío, también tras recargar', async ({ page }) => {
@@ -445,8 +450,9 @@ test('CP-31 · RF-33 (A1·S-A1-02): sin cuenta no se mueve a favoritos y el art�
   await anadirPrenda(page, CAMISETA_PB);
   await page.goto('/carrito');
   await page.getByRole('button', { name: /^Mover Camiseta oversize negra a favoritos/ }).click();
-  // Los favoritos exigen cuenta: se pide iniciar sesión (o se avisa de que son solo para cuentas)
-  await expect(page.getByText(/iniciar sesión|cuentas de cliente/i).first()).toBeVisible();
+  // Los favoritos exigen cuenta: se lleva a «Iniciar sesión» (decisión del PO del 30/12/2026).
+  // Se comprueba la dirección porque la cabecera del carrito ya tiene un enlace «Iniciar sesión».
+  await expect(page).toHaveURL(/\/login(\?|$)/);
   await page.goto('/carrito');
   await expect(marca(page, 'PushAndBear')).toContainText('Camiseta oversize negra');
 });

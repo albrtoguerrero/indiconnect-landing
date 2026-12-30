@@ -57,7 +57,7 @@ const AREAS = [
     spec: 'tests/e2e/checkout.spec.ts',
     fichas: 'docs/pruebas/h5-checkout-fichas.md',
     informe: 'docs/pruebas/h5-checkout-informe.md',
-    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // rama propia de esta área
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/', // rama propia de esta área
   },
   {
     id: 'pedidos',
@@ -66,7 +66,7 @@ const AREAS = [
     spec: 'tests/e2e/pedidos.spec.ts',
     fichas: 'docs/pruebas/h5-pedidos-fichas.md',
     informe: 'docs/pruebas/h5-pedidos-informe.md',
-    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // misma rama que el checkout
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/', // misma rama que el checkout
   },
   {
     id: 'cuenta',
@@ -75,7 +75,7 @@ const AREAS = [
     spec: 'tests/e2e/cuenta.spec.ts',
     fichas: 'docs/pruebas/h5-cuenta-fichas.md',
     informe: 'docs/pruebas/h5-cuenta-informe.md',
-    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // misma rama que el checkout
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/', // misma rama que el checkout
   },
   {
     id: 'favoritos',
@@ -84,7 +84,7 @@ const AREAS = [
     spec: 'tests/e2e/favoritos.spec.ts',
     fichas: 'docs/pruebas/h5-favoritos-fichas.md',
     informe: 'docs/pruebas/h5-favoritos-informe.md',
-    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // misma rama que el checkout
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/', // misma rama que el checkout
   },
   {
     id: 'marcas-operacion',
@@ -93,7 +93,7 @@ const AREAS = [
     spec: 'tests/e2e/marcas-operacion.spec.ts',
     fichas: 'docs/pruebas/h5-marcas-operacion-fichas.md',
     informe: 'docs/pruebas/h5-marcas-operacion-informe.md',
-    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/', // misma rama que el checkout
+    repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/', // misma rama que el checkout
   },
 ];
 
@@ -337,7 +337,7 @@ const codigo = CODIGO.map((c) => {
 
 const salida = {
   actualizado: fecha,
-  repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-catalogo/',
+  repositorio: 'https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/',
   areas,
   runs,
   codigo,

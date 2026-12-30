@@ -167,7 +167,7 @@ test('CP-L03 · RF-74 (RNF-26): bloqueo tras cinco intentos fallidos', async ({ 
   expect(quinto.status).toBe(429);
   await expect(alerta(page, E04)).toBeVisible();
   const espera = Number(quinto.retryAfter); // segundos
-  expect(espera).toBeGreaterThan(14 * 60 - 30); // unos 15 minutos
+  expect(espera).toBeGreaterThanOrEqual(14.5 * 60); // ficha: entre 14 minutos y medio y 15
   expect(espera).toBeLessThanOrEqual(15 * 60);
 
   const sexto = await intentar(page, reska, CONTRASENA); // la contraseña correcta tampoco entra
@@ -292,7 +292,8 @@ test('CP-L07 · RF-73: una persona nueva crea su cuenta y entra', async ({ brows
 });
 
 test('CP-L08 · RF-73: no se puede registrar dos veces el mismo correo', async ({ page }) => {
-  const [antes] = await sql<{ nombre: string }>("SELECT nombre FROM cliente WHERE correo = 'cliente2@indiconnect.test'");
+  const [antes] = await sql<{ nombre: string; hash_contrasena: string }>(
+    "SELECT nombre, hash_contrasena FROM cliente WHERE correo = 'cliente2@indiconnect.test'");
   await registrar(page, 'Otra Persona', 'CLIENTE2@INDICONNECT.TEST', contrasenaDe(12));
 
   const aviso = alerta(page, 'Este correo ya tiene una cuenta. Inicia sesión o recupera tu contraseña.');
@@ -309,9 +310,11 @@ test('CP-L08 · RF-73: no se puede registrar dos veces el mismo correo', async (
   });
   expect(api.status()).toBe(409);
   expect((await api.json()).error.codigo).toBe('E-01');
-  const cuentas = await sql<{ nombre: string }>("SELECT nombre FROM cliente WHERE lower(correo) = 'cliente2@indiconnect.test'");
+  const cuentas = await sql<{ nombre: string; hash_contrasena: string }>(
+    "SELECT nombre, hash_contrasena FROM cliente WHERE lower(correo) = 'cliente2@indiconnect.test'");
   expect(cuentas).toHaveLength(1);
   expect(cuentas[0].nombre).toBe(antes.nombre);
+  expect(cuentas[0].hash_contrasena === antes.hash_contrasena, 'la contraseña no cambia').toBe(true);
 });
 
 test('CP-L09 · RF-73: los límites de la contraseña, 7, 8, 64 y 65 caracteres', async ({ browser, page }) => {
@@ -320,7 +323,7 @@ test('CP-L09 · RF-73: los límites de la contraseña, 7, 8, 64 y 65 caracteres'
 
   for (const { longitud, correo, contrasena } of [7, 65].map(intento)) {
     await registrar(page, 'Límite Prueba', correo, contrasena); // pasos 1 y 4
-    await expect(page.getByText(MENSAJE)).toBeVisible();
+    await expect(page.locator('#error-contrasena')).toHaveText(MENSAJE); // bajo la contraseña
     await expect(page).toHaveURL(/\/registro$/);
     expect(await sql('SELECT 1 FROM cliente WHERE correo = $1', [correo]), `${longitud} caracteres`).toHaveLength(0);
   }

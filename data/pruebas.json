@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-27",
-  "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-catalogo/",
+  "actualizado": "2026-12-30",
+  "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/",
   "areas": [
     {
       "id": "login",
@@ -239,7 +239,7 @@
           "es": "cada rol entra, llega a su zona y la sesión sigue abierta al recargar",
           "en": "each role signs in, reaches its zone and the session stays open on reload",
           "resultado": "Pasa",
-          "segundos": 3.6,
+          "segundos": 1.1,
           "ficha": {
             "titulo": "Cada rol entra y llega a su zona",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, la sesión sigue abierta al recargar).",
@@ -299,7 +299,7 @@
           "es": "el error de inicio de sesión no revela qué cuentas existen",
           "en": "the sign-in error does not reveal which accounts exist",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "El error no revela qué cuentas existen",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, se compara la respuesta del servidor).",
@@ -355,7 +355,7 @@
           "es": "bloqueo tras cinco intentos fallidos",
           "en": "lockout after five failed attempts",
           "resultado": "Pasa",
-          "segundos": 1.8,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Bloqueo tras cinco intentos fallidos",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción A: «unos minutos» es válido; se comprueba que el servidor informa de unos 15 minutos).",
@@ -417,7 +417,7 @@
           "es": "al cerrar sesión, lo privado vuelve a pedir acceso",
           "en": "after signing out, private pages ask for access again",
           "resultado": "Pasa",
-          "segundos": 4.6,
+          "segundos": 1.9,
           "ficha": {
             "titulo": "Al cerrar sesión, lo privado vuelve a pedir acceso",
             "estado": "aprobada por el Product Owner el 14 de diciembre de 2026 (opción B: además, «Atrás» no muestra la página privada y la sesión anterior no sirve en el servidor).",
@@ -480,7 +480,7 @@
           "es": "la sesión caducada obliga a entrar de nuevo y la actividad la renueva",
           "en": "an expired session forces a new sign-in and activity renews it",
           "resultado": "Pasa",
-          "segundos": 2.8,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "La sesión caducada obliga a entrar de nuevo y la actividad la renueva",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la actividad renueva los 30 minutos).",
@@ -547,7 +547,7 @@
           "es": "cada rol solo entra en su zona",
           "en": "each role only enters its own zone",
           "resultado": "Pasa",
-          "segundos": 2.8,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "Cada rol solo entra en su zona",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API de la zona ajena responde 403 sin datos).",
@@ -612,7 +612,7 @@
           "es": "una persona nueva crea su cuenta y entra",
           "en": "a new person creates an account and signs in",
           "resultado": "Pasa",
-          "segundos": 1.4,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Una persona nueva crea su cuenta y entra",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, inicia sesión con la cuenta nueva y comprueba el hash).",
@@ -669,7 +669,7 @@
           "es": "no se puede registrar dos veces el mismo correo",
           "en": "the same email cannot be registered twice",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "No se puede registrar dos veces el mismo correo",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API responde 409 y no se crea ni cambia nada).",
@@ -731,7 +731,7 @@
           "es": "los límites de la contraseña, 7, 8, 64 y 65 caracteres",
           "en": "password limits: 7, 8, 64 and 65 characters",
           "resultado": "Pasa",
-          "segundos": 2.7,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "Los límites de la contraseña: 7, 8, 64 y 65 caracteres",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API rechaza 7 y 65 y se inicia sesión con las contraseñas de 8 y 64).",
@@ -802,7 +802,7 @@
           "es": "recuperar la contraseña con el enlace",
           "en": "recover the password with the link",
           "resultado": "Pasa",
-          "segundos": 2.9,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "Recuperar la contraseña con el enlace",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la sesión abierta deja de servir y la contraseña antigua ya no entra).",
@@ -864,7 +864,7 @@
           "es": "la recuperación no revela si un correo tiene cuenta",
           "en": "recovery does not reveal whether an email has an account",
           "resultado": "Pasa",
-          "segundos": 1,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "La recuperación no revela si un correo tiene cuenta",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API responde igual y el enlace del correo sin cuenta no sirve).",
@@ -926,7 +926,7 @@
           "es": "el enlace de recuperación sirve una sola vez y caduca",
           "en": "the recovery link works once and expires",
           "resultado": "Pasa",
-          "segundos": 2.7,
+          "segundos": 1.1,
           "ficha": {
             "titulo": "El enlace de recuperación sirve una sola vez y caduca",
             "estado": "aprobada por el Product Owner el 15 de diciembre de 2026 (opción B: además, la API responde E-06 y E-02 y los demás enlaces pendientes se anulan).",
@@ -1318,7 +1318,7 @@
           "es": "productos de dos marcas en un único carrito que persiste",
           "en": "products from two brands in a single cart that persists",
           "resultado": "Pasa",
-          "segundos": 2.4,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Añadir productos de varias marcas a un único carrito",
             "estado": "borrador · ejecutado",
@@ -1360,7 +1360,7 @@
           "es": "el panel de confirmación se cierra con Escape",
           "en": "the confirmation panel closes with Escape",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Añadir productos de varias marcas a un único carrito",
             "estado": "borrador · ejecutado",
@@ -1402,7 +1402,7 @@
           "es": "no se puede pasar del stock disponible",
           "en": "the available stock cannot be exceeded",
           "resultado": "Pasa",
-          "segundos": 1.3,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Añadir productos de varias marcas a un único carrito",
             "estado": "borrador · ejecutado",
@@ -1444,7 +1444,7 @@
           "es": "una talla agotada no se puede añadir al carrito",
           "en": "a sold-out size cannot be added to the cart",
           "resultado": "Pasa",
-          "segundos": 1,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Añadir productos de varias marcas a un único carrito",
             "estado": "borrador pendiente de aprobación",
@@ -1486,7 +1486,7 @@
           "es": "cada artículo está solo en el bloque de su marca",
           "en": "each item is only in the block of its brand",
           "resultado": "Pasa",
-          "segundos": 1.5,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "El carrito agrupa los artículos por marca",
             "estado": "borrador pendiente de aprobación",
@@ -1528,7 +1528,7 @@
           "es": "dos artículos de la misma marca van en un único bloque",
           "en": "two items of the same brand go in a single block",
           "resultado": "Pasa",
-          "segundos": 1.4,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "El carrito agrupa los artículos por marca",
             "estado": "borrador pendiente de aprobación",
@@ -1570,7 +1570,7 @@
           "es": "subir la cantidad recalcula importe y contador",
           "en": "raising the quantity recalculates the amount and the counter",
           "resultado": "Pasa",
-          "segundos": 1,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1612,7 +1612,7 @@
           "es": "una cantidad de 0 no cambia nada",
           "en": "a quantity of 0 changes nothing",
           "resultado": "Pasa",
-          "segundos": 1.3,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1654,7 +1654,7 @@
           "es": "el máximo por línea es el stock disponible",
           "en": "the maximum per line is the available stock",
           "resultado": "Falla",
-          "segundos": 6.3,
+          "segundos": 5.5,
           "ficha": {
             "titulo": "Modificar la cantidad de un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1700,7 +1700,7 @@
           "es": "quitar un artículo deja los demás",
           "en": "removing an item leaves the others",
           "resultado": "Pasa",
-          "segundos": 1.5,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Eliminar un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1742,7 +1742,7 @@
           "es": "quitar el último artículo deja el carrito vacío",
           "en": "removing the last item leaves the cart empty",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Eliminar un artículo",
             "estado": "borrador pendiente de aprobación",
@@ -1784,7 +1784,7 @@
           "es": "subtotal por marca y total general",
           "en": "subtotal per brand and overall total",
           "resultado": "Pasa",
-          "segundos": 1.3,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Subtotal por marca y total general",
             "estado": "borrador pendiente de aprobación",
@@ -1826,7 +1826,7 @@
           "es": "el carrito sigue al cerrar la pestaña y abrir otra",
           "en": "the cart stays after closing the tab and opening another",
           "resultado": "Pasa",
-          "segundos": 1,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "El carrito conserva su contenido entre visitas",
             "estado": "borrador pendiente de aprobación",
@@ -1868,7 +1868,7 @@
           "es": "otro navegador no ve el carrito",
           "en": "another browser does not see the cart",
           "resultado": "Pasa",
-          "segundos": 1.3,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "El carrito conserva su contenido entre visitas",
             "estado": "borrador pendiente de aprobación",
@@ -1910,7 +1910,7 @@
           "es": "lo añadido sin sesión sigue en el carrito al iniciar sesión",
           "en": "what was added without a session stays in the cart after signing in",
           "resultado": "Pasa",
-          "segundos": 1.5,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "El carrito conserva su contenido tras iniciar sesión",
             "estado": "borrador pendiente de aprobación",
@@ -1952,7 +1952,7 @@
           "es": "al unir carritos no se pasa del stock y se avisa",
           "en": "when carts are merged the stock is not exceeded and a notice is shown",
           "resultado": "Pasa",
-          "segundos": 3.3,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "El carrito conserva su contenido tras iniciar sesión",
             "estado": "borrador pendiente de aprobación",
@@ -1994,7 +1994,7 @@
           "es": "un artículo que se agota se señala y no deja tramitar",
           "en": "an item that sells out is flagged and checkout is blocked",
           "resultado": "Pasa",
-          "segundos": 1,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Avisa si un artículo deja de estar disponible",
             "estado": "borrador pendiente de aprobación",
@@ -2036,7 +2036,7 @@
           "es": "si queda menos stock que en el carrito se ofrece ajustar",
           "en": "if less stock is left than in the cart, adjusting is offered",
           "resultado": "Pasa",
-          "segundos": 1.2,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Avisa si un artículo deja de estar disponible",
             "estado": "borrador pendiente de aprobación",
@@ -2078,7 +2078,7 @@
           "es": "un cambio de precio se avisa y el total usa el actual",
           "en": "a price change is flagged and the total uses the current price",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Avisa de cambios de precio",
             "estado": "borrador · sube",
@@ -2120,7 +2120,7 @@
           "es": "un cambio de precio se avisa y el total usa el actual",
           "en": "a price change is flagged and the total uses the current price",
           "resultado": "Pasa",
-          "segundos": 1.4,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Avisa de cambios de precio",
             "estado": "borrador · baja",
@@ -2162,7 +2162,7 @@
           "es": "cada marca muestra su plazo de entrega en su bloque",
           "en": "each brand shows its delivery time in its block",
           "resultado": "Pasa",
-          "segundos": 2.4,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Plazos de entrega de cada marca",
             "estado": "borrador pendiente de aprobación",
@@ -2204,7 +2204,7 @@
           "es": "sin condiciones de una marca no se inventan plazo ni total",
           "en": "without a brand's conditions, no delivery time or total is made up",
           "resultado": "Pasa",
-          "segundos": 1.6,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Plazos de entrega de cada marca",
             "estado": "borrador pendiente de aprobación",
@@ -2246,7 +2246,7 @@
           "es": "con más de 40 € de una marca su envío es gratis",
           "en": "with more than 40 € from one brand, its shipping is free",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Costes de envío por marca y total (con CR-58)",
             "estado": "borrador pendiente de aprobación",
@@ -2288,7 +2288,7 @@
           "es": "con 40,00 € de una marca el envío se cobra",
           "en": "with 40,00 € from one brand the shipping is charged",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Costes de envío por marca y total (con CR-58)",
             "estado": "borrador pendiente de aprobación",
@@ -2330,7 +2330,7 @@
           "es": "con 40,01 € de una marca el envío es gratis",
           "en": "with 40,01 € from one brand the shipping is free",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Costes de envío por marca y total (con CR-58)",
             "estado": "borrador pendiente de aprobación",
@@ -2372,7 +2372,7 @@
           "es": "las condiciones de todas las marcas, juntas",
           "en": "the conditions of all the brands, together",
           "resultado": "Pasa",
-          "segundos": 1.3,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Condiciones de todas las marcas, de forma conjunta",
             "estado": "borrador pendiente de aprobación",
@@ -2414,7 +2414,7 @@
           "es": "vaciar el carrito deja todo vacío, también tras recargar",
           "en": "emptying the cart leaves everything empty, also after reloading",
           "resultado": "Pasa",
-          "segundos": 1.7,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Vaciar el carrito",
             "estado": "borrador pendiente de aprobación",
@@ -2456,7 +2456,7 @@
           "es": "la cabecera suma las cantidades en el catálogo y en el carrito",
           "en": "the header adds up the quantities in the catalogue and in the cart",
           "resultado": "Pasa",
-          "segundos": 1.8,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Número de artículos en la cabecera",
             "estado": "borrador pendiente de aprobación",
@@ -2498,7 +2498,7 @@
           "es": "con el carrito vacío la cabecera dice 0 y no se crea carrito",
           "en": "with an empty cart the header says 0 and no cart is created",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Número de artículos en la cabecera",
             "estado": "borrador pendiente de aprobación",
@@ -2540,7 +2540,7 @@
           "es": "mover a favoritos retira el artículo del carrito",
           "en": "moving to favourites removes the item from the cart",
           "resultado": "Pasa",
-          "segundos": 1.7,
+          "segundos": 0.6,
           "ficha": {
             "titulo": "Mover un artículo del carrito a favoritos",
             "estado": "borrador pendiente de aprobación",
@@ -2582,7 +2582,7 @@
           "es": "sin cuenta no se mueve a favoritos y el artículo sigue en el carrito",
           "en": "without an account nothing is moved to favourites and the item stays in the cart",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 0.4,
           "ficha": {
             "titulo": "Mover un artículo del carrito a favoritos",
             "estado": "borrador pendiente de aprobación",
@@ -2609,7 +2609,7 @@
               ],
               [
                 "Esperado",
-                "se indica que los favoritos son para cuentas de cliente y la prenda sigue en el carrito."
+                "se lleva a «Iniciar sesión», porque los favoritos exigen cuenta, y la prenda sigue en el carrito. (Cambiado el 30/12/2026 por decisión del Product Owner; antes: «se indica que los favoritos son para cuentas de cliente».)"
               ]
             ],
             "pasos": [],
@@ -2985,7 +2985,7 @@
           "es": "21 modelos, 12 en la primera página y el resto con «Cargar más»",
           "en": "21 models, 12 on the first page and the rest with “Load more”",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -3011,6 +3011,10 @@
                 "abrir el catálogo y pulsar «Cargar más»."
               ],
               [
+                "Requisitos",
+                "RF-01 (catálogo unificado) y RF-13 (paginación)."
+              ],
+              [
                 "Esperado",
                 "«21 resultados», 12 tarjetas y «Página 1 de 2»; después 21 sin repetidos y sin botón «Cargar más»."
               ]
@@ -3027,7 +3031,7 @@
           "es": "cada tarjeta indica su marca",
           "en": "every card shows its brand",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Cada producto indica a qué marca pertenece",
             "estado": "borrador · ejecutado",
@@ -3069,7 +3073,7 @@
           "es": "un modelo en tres colores sale una sola vez, con un círculo por color",
           "en": "a model in three colours appears once, with one dot per colour",
           "resultado": "Pasa",
-          "segundos": 1.3,
+          "segundos": 1.1,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -3111,7 +3115,7 @@
           "es": "un producto retirado no aparece en el catálogo",
           "en": "a withdrawn product does not appear in the catalogue",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -3153,7 +3157,7 @@
           "es": "filtrar por una marca deja solo sus productos",
           "en": "filtering by one brand leaves only its products",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar el catálogo por marca",
             "estado": "borrador · ejecutado",
@@ -3195,7 +3199,7 @@
           "es": "dos marcas se suman (O) y «Quitar todos» recupera el catálogo",
           "en": "two brands add up (OR) and “Remove all” restores the catalogue",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar el catálogo por marca",
             "estado": "borrador · ejecutado",
@@ -3237,7 +3241,7 @@
           "es": "filtrar por categoría",
           "en": "filter by category",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar por categoría",
             "estado": "borrador · ejecutado",
@@ -3279,7 +3283,7 @@
           "es": "filtros distintos se combinan (Y)",
           "en": "different filters are combined (AND)",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar el catálogo por marca",
             "estado": "borrador · ejecutado",
@@ -3321,7 +3325,7 @@
           "es": "filtrar por talla",
           "en": "filter by size",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar por talla",
             "estado": "borrador · ejecutado",
@@ -3363,7 +3367,7 @@
           "es": "con filtro de color la tarjeta enseña ese color y mantiene todos los círculos",
           "en": "with a colour filter the card shows that colour and keeps every dot",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar por color",
             "estado": "borrador · ejecutado",
@@ -3405,7 +3409,7 @@
           "es": "talla y color deben cumplirse en la misma variante con stock",
           "en": "size and colour must be met by the same variant with stock",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar por talla",
             "estado": "borrador · ejecutado",
@@ -3447,7 +3451,7 @@
           "es": "el rango de precio incluye sus extremos",
           "en": "the price range includes both ends",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar por rango de precio",
             "estado": "borrador · ejecutado",
@@ -3489,7 +3493,7 @@
           "es": "solo «Desde» o solo «Hasta»",
           "en": "only “From” or only “To”",
           "resultado": "Pasa",
-          "segundos": 1.1,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede filtrar por rango de precio",
             "estado": "borrador · ejecutado",
@@ -3531,7 +3535,7 @@
           "es": "un rango invertido no se aplica y se avisa junto al campo",
           "en": "a reversed range is not applied and a warning appears next to the field",
           "resultado": "Pasa",
-          "segundos": 1.2,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar por rango de precio",
             "estado": "borrador · ejecutado",
@@ -3573,7 +3577,7 @@
           "es": "un importe no numérico no se aplica",
           "en": "a non-numeric amount is not applied",
           "resultado": "Pasa",
-          "segundos": 1.4,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede filtrar por rango de precio",
             "estado": "borrador · ejecutado",
@@ -3615,7 +3619,7 @@
           "es": "la búsqueda ignora mayúsculas y acentos",
           "en": "search ignores capitals and accents",
           "resultado": "Pasa",
-          "segundos": 1,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede buscar por texto",
             "estado": "borrador · ejecutado",
@@ -3657,7 +3661,7 @@
           "es": "busca también por nombre de marca",
           "en": "search also matches the brand name",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede buscar por texto",
             "estado": "borrador · ejecutado",
@@ -3699,7 +3703,7 @@
           "es": "sin resultados se avisa y se pueden quitar los filtros",
           "en": "with no results a notice appears and the filters can be removed",
           "resultado": "Pasa",
-          "segundos": 0.9,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede buscar por texto",
             "estado": "borrador · ejecutado",
@@ -3741,7 +3745,7 @@
           "es": "el campo de búsqueda no admite más de 80 caracteres",
           "en": "the search box takes no more than 80 characters",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Se puede buscar por texto",
             "estado": "borrador · ejecutado",
@@ -3783,7 +3787,7 @@
           "es": "ordenar por precio ascendente",
           "en": "sort by price, low to high",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
             "estado": "borrador · ejecutado",
@@ -3825,7 +3829,7 @@
           "es": "ordenar por precio descendente",
           "en": "sort by price, high to low",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
             "estado": "borrador · ejecutado",
@@ -3867,7 +3871,7 @@
           "es": "ordenar por nombre (A–Z)",
           "en": "sort by name (A–Z)",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
             "estado": "borrador · ejecutado",
@@ -3909,7 +3913,7 @@
           "es": "por defecto salen primero las novedades",
           "en": "newest products come first by default",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se puede ordenar por precio, novedad o nombre",
             "estado": "borrador · ejecutado",
@@ -3951,7 +3955,7 @@
           "es": "volver de la ficha conserva el filtro",
           "en": "going back from a product keeps the filter",
           "resultado": "Pasa",
-          "segundos": 1.9,
+          "segundos": 1.1,
           "ficha": {
             "titulo": "Se puede filtrar el catálogo por marca",
             "estado": "borrador · ejecutado",
@@ -3993,7 +3997,7 @@
           "es": "la ficha muestra marca, nombre, imágenes, precio, tallas y descripción",
           "en": "the product page shows brand, name, images, price, sizes and description",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
             "estado": "borrador · ejecutado",
@@ -4035,7 +4039,7 @@
           "es": "al elegir talla se muestra el precio de esa variante",
           "en": "choosing a size shows the price of that variant",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
             "estado": "borrador · ejecutado",
@@ -4077,7 +4081,7 @@
           "es": "una talla agotada no se puede elegir y sin talla no se puede añadir",
           "en": "a sold-out size cannot be chosen and nothing can be added without a size",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "La ficha muestra la disponibilidad por talla",
             "estado": "borrador · ejecutado",
@@ -4119,7 +4123,7 @@
           "es": "la disponibilidad cambia con el color",
           "en": "availability changes with the colour",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "La ficha muestra la disponibilidad por talla",
             "estado": "borrador · ejecutado",
@@ -4161,7 +4165,7 @@
           "es": "la ficha muestra envío, plazo y devolución de su marca",
           "en": "the product page shows the brand's shipping, delivery time and returns",
           "resultado": "Pasa",
-          "segundos": 0.5,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "La ficha muestra el plazo de entrega estimado de la marca",
             "estado": "borrador · ejecutado",
@@ -4203,7 +4207,7 @@
           "es": "un producto que no existe muestra un aviso y un enlace al catálogo",
           "en": "a product that does not exist shows a notice and a link to the catalogue",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
             "estado": "borrador · ejecutado",
@@ -4245,7 +4249,7 @@
           "es": "si una imagen no carga se muestra un marcador con su texto",
           "en": "if an image fails to load a placeholder with its text is shown",
           "resultado": "Pasa",
-          "segundos": 0.5,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una ficha de producto con descripción, imágenes, precio y tallas",
             "estado": "borrador · ejecutado",
@@ -4287,7 +4291,7 @@
           "es": "los relacionados son de la misma categoría y de otra marca",
           "en": "related products are from the same category and another brand",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se muestran productos relacionados de otras marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -4329,7 +4333,7 @@
           "es": "sin relacionados de otras marcas no se muestra el apartado",
           "en": "with no related products from other brands the section is hidden",
           "resultado": "Pasa",
-          "segundos": 0.5,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Se muestran productos relacionados de otras marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -4371,7 +4375,7 @@
           "es": "el inicio muestra las cuatro marcas y los destacados",
           "en": "the home page shows the four brands and the featured products",
           "resultado": "Pasa",
-          "segundos": 1.6,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Existe una página de inicio con marcas y destacados",
             "estado": "borrador · ejecutado",
@@ -4413,7 +4417,7 @@
           "es": "la página de marca muestra su identidad y solo su catálogo",
           "en": "the brand page shows its identity and only its catalogue",
           "resultado": "Pasa",
-          "segundos": 0.5,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "Existe una página por marca con su identidad sintética y su catálogo",
             "estado": "borrador · ejecutado",
@@ -4455,7 +4459,7 @@
           "es": "una marca dada de baja no se encuentra y sus productos desaparecen",
           "en": "a deactivated brand is not found and its products disappear",
           "resultado": "Pasa",
-          "segundos": 0.7,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Existe una página por marca con su identidad sintética y su catálogo",
             "estado": "borrador · ejecutado",
@@ -4497,7 +4501,7 @@
           "es": "si falla la carga se avisa y «Reintentar» recupera el catálogo",
           "en": "if loading fails a notice appears and “Retry” recovers the catalogue",
           "resultado": "Pasa",
-          "segundos": 0.6,
+          "segundos": 0.2,
           "ficha": {
             "titulo": "El sistema muestra un catálogo unificado con productos de todas las marcas del grupo",
             "estado": "borrador · ejecutado",
@@ -4542,7 +4546,7 @@
       },
       "requisitos": "RF-36 a RF-48",
       "spec": "tests/e2e/checkout.spec.ts",
-      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/",
+      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/",
       "fichas": "docs/pruebas/h5-checkout-fichas.md",
       "informe": "docs/pruebas/h5-checkout-informe.md",
       "informeDoc": {
@@ -5130,7 +5134,7 @@
           "es": "un único checkout para todo el carrito",
           "en": "a single checkout for the whole cart",
           "resultado": "Pasa",
-          "segundos": 1.9,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Un único checkout para todo el carrito",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5207,7 +5211,7 @@
           "es": "con el carrito vacío no hay checkout",
           "en": "with an empty cart there is no checkout",
           "resultado": "Pasa",
-          "segundos": 0.8,
+          "segundos": 0.3,
           "ficha": {
             "titulo": "Con el carrito vacío no hay checkout",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5284,7 +5288,7 @@
           "es": "errores del formulario: correo sin formato y ciudad vacía",
           "en": "form errors: badly formatted email and empty city",
           "resultado": "Pasa",
-          "segundos": 1.8,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Errores del formulario: correo sin formato y ciudad vacía",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5366,7 +5370,7 @@
           "es": "límites del código postal",
           "en": "postal code boundaries",
           "resultado": "Pasa",
-          "segundos": 2.1,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Límites del código postal",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5443,7 +5447,7 @@
           "es": "los datos de entrega no quedan a la vista al cerrar sesión",
           "en": "delivery details are not left visible after signing out",
           "resultado": "Falla",
-          "segundos": 3.2,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "Los datos de entrega no quedan a la vista al cerrar sesión",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5525,7 +5529,7 @@
           "es": "elegir envío exprés en una marca",
           "en": "choosing express shipping for one brand",
           "resultado": "Pasa",
-          "segundos": 2.6,
+          "segundos": 1.1,
           "ficha": {
             "titulo": "Elegir envío exprés en una marca",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5607,7 +5611,7 @@
           "es": "envío gratis por marca: 40,00 € y 40,01 €",
           "en": "free shipping per brand: €40.00 and €40.01",
           "resultado": "Pasa",
-          "segundos": 4.3,
+          "segundos": 1.6,
           "ficha": {
             "titulo": "Envío gratis por marca: 40,00 € y 40,01 €",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5689,7 +5693,7 @@
           "es": "una marca sin métodos de envío bloquea el pago",
           "en": "a brand with no shipping methods blocks payment",
           "resultado": "Pasa",
-          "segundos": 1.6,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Una marca sin métodos de envío bloquea el pago",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5766,7 +5770,7 @@
           "es": "la revisión muestra todo y coincide con el carrito",
           "en": "the review shows everything and matches the cart",
           "resultado": "Pasa",
-          "segundos": 1.9,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "La revisión muestra todo y coincide con el carrito",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5853,7 +5857,7 @@
           "es": "no se paga si el carrito cambia después de revisarlo",
           "en": "no payment is taken if the cart changes after the review",
           "resultado": "Pasa",
-          "segundos": 2.3,
+          "segundos": 1,
           "ficha": {
             "titulo": "No se paga si el carrito cambia después de revisarlo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -5935,7 +5939,7 @@
           "es": "un cambio de precio hay que confirmarlo",
           "en": "a price change has to be confirmed",
           "resultado": "Pasa",
-          "segundos": 1.6,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Un cambio de precio hay que confirmarlo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6017,7 +6021,7 @@
           "es": "sin stock suficiente no se paga",
           "en": "without enough stock nothing is paid",
           "resultado": "Falla",
-          "segundos": 8.5,
+          "segundos": 6.5,
           "ficha": {
             "titulo": "Sin stock suficiente no se paga",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6104,7 +6108,7 @@
           "es": "pago con éxito: un único pedido",
           "en": "successful payment: a single order",
           "resultado": "Pasa",
-          "segundos": 2.6,
+          "segundos": 1,
           "ficha": {
             "titulo": "Pago con éxito: un único pedido",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6186,7 +6190,7 @@
           "es": "fallo forzado: rechazo, carrito conservado y reintento",
           "en": "forced failure: payment declined, cart kept and retry",
           "resultado": "Pasa",
-          "segundos": 2.3,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Fallo forzado: rechazo, carrito conservado y reintento",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6273,7 +6277,7 @@
           "es": "doble clic en «Realizar pago»",
           "en": "double click on “Realizar pago” (pay)",
           "resultado": "Pasa",
-          "segundos": 1.7,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Doble clic en «Realizar pago»",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6345,7 +6349,7 @@
           "es": "después de pagar: reabrir, volver a comprar y otra pestaña",
           "en": "after paying: reopening, buying again and another tab",
           "resultado": "Pasa",
-          "segundos": 3.8,
+          "segundos": 1.5,
           "ficha": {
             "titulo": "Después de pagar: reabrir, volver a comprar y otra pestaña",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6432,7 +6436,7 @@
           "es": "métodos de pago y validación de la tarjeta",
           "en": "payment methods and card validation",
           "resultado": "Pasa",
-          "segundos": 2.5,
+          "segundos": 1,
           "ficha": {
             "titulo": "Métodos de pago y validación de la tarjeta",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6519,7 +6523,7 @@
           "es": "sin aceptar las condiciones no se puede pagar",
           "en": "payment is not possible without accepting the terms",
           "resultado": "Pasa",
-          "segundos": 2,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Sin aceptar las condiciones no se puede pagar",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6611,7 +6615,7 @@
           "es": "el vendedor es el grupo",
           "en": "the seller is the group",
           "resultado": "Pasa",
-          "segundos": 2,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "El vendedor es el grupo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6683,7 +6687,7 @@
           "es": "comprar como invitado",
           "en": "buying as a guest",
           "resultado": "Pasa",
-          "segundos": 2.2,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Comprar como invitado",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6765,7 +6769,7 @@
           "es": "guardar la dirección para la siguiente compra",
           "en": "saving the address for the next purchase",
           "resultado": "Pasa",
-          "segundos": 5.6,
+          "segundos": 2.2,
           "ficha": {
             "titulo": "Guardar la dirección para la siguiente compra",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -6924,7 +6928,7 @@
           "es": "el checkout de otra persona no se encuentra",
           "en": "another person’s checkout is not found",
           "resultado": "Pasa",
-          "segundos": 0.2,
+          "segundos": 0.1,
           "ficha": {
             "titulo": "El checkout de otra persona no se encuentra",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7004,7 +7008,7 @@
       },
       "requisitos": "RF-51 a RF-65 · RF-67 · RF-68",
       "spec": "tests/e2e/pedidos.spec.ts",
-      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/",
+      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/",
       "fichas": "docs/pruebas/h5-pedidos-fichas.md",
       "informe": "docs/pruebas/h5-pedidos-informe.md",
       "informeDoc": {
@@ -7495,7 +7499,7 @@
           "es": "un pedido y un subpedido por marca",
           "en": "one order and one suborder per brand",
           "resultado": "Pasa",
-          "segundos": 2.4,
+          "segundos": 1,
           "ficha": {
             "titulo": "Un pedido y un subpedido por marca",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7582,7 +7586,7 @@
           "es": "los importes cuadran, también con envío gratis",
           "en": "the amounts add up, also with free shipping",
           "resultado": "Pasa",
-          "segundos": 2.3,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Los importes cuadran, también con envío gratis",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7664,7 +7668,7 @@
           "es": "número legible y una referencia por subpedido",
           "en": "readable number and one reference per suborder",
           "resultado": "Pasa",
-          "segundos": 3.2,
+          "segundos": 1.4,
           "ficha": {
             "titulo": "Número legible y una referencia por subpedido",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7746,7 +7750,7 @@
           "es": "el pedido y sus subpedidos conservan la relación",
           "en": "the order and its suborders stay linked",
           "resultado": "Pasa",
-          "segundos": 4.1,
+          "segundos": 1.7,
           "ficha": {
             "titulo": "El pedido y sus subpedidos conservan la relación",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7828,7 +7832,7 @@
           "es": "todo o nada: si una marca no confirma, no se confirma ninguna",
           "en": "all or nothing: if one brand does not confirm, none is confirmed",
           "resultado": "Pasa",
-          "segundos": 2.3,
+          "segundos": 1,
           "ficha": {
             "titulo": "Todo o nada: si una marca no confirma, no se confirma ninguna",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7915,7 +7919,7 @@
           "es": "con el pago rechazado no se crea ningún pedido",
           "en": "when payment is declined no order is created",
           "resultado": "Pasa",
-          "segundos": 2,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Con el pago rechazado no se crea ningún pedido",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -7997,7 +8001,7 @@
           "es": "el stock baja al comprar y no cambia si la compra se revierte",
           "en": "stock goes down when buying and does not change if the purchase is reverted",
           "resultado": "Pasa",
-          "segundos": 2.9,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "El stock baja al comprar y no cambia si la compra se revierte",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8084,7 +8088,7 @@
           "es": "el pedido conserva el precio pagado",
           "en": "the order keeps the price paid",
           "resultado": "Pasa",
-          "segundos": 2.5,
+          "segundos": 1,
           "ficha": {
             "titulo": "El pedido conserva el precio pagado",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8161,7 +8165,7 @@
           "es": "el pedido de otra persona no se puede ver",
           "en": "another person’s order cannot be viewed",
           "resultado": "Pasa",
-          "segundos": 3.4,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "El pedido de otra persona no se puede ver",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8243,7 +8247,7 @@
           "es": "el estado del pedido se deriva de sus subpedidos",
           "en": "the order status is derived from its suborders",
           "resultado": "Pasa",
-          "segundos": 14.4,
+          "segundos": 5.4,
           "ficha": {
             "titulo": "El estado del pedido se deriva de sus subpedidos",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8345,7 +8349,7 @@
           "es": "no se pueden saltar estados ni volver atrás",
           "en": "statuses cannot be skipped or reversed",
           "resultado": "Pasa",
-          "segundos": 3.1,
+          "segundos": 1.1,
           "ficha": {
             "titulo": "No se pueden saltar estados ni volver atrás",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8432,7 +8436,7 @@
           "es": "cancelar un subpedido pendiente",
           "en": "cancelling a pending suborder",
           "resultado": "Pasa",
-          "segundos": 4,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "Cancelar un subpedido pendiente",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8529,7 +8533,7 @@
           "es": "un subpedido preparado ya no se puede cancelar",
           "en": "a prepared suborder can no longer be cancelled",
           "resultado": "Pasa",
-          "segundos": 3.8,
+          "segundos": 1.4,
           "ficha": {
             "titulo": "Un subpedido preparado ya no se puede cancelar",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8616,7 +8620,7 @@
           "es": "cancelar el pedido entero",
           "en": "cancelling the whole order",
           "resultado": "Pasa",
-          "segundos": 7.6,
+          "segundos": 2.9,
           "ficha": {
             "titulo": "Cancelar el pedido entero",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8708,7 +8712,7 @@
           "es": "no se puede cancelar el pedido de otra persona",
           "en": "another person’s order cannot be cancelled",
           "resultado": "Pasa",
-          "segundos": 0.2,
+          "segundos": 0.1,
           "ficha": {
             "titulo": "No se puede cancelar el pedido de otra persona",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8785,7 +8789,7 @@
           "es": "la comisión se calcula al confirmar y el cliente no la ve",
           "en": "commission is calculated on confirmation and the customer does not see it",
           "resultado": "Pasa",
-          "segundos": 6.4,
+          "segundos": 1.7,
           "ficha": {
             "titulo": "La comisión se calcula al confirmar y el cliente no la ve",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -8870,7 +8874,7 @@
       },
       "requisitos": "RF-71 · RF-72 · RF-75",
       "spec": "tests/e2e/cuenta.spec.ts",
-      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/",
+      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/",
       "fichas": "docs/pruebas/h5-cuenta-fichas.md",
       "informe": "docs/pruebas/h5-cuenta-informe.md",
       "informeDoc": {
@@ -9265,7 +9269,7 @@
           "es": "«Mis pedidos» lista las compras de la cuenta",
           "en": "“Mis pedidos” (my orders) lists the account’s purchases",
           "resultado": "Pasa",
-          "segundos": 4.1,
+          "segundos": 1.7,
           "ficha": {
             "titulo": "«Mis pedidos» lista las compras de la cuenta",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -9347,7 +9351,7 @@
           "es": "cuenta sin pedidos",
           "en": "account with no orders",
           "resultado": "Pasa",
-          "segundos": 1.3,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Cuenta sin pedidos",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -9419,7 +9423,7 @@
           "es": "sin sesión, «Mis pedidos» pide iniciarla y vuelve",
           "en": "without a session, “Mis pedidos” asks to sign in and returns",
           "resultado": "Pasa",
-          "segundos": 3.7,
+          "segundos": 1.4,
           "ficha": {
             "titulo": "Sin sesión, «Mis pedidos» pide iniciarla y vuelve",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -9506,7 +9510,7 @@
           "es": "detalle de un pedido, por marca",
           "en": "order detail, by brand",
           "resultado": "Pasa",
-          "segundos": 4.1,
+          "segundos": 1.6,
           "ficha": {
             "titulo": "Detalle de un pedido, por marca",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -9593,7 +9597,7 @@
           "es": "el pedido de otra cuenta no se ve",
           "en": "another account’s order cannot be seen",
           "resultado": "Pasa",
-          "segundos": 5.8,
+          "segundos": 2.3,
           "ficha": {
             "titulo": "El pedido de otra cuenta no se ve",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -9680,7 +9684,7 @@
           "es": "cambiar el nombre y el correo",
           "en": "changing the name and the email",
           "resultado": "Pasa",
-          "segundos": 2.9,
+          "segundos": 1.2,
           "ficha": {
             "titulo": "Cambiar el nombre y el correo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -9767,7 +9771,7 @@
           "es": "datos no válidos en el perfil",
           "en": "invalid data in the profile",
           "resultado": "Pasa",
-          "segundos": 2.3,
+          "segundos": 0.9,
           "ficha": {
             "titulo": "Datos no válidos en el perfil",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -9854,7 +9858,7 @@
           "es": "cambiar la contraseña",
           "en": "changing the password",
           "resultado": "Pasa",
-          "segundos": 9.1,
+          "segundos": 3.5,
           "ficha": {
             "titulo": "Cambiar la contraseña",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -9936,7 +9940,7 @@
           "es": "los pedidos de ejemplo no aparecen en ninguna cuenta",
           "en": "sample orders do not appear in any account",
           "resultado": "Falla",
-          "segundos": 22.3,
+          "segundos": 20.9,
           "ficha": {
             "titulo": "Los pedidos de ejemplo no aparecen en ninguna cuenta",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10011,7 +10015,7 @@
       },
       "requisitos": "RF-14",
       "spec": "tests/e2e/favoritos.spec.ts",
-      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/",
+      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/",
       "fichas": "docs/pruebas/h5-favoritos-fichas.md",
       "informe": "docs/pruebas/h5-favoritos-informe.md",
       "informeDoc": {
@@ -10381,7 +10385,7 @@
           "es": "guardar un producto desde su ficha",
           "en": "saving a product from its page",
           "resultado": "Pasa",
-          "segundos": 1.9,
+          "segundos": 0.7,
           "ficha": {
             "titulo": "Guardar un producto desde su ficha",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10468,7 +10472,7 @@
           "es": "orden de la lista y quitar",
           "en": "order of the list and removing",
           "resultado": "Pasa",
-          "segundos": 2.8,
+          "segundos": 1.7,
           "ficha": {
             "titulo": "Orden de la lista y quitar",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10550,7 +10554,7 @@
           "es": "sin sesión, lleva a iniciarla y vuelve al producto",
           "en": "without a session, it leads to sign-in and returns to the product",
           "resultado": "Pasa",
-          "segundos": 1.5,
+          "segundos": 0.5,
           "ficha": {
             "titulo": "Sin sesión, lleva a iniciarla y vuelve al producto",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10627,7 +10631,7 @@
           "es": "guardar dos veces no duplica, y lista vacía",
           "en": "saving twice does not duplicate, and empty list",
           "resultado": "Pasa",
-          "segundos": 2.2,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Guardar dos veces no duplica, y lista vacía",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10709,7 +10713,7 @@
           "es": "un producto que deja de verse sale de la lista y vuelve",
           "en": "a product that is no longer visible leaves the list and comes back",
           "resultado": "Pasa",
-          "segundos": 2.3,
+          "segundos": 0.8,
           "ficha": {
             "titulo": "Un producto que deja de verse sale de la lista y vuelve",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10791,7 +10795,7 @@
           "es": "las cuentas de marca y de operador no tienen favoritos",
           "en": "brand and operator accounts have no favourites",
           "resultado": "Falla",
-          "segundos": 14,
+          "segundos": 11.6,
           "ficha": {
             "titulo": "Las cuentas de marca y de operador no tienen favoritos",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -10948,7 +10952,7 @@
       },
       "requisitos": "RF-80 a RF-89 · RF-91",
       "spec": "tests/e2e/marcas-operacion.spec.ts",
-      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/test/e2e-checkout/",
+      "repositorio": "https://github.com/luciaguerrae/INDICONNECT-APP/blob/main/",
       "fichas": "docs/pruebas/h5-marcas-operacion-fichas.md",
       "informe": "docs/pruebas/h5-marcas-operacion-informe.md",
       "informeDoc": {
@@ -11398,7 +11402,7 @@
           "es": "cada marca solo ve sus subpedidos",
           "en": "each brand only sees its own suborders",
           "resultado": "Pasa",
-          "segundos": 3.4,
+          "segundos": 1.4,
           "ficha": {
             "titulo": "Cada marca solo ve sus subpedidos",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -11485,7 +11489,7 @@
           "es": "preparar un subpedido y su historial",
           "en": "preparing a suborder and its history",
           "resultado": "Pasa",
-          "segundos": 3.9,
+          "segundos": 1.5,
           "ficha": {
             "titulo": "Preparar un subpedido y su historial",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -11572,7 +11576,7 @@
           "es": "un subpedido enviado no vuelve a «preparado»",
           "en": "a shipped suborder does not go back to “Preparado” (prepared)",
           "resultado": "Pasa",
-          "segundos": 3.4,
+          "segundos": 1.3,
           "ficha": {
             "titulo": "Un subpedido enviado no vuelve a «preparado»",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -11654,7 +11658,7 @@
           "es": "la marca gestiona su catálogo",
           "en": "the brand manages its catalogue",
           "resultado": "Pasa",
-          "segundos": 4.6,
+          "segundos": 1.7,
           "ficha": {
             "titulo": "La marca gestiona su catálogo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -11751,7 +11755,7 @@
           "es": "el stock no puede ser negativo",
           "en": "stock cannot be negative",
           "resultado": "Pasa",
-          "segundos": 2.6,
+          "segundos": 1,
           "ficha": {
             "titulo": "El stock no puede ser negativo",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -11838,7 +11842,7 @@
           "es": "dar de baja una marca con un subpedido en curso",
           "en": "deactivating a brand with a suborder in progress",
           "resultado": "Pasa",
-          "segundos": 5.9,
+          "segundos": 2.4,
           "ficha": {
             "titulo": "Dar de baja una marca con un subpedido en curso",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -11940,7 +11944,7 @@
           "es": "dar de alta una marca",
           "en": "adding a new brand",
           "resultado": "Pasa",
-          "segundos": 3.9,
+          "segundos": 1.6,
           "ficha": {
             "titulo": "Dar de alta una marca",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -12032,7 +12036,7 @@
           "es": "límites de la comisión y a quién afecta",
           "en": "commission limits and what a change affects",
           "resultado": "Pasa",
-          "segundos": 6.6,
+          "segundos": 2.8,
           "ficha": {
             "titulo": "Límites de la comisión y a quién afecta",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -12129,7 +12133,7 @@
           "es": "el operador ve los pedidos de todas las marcas",
           "en": "the operator sees the orders of every brand",
           "resultado": "Pasa",
-          "segundos": 4.6,
+          "segundos": 2,
           "ficha": {
             "titulo": "El operador ve los pedidos de todas las marcas",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -12226,7 +12230,7 @@
           "es": "ventas y comisión acumulada",
           "en": "sales and accumulated commission",
           "resultado": "Pasa",
-          "segundos": 7,
+          "segundos": 2.8,
           "ficha": {
             "titulo": "Ventas y comisión acumulada",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -12308,7 +12312,7 @@
           "es": "el operador ve los fallos de confirmación",
           "en": "the operator sees confirmation failures",
           "resultado": "Pasa",
-          "segundos": 5,
+          "segundos": 2.1,
           "ficha": {
             "titulo": "El operador ve los fallos de confirmación",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -12395,7 +12399,7 @@
           "es": "quién puede usar el panel del operador",
           "en": "who can use the operator panel",
           "resultado": "Pasa",
-          "segundos": 5,
+          "segundos": 2,
           "ficha": {
             "titulo": "Quién puede usar el panel del operador",
             "estado": "aprobada por Lucía Guerra por delegación del Product Owner, 27/12/2026.",
@@ -12695,6 +12699,52 @@
         "es": "Primera ejecución de marcas y operación del grupo (12 casos): pasan los 12, sin defectos nuevos. Batería completa, dos veces: 142 de 147; los cinco fallos ya se conocían: CP-09 (defecto D-01), CP-K12 (D-02), CP-K05 (D-03), CP-A09 (D-05) y CP-F06 (D-06). Las fichas están aprobadas por Lucía Guerra por delegación del Product Owner.",
         "en": "First run of brands and group operation (12 cases): all 12 pass, with no new defects. The whole battery, run twice: 142 of 147; the five failures were already known: CP-09 (defect D-01), CP-K12 (D-02), CP-K05 (D-03), CP-A09 (D-05) and CP-F06 (D-06). The test cases are approved by Lucía Guerra, delegated by the Product Owner."
       }
+    },
+    {
+      "id": "2026-12-30T09:07:24.850Z",
+      "fecha": "2026-12-30",
+      "areas": {
+        "login": {
+          "casos": 12,
+          "pasan": 12
+        },
+        "carrito": {
+          "casos": 31,
+          "pasan": 30
+        },
+        "catalogo": {
+          "casos": 37,
+          "pasan": 37
+        },
+        "checkout": {
+          "casos": 23,
+          "pasan": 21
+        },
+        "pedidos": {
+          "casos": 16,
+          "pasan": 16
+        },
+        "cuenta": {
+          "casos": 9,
+          "pasan": 8
+        },
+        "favoritos": {
+          "casos": 7,
+          "pasan": 6
+        },
+        "marcas-operacion": {
+          "casos": 12,
+          "pasan": 12
+        }
+      },
+      "casos": 147,
+      "pasan": 142,
+      "fallan": 5,
+      "playwright": "1.66.0",
+      "nota": {
+        "es": "Batería completa sobre main tras reforzar las comprobaciones que señaló la revisión (CP-02, CP-04, CP-22, CP-26, CP-31, CP-C25, CP-C31, CP-L03, CP-L08 y CP-L09): 142 de 147 pasan; los 5 fallos son los defectos ya registrados.",
+        "en": "Full suite on main after tightening the checks flagged in review (CP-02, CP-04, CP-22, CP-26, CP-31, CP-C25, CP-C31, CP-L03, CP-L08 and CP-L09): 142 of 147 pass; the 5 failures are the defects already recorded."
+      }
     }
   ],
   "codigo": [
@@ -12703,21 +12753,21 @@
       "nivel": "e2e",
       "es": "Sistema: los 12 casos de login (CP-L01 a CP-L12), con Playwright",
       "en": "System: the 12 login cases (CP-L01 to CP-L12), with Playwright",
-      "lineas": 457
+      "lineas": 460
     },
     {
       "ruta": "tests/e2e/carrito.spec.ts",
       "nivel": "e2e",
       "es": "Sistema: los 31 casos del carrito (CP-01 a CP-31), con Playwright",
       "en": "System: the 31 cart cases (CP-01 to CP-31), with Playwright",
-      "lineas": 452
+      "lineas": 458
     },
     {
       "ruta": "tests/e2e/catalogo.spec.ts",
       "nivel": "e2e",
       "es": "Sistema: los 37 casos del catálogo (CP-C01 a CP-C37), con Playwright",
       "en": "System: the 37 catalogue cases (CP-C01 to CP-C37), with Playwright",
-      "lineas": 384
+      "lineas": 389
     },
     {
       "ruta": "tests/e2e/checkout.spec.ts",
@@ -13204,8 +13254,8 @@
       "en": "The real 30-minute expiry is not waited for: it is simulated by moving the date in the test database."
     },
     {
-      "es": "El código de las pruebas aún no lo ha revisado otra persona del equipo.",
-      "en": "The test code has not yet been reviewed by another team member."
+      "es": "Lucía Guerra revisó las pruebas de login, carrito y catálogo y sus observaciones se corrigieron el 30 de diciembre de 2026; las de las demás áreas no consta que las haya revisado otra persona.",
+      "en": "Lucía Guerra reviewed the login, cart and catalogue tests and the findings were fixed on 30 December 2026; there is no record of a second person reviewing the other areas."
     },
     {
       "es": "Se ha comprobado que una prueba falla al alterar la aplicación en CP-L03 y CP-L05 (login) y, sobre una copia aislada, en 15 de los 23 casos del checkout, en los 16 del pedido, en 8 de los 9 de la cuenta, en 6 de los 7 de los favoritos y en los 12 de marcas y operación; CP-K05, CP-K12, CP-A09 y CP-F06 fallan por un incumplimiento real. En el carrito, CP-09 falla por un incumplimiento real; el resto de casos no se ha comprobado de esta manera.",
