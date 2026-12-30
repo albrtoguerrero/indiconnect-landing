@@ -265,6 +265,7 @@ test('CP-C25 · RF-10: la ficha muestra marca, nombre, imágenes, precio, tallas
   await expect(ficha.locator('.ficha-marca')).toHaveText('Sara');
   await expect(ficha.locator('.ficha-precio')).toHaveText('Desde 79,95 €');
   await expect(ficha.locator('.galeria-controles')).toContainText('1 de 2');
+  await expect(ficha.locator('.galeria-marco img:visible')).toHaveCount(1); // hay imagen, no solo contador
   await ficha.getByRole('button', { name: 'Imagen siguiente' }).click();
   await expect(ficha.locator('.galeria-controles')).toContainText('2 de 2');
   await expect(ficha.locator('input[name="talla"]')).toHaveCount(4);
@@ -318,7 +319,11 @@ test('CP-C30 · RF-10 (A1·E-02): un producto que no existe muestra un aviso y u
 test('CP-C31 · RF-10 (A1·E-06): si una imagen no carga se muestra un marcador con su texto', async ({ page }) => {
   await page.route(/\.(jpg|jpeg|png|webp|svg)$/, (ruta) => (ruta.request().url().includes('logo') ? ruta.continue() : ruta.abort()));
   await page.goto(`/producto/${GORRA}`);
-  await expect(page.locator('.galeria-marco').getByRole('img', { name: /^Imagen no disponible/ })).toBeVisible();
+  const marcador = page.locator('.galeria-marco').getByRole('img', { name: /^Imagen no disponible: \S+/ });
+  await expect(marcador.first()).toBeVisible();
+  // El marcador enseña el texto alternativo de la imagen, no solo el aviso
+  const texto = (await marcador.first().getAttribute('aria-label'))!.replace('Imagen no disponible: ', '');
+  await expect(marcador.first()).toContainText(texto);
 });
 
 // --- RF-15: relacionados ---
