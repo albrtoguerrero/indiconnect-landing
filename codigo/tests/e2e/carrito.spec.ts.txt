@@ -145,7 +145,7 @@ test('CP-04 · RF-19 (A1·E-04): una talla agotada no se puede añadir al carrit
   await page.goto(CAMISETA_PUSHANDBEAR);
   const xl = page.getByRole('radio', { name: /^XL\b/ });
   await expect(xl).toBeDisabled();
-  await expect(page.locator('label').filter({ hasText: /^XL/ })).toContainText('agotada');
+  await expect(page.locator('label').filter({ hasText: /^XL/ })).toContainText(/agotada/i);
   await expect(page.getByRole('button', { name: 'Añadir al carrito' })).toBeVisible();
   await expect(contadorCabecera(page)).toHaveText('Carrito (0)');
   await page.goto('/carrito');
