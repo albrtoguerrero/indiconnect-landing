@@ -642,7 +642,9 @@ window.CONTENT_EN = {
       files: [
         { name: "Final dossier", text: "The five milestones together, consistency between them and lessons learned", file: "IndiConnect_Dossier_final.pdf" },
         { name: "Traceability matrix", text: "Need, requirement, criterion, design, implementation, test and result", file: "IndiConnect_Hito5_Matriz_trazabilidad.pdf" },
-        { name: "Quality plan", text: "Test levels, metrics, defects, reviews and risks", file: "IndiConnect_Hito5_Plan_de_calidad.docx" }
+        { name: "Quality plan", text: "Test levels, metrics, defects, reviews and risks", file: "IndiConnect_Hito5_Plan_de_calidad.docx" },
+        { name: "Reflection by Alberto Guerrero", text: "Frontend and Product Owner: contribution, learning and teamwork", file: "Reflexion_individual_Alberto_Guerrero.pdf" },
+        { name: "Reflection by Lucía Guerra", text: "Testing: contribution, learning and teamwork", file: "Reflexion_individual_Lucia_Guerra.pdf" }
       ]
     },
     h4: {
