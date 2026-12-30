@@ -632,7 +632,9 @@ window.CONTENT = {
       files: [
         { name: "Dossier final", text: "Los cinco hitos integrados, coherencia entre ellos y lecciones aprendidas", file: "IndiConnect_Dossier_final.pdf" },
         { name: "Matriz de trazabilidad", text: "Necesidad, requisito, criterio, diseño, implementación, prueba y resultado", file: "IndiConnect_Hito5_Matriz_trazabilidad.pdf" },
-        { name: "Plan de calidad", text: "Niveles de prueba, métricas, defectos, revisiones y riesgos", file: "IndiConnect_Hito5_Plan_de_calidad.docx" }
+        { name: "Plan de calidad", text: "Niveles de prueba, métricas, defectos, revisiones y riesgos", file: "IndiConnect_Hito5_Plan_de_calidad.docx" },
+        { name: "Reflexión de Alberto Guerrero", text: "Frontend y Product Owner: contribución, aprendizaje y trabajo en equipo", file: "Reflexion_individual_Alberto_Guerrero.pdf" },
+        { name: "Reflexión de Lucía Guerra", text: "Testing: contribución, aprendizaje y trabajo en equipo", file: "Reflexion_individual_Lucia_Guerra.pdf" }
       ]
     },
     h4: {
